@@ -1,0 +1,336 @@
+{
+  "topic": "AWS Network Firewall",
+  "exam": "networking",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What type of firewall is AWS Network Firewall?",
+      "options": [
+        "Host-based firewall",
+        "DNS firewall",
+        "Managed stateful network firewall for VPCs",
+        "Web application firewall"
+      ],
+      "answer": 2,
+      "explanation": "AWS Network Firewall is a managed, stateful network firewall that provides fine-grained control over network traffic entering and leaving VPCs.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Network Firewall"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which rule types does AWS Network Firewall support?",
+      "options": [
+        "Only stateful rules",
+        "Only WAF rules",
+        "Only stateless rules",
+        "Both stateless and stateful rules"
+      ],
+      "answer": 3,
+      "explanation": "Network Firewall supports both stateless rules (5-tuple matching, processed first) and stateful rules (connection tracking, deep packet inspection).",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Network Firewall"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a firewall endpoint in AWS Network Firewall?",
+      "options": [
+        "An ENI deployed in a subnet to inspect traffic",
+        "An API endpoint",
+        "A VPN endpoint",
+        "A DNS endpoint"
+      ],
+      "answer": 0,
+      "explanation": "A firewall endpoint is an ENI created in your subnet. Traffic is routed through this endpoint for inspection before reaching its destination.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Network Firewall"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which traffic inspection capabilities does Network Firewall provide?",
+      "options": [
+        "Only IP/port filtering",
+        "Stateful inspection, IPS, and domain filtering",
+        "Only DNS filtering",
+        "Only TLS inspection"
+      ],
+      "answer": 1,
+      "explanation": "Network Firewall provides stateful inspection, intrusion prevention (IPS) with Suricata-compatible rules, and domain name filtering for outbound traffic.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Network Firewall"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do you route traffic through AWS Network Firewall?",
+      "options": [
+        "Enable flow logs",
+        "Use security groups only",
+        "Update route tables to send traffic to the firewall endpoint",
+        "Traffic is automatically inspected"
+      ],
+      "answer": 2,
+      "explanation": "You must update VPC route tables to direct traffic through the firewall endpoint. Common patterns use a dedicated firewall subnet with routing from other subnets.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Network Firewall"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the recommended deployment model for centralized inspection?",
+      "options": [
+        "Deploy firewall on EC2 instances",
+        "Deploy firewall in an inspection VPC with Transit Gateway",
+        "Deploy firewall in each VPC",
+        "Use security groups instead"
+      ],
+      "answer": 1,
+      "explanation": "For centralized inspection, deploy Network Firewall in a dedicated inspection VPC attached to Transit Gateway. Route inter-VPC and egress traffic through it.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Network Firewall"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which rule format does Network Firewall use for stateful IPS rules?",
+      "options": [
+        "Suricata-compatible rule format",
+        "Snort format only",
+        "AWS proprietary format only",
+        "JSON format"
+      ],
+      "answer": 0,
+      "explanation": "Network Firewall uses Suricata-compatible rules for stateful inspection, allowing you to import existing Suricata/Snort rules or use AWS managed rule groups.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Network Firewall"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a stateless rule in Network Firewall?",
+      "options": [
+        "A rule that only allows HTTPS",
+        "A rule that requires TLS",
+        "A rule that tracks connection state",
+        "A rule that matches on 5-tuple without connection tracking"
+      ],
+      "answer": 3,
+      "explanation": "Stateless rules match packets based on 5-tuple (source/dest IP, source/dest port, protocol) without tracking connection state. They're processed before stateful rules.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Network Firewall"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How can you filter outbound traffic by domain name?",
+      "options": [
+        "Use stateless rules",
+        "Domain filtering is not supported",
+        "Use security groups",
+        "Use domain list rule groups in stateful rules"
+      ],
+      "answer": 3,
+      "explanation": "Stateful domain list rule groups allow you to allow or deny traffic to specific domains (e.g., allow *.amazonaws.com, deny all others).",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Network Firewall"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Where should you deploy Network Firewall endpoints for high availability?",
+      "options": [
+        "In a different region",
+        "In each AZ where protected resources exist",
+        "Only in the primary AZ",
+        "In a single AZ"
+      ],
+      "answer": 1,
+      "explanation": "Deploy firewall endpoints in each AZ for high availability. Traffic should route to the firewall endpoint in the same AZ to avoid cross-AZ charges and latency.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Network Firewall"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company needs to inspect all traffic between spoke VPCs connected via Transit Gateway and block known malicious IPs and domains.",
+      "requirements": [
+        "Centralized inspection for all inter-VPC traffic",
+        "Block malicious IPs and domains",
+        "Use managed threat intelligence rules",
+        "Minimize per-VPC deployment overhead"
+      ],
+      "solution": "Deploy **AWS Network Firewall** in a centralized inspection VPC attached to **Transit Gateway**. Configure TGW routing to send inter-VPC traffic through the inspection VPC. Use AWS managed rule groups for threat intelligence.",
+      "key_points": [
+        "Use Transit Gateway with inspection VPC architecture",
+        "Enable appliance mode on TGW attachment for symmetric routing",
+        "AWS managed rule groups provide threat intelligence without maintenance",
+        "Deploy firewall endpoints in each AZ"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Network Firewall"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A security team needs to control which domains EC2 instances can access for outbound HTTPS traffic while allowing necessary AWS API endpoints.",
+      "requirements": [
+        "Allow traffic to specific domains only",
+        "Allow AWS service endpoints",
+        "Block all other outbound traffic",
+        "Log denied requests"
+      ],
+      "solution": "Use **Network Firewall domain list rule groups** to create an allow-list of approved domains including AWS endpoints. Set default action to drop. Enable logging to S3 or CloudWatch.",
+      "key_points": [
+        "Domain filtering inspects SNI for HTTPS traffic",
+        "Include *.amazonaws.com for AWS API access",
+        "Use strict order rule evaluation",
+        "Alert rules can log without blocking for testing"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Network Firewall"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An organization needs to implement intrusion prevention (IPS) for workloads in AWS and wants to use existing Suricata rules from their on-premises IPS.",
+      "requirements": [
+        "Import existing Suricata rules",
+        "Detect and block known attack patterns",
+        "Centralized rule management",
+        "Integration with existing SIEM"
+      ],
+      "solution": "Deploy **AWS Network Firewall** with custom Suricata-compatible stateful rules imported from on-premises. Send logs to CloudWatch or S3 for SIEM integration via Kinesis.",
+      "key_points": [
+        "Network Firewall accepts Suricata rule syntax",
+        "Use rule groups to organize imported rules",
+        "Alert and flow logs can be sent to CloudWatch, S3, or Kinesis",
+        "Combine with AWS managed rules for comprehensive coverage"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Network Firewall"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Network Firewall"
+  ]
+}

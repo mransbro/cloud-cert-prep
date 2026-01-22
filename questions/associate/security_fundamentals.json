@@ -1,0 +1,806 @@
+{
+  "topic": "Security Fundamentals",
+  "category": "associate",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "A developer needs to grant an EC2 instance permission to read objects from an S3 bucket. What is the most secure approach?",
+      "options": [
+        "Make the S3 bucket public so the instance can access it",
+        "Create an IAM role with S3 read permissions and attach it to the EC2 instance",
+        "Use the root account credentials on the EC2 instance",
+        "Create an IAM user with access keys and store them on the EC2 instance"
+      ],
+      "answer": 1,
+      "explanation": "IAM roles should be used for EC2 instances to access AWS services. When you attach a role to an EC2 instance, temporary credentials are automatically rotated and made available through the instance metadata service. Access keys stored on instances are a security risk (can be compromised, require rotation). Making the bucket public exposes data to the internet. Root credentials should never be used for programmatic access.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "IAM",
+          "EC2",
+          "S3"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "An IAM user has an identity-based policy allowing s3:* actions on all resources. The S3 bucket has a bucket policy explicitly denying s3:DeleteBucket for all principals. What happens when the user tries to delete the bucket?",
+      "options": [
+        "The action fails with an error requiring additional permissions",
+        "Access is allowed because the user has s3:* permissions",
+        "Access is denied because explicit denies always win",
+        "The bucket is deleted because identity-based policies take precedence"
+      ],
+      "answer": 2,
+      "explanation": "In AWS, explicit denies always take precedence over any allows, regardless of where they come from. Even though the user's identity-based policy grants s3:* (which includes DeleteBucket), the explicit deny in the bucket policy blocks the action. This is a fundamental principle of IAM policy evaluation: Deny-Allow-Deny (default deny, evaluate allows, explicit denies override everything).",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "IAM",
+          "S3"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "A company wants to grant a third-party AWS account access to their S3 bucket. What is the recommended approach?",
+      "options": [
+        "Use S3 versioning to control access",
+        "Make the bucket public with a bucket policy",
+        "Create an IAM user in your account and share the access keys",
+        "Create a bucket policy granting access to the third-party account ID"
+      ],
+      "answer": 3,
+      "explanation": "For cross-account S3 access, use a bucket policy that grants permissions to the external account ID. The external account can then delegate permissions to their users/roles. Sharing access keys violates security best practices. Making the bucket public exposes it to everyone, not just the third party. S3 versioning is for data protection, not access control. The bucket policy approach provides secure, auditable cross-account access.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "IAM",
+          "S3"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of IAM permission boundaries?",
+      "options": [
+        "To encrypt IAM credentials at rest",
+        "To enable cross-account access",
+        "To define the minimum permissions required for a service",
+        "To set the maximum permissions a user or role can have, regardless of their policies"
+      ],
+      "answer": 3,
+      "explanation": "Permission boundaries set the maximum permissions an IAM entity can have. Even if a user has an identity-based policy granting broad permissions, the permission boundary limits what they can actually do. This is useful for delegated administration - you can allow users to create other users/roles but ensure those created entities can't exceed certain permissions. Boundaries don't define minimums, don't involve encryption, and aren't specifically for cross-account access.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "IAM"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "A Lambda function needs to decrypt data using a KMS key. What permissions are required?",
+      "options": [
+        "Only the Lambda execution role needs kms:Decrypt permissions",
+        "Only the KMS key policy needs to allow the Lambda role",
+        "Lambda functions can automatically decrypt data without additional permissions",
+        "Both the Lambda execution role and KMS key policy must allow the Lambda role"
+      ],
+      "answer": 3,
+      "explanation": "For KMS operations, both the IAM policy (on the Lambda execution role) AND the KMS key policy must grant permissions. KMS uses resource-based policies (key policies) that are evaluated along with identity-based policies. Both must allow the action for it to succeed. This is different from most AWS services where either identity-based OR resource-based policy is sufficient. Lambda functions don't have automatic KMS access.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "KMS",
+          "Lambda",
+          "IAM"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between AWS KMS customer managed keys and AWS managed keys?",
+      "options": [
+        "AWS managed keys provide stronger encryption than customer managed keys",
+        "Customer managed keys allow key rotation and custom key policies; AWS managed keys have automatic rotation and fixed policies",
+        "Customer managed keys can be shared across accounts; AWS managed keys cannot",
+        "AWS managed keys are free; customer managed keys have usage charges"
+      ],
+      "answer": 1,
+      "explanation": "Customer managed keys (CMKs) give you full control: you can configure key policies, enable/disable rotation, grant cross-account access, and set up key aliases. AWS managed keys (created automatically for services like S3, RDS) are rotated automatically every year, have fixed key policies you can't modify, and can't be shared across accounts. Both have usage charges. Both use the same encryption strength. The key difference is control and flexibility.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "KMS"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "An application stores database credentials that need to be rotated every 90 days. Which AWS service is best suited for this requirement?",
+      "options": [
+        "AWS Secrets Manager",
+        "IAM roles",
+        "AWS KMS",
+        "AWS Systems Manager Parameter Store"
+      ],
+      "answer": 0,
+      "explanation": "AWS Secrets Manager is specifically designed for secrets that require rotation. It has built-in rotation support for RDS, Redshift, and DocumentDB databases with Lambda functions, and supports custom rotation logic. Parameter Store can store secrets but doesn't have native rotation capabilities (you'd need to build your own rotation mechanism). KMS is for encryption keys, not credentials. IAM roles provide temporary credentials but aren't for storing database passwords.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "Secrets Manager",
+          "Systems Manager"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the primary difference between AWS Secrets Manager and Systems Manager Parameter Store for storing sensitive data?",
+      "options": [
+        "Parameter Store is more expensive than Secrets Manager",
+        "Parameter Store provides better encryption than Secrets Manager",
+        "Secrets Manager provides automatic secret rotation; Parameter Store does not",
+        "Secrets Manager can only store passwords; Parameter Store can store any string"
+      ],
+      "answer": 2,
+      "explanation": "The key differentiator is automatic rotation. Secrets Manager has built-in Lambda-based rotation for supported services (RDS, DocumentDB, Redshift) and custom rotation support. Parameter Store can store encrypted strings using KMS but lacks native rotation. Parameter Store is actually cheaper (standard tier is free). Both can store any string data. Both use KMS for encryption. Choose Secrets Manager when you need rotation; choose Parameter Store for static configuration values or lower-cost secret storage.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "Secrets Manager",
+          "Systems Manager"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "A company needs SSL/TLS certificates for their Application Load Balancer. Which service should they use to provision and manage these certificates?",
+      "options": [
+        "CloudFront certificate manager",
+        "IAM certificate store",
+        "AWS KMS",
+        "AWS Certificate Manager (ACM)"
+      ],
+      "answer": 3,
+      "explanation": "AWS Certificate Manager (ACM) is the service for provisioning, managing, and deploying SSL/TLS certificates for use with AWS services like ALB, NLB, and CloudFront. ACM handles certificate renewal automatically. KMS is for encryption keys, not certificates. While you can upload certificates to IAM, ACM is the preferred method with automatic renewal. CloudFront uses ACM for certificate management, but ACM is the underlying service.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "ACM",
+          "Application Load Balancer"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does AWS Certificate Manager (ACM) handle certificate renewal?",
+      "options": [
+        "You must manually request a new certificate before expiration",
+        "ACM automatically renews certificates provisioned through ACM",
+        "ACM sends notifications but requires manual approval for renewal",
+        "Certificates never expire with ACM"
+      ],
+      "answer": 1,
+      "explanation": "ACM automatically renews certificates that it provisioned (either through DNS or email validation) before they expire. For certificates integrated with AWS services like ALB or CloudFront, renewal is completely automatic with no action required. Imported certificates (created outside ACM) are not automatically renewed - ACM will send expiration notifications but you must obtain and import a new certificate. This automatic renewal is a major benefit of using ACM over manually managing certificates.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "ACM"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "A web application is experiencing a DDoS attack with large volumes of HTTP requests. Which AWS service provides basic protection at no additional cost?",
+      "options": [
+        "AWS Shield Advanced",
+        "AWS WAF",
+        "Security Groups",
+        "AWS Shield Standard"
+      ],
+      "answer": 3,
+      "explanation": "AWS Shield Standard is automatically enabled for all AWS customers at no additional charge and protects against common infrastructure (Layer 3/4) DDoS attacks. Shield Advanced ($3,000/month) provides enhanced protection, DDoS cost protection, and 24/7 DDoS Response Team support. WAF operates at Layer 7 and protects against application-layer attacks but requires configuration and has usage charges. Security groups are network access controls, not DDoS protection.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "Shield",
+          "WAF"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the main difference between AWS Shield Standard and AWS Shield Advanced?",
+      "options": [
+        "Shield Standard protects CloudFront; Shield Advanced protects all services",
+        "Shield Advanced uses machine learning; Shield Standard does not",
+        "Shield Standard is paid; Shield Advanced is free",
+        "Shield Advanced provides DDoS cost protection and access to the DDoS Response Team"
+      ],
+      "answer": 3,
+      "explanation": "Both Shield Standard and Advanced protect against DDoS attacks, but Shield Advanced adds: 24/7 access to the AWS DDoS Response Team (DRT), cost protection (credits for scaling costs during attacks), advanced attack diagnostics, and enhanced detection for Layer 7 attacks. Shield Standard protects CloudFront, Route 53, and some other services automatically. Shield Advanced costs $3,000/month and extends protection to EC2, ALB, NLB, and Global Accelerator. Standard is free, not the other way around.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "Shield"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "A company wants to protect their web application from SQL injection and cross-site scripting attacks. Which AWS service should they use?",
+      "options": [
+        "Security Groups",
+        "Network ACLs",
+        "AWS WAF",
+        "AWS Shield"
+      ],
+      "answer": 2,
+      "explanation": "AWS WAF (Web Application Firewall) protects against common web exploits like SQL injection and XSS by inspecting HTTP/HTTPS requests at Layer 7. You can create rules that block, allow, or count requests based on conditions like SQL injection patterns. Shield protects against DDoS (Layer 3/4), not application-layer attacks. Security groups and NACLs operate at the network layer (Layer 3/4) and can't inspect application-layer content. WAF integrates with CloudFront, ALB, and API Gateway.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "WAF"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the benefit of using AWS Managed Rules for AWS WAF?",
+      "options": [
+        "Managed Rules provide better performance than custom rules",
+        "Managed Rules work across all AWS services; custom rules only work with CloudFront",
+        "Managed Rules are free while custom rules have charges",
+        "Managed Rules are pre-configured rule sets maintained by AWS and security vendors"
+      ],
+      "answer": 3,
+      "explanation": "AWS Managed Rules are pre-configured, maintained rule sets created by AWS and AWS Marketplace security vendors that protect against common threats like OWASP Top 10, SQL injection, and known bad inputs. They're updated automatically when new vulnerabilities are discovered, reducing operational overhead. Managed Rules do have charges (though some AWS-managed rule groups are free). Performance is similar to custom rules. Both managed and custom rules work with the same services (CloudFront, ALB, API Gateway).",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "WAF"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "A mobile app needs to allow users to sign up and sign in with social identity providers like Google and Facebook. Which AWS service should be used?",
+      "options": [
+        "AWS Directory Service",
+        "IAM users and groups",
+        "Amazon Cognito User Pools",
+        "AWS SSO (IAM Identity Center)"
+      ],
+      "answer": 2,
+      "explanation": "Amazon Cognito User Pools provide user directory, sign-up/sign-in, and social identity provider integration (Google, Facebook, Amazon, Apple). User Pools handle authentication and return JWT tokens. IAM users are for AWS service access, not application users. Directory Service is for corporate Active Directory integration. AWS SSO is for employee access to AWS accounts and business applications, not customer-facing mobile apps. Cognito is designed for user authentication in web and mobile applications.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "Cognito"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between Amazon Cognito User Pools and Identity Pools?",
+      "options": [
+        "User Pools are for mobile apps; Identity Pools are for web apps",
+        "User Pools support social identity providers; Identity Pools do not",
+        "User Pools handle authentication; Identity Pools provide AWS credentials for accessing AWS services",
+        "Identity Pools are more expensive than User Pools"
+      ],
+      "answer": 2,
+      "explanation": "User Pools handle authentication (sign-up, sign-in, user management) and return JWT tokens. Identity Pools (Federated Identities) provide temporary AWS credentials that allow authenticated users to access AWS services like S3 or DynamoDB directly from client apps. You can use them together: User Pool authenticates users, Identity Pool exchanges the JWT for AWS credentials. Both work with mobile and web apps. Identity Pools have no direct charges. User Pools support social providers; Identity Pools accept tokens from User Pools and other providers.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "Cognito"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "A company needs to give an external auditor temporary read-only access to their AWS account. What is the most secure approach?",
+      "options": [
+        "Add the auditor as a user in AWS Organizations",
+        "Share the root account credentials temporarily",
+        "Create a cross-account IAM role that the auditor can assume from their AWS account",
+        "Create an IAM user with read-only permissions and share the credentials"
+      ],
+      "answer": 2,
+      "explanation": "Cross-account IAM roles provide secure, temporary access without sharing long-term credentials. The auditor assumes the role from their own AWS account, receiving temporary credentials that expire. This provides full audit trail of who accessed what and when. Creating IAM users requires credential management and doesn't have automatic expiration. Never share root credentials. AWS Organizations is for managing your own accounts, not providing external access. Cross-account roles are the security best practice for third-party access.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "IAM",
+          "STS"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "An application running on EC2 needs to access DynamoDB. The security team requires that permissions be as restrictive as possible. Which approach follows least privilege?",
+      "options": [
+        "Attach a role with permissions limited to specific DynamoDB tables the app needs",
+        "Store AWS credentials with DynamoDB permissions in the application code",
+        "Attach a role with full DynamoDB access to the EC2 instance",
+        "Use the EC2 instance profile's default permissions"
+      ],
+      "answer": 0,
+      "explanation": "Least privilege means granting only the minimum permissions necessary. The role should be scoped to specific DynamoDB tables and specific actions (e.g., dynamodb:GetItem, dynamodb:PutItem on arn:aws:dynamodb:region:account:table/MyTable). Full DynamoDB access grants more than needed. EC2 instances don't have default AWS service permissions. Storing credentials in code is insecure and violates best practices. Use IAM roles with narrowly scoped permissions.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "IAM",
+          "EC2",
+          "DynamoDB"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "A Lambda function needs to access secrets stored in Secrets Manager. What is required for the function to retrieve the secrets?",
+      "options": [
+        "Lambda functions cannot access Secrets Manager directly",
+        "Secrets Manager automatically grants access to all Lambda functions",
+        "The Lambda execution role needs secretsmanager:GetSecretValue permission",
+        "Only the KMS key used by Secrets Manager needs to allow the Lambda role"
+      ],
+      "answer": 2,
+      "explanation": "The Lambda execution role must have secretsmanager:GetSecretValue permission (and optionally secretsmanager:DescribeSecret) to retrieve secrets. If the secret is encrypted with a customer managed KMS key (not the default aws/secretsmanager key), the role also needs kms:Decrypt permission on that key. Secrets Manager doesn't grant automatic access. Lambda can definitely access Secrets Manager via the AWS SDK. Both IAM and (if applicable) KMS permissions are needed.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "Secrets Manager",
+          "Lambda",
+          "IAM"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What happens when you enable automatic key rotation for an AWS KMS customer managed key?",
+      "options": [
+        "AWS generates a new key and the old key is immediately deleted",
+        "AWS generates new cryptographic material but keeps the same key ID, automatically using new material for future operations",
+        "All encrypted data must be re-encrypted with the new key",
+        "Key rotation is not supported for customer managed keys"
+      ],
+      "answer": 1,
+      "explanation": "When automatic rotation is enabled (rotates yearly), KMS generates new cryptographic material but the key ID, ARN, and alias remain the same. New encryption operations use the new material. Decryption automatically uses the correct material based on which version encrypted the data. Old material is retained for decryption, not deleted. You don't need to re-encrypt data. This is transparent to applications. Manual rotation (changing key ID) would require re-encryption. Automatic rotation is available for customer managed keys, not AWS managed keys (which auto-rotate annually regardless).",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "KMS"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "A company stores sensitive documents in S3 and needs to restrict access based on the department tag on IAM users. Which feature should they use?",
+      "options": [
+        "S3 Object Lock",
+        "S3 bucket policies with IP address conditions",
+        "VPC endpoints for S3",
+        "IAM policies with attribute-based access control (ABAC) using tags"
+      ],
+      "answer": 3,
+      "explanation": "ABAC (Attribute-Based Access Control) uses tags to control access. You tag IAM principals (users/roles) with attributes like Department=Finance and create IAM policies that grant access based on matching tags (e.g., allow S3 access when aws:PrincipalTag/Department matches s3:ExistingObjectTag/Department). This provides scalable, dynamic access control. IP address conditions don't control access based on department. S3 Object Lock is for retention/immutability. VPC endpoints control network path, not authorization.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "IAM",
+          "S3"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What type of encryption does AWS KMS provide?",
+      "options": [
+        "Asymmetric encryption only",
+        "Hashing only, not encryption",
+        "Both symmetric and asymmetric encryption",
+        "Symmetric encryption only"
+      ],
+      "answer": 2,
+      "explanation": "AWS KMS supports both symmetric keys (default, used for encrypt/decrypt operations) and asymmetric keys (added in 2019, used for public/private key operations like signing and verification). Most AWS service encryption uses symmetric keys. Asymmetric keys enable use cases like client-side signing or public key distribution. KMS performs encryption, not just hashing. The majority of KMS usage is symmetric keys.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "KMS"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "A company wants to ensure their S3 bucket is not made public accidentally. Which feature provides the strongest protection?",
+      "options": [
+        "S3 bucket policies that deny public access",
+        "S3 Block Public Access settings",
+        "IAM policies preventing public bucket configuration",
+        "S3 access logging"
+      ],
+      "answer": 1,
+      "explanation": "S3 Block Public Access settings override bucket policies and ACLs that would grant public access. This provides a simple, hard override that prevents any public access configuration. Bucket policies can be modified. IAM policies control who can configure buckets but don't prevent public access if someone with permission configures it. Access logging detects public access but doesn't prevent it. Block Public Access is specifically designed to prevent accidental public exposure and is the strongest protection.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "S3"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "An application needs to authenticate API requests from mobile clients. The security team requires that credentials be rotated frequently. What is the best solution?",
+      "options": [
+        "Use Cognito Identity Pools to provide temporary AWS credentials",
+        "Use a single shared IAM user for all mobile clients",
+        "Use IAM access keys stored in the mobile app",
+        "Hardcode AWS credentials in the mobile app source code"
+      ],
+      "answer": 0,
+      "explanation": "Cognito Identity Pools provide temporary, automatically rotated AWS credentials to mobile/web clients. Users authenticate (via Cognito User Pool, social providers, or SAML) and exchange their identity token for temporary AWS credentials that expire. IAM access keys are long-term credentials that shouldn't be embedded in client apps. Never hardcode credentials. Sharing a single IAM user violates security best practices and prevents user-level auditing. Cognito Identity Pools are designed specifically for this use case.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "Cognito",
+          "IAM"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "A web application behind an Application Load Balancer needs protection from bots and automated attacks. Which AWS WAF feature should be used?",
+      "options": [
+        "Geo-blocking to block specific countries",
+        "Bot Control managed rule group",
+        "Rate-based rules to limit requests from a single IP",
+        "String matching rules"
+      ],
+      "answer": 1,
+      "explanation": "AWS WAF Bot Control is a managed rule group specifically designed to identify and block automated bots while allowing legitimate ones (like search engines). It uses machine learning and signatures to identify bot traffic. Rate-based rules limit request volume but don't distinguish bots from legitimate high-volume clients. Geo-blocking blocks by country, not bot behavior. String matching rules identify patterns but lack bot-specific intelligence. Bot Control is the purpose-built solution for bot management.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "WAF"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of a KMS grant?",
+      "options": [
+        "To permanently share KMS keys across accounts",
+        "To encrypt data with multiple keys simultaneously",
+        "To rotate KMS keys automatically",
+        "To provide temporary, programmatic permissions to use a KMS key"
+      ],
+      "answer": 3,
+      "explanation": "KMS grants provide temporary, programmatic permissions to use KMS keys. They're token-based and can be revoked, making them ideal for temporary access scenarios (e.g., granting access to encrypted snapshots during AMI creation). Grants complement key policies (which are permanent). Cross-account sharing uses key policies, not grants. KMS doesn't support encrypting with multiple keys simultaneously (use envelope encryption if needed). Automatic rotation is a key configuration setting, not related to grants.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "KMS"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A financial services company is building a web application that will be used by customers to access their account information. The application runs on EC2 instances behind an Application Load Balancer. The company needs to implement authentication, protect against common web attacks, defend against DDoS, and encrypt data in transit. They have a limited budget and prefer using managed services.",
+      "requirements": [
+        "User authentication with username/password and social login support",
+        "Protection against SQL injection and XSS attacks",
+        "DDoS protection",
+        "SSL/TLS encryption for data in transit",
+        "Minimize operational overhead",
+        "Store user credentials securely"
+      ],
+      "solution": "Implement Amazon Cognito User Pools for authentication, supporting both local username/password accounts and social identity providers (Google, Facebook). Configure the ALB to use Cognito authentication to validate users before forwarding requests to EC2 instances. Use AWS Certificate Manager (ACM) to provision and automatically renew SSL/TLS certificates for the ALB. Deploy AWS WAF on the ALB with AWS Managed Rules for SQL injection and XSS protection. Rely on AWS Shield Standard (automatically enabled at no cost) for basic DDoS protection. Use KMS-encrypted EBS volumes for EC2 instances to protect data at rest. Cognito automatically handles password hashing and user credential storage securely.",
+      "key_points": [
+        "Cognito User Pools handle authentication and integrate natively with ALB",
+        "ALB authentication feature validates Cognito tokens before backend requests",
+        "ACM provides free SSL/TLS certificates with automatic renewal",
+        "WAF Managed Rules reduce operational overhead for common attack protection",
+        "Shield Standard provides automatic DDoS protection at no additional cost",
+        "Cognito eliminates need to build custom authentication and password management",
+        "This solution uses fully managed services, minimizing operational burden"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "Cognito",
+          "WAF",
+          "Shield",
+          "ACM",
+          "Application Load Balancer"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A healthcare application stores patient records in an S3 bucket and uses DynamoDB for patient metadata. The application runs on Lambda functions that need to access both services. A separate analytics team needs read-only access to the S3 data from their own AWS account. The company must comply with HIPAA requirements for encryption and access control.",
+      "requirements": [
+        "Encrypt all data at rest and in transit",
+        "Lambda functions need read/write access to S3 and DynamoDB",
+        "Analytics team in separate account needs read-only S3 access",
+        "Audit all access to patient data",
+        "Rotate encryption keys annually",
+        "Prevent accidental public exposure of data"
+      ],
+      "solution": "Create a customer managed KMS key with automatic rotation enabled for encryption. Configure S3 bucket default encryption using the KMS key and enforce encryption in transit with a bucket policy requiring aws:SecureTransport. Enable DynamoDB encryption at rest using the same KMS key. Create a Lambda execution role with permissions for S3 (s3:GetObject, s3:PutObject) and DynamoDB operations, plus kms:Decrypt and kms:Encrypt on the KMS key. Update the KMS key policy to allow the Lambda role. For cross-account access, modify the S3 bucket policy to grant the analytics account s3:GetObject permission and update the KMS key policy to allow the analytics account to use kms:Decrypt. Enable S3 Block Public Access on the bucket to prevent accidental exposure. Enable CloudTrail logging to track all S3 and KMS access. Enable S3 server access logging for additional audit trails.",
+      "key_points": [
+        "Single KMS key for both S3 and DynamoDB simplifies key management",
+        "Automatic KMS key rotation satisfies annual rotation requirement",
+        "Bucket policy enforcing aws:SecureTransport ensures encryption in transit",
+        "Both Lambda IAM policy AND KMS key policy must grant permissions",
+        "Cross-account S3 access requires both bucket policy and KMS key policy updates",
+        "S3 Block Public Access provides safety against accidental public exposure",
+        "CloudTrail provides comprehensive audit trail for compliance",
+        "S3 default encryption ensures all objects are encrypted regardless of client-side headers"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "S3",
+          "DynamoDB",
+          "KMS",
+          "Lambda",
+          "CloudTrail"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A startup is building a mobile gaming application that will have millions of users. Users should be able to sign up with email or social accounts, and each user needs direct access to their own folder in S3 to store game saves and achievements. The company wants to minimize backend infrastructure and ensure users can only access their own data.",
+      "requirements": [
+        "User authentication via email/password and social providers",
+        "Direct mobile client access to S3 without backend proxy",
+        "Users can only access their own S3 folder",
+        "Temporary credentials that expire",
+        "Scale to millions of users",
+        "Minimize custom authentication code"
+      ],
+      "solution": "Implement Amazon Cognito User Pools for authentication, enabling both email/password sign-up and social identity provider integration (Facebook, Google, Apple). Configure Cognito Identity Pools (Federated Identities) to exchange User Pool tokens for temporary AWS credentials. Create an IAM role for authenticated users with S3 permissions that use policy variables to restrict access: allow s3:GetObject and s3:PutObject only on arn:aws:s3:::game-saves/${cognito-identity.amazonaws.com:sub}/*. The ${cognito-identity.amazonaws.com:sub} variable automatically resolves to the user's unique Cognito identity ID, ensuring each user can only access their own folder. Configure the Identity Pool to assign this role to authenticated users. Mobile clients authenticate with User Pool, get JWT tokens, exchange them via Identity Pool for temporary AWS credentials (valid for 1 hour by default), then use the credentials to access S3 directly.",
+      "key_points": [
+        "User Pools handle authentication; Identity Pools provide AWS credentials",
+        "Identity Pool credentials are temporary and automatically rotate",
+        "IAM policy variables enable dynamic, per-user access control without creating millions of policies",
+        "Direct S3 access from mobile clients eliminates need for backend proxy servers",
+        "Cognito scales automatically to millions of users",
+        "The sub claim provides a unique, persistent identifier for each user",
+        "Federated identities support unauthenticated access if needed (guest users)",
+        "Mobile SDKs for iOS/Android handle credential exchange automatically"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "Cognito",
+          "S3",
+          "IAM"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An e-commerce company runs their web application on EC2 instances behind an Application Load Balancer. They recently experienced credential theft when an attacker gained access to AWS access keys that were accidentally committed to a public GitHub repository. The attacker created several expensive EC2 instances before being detected. The company wants to prevent this from happening again.",
+      "requirements": [
+        "Eliminate long-term credentials stored in code",
+        "Detect exposed credentials automatically",
+        "Prevent unauthorized resource creation",
+        "Get notified of unusual API activity",
+        "Ensure EC2 instances can still access required AWS services"
+      ],
+      "solution": "Implement multiple security layers: 1) Replace all IAM access keys with IAM roles for EC2 instances. Attach roles with least-privilege permissions to instances. 2) Enable AWS Secrets Manager for any application secrets, accessed programmatically by applications using IAM roles. 3) Enable Amazon GuardDuty to detect unusual API activity, exposed credentials, and cryptocurrency mining. GuardDuty checks for compromised credentials and generates findings. 4) Configure IAM Access Analyzer to identify resources shared with external entities. 5) Use AWS Config rules to detect IAM users with access keys older than 90 days. 6) Set up EventBridge rules to trigger SNS notifications on high-severity GuardDuty findings. 7) Implement SCPs or IAM permission boundaries limiting maximum permissions any role can have. 8) Enable CloudTrail and regularly review API activity. 9) Use git-secrets or similar tools in CI/CD pipelines to prevent committing credentials.",
+      "key_points": [
+        "IAM roles eliminate need for long-term access keys on EC2 instances",
+        "GuardDuty specifically detects compromised credentials and unusual API behavior",
+        "Secrets Manager with IAM roles provides secure, auditable secret access",
+        "Permission boundaries limit blast radius if credentials are compromised",
+        "EventBridge enables real-time alerting on security findings",
+        "IAM Access Analyzer helps identify unintended external access",
+        "Config rules provide continuous compliance monitoring",
+        "Preventive controls (SCPs, roles) plus detective controls (GuardDuty, CloudTrail) provide defense in depth"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "IAM",
+          "GuardDuty",
+          "Secrets Manager",
+          "Config",
+          "CloudTrail"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company operates a REST API using API Gateway and Lambda functions. The API is currently public and experiencing abuse from bots making thousands of requests per second, driving up costs. The company wants to protect the API from abuse, rate-limit requests per client, and only allow access from their approved mobile and web applications.",
+      "requirements": [
+        "Protect API from bot traffic",
+        "Rate limit requests per client to 100 requests per 5 minutes",
+        "Authenticate legitimate mobile/web clients",
+        "Block suspicious request patterns (SQLi, XSS in request bodies)",
+        "Minimize latency impact",
+        "Get visibility into blocked requests"
+      ],
+      "solution": "Integrate AWS WAF with API Gateway to protect the API. Create a WAF Web ACL with: 1) AWS Managed Rules for Bot Control to identify and block bot traffic while allowing legitimate clients, 2) Rate-based rule limiting requests to 100 per 5 minutes per IP address, 3) AWS Managed Rules for SQL injection and XSS protection. For client authentication, implement API Gateway API keys for the mobile/web applications (required in x-api-key header). Configure usage plans in API Gateway to enforce quotas and throttling per API key. Alternatively, use Cognito User Pools with API Gateway authorizers for user-level authentication. Enable WAF logging to CloudWatch Logs or S3 to track blocked requests. Set up CloudWatch dashboards showing request counts, blocked requests by rule, and API Gateway metrics. Create CloudWatch alarms for unusual traffic patterns or high block rates.",
+      "key_points": [
+        "WAF Bot Control specifically detects automated bot traffic vs legitimate clients",
+        "Rate-based rules in WAF limit requests per IP or per custom identifier",
+        "API Gateway API keys provide application-level identification",
+        "Usage plans in API Gateway enable throttling and quotas per client",
+        "Cognito authorizers provide stronger authentication than API keys",
+        "WAF operates at the edge, blocking traffic before it reaches Lambda (cost savings)",
+        "WAF logging provides visibility into attack patterns and blocked requests",
+        "Combining WAF (abuse prevention) and API Gateway throttling (usage control) provides comprehensive protection"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "WAF",
+          "API Gateway",
+          "Cognito",
+          "CloudWatch"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    }
+  ]
+}

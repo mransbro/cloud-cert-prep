@@ -1,0 +1,427 @@
+{
+  "topic": "RDS & Aurora",
+  "exam": "architect",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is the primary benefit of RDS Multi-AZ deployments?",
+      "options": [
+        "Cross-region replication",
+        "High availability with automatic failover",
+        "Lower storage costs",
+        "Read scaling"
+      ],
+      "answer": 1,
+      "explanation": "Multi-AZ provides high availability with synchronous replication to a standby and automatic failover. It does not provide read scaling.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "RDS"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do RDS read replicas differ from Multi-AZ?",
+      "options": [
+        "Read replicas are only available for Aurora",
+        "Read replicas are used for read scaling and are asynchronous",
+        "Read replicas are synchronous",
+        "Read replicas replace backups"
+      ],
+      "answer": 1,
+      "explanation": "Read replicas are asynchronous and can be used for read scaling. Multi-AZ is synchronous and used for high availability.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "RDS"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which statement is true about Aurora Serverless v2?",
+      "options": [
+        "It is only available for MySQL 5.6",
+        "It scales in fixed 1-hour windows",
+        "It has no Multi-AZ capability",
+        "It supports near-instant, granular scaling"
+      ],
+      "answer": 3,
+      "explanation": "Aurora Serverless v2 supports near-instant, granular scaling in fine-grained capacity units.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "RDS"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the maximum automated backup retention period for RDS?",
+      "options": [
+        "7 days",
+        "35 days",
+        "14 days",
+        "365 days"
+      ],
+      "answer": 1,
+      "explanation": "RDS automated backups can be retained for up to 35 days. Setting retention to 0 disables automated backups.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "RDS"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the benefit of RDS Proxy?",
+      "options": [
+        "Real-time analytics",
+        "Cross-region replication",
+        "Connection pooling and improved failover",
+        "Automated schema migrations"
+      ],
+      "answer": 2,
+      "explanation": "RDS Proxy provides connection pooling, reducing database connection overhead. It also improves failover times by maintaining connections during switchover.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "RDS"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which Aurora feature provides storage auto-scaling?",
+      "options": [
+        "Storage scales in 50GB increments only",
+        "Aurora storage automatically scales from 10GB to 128TB",
+        "You must manually add storage",
+        "Aurora uses EBS volumes that must be resized"
+      ],
+      "answer": 1,
+      "explanation": "Aurora storage automatically scales from 10GB to 128TB in 10GB increments as needed. You don't need to provision storage in advance.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "RDS"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How many read replicas can an Aurora cluster have?",
+      "options": [
+        "15",
+        "10",
+        "Unlimited",
+        "5"
+      ],
+      "answer": 0,
+      "explanation": "An Aurora cluster can have up to 15 read replicas, all sharing the same underlying storage volume.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "RDS"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is Aurora Global Database used for?",
+      "options": [
+        "Cross-region disaster recovery and low-latency global reads",
+        "Connection pooling",
+        "Automated schema changes",
+        "Multi-AZ within a region"
+      ],
+      "answer": 0,
+      "explanation": "Aurora Global Database provides cross-region disaster recovery with typically less than 1 second RPO and low-latency global reads.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "RDS"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which statement is true about RDS storage types?",
+      "options": [
+        "RDS storage is always provisioned IOPS",
+        "All RDS instances use SSD storage",
+        "RDS offers gp2, gp3, io1, and magnetic storage options",
+        "You cannot change storage type after creation"
+      ],
+      "answer": 2,
+      "explanation": "RDS supports multiple storage types: gp2, gp3 (general purpose SSD), io1/io2 (provisioned IOPS), and magnetic (legacy). You can modify storage type for most engines.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "RDS"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which feature provides an immutable backup capability for RDS and Aurora?",
+      "options": [
+        "Manual snapshots",
+        "Snapshot copy to another region",
+        "Automated backups only",
+        "Multi-AZ"
+      ],
+      "answer": 0,
+      "explanation": "Manual snapshots are retained until deleted and are immutable, making them useful for backup retention policies.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "RDS"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A SaaS application needs high availability for its primary database and must handle unpredictable read spikes during business hours.",
+      "requirements": [
+        "High availability",
+        "Read scaling during spikes",
+        "Minimal application changes"
+      ],
+      "solution": "Use **Aurora** or **RDS Multi-AZ** for high availability and add **read replicas** for scaling read-heavy workloads. Point the application\u2019s read traffic to replicas.",
+      "key_points": [
+        "Multi-AZ provides HA, not read scaling",
+        "Read replicas are asynchronous",
+        "Aurora supports fast failover and multiple replicas"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "RDS"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A compliance team needs immutable backups retained for 7 years and wants offsite copies in another region.",
+      "requirements": [
+        "Immutable backups",
+        "7-year retention",
+        "Cross-region copies"
+      ],
+      "solution": "Create **manual snapshots** and **copy them cross-region** on a schedule. Store retention metadata and enforce deletion controls in the target account.",
+      "key_points": [
+        "Manual snapshots are retained until deleted",
+        "Cross-region copies add disaster recovery resilience",
+        "Use IAM controls to protect snapshot deletion"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "RDS"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A global application needs low-latency reads in multiple regions with fast failover for the primary database.",
+      "requirements": [
+        "Low-latency reads globally",
+        "Fast failover",
+        "Minimal application changes"
+      ],
+      "solution": "Use **Aurora Global Database** with one primary region and secondary read-only regions. Promote a secondary region during failover for faster recovery.",
+      "key_points": [
+        "Global Database provides low-latency reads in secondary regions",
+        "Failover can promote a secondary region quickly",
+        "Works with Aurora MySQL and PostgreSQL"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "RDS"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An application experiences connection storms during scale events, overwhelming the database with short-lived connections.",
+      "requirements": [
+        "Protect the database from connection spikes",
+        "Improve connection reuse",
+        "Minimal application changes"
+      ],
+      "solution": "Use **RDS Proxy** to pool and manage database connections. Point the application to the proxy endpoint and keep authentication in Secrets Manager.",
+      "key_points": [
+        "RDS Proxy reduces connection overhead",
+        "Improves failover behavior for Aurora and RDS",
+        "Works with Secrets Manager for credentials"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "RDS"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A team wants to apply schema changes with minimal downtime and safe rollback for their Aurora database.",
+      "requirements": [
+        "Minimal downtime",
+        "Safe rollback",
+        "Controlled deployment"
+      ],
+      "solution": "Use **Aurora Blue/Green Deployments** to create a staging environment with synced data, apply changes, and then switch traffic with a controlled switchover.",
+      "key_points": [
+        "Blue/Green minimizes downtime for upgrades",
+        "Switchover enables quick rollback",
+        "Supports controlled validation before cutover"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "RDS"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A team needs point-in-time recovery for compliance audits and must be able to restore to any second within the last 35 days.",
+      "requirements": [
+        "Point-in-time recovery",
+        "35-day retention",
+        "Compliance-ready restores"
+      ],
+      "solution": "Enable **automated backups** and set the **backup retention period** to 35 days. Use **point-in-time restore** to recover to a specific second within the retention window.",
+      "key_points": [
+        "PITR requires automated backups",
+        "Retention can be set up to 35 days",
+        "Restores create a new DB instance"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "RDS"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "RDS"
+  ]
+}

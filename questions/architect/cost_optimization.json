@@ -1,0 +1,414 @@
+{
+  "topic": "Cost Optimization",
+  "exam": "architect",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is the KEY advantage of Compute Savings Plans over EC2 Reserved Instances?",
+      "options": [
+        "Higher discount percentage",
+        "Flexibility across instance families, sizes, regions, and compute services",
+        "No commitment required",
+        "Automatic capacity reservation"
+      ],
+      "answer": 1,
+      "explanation": "Compute Savings Plans provide flexibility to change instance family, size, OS, tenancy, and region while maintaining savings. They also apply to Fargate and Lambda. EC2 Reserved Instances are locked to specific attributes.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03",
+          "SOA-C02"
+        ],
+        "services": [
+          "Cost Optimization"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which S3 storage class automatically moves objects between access tiers based on usage patterns?",
+      "options": [
+        "S3 Standard",
+        "S3 Standard-IA",
+        "S3 Intelligent-Tiering",
+        "S3 Glacier"
+      ],
+      "answer": 2,
+      "explanation": "S3 Intelligent-Tiering automatically moves objects between Frequent Access, Infrequent Access, and Archive tiers based on access patterns, optimizing costs without retrieval fees when accessed.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03",
+          "SOA-C02"
+        ],
+        "services": [
+          "Cost Optimization"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the maximum discount typically available with EC2 Spot Instances compared to On-Demand?",
+      "options": [
+        "Up to 90%",
+        "Up to 99%",
+        "Up to 70%",
+        "Up to 50%"
+      ],
+      "answer": 0,
+      "explanation": "EC2 Spot Instances can provide up to 90% discount compared to On-Demand pricing. The tradeoff is that instances can be interrupted with 2 minutes notice when EC2 needs the capacity back.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03",
+          "SOA-C02"
+        ],
+        "services": [
+          "Cost Optimization"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which AWS tool helps identify underutilized EC2 instances for rightsizing?",
+      "options": [
+        "AWS Pricing Calculator",
+        "AWS Cost Explorer with rightsizing recommendations",
+        "AWS Service Quotas",
+        "AWS Budgets"
+      ],
+      "answer": 1,
+      "explanation": "AWS Cost Explorer provides rightsizing recommendations based on CloudWatch metrics, identifying instances that are underutilized and suggesting smaller instance types to reduce costs.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03",
+          "SOA-C02"
+        ],
+        "services": [
+          "Cost Optimization"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the minimum commitment period for Savings Plans?",
+      "options": [
+        "3 years",
+        "No commitment",
+        "1 year",
+        "6 months"
+      ],
+      "answer": 2,
+      "explanation": "Savings Plans require a 1-year or 3-year commitment. The 3-year term provides higher discounts. There is no 6-month option for Savings Plans.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03",
+          "SOA-C02"
+        ],
+        "services": [
+          "Cost Optimization"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A workload runs steadily 24/7 with predictable usage. The finance team wants the best long-term savings.",
+      "requirements": [
+        "Steady 24/7 usage",
+        "Maximize savings",
+        "Predictable cost"
+      ],
+      "solution": "Purchase **Reserved Instances** or **Compute Savings Plans** for baseline usage. Use On-Demand for short-term spikes.",
+      "key_points": [
+        "Savings Plans offer flexibility across instance families",
+        "Reserved Instances can be ideal for fixed usage",
+        "Blend with On-Demand for burst capacity"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03",
+          "SOA-C02"
+        ],
+        "services": [
+          "Cost Optimization"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A data lake stores petabytes of data. Hot data is frequently accessed, while older data is rarely retrieved.",
+      "requirements": [
+        "Reduce storage costs",
+        "Keep hot data fast",
+        "Allow infrequent access to cold data"
+      ],
+      "solution": "Use **S3 Intelligent-Tiering** for frequently accessed data and lifecycle transitions to **Glacier** classes for cold data. Monitor with S3 Storage Class Analytics.",
+      "key_points": [
+        "Intelligent-Tiering reduces manual tuning",
+        "Glacier classes lower storage cost for cold data",
+        "Analytics informs lifecycle decisions"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03",
+          "SOA-C02"
+        ],
+        "services": [
+          "Cost Optimization"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A fleet of EC2 instances runs 24/7 but usage drops significantly on weekends and nights.",
+      "requirements": [
+        "Reduce compute costs",
+        "Maintain performance when needed",
+        "Automate scaling"
+      ],
+      "solution": "Use **Auto Scaling** with scheduled scaling policies and combine with **Savings Plans** for baseline usage. Use On-Demand for variable peaks.",
+      "key_points": [
+        "Scheduled scaling aligns capacity with demand",
+        "Savings Plans cover steady baseline usage",
+        "On-Demand handles unexpected spikes"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03",
+          "SOA-C02"
+        ],
+        "services": [
+          "Cost Optimization"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A batch workload can tolerate interruptions and must minimize compute costs.",
+      "requirements": [
+        "Lowest possible compute cost",
+        "Workload is interruptible",
+        "Scales with demand"
+      ],
+      "solution": "Use **EC2 Spot Instances** with a diversified instance strategy and fallback to On-Demand as needed. Use **SQS** for durable job queues.",
+      "key_points": [
+        "Spot provides steep discounts for interruptible jobs",
+        "Diversification reduces interruption risk",
+        "SQS ensures jobs are not lost"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03",
+          "SOA-C02"
+        ],
+        "services": [
+          "Cost Optimization"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "lab",
+      "title": "S3 Intelligent-Tiering and Lifecycle Policies",
+      "objective": "Configure S3 storage classes and lifecycle policies to automatically optimize storage costs based on access patterns.",
+      "difficulty": "beginner",
+      "estimated_time": "25-35 min",
+      "services": [
+        "S3"
+      ],
+      "prerequisites": [
+        "Basic S3 knowledge",
+        "Understanding of S3 storage classes"
+      ],
+      "requirements": [
+        "Create an S3 bucket",
+        "Upload objects using different storage classes: Standard, Standard-IA, Intelligent-Tiering",
+        "Compare storage costs per GB for each class",
+        "Create a lifecycle policy that: transitions to Standard-IA after 30 days, transitions to Glacier after 90 days, expires (deletes) after 365 days",
+        "Apply the policy to a specific prefix (/logs/*)",
+        "Verify the policy is active in bucket configuration",
+        "Upload test objects to trigger policy (use last-modified simulation if available)",
+        "Enable Intelligent-Tiering Archive configurations for another prefix"
+      ],
+      "hints": [
+        "Lifecycle rules apply based on object age (creation/modification date)",
+        "Minimum size for IA transition is 128KB (smaller objects not transitioned)",
+        "Glacier retrieval has additional costs - plan for access patterns",
+        "Use S3 Storage Lens for visibility into storage class distribution"
+      ],
+      "validation_criteria": [
+        "Objects uploaded with correct storage classes",
+        "Lifecycle policy shows correct transitions and expiration",
+        "Understand cost difference: Standard vs IA vs Glacier",
+        "Policy applies to correct prefix",
+        "Know when to use each storage class"
+      ],
+      "solution_overview": "S3 storage classes offer different cost/access trade-offs. Lifecycle policies automate transitions based on age. Standard-IA saves ~40% but has retrieval fees. Glacier saves ~70%+ but retrieval takes minutes to hours. Intelligent-Tiering auto-optimizes for unknown access patterns.",
+      "cleanup": [
+        "Delete lifecycle rules",
+        "Empty and delete the S3 bucket"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03",
+          "SOA-C02"
+        ],
+        "services": [
+          "S3",
+          "Cost Optimization"
+        ]
+      }
+    },
+    {
+      "type": "lab",
+      "title": "EC2 Spot Instances for Cost Savings",
+      "objective": "Launch and manage EC2 Spot Instances to achieve up to 90% cost savings for fault-tolerant workloads.",
+      "difficulty": "intermediate",
+      "estimated_time": "30-40 min",
+      "services": [
+        "EC2",
+        "Auto Scaling",
+        "SQS"
+      ],
+      "prerequisites": [
+        "Understanding of EC2 pricing models",
+        "Basic Auto Scaling knowledge"
+      ],
+      "requirements": [
+        "Check current Spot prices for your region/instance type using Spot Instance advisor",
+        "Launch a Spot Instance using the console (one-time request)",
+        "Observe the Spot request state and instance launch",
+        "Create a Launch Template with Spot options configured",
+        "Create an Auto Scaling group with mixed instances: 25% On-Demand, 75% Spot",
+        "Configure multiple instance types for Spot diversification",
+        "Set up Spot Instance interruption handling: CloudWatch Events -> Lambda to drain gracefully",
+        "Optional: Use Spot Fleet for batch workloads with SQS"
+      ],
+      "hints": [
+        "Diversify across instance types and AZs to reduce interruption risk",
+        "Spot Instance advisor shows interruption frequency by type",
+        "2-minute warning before interruption via instance metadata",
+        "Use capacity-optimized allocation strategy for lowest interruption"
+      ],
+      "validation_criteria": [
+        "Spot Instance launches at discounted price",
+        "ASG maintains mix of On-Demand and Spot",
+        "Multiple instance types configured for Spot",
+        "Interruption handling in place",
+        "Understand cost savings vs interruption trade-off"
+      ],
+      "solution_overview": "Spot Instances offer unused EC2 capacity at up to 90% discount. Trade-off: AWS can reclaim with 2-minute notice. Mitigate by: diversifying instance types/AZs, using ASG mixed instances for baseline On-Demand, handling interruptions gracefully. Ideal for: batch processing, CI/CD, stateless web servers.",
+      "cleanup": [
+        "Cancel any open Spot requests",
+        "Delete Auto Scaling group",
+        "Delete Launch Templates",
+        "Delete any Lambda/EventBridge for interruption handling"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03",
+          "SOA-C02"
+        ],
+        "services": [
+          "EC2",
+          "Cost Optimization"
+        ]
+      }
+    },
+    {
+      "type": "lab",
+      "title": "Cost Explorer and Budgets",
+      "objective": "Use Cost Explorer to analyze spending patterns and set up AWS Budgets with alerts to prevent cost overruns.",
+      "difficulty": "beginner",
+      "estimated_time": "20-30 min",
+      "services": [
+        "Cost Explorer",
+        "Budgets",
+        "SNS"
+      ],
+      "prerequisites": [
+        "AWS account with some usage history",
+        "Access to billing information"
+      ],
+      "requirements": [
+        "Enable Cost Explorer (if not already enabled - can take 24h)",
+        "Explore spending by: service, linked account, tag, instance type",
+        "Identify the top 3 cost drivers in your account",
+        "Use forecasting to project end-of-month costs",
+        "Create a Cost Budget for a monthly amount with alerts at 50%, 80%, 100%",
+        "Create a Usage Budget for EC2 hours",
+        "Set up SNS notifications for budget alerts",
+        "Create a cost anomaly detection monitor",
+        "Review Reserved Instance and Savings Plans recommendations"
+      ],
+      "hints": [
+        "Cost Explorer has a small charge (~$0.01 per request after free tier)",
+        "Budgets can alert but not automatically stop resources",
+        "Tags must be activated for cost allocation to work",
+        "Anomaly detection uses ML to find unusual spending"
+      ],
+      "validation_criteria": [
+        "Can navigate Cost Explorer and filter by dimensions",
+        "Budget created with appropriate thresholds",
+        "SNS notifications configured for alerts",
+        "Anomaly detection monitor active",
+        "Can explain top cost drivers in the account"
+      ],
+      "solution_overview": "Cost visibility is the foundation of cost optimization. Cost Explorer provides analysis and forecasting. Budgets provide proactive alerts before overspending. Anomaly detection catches unexpected spikes. Use these together: analyze with Explorer, set guardrails with Budgets, monitor with Anomaly Detection.",
+      "cleanup": [
+        "Delete budgets (optional - they have a small cost at scale)",
+        "Delete anomaly detection monitors",
+        "Keep Cost Explorer enabled (valuable for ongoing visibility)"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03",
+          "SOA-C02"
+        ],
+        "services": [
+          "Cost Explorer",
+          "Budgets",
+          "Cost Optimization"
+        ]
+      }
+    }
+  ],
+  "services": [
+    "Cost Optimization"
+  ]
+}

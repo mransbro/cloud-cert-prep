@@ -1,0 +1,288 @@
+{
+  "topic": "Data Protection & Integrity",
+  "exam": "security",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is S3 Object Lock?",
+      "options": [
+        "A WORM (Write Once Read Many) feature to prevent object deletion or modification",
+        "A bucket encryption feature",
+        "A versioning feature only",
+        "A bucket policy feature"
+      ],
+      "answer": 0,
+      "explanation": "S3 Object Lock enforces WORM protection, preventing objects from being deleted or overwritten for a specified retention period or indefinitely.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "Data Protection"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What are the two retention modes in S3 Object Lock?",
+      "options": [
+        "Standard and Infrequent",
+        "Hot and Cold",
+        "Governance and Compliance mode",
+        "Archive and Active"
+      ],
+      "answer": 2,
+      "explanation": "Governance mode allows users with special permissions to remove protection. Compliance mode prevents anyone, including root, from deleting objects until retention expires.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "Data Protection"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a Legal Hold in S3 Object Lock?",
+      "options": [
+        "An encryption setting",
+        "A bucket policy",
+        "A protection that prevents deletion until explicitly removed, independent of retention period",
+        "A billing feature"
+      ],
+      "answer": 2,
+      "explanation": "Legal Hold is independent of retention periods. It prevents object deletion until a user with s3:PutObjectLegalHold permission removes it, useful for legal preservation.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "Data Protection"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is S3 Glacier Vault Lock?",
+      "options": [
+        "A policy that enforces compliance controls on a Glacier vault",
+        "A data retrieval feature",
+        "A password protection feature",
+        "A key management feature"
+      ],
+      "answer": 0,
+      "explanation": "Vault Lock enforces compliance controls via a lockable policy. Once locked, the policy cannot be changed, ensuring immutable retention rules.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "Data Protection"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of CloudWatch Logs data protection?",
+      "options": [
+        "Encrypting logs only",
+        "Compressing logs",
+        "Deleting old logs",
+        "Automatically masking sensitive data like credit card numbers and SSNs in logs"
+      ],
+      "answer": 3,
+      "explanation": "CloudWatch Logs data protection uses pattern matching to detect and mask sensitive data (PII, PHI, financial data) in log streams automatically.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "Data Protection"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What sensitive data types can CloudWatch Logs data protection detect?",
+      "options": [
+        "Only passwords",
+        "Only IP addresses",
+        "Only credit card numbers",
+        "Credit cards, SSNs, email addresses, IP addresses, AWS credentials, and custom patterns"
+      ],
+      "answer": 3,
+      "explanation": "Data protection can detect and mask credit card numbers, SSNs, driver's licenses, email addresses, AWS access keys, and custom patterns you define.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "Data Protection"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is SNS message data protection?",
+      "options": [
+        "Compressing messages",
+        "Policies to detect, mask, or block sensitive data in SNS messages",
+        "Encrypting SNS topics",
+        "Deleting old messages"
+      ],
+      "answer": 1,
+      "explanation": "SNS message data protection creates policies to detect sensitive data in messages and either mask, redact, or deny publication of messages containing it.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "Data Protection"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the AWS Backup Vault Lock feature?",
+      "options": [
+        "Encryption of backups",
+        "Password protection for backups",
+        "Compression of backups",
+        "WORM protection preventing backup deletion during the lock period"
+      ],
+      "answer": 3,
+      "explanation": "Vault Lock in AWS Backup provides WORM protection for recovery points, preventing deletion even by privileged users or ransomware, for the defined retention period.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "Data Protection"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A financial institution must retain records for 7 years with no possibility of deletion, even by administrators.",
+      "requirements": [
+        "7-year immutable retention",
+        "No admin override",
+        "SEC 17a-4 compliance",
+        "Audit trail"
+      ],
+      "solution": "Enable **S3 Object Lock** in **Compliance mode** with a 7-year retention period on a versioning-enabled bucket. Use **S3 Versioning** to maintain object history. Enable **CloudTrail** to log all access attempts.",
+      "key_points": [
+        "Compliance mode prevents all deletion",
+        "Retention period cannot be shortened",
+        "Even root user cannot delete protected objects",
+        "Meets SEC 17a-4 requirements"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "Data Protection"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company's application logs may contain credit card numbers and they need to prevent this sensitive data from being stored in CloudWatch.",
+      "requirements": [
+        "Detect credit card numbers in logs",
+        "Mask or block sensitive data",
+        "Automatic protection",
+        "Compliance with PCI DSS"
+      ],
+      "solution": "Create a **CloudWatch Logs data protection policy** on the log group with the **CreditCardNumber** data identifier. Configure the policy to **mask** detected values with asterisks. Optionally send alerts when sensitive data is detected.",
+      "key_points": [
+        "Data protection policies detect PII/PCI data",
+        "Masking replaces sensitive data with asterisks",
+        "Can audit detection events",
+        "Applies to all logs in the log group"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "Data Protection"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A healthcare company needs to protect backups from ransomware attacks that might try to delete recovery points.",
+      "requirements": [
+        "Immutable backups",
+        "Ransomware protection",
+        "Minimum 30-day retention",
+        "No delete capability"
+      ],
+      "solution": "Create an **AWS Backup vault** with **Vault Lock** enabled. Configure minimum and maximum retention periods (e.g., 30-365 days). Once the lock is applied, backups cannot be deleted before the minimum retention period, even if credentials are compromised.",
+      "key_points": [
+        "Vault Lock provides WORM for backups",
+        "Minimum retention prevents early deletion",
+        "Protects against ransomware and insider threats",
+        "Works with all AWS Backup-supported resources"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "Data Protection"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Data Protection"
+  ]
+}

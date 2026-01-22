@@ -1,0 +1,336 @@
+{
+  "topic": "AWS Global Accelerator",
+  "exam": "networking",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What does AWS Global Accelerator provide?",
+      "options": [
+        "Static anycast IPs that route traffic over the AWS global network",
+        "Content caching at edge locations",
+        "VPN acceleration only",
+        "DNS-based load balancing"
+      ],
+      "answer": 0,
+      "explanation": "Global Accelerator provides two static anycast IP addresses that route traffic to optimal endpoints over the AWS global network, improving availability and performance.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Global Accelerator"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does Global Accelerator differ from CloudFront?",
+      "options": [
+        "Global Accelerator caches content; CloudFront doesn't",
+        "They are the same service",
+        "Global Accelerator is for TCP/UDP apps; CloudFront is for HTTP content caching",
+        "CloudFront provides static IPs; Global Accelerator doesn't"
+      ],
+      "answer": 2,
+      "explanation": "Global Accelerator proxies TCP/UDP traffic without caching, ideal for non-HTTP workloads. CloudFront caches HTTP/HTTPS content at edge locations.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Global Accelerator"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What are the endpoint types supported by Global Accelerator?",
+      "options": [
+        "Only S3 buckets",
+        "Only EC2 instances",
+        "Only Lambda functions",
+        "ALB, NLB, EC2 instances, and Elastic IPs"
+      ],
+      "answer": 3,
+      "explanation": "Global Accelerator supports Application Load Balancers, Network Load Balancers, EC2 instances, and Elastic IP addresses as endpoints.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Global Accelerator"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is an endpoint group in Global Accelerator?",
+      "options": [
+        "A regional grouping of endpoints with traffic dial settings",
+        "A DNS record set",
+        "A security group",
+        "A collection of static IPs"
+      ],
+      "answer": 0,
+      "explanation": "Endpoint groups are regional collections of endpoints. You can adjust traffic dial (0-100%) to control how much traffic goes to each region.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Global Accelerator"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does Global Accelerator handle health checks?",
+      "options": [
+        "Health checks are manual only",
+        "It doesn't perform health checks",
+        "It relies on Route 53 health checks",
+        "It continuously monitors endpoint health and routes away from unhealthy endpoints"
+      ],
+      "answer": 3,
+      "explanation": "Global Accelerator continuously monitors endpoint health and automatically routes traffic to healthy endpoints, providing instant failover.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Global Accelerator"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the traffic dial in Global Accelerator?",
+      "options": [
+        "A bandwidth limiter",
+        "A percentage (0-100%) controlling traffic to an endpoint group",
+        "A connection limit",
+        "A latency threshold"
+      ],
+      "answer": 1,
+      "explanation": "The traffic dial controls what percentage of traffic is sent to an endpoint group. Set to 0% during maintenance or for blue/green deployments.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Global Accelerator"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does client affinity work in Global Accelerator?",
+      "options": [
+        "It routes traffic from the same client IP to the same endpoint",
+        "It's always enabled",
+        "It's the same as sticky sessions on ALB",
+        "It's not supported"
+      ],
+      "answer": 0,
+      "explanation": "Client affinity (NONE or SOURCE_IP) determines if requests from the same client IP go to the same endpoint. Useful for stateful applications.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Global Accelerator"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What happens when traffic enters the AWS network via Global Accelerator?",
+      "options": [
+        "It's cached at the edge",
+        "It travels over the AWS private global network to the nearest endpoint region",
+        "It's encrypted automatically",
+        "It continues over the public internet"
+      ],
+      "answer": 1,
+      "explanation": "Traffic enters at the nearest AWS edge location and travels over the AWS private backbone, avoiding internet congestion and reducing latency.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Global Accelerator"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the benefit of using Global Accelerator's static IP addresses?",
+      "options": [
+        "Lower cost",
+        "Simplified firewall rules and DNS-independent failover",
+        "Faster DNS resolution",
+        "Automatic SSL certificates"
+      ],
+      "answer": 1,
+      "explanation": "Static IPs simplify firewall whitelisting and provide DNS-independent failover. Clients don't need to update DNS or wait for TTL expiry during failover.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Global Accelerator"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Can Global Accelerator be used with on-premises endpoints?",
+      "options": [
+        "Yes, directly to on-premises IPs",
+        "No, AWS resources only",
+        "Yes, using EC2 instances or NLBs as proxies to on-premises",
+        "Only with Direct Connect"
+      ],
+      "answer": 2,
+      "explanation": "Global Accelerator doesn't directly support on-premises endpoints, but you can use NLBs with IP targets pointing to on-premises servers via Direct Connect or VPN.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Global Accelerator"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A gaming company needs to reduce latency for players worldwide connecting to game servers in multiple AWS regions. They need instant failover without DNS propagation delays.",
+      "requirements": [
+        "Global low-latency connectivity",
+        "Instant failover (no DNS delays)",
+        "Multiple region support",
+        "TCP/UDP game traffic"
+      ],
+      "solution": "Deploy **AWS Global Accelerator** with endpoint groups in each region containing NLBs fronting game servers. Players connect to static anycast IPs for automatic routing to the nearest healthy region.",
+      "key_points": [
+        "Anycast IPs route to nearest edge location",
+        "Failover is instant (no DNS TTL)",
+        "NLB handles TCP/UDP game protocols",
+        "Traffic dial enables maintenance without DNS changes"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Global Accelerator"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An enterprise application experiences variable latency due to internet routing. They need consistent performance and easy firewall whitelisting across all branches.",
+      "requirements": [
+        "Consistent low latency",
+        "Static IPs for firewall rules",
+        "Multi-region disaster recovery",
+        "No application changes"
+      ],
+      "solution": "Use **Global Accelerator** with static IPs. Configure endpoint groups in primary and DR regions with appropriate traffic dials (e.g., 100%/0%). Branches whitelist the two static IPs.",
+      "key_points": [
+        "Two static anycast IPs for all traffic",
+        "Traffic enters AWS backbone at nearest edge",
+        "Traffic dial controls active/passive regions",
+        "Health checks provide automatic failover"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Global Accelerator"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company wants to perform blue/green deployments across regions with zero-downtime traffic shifting.",
+      "requirements": [
+        "Gradual traffic shifting",
+        "Zero downtime deployments",
+        "Instant rollback capability",
+        "No client-side changes"
+      ],
+      "solution": "Deploy both blue and green environments in separate endpoint groups. Use **traffic dials** to gradually shift traffic (e.g., 90%/10% \u2192 50%/50% \u2192 0%/100%). Rollback by adjusting dials.",
+      "key_points": [
+        "Traffic dial provides percentage-based routing",
+        "Changes take effect in seconds",
+        "No DNS propagation delay",
+        "Health checks prevent routing to failed deployments"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Global Accelerator"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Global Accelerator"
+  ]
+}

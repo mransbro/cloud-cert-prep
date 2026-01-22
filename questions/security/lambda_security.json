@@ -1,0 +1,268 @@
+{
+  "topic": "Lambda Security",
+  "category": "security",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is the purpose of a Lambda execution role?",
+      "options": [
+        "To set the function timeout",
+        "To encrypt the function code",
+        "To grant the Lambda function permissions to access AWS services and resources",
+        "To define who can invoke the Lambda function"
+      ],
+      "answer": 2,
+      "explanation": "The execution role is an IAM role that Lambda assumes when running your function. It grants permissions for the function to access AWS services like S3, DynamoDB, or CloudWatch Logs. Every Lambda function must have an execution role.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Lambda",
+          "IAM"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a Lambda resource-based policy used for?",
+      "options": [
+        "To encrypt environment variables",
+        "To define which AWS services, accounts, or users can invoke the function",
+        "To configure VPC settings",
+        "To grant the function permissions to access other resources"
+      ],
+      "answer": 1,
+      "explanation": "Resource-based policies (function policies) control WHO can invoke the Lambda function. They grant permissions to AWS services (S3, API Gateway, EventBridge), other accounts, or IAM principals to call the function. This is separate from the execution role.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Lambda",
+          "IAM"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How are Lambda environment variables encrypted?",
+      "options": [
+        "Encrypted at rest with AWS managed key by default; optionally with customer managed KMS key",
+        "Encrypted only in transit",
+        "They are not encrypted",
+        "Encrypted with the function's execution role"
+      ],
+      "answer": 0,
+      "explanation": "Lambda encrypts environment variables at rest using an AWS managed KMS key by default. You can optionally use a customer managed KMS key for additional control. Enable 'encryption helpers' in the console to also encrypt values client-side before deployment.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Lambda",
+          "KMS"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is AWS Lambda code signing used for?",
+      "options": [
+        "Signing API responses",
+        "Authenticating function invocations",
+        "Encrypting the deployment package",
+        "Ensuring only trusted code from verified publishers is deployed"
+      ],
+      "answer": 3,
+      "explanation": "Code signing verifies that deployment packages come from trusted publishers and haven't been tampered with. You create a signing profile in AWS Signer, sign your code, and configure Lambda to enforce signature validation. Unsigned or invalid code is rejected.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Lambda",
+          "Signer"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What happens when you configure a Lambda function to run in a VPC?",
+      "options": [
+        "The function can access VPC resources but loses internet access unless NAT/endpoints are configured",
+        "The function runs faster",
+        "The function can only be invoked from within the VPC",
+        "The function automatically gets internet access"
+      ],
+      "answer": 0,
+      "explanation": "VPC-connected Lambda functions can access private resources (RDS, ElastiCache, EC2) but lose internet access by default. For internet access, configure a NAT gateway in a public subnet. For AWS services, use VPC endpoints to avoid internet traversal.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Lambda",
+          "VPC"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the principle of least privilege for Lambda execution roles?",
+      "options": [
+        "Grant only the minimum permissions required for the function to perform its task",
+        "Grant all permissions and remove unused ones later",
+        "Use the same role for all Lambda functions",
+        "Always use AWS managed policies"
+      ],
+      "answer": 0,
+      "explanation": "Least privilege means granting only the specific permissions needed. For Lambda, create function-specific roles with precise resource ARNs and actions. Avoid wildcards (*) and overly permissive managed policies. Use IAM Access Analyzer to identify unused permissions.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Lambda",
+          "IAM"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How can you restrict which Lambda functions can access specific secrets in Secrets Manager?",
+      "options": [
+        "Use Lambda layers",
+        "Secrets Manager doesn't support access control",
+        "Configure resource-based policies on the secret specifying the Lambda execution role ARN",
+        "Use environment variables instead"
+      ],
+      "answer": 2,
+      "explanation": "Secrets Manager supports resource-based policies that can restrict access to specific IAM roles (Lambda execution roles). Combine with the execution role's IAM policy for defense in depth. This ensures only authorized functions can retrieve specific secrets.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Lambda",
+          "Secrets Manager",
+          "IAM"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What security benefit does Lambda's ephemeral execution environment provide?",
+      "options": [
+        "Faster cold starts",
+        "Reduced attack surface since environments are short-lived and isolated between invocations",
+        "Better logging",
+        "Lower costs"
+      ],
+      "answer": 1,
+      "explanation": "Lambda's ephemeral model reduces persistent attack vectors. Each execution environment is isolated, and environments are recycled after periods of inactivity. This limits the impact of compromised code compared to long-running servers.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Lambda"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A security team needs to ensure that Lambda functions processing sensitive customer data can only be deployed from an approved CI/CD pipeline, and the code hasn't been modified since it was built. They also want to prevent developers from deploying unsigned code directly.",
+      "requirements": [
+        "Verify code integrity and publisher",
+        "Block unsigned deployments",
+        "Enforce through CI/CD pipeline",
+        "Prevent direct manual deployments of unsigned code"
+      ],
+      "solution": "Implement **Lambda code signing** with **AWS Signer**. Create a signing profile in Signer. Configure the CI/CD pipeline to sign deployment packages after build. Create a **code signing configuration** in Lambda with signature validation set to **Enforce**. Attach the configuration to Lambda functions. Unsigned code deployments will be rejected.",
+      "key_points": [
+        "Code signing configuration can be set to Warn (log) or Enforce (block)",
+        "Signing profiles define the signing algorithm and validity period",
+        "Use SCPs to require code signing configurations on all Lambda functions",
+        "Signed packages include metadata about the signer and timestamp"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Lambda",
+          "Signer",
+          "IAM"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A Lambda function needs to access a private RDS database and retrieve credentials from Secrets Manager. The security team requires that database traffic never traverses the internet and that only this specific function can access the database credentials.",
+      "requirements": [
+        "Private database connectivity",
+        "No internet exposure",
+        "Function-specific secret access",
+        "Credential rotation support"
+      ],
+      "solution": "Configure the Lambda function in a **VPC** with private subnets that have routes to the RDS subnet. Create a **VPC endpoint for Secrets Manager** to avoid internet traversal. Create a **function-specific execution role** with permission to retrieve only the specific secret ARN. Add a **resource-based policy on the secret** allowing only this execution role. Enable **Secrets Manager rotation** with a rotation Lambda in the same VPC.",
+      "key_points": [
+        "VPC endpoints keep Secrets Manager traffic within AWS network",
+        "Security group on Lambda ENI must allow outbound to RDS port",
+        "Condition keys in IAM policy can restrict to specific secret versions",
+        "RDS Proxy can further improve security with IAM authentication"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Lambda",
+          "VPC",
+          "Secrets Manager",
+          "RDS"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    }
+  ]
+}

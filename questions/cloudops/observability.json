@@ -1,0 +1,439 @@
+{
+  "topic": "Observability",
+  "category": "cloudops",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is AWS X-Ray primarily used for?",
+      "options": [
+        "Tracing requests through distributed applications to identify performance bottlenecks",
+        "Creating CloudWatch dashboards",
+        "Monitoring EC2 CPU utilization",
+        "Storing application logs"
+      ],
+      "answer": 0,
+      "explanation": "X-Ray traces requests as they travel through distributed applications, showing the path and timing across services. It helps identify performance bottlenecks, errors, and dependencies. Unlike CloudWatch metrics which show aggregate data, X-Ray provides request-level visibility into how services interact.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "X-Ray"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is an X-Ray trace composed of?",
+      "options": [
+        "Log entries only",
+        "S3 objects",
+        "CloudWatch metrics",
+        "Segments and subsegments representing service calls"
+      ],
+      "answer": 3,
+      "explanation": "A trace represents a single request and consists of segments (work done by a service) and subsegments (downstream calls or operations within a segment). Each segment contains timing data, annotations, and metadata. Together they form a trace map showing the request path through your application.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "X-Ray"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of X-Ray sampling rules?",
+      "options": [
+        "To control which requests are traced to balance visibility with cost",
+        "To encrypt trace data",
+        "To set alarm thresholds",
+        "To filter CloudWatch logs"
+      ],
+      "answer": 0,
+      "explanation": "Sampling rules determine which requests are traced. Tracing every request is expensive and often unnecessary. The default rule traces the first request each second plus 5% of additional requests. Custom rules can sample differently based on service name, URL path, or HTTP method to focus on important traffic.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "X-Ray"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the X-Ray default sampling rule?",
+      "options": [
+        "Sample 1 request per second and 5% of additional requests (reservoir of 1, rate of 0.05)",
+        "Sample all requests",
+        "Sample no requests by default",
+        "Sample 10% of all requests"
+      ],
+      "answer": 0,
+      "explanation": "The default sampling rule uses a reservoir of 1 (guaranteed 1 request per second) and a fixed rate of 0.05 (5% of additional requests). This provides baseline visibility while controlling costs. Custom rules can override this for specific services or paths that need more or less sampling.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "X-Ray"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What are X-Ray groups used for?",
+      "options": [
+        "Grouping IAM users",
+        "Creating VPC security groups",
+        "Grouping EC2 instances",
+        "Filtering traces using expressions to create focused views and CloudWatch metrics"
+      ],
+      "answer": 3,
+      "explanation": "X-Ray groups filter traces using filter expressions (e.g., service(\"payment-api\") AND response time > 2). Each group generates its own CloudWatch metrics for response time, requests, and errors. This enables focused monitoring and alerting on specific parts of your application.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "X-Ray",
+          "CloudWatch"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which filter expression finds all traces with errors in the payment service?",
+      "options": [
+        "payment.error > 0",
+        "service = payment AND error = true",
+        "SELECT * FROM payment WHERE error",
+        "service(\"payment\") AND error"
+      ],
+      "answer": 3,
+      "explanation": "X-Ray filter expressions use a specific syntax: service(\"name\") identifies the service, and keywords like 'error', 'fault', and 'responsetime' filter by conditions. The expression service(\"payment\") AND error finds traces where the payment service encountered an error. This is not SQL or standard comparison syntax.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "X-Ray"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does X-Ray integrate with AWS Lambda?",
+      "options": [
+        "Enable Active Tracing in Lambda configuration; Lambda automatically creates segments",
+        "Lambda doesn't support X-Ray",
+        "X-Ray only works with Lambda layers",
+        "X-Ray must be manually installed on Lambda"
+      ],
+      "answer": 0,
+      "explanation": "Lambda has built-in X-Ray integration. Enable Active Tracing in the function configuration, and Lambda automatically creates segments for each invocation. The X-Ray SDK can be added to create subsegments for downstream calls. Lambda also passes trace headers to downstream services for distributed tracing.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "X-Ray",
+          "Lambda"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does X-Ray integrate with API Gateway?",
+      "options": [
+        "Install the X-Ray SDK on API Gateway",
+        "X-Ray only traces API Gateway errors",
+        "API Gateway doesn't support X-Ray",
+        "Enable X-Ray tracing in stage settings to trace API requests end-to-end"
+      ],
+      "answer": 3,
+      "explanation": "API Gateway has native X-Ray integration. Enable tracing in the stage settings, and API Gateway creates segments for each request showing latency, response codes, and backend integration timing. Combined with Lambda or EC2 backend tracing, you get complete request visibility from client to backend.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "X-Ray",
+          "API Gateway"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is CloudWatch Synthetics used for?",
+      "options": [
+        "Generating fake traffic for load testing",
+        "Converting metrics to different formats",
+        "Running canary scripts to monitor endpoints and APIs before users are affected",
+        "Creating synthetic metrics from logs"
+      ],
+      "answer": 2,
+      "explanation": "CloudWatch Synthetics runs canary scripts on a schedule to monitor endpoints, APIs, and workflows. Canaries detect issues before real users are affected by continuously testing availability, latency, and functionality. They can take screenshots, capture HAR files, and alert on failures.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "CloudWatch Synthetics"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a CloudWatch Synthetics canary?",
+      "options": [
+        "A log analysis tool",
+        "A type of CloudWatch alarm",
+        "A metric aggregation feature",
+        "A script that runs on a schedule to monitor endpoints and workflows"
+      ],
+      "answer": 3,
+      "explanation": "A canary is a configurable script that runs on a schedule (as frequently as once per minute). Canaries use Node.js or Python with Puppeteer or Selenium for browser automation. They test endpoints, APIs, or multi-step workflows and report success/failure, latency, and screenshots to CloudWatch.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "CloudWatch Synthetics"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What canary blueprint should you use to monitor a REST API endpoint?",
+      "options": [
+        "API Canary blueprint",
+        "Broken Link Checker blueprint",
+        "Heartbeat blueprint",
+        "GUI Workflow blueprint"
+      ],
+      "answer": 0,
+      "explanation": "The API Canary blueprint is designed for testing REST APIs. It can make HTTP requests, validate responses, and check headers/body content. The Heartbeat blueprint is simpler (just checks if URL loads). GUI Workflow is for multi-step browser interactions. Broken Link Checker finds broken links on web pages.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "CloudWatch Synthetics"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How frequently can a CloudWatch Synthetics canary run?",
+      "options": [
+        "Continuously without breaks",
+        "Only once per hour",
+        "Only once per day",
+        "Once per minute to once per hour (configurable)"
+      ],
+      "answer": 3,
+      "explanation": "Canaries can run as frequently as once per minute or as infrequently as once per hour. The schedule is configurable using rate expressions (rate(5 minutes)) or cron expressions for specific times. More frequent runs provide faster detection but increase costs.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "CloudWatch Synthetics"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between synthetic monitoring and real user monitoring (RUM)?",
+      "options": [
+        "Synthetic only works with APIs",
+        "Synthetic uses scripted tests; RUM captures actual user interactions",
+        "RUM is more expensive",
+        "They are the same thing"
+      ],
+      "answer": 1,
+      "explanation": "Synthetic monitoring uses scripted, scheduled tests from known locations to proactively detect issues. RUM captures performance data from real users' browsers/devices, showing actual user experience. Synthetic catches issues before users see them; RUM shows what real users experience. Both are complementary.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "CloudWatch Synthetics",
+          "CloudWatch RUM"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What artifacts can a CloudWatch Synthetics canary capture?",
+      "options": [
+        "Only timing data",
+        "Only HTTP response codes",
+        "Screenshots, HAR files, logs, and metrics",
+        "Only success/failure status"
+      ],
+      "answer": 2,
+      "explanation": "Canaries capture rich artifacts: screenshots (for visual verification), HAR files (HTTP Archive with network timing), logs (detailed execution logs), and metrics (success rate, duration). These are stored in S3 and viewable in the CloudWatch console for debugging failures.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "CloudWatch Synthetics"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is an X-Ray annotation used for?",
+      "options": [
+        "Setting sampling rules",
+        "Encrypting trace data",
+        "Adding indexed, searchable key-value pairs to segments for filtering traces",
+        "Adding comments to X-Ray console"
+      ],
+      "answer": 2,
+      "explanation": "Annotations are indexed key-value pairs attached to segments. They enable filtering traces by custom criteria (e.g., annotation.customer_tier = \"premium\"). Unlike metadata (which is not indexed), annotations can be used in filter expressions and group definitions. Use annotations for values you'll search by.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "X-Ray"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do you enable X-Ray tracing for an EC2-based application?",
+      "options": [
+        "Install the X-Ray daemon and instrument your code with the X-Ray SDK",
+        "X-Ray doesn't work with EC2",
+        "X-Ray is automatically enabled on all EC2 instances",
+        "Enable X-Ray in the EC2 console"
+      ],
+      "answer": 0,
+      "explanation": "For EC2 applications: (1) Install and run the X-Ray daemon, which listens for trace data and sends it to X-Ray. (2) Instrument your application code with the X-Ray SDK to create segments and subsegments. The SDK automatically traces AWS SDK calls and HTTP requests when configured.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "X-Ray",
+          "EC2"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company runs a microservices application on Lambda and API Gateway. Users report intermittent slow responses, but CloudWatch metrics show average latency is acceptable. The team needs to identify which specific requests are slow and why.",
+      "requirements": [
+        "Trace individual requests through services",
+        "Identify slow request patterns",
+        "Find which downstream calls cause delays",
+        "Minimal code changes"
+      ],
+      "solution": "Enable **X-Ray Active Tracing** on both **API Gateway** (in stage settings) and **Lambda functions** (in function configuration). Add the **X-Ray SDK** to Lambda functions to trace downstream calls (DynamoDB, other services). Create an **X-Ray group** with filter expression `responsetime > 2` to isolate slow traces. Use the **X-Ray service map** to visualize latency at each hop and identify the bottleneck service.",
+      "key_points": [
+        "API Gateway and Lambda have built-in X-Ray integration requiring only configuration",
+        "X-Ray shows individual request timing, not just averages like CloudWatch",
+        "Service map visualizes dependencies and latency between services",
+        "Groups with filter expressions enable focused analysis of problem traces"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "X-Ray",
+          "API Gateway",
+          "Lambda"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An e-commerce company wants to ensure their checkout API is always available and responding quickly. They need to detect issues before customers complain, even during low-traffic periods when real user data is sparse.",
+      "requirements": [
+        "Proactive monitoring without real traffic",
+        "Test checkout workflow end-to-end",
+        "Alert within minutes of issues",
+        "Capture evidence for debugging"
+      ],
+      "solution": "Create a **CloudWatch Synthetics canary** using the **API Canary blueprint**. Script the canary to call the checkout API endpoints in sequence, validating responses at each step. Schedule to run **every 5 minutes**. Configure the canary to capture **HAR files** for network timing analysis. Create a **CloudWatch alarm** on the canary's `SuccessPercent` metric to trigger **SNS notification** when failures occur. Store artifacts in S3 for post-incident analysis.",
+      "key_points": [
+        "Synthetic monitoring detects issues during low-traffic periods",
+        "API Canary blueprint handles multi-step API workflows",
+        "HAR files capture detailed timing for each network request",
+        "Alarms on canary metrics enable rapid incident response"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "CloudWatch Synthetics",
+          "CloudWatch",
+          "SNS"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    }
+  ]
+}

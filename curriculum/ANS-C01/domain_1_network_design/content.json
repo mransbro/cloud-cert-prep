@@ -1,0 +1,340 @@
+{
+  "domain": "Network Design",
+  "domain_id": "domain_1",
+  "weight": 30,
+  "exam": "ANS-C01",
+  "topics": [
+    "cloudfront",
+    "global_accelerator",
+    "route53",
+    "route53_arc",
+    "load_balancing",
+    "vpc",
+    "transitgateway",
+    "hybrid_connectivity"
+  ],
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is the maximum number of VPCs per region by default?",
+      "options": [
+        "3",
+        "5",
+        "10",
+        "20"
+      ],
+      "answer": 1,
+      "explanation": "Default is 5 VPCs per region. This is a soft limit that can be increased via a service quota request.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "VPC"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which of the following is NOT a valid VPC peering configuration?",
+      "options": [
+        "Peering between VPCs in different regions",
+        "Peering between VPCs in different AWS accounts",
+        "Transitive peering through an intermediate VPC",
+        "Peering between VPCs with overlapping CIDR if using specific routes"
+      ],
+      "answer": 2,
+      "explanation": "VPC peering is NOT transitive. If VPC A is peered with VPC B, and VPC B is peered with VPC C, VPC A cannot communicate with VPC C through VPC B. You need direct peering or Transit Gateway for this.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "VPC",
+          "Transit Gateway",
+          "VPC Peering"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of a VPC Gateway Endpoint?",
+      "options": [
+        "To connect your VPC to the internet",
+        "To privately connect to supported AWS services without internet",
+        "To enable VPC peering",
+        "To create a VPN connection"
+      ],
+      "answer": 1,
+      "explanation": "Gateway Endpoints provide private connectivity to S3 and DynamoDB without requiring an internet gateway, NAT device, or VPN. Traffic stays within the AWS network.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "VPC",
+          "Internet Gateway",
+          "VPC Endpoints"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the maximum CIDR block size you can use when creating a VPC?",
+      "options": [
+        "/16",
+        "/20",
+        "/24",
+        "/28"
+      ],
+      "answer": 0,
+      "explanation": "VPCs support CIDR blocks from /16 (65,536 IPs) to /28 (16 IPs). The largest is /16.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "VPC"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How many IP addresses does AWS reserve in each subnet?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": 3,
+      "explanation": "AWS reserves 5 IPs in each subnet: network address, VPC router, DNS server, future use, and broadcast address.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "VPC",
+          "Route 53"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does a Transit Gateway control routing between attachments?",
+      "options": [
+        "By editing VPC route tables only",
+        "By using Transit Gateway route tables for association and propagation",
+        "By configuring NACLs on subnets",
+        "By creating VPC peering connections"
+      ],
+      "answer": 1,
+      "explanation": "Transit Gateway uses its own route tables. Attachments are associated with a route table and can optionally propagate routes into it.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "VPC",
+          "Transit Gateway"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the maximum number of attachments per Transit Gateway?",
+      "options": [
+        "100",
+        "1,000",
+        "5,000",
+        "10,000"
+      ],
+      "answer": 2,
+      "explanation": "A Transit Gateway supports up to 5,000 attachments by default. This includes VPCs, VPNs, Direct Connect gateways, and peering attachments.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "VPC",
+          "Transit Gateway",
+          "Direct Connect"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is Transit Gateway inter-region peering?",
+      "options": [
+        "Connecting Transit Gateways in different AWS accounts",
+        "Connecting Transit Gateways in different regions over the AWS backbone",
+        "Connecting a Transit Gateway to the internet",
+        "Connecting a Transit Gateway to on-premises via VPN"
+      ],
+      "answer": 1,
+      "explanation": "Inter-region peering connects Transit Gateways in different regions over the AWS global network, enabling cross-region routing without using the internet.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Transit Gateway"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the primary purpose of AWS Global Accelerator?",
+      "options": [
+        "To cache content at edge locations",
+        "To provide static IP addresses and route traffic to optimal endpoints via AWS backbone",
+        "To manage DNS records",
+        "To balance traffic between VPCs"
+      ],
+      "answer": 1,
+      "explanation": "Global Accelerator provides two static anycast IP addresses and uses the AWS global network to route traffic to the optimal regional endpoint based on health, geography, and routing policies.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Global Accelerator"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What routing policy would you use in Route 53 for active-passive failover?",
+      "options": [
+        "Simple routing",
+        "Weighted routing",
+        "Failover routing",
+        "Geolocation routing"
+      ],
+      "answer": 2,
+      "explanation": "Failover routing directs traffic to a primary resource when healthy and automatically switches to a secondary resource when the primary fails health checks.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Route 53"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company needs to connect 50 VPCs across 3 regions with full mesh connectivity. They want centralized network management and need to minimize operational overhead while keeping costs reasonable.",
+      "requirements": [
+        "Full mesh connectivity between all VPCs",
+        "Centralized management",
+        "Cross-region connectivity",
+        "Cost effective at scale"
+      ],
+      "solution": "Use **AWS Transit Gateway** in each region with **Transit Gateway inter-region peering**. Attach all VPCs in each region to their regional Transit Gateway, then peer the Transit Gateways across regions. This provides hub-and-spoke architecture that scales well and centralizes routing.",
+      "key_points": [
+        "Transit Gateway supports up to 5,000 attachments per gateway",
+        "Inter-region peering uses AWS backbone (no internet)",
+        "Consider Transit Gateway route tables for network segmentation",
+        "More cost-effective than full mesh VPC peering at scale (50+ VPCs)"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "VPC",
+          "Transit Gateway"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An enterprise wants a shared services VPC (logging, DNS, patching) that all application VPCs can reach, but app VPCs must not talk to each other.",
+      "requirements": [
+        "Shared services accessible from all app VPCs",
+        "No lateral traffic between app VPCs",
+        "Centralized routing control"
+      ],
+      "solution": "Use **Transit Gateway** with separate route tables. Associate each app VPC with a route table that only routes to the shared services attachment. Associate the shared services VPC with a route table that routes to all app attachments.",
+      "key_points": [
+        "Route table association controls where an attachment can send traffic",
+        "Propagation controls which routes are learned",
+        "Segmenting route tables prevents lateral traffic"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "VPC",
+          "Transit Gateway",
+          "Route 53"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A global media company needs to reduce latency for users worldwide accessing a video streaming platform hosted in us-east-1.",
+      "requirements": [
+        "Reduce global latency",
+        "Handle traffic spikes",
+        "Cache static content at edge"
+      ],
+      "solution": "Use **CloudFront** to cache video content at edge locations worldwide. For dynamic API requests, use CloudFront with origin failover or **Global Accelerator** for TCP/UDP optimization over the AWS backbone.",
+      "key_points": [
+        "CloudFront caches content at 400+ edge locations",
+        "Global Accelerator improves non-cacheable traffic latency",
+        "Use both together: CloudFront for static, GA for dynamic"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "CloudFront",
+          "Global Accelerator"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    }
+  ]
+}

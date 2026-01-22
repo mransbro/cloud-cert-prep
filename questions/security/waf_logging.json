@@ -1,0 +1,234 @@
+{
+  "topic": "WAF Logging",
+  "exam": "security",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "Where can AWS WAF logs be delivered?",
+      "options": [
+        "Only S3",
+        "Amazon Kinesis Data Firehose (to S3 or other destinations)",
+        "Only CloudWatch Logs",
+        "Only CloudTrail"
+      ],
+      "answer": 1,
+      "explanation": "WAF logs are delivered via Kinesis Data Firehose, which can send logs to S3 and other destinations.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "ANS-C01"
+        ],
+        "services": [
+          "WAF"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a common reason to enable WAF logging?",
+      "options": [
+        "To analyze blocked/allowed requests for tuning rules",
+        "To encrypt traffic between CloudFront and origin",
+        "To reduce WAF costs",
+        "To increase WAF throughput limits"
+      ],
+      "answer": 0,
+      "explanation": "WAF logs help analyze request patterns and tune rules to reduce false positives.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "ANS-C01"
+        ],
+        "services": [
+          "WAF"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which service is commonly used to analyze WAF logs at scale?",
+      "options": [
+        "IAM Access Analyzer",
+        "CloudTrail Insights",
+        "Athena",
+        "Route 53 Resolver"
+      ],
+      "answer": 2,
+      "explanation": "Athena can query WAF logs stored in S3 for analysis at scale.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "ANS-C01"
+        ],
+        "services": [
+          "WAF"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a WAF Web ACL?",
+      "options": [
+        "A VPC configuration",
+        "A firewall rule set",
+        "A DNS filter",
+        "A collection of rules that define how to inspect and handle web requests"
+      ],
+      "answer": 3,
+      "explanation": "A Web ACL (Access Control List) is a collection of rules that evaluate web requests against conditions you specify and determine what action to take.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "ANS-C01"
+        ],
+        "services": [
+          "WAF"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which AWS resources can you protect with AWS WAF?",
+      "options": [
+        "CloudFront, ALB, API Gateway, AppSync, and Cognito user pools",
+        "Only EC2 instances",
+        "Only S3 buckets",
+        "Only CloudFront distributions"
+      ],
+      "answer": 0,
+      "explanation": "WAF can protect CloudFront distributions, Application Load Balancers, API Gateway REST APIs, AppSync GraphQL APIs, and Cognito user pools.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "ANS-C01"
+        ],
+        "services": [
+          "WAF"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a WAF managed rule group?",
+      "options": [
+        "Custom rules you create",
+        "Pre-configured rules from AWS or AWS Marketplace sellers",
+        "Network ACL rules",
+        "Rules for managing IAM permissions"
+      ],
+      "answer": 1,
+      "explanation": "Managed rule groups are pre-configured sets of rules from AWS or AWS Marketplace sellers that address common threats like OWASP Top 10 or known bad IPs.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "ANS-C01"
+        ],
+        "services": [
+          "WAF"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A security team needs visibility into blocked requests and wants to refine WAF rules without disrupting production traffic.",
+      "requirements": [
+        "Detailed request visibility",
+        "Rule tuning",
+        "Low operational overhead"
+      ],
+      "solution": "Enable **WAF logging** via **Kinesis Data Firehose** to S3 and analyze logs with **Athena**. Use logs to adjust rule priorities and exclusions.",
+      "key_points": [
+        "Logs enable tuning and reduce false positives",
+        "Firehose provides scalable delivery",
+        "Athena supports ad-hoc analysis"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "ANS-C01"
+        ],
+        "services": [
+          "WAF"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company wants real-time dashboards showing WAF metrics and attack patterns.",
+      "requirements": [
+        "Real-time visibility",
+        "Attack pattern analysis",
+        "Alerting on anomalies"
+      ],
+      "solution": "Send WAF logs via **Kinesis Data Firehose** to **CloudWatch Logs** or **OpenSearch**. Create **CloudWatch dashboards** and **alarms** for blocked request spikes. Use **OpenSearch Dashboards** for detailed analysis.",
+      "key_points": [
+        "CloudWatch provides real-time metrics and alarms",
+        "OpenSearch enables log analysis and visualization",
+        "Combine with SNS for alerting"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "ANS-C01"
+        ],
+        "services": [
+          "WAF"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "WAF is generating too much log data and the team wants to reduce costs while retaining important logs.",
+      "requirements": [
+        "Reduce logging costs",
+        "Retain important events",
+        "Minimize storage"
+      ],
+      "solution": "Use **WAF logging filters** to log only specific rule matches or blocked requests. Configure **S3 lifecycle policies** to transition logs to Glacier and delete after retention period.",
+      "key_points": [
+        "Logging filters reduce volume",
+        "Lifecycle policies manage retention",
+        "Focus on blocked/flagged requests"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "ANS-C01"
+        ],
+        "services": [
+          "WAF"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "WAF"
+  ]
+}

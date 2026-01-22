@@ -1,0 +1,922 @@
+{
+  "topic": "VPC",
+  "exam": "networking",
+  "services": [
+    "VPC"
+  ],
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is the maximum number of VPCs per region by default?",
+      "options": [
+        "3",
+        "5",
+        "10",
+        "20"
+      ],
+      "answer": 1,
+      "explanation": "Default is 5 VPCs per region. This is a soft limit that can be increased via a service quota request.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "VPC"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1",
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which of the following is NOT a valid VPC peering configuration?",
+      "options": [
+        "Peering between VPCs with overlapping CIDR if using specific routes",
+        "Peering between VPCs in different regions",
+        "Transitive peering through an intermediate VPC",
+        "Peering between VPCs in different AWS accounts"
+      ],
+      "answer": 2,
+      "explanation": "VPC peering is NOT transitive. If VPC A is peered with VPC B, and VPC B is peered with VPC C, VPC A cannot communicate with VPC C through VPC B. You need direct peering or Transit Gateway for this.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "VPC",
+          "VPC Peering"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1",
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of a VPC Gateway Endpoint?",
+      "options": [
+        "To connect your VPC to the internet",
+        "To privately connect to supported AWS services without internet",
+        "To create a VPN connection",
+        "To enable VPC peering"
+      ],
+      "answer": 1,
+      "explanation": "Gateway Endpoints provide private connectivity to S3 and DynamoDB without requiring an internet gateway, NAT device, or VPN. Traffic stays within the AWS network.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SCS-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "VPC",
+          "VPC Endpoints",
+          "S3",
+          "DynamoDB"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1",
+          "SCS-C02": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which VPC component provides outbound IPv6 access to the internet without allowing inbound IPv6?",
+      "options": [
+        "Internet Gateway",
+        "NAT Gateway",
+        "VPC Endpoint",
+        "Egress-Only Internet Gateway"
+      ],
+      "answer": 3,
+      "explanation": "An Egress-Only Internet Gateway allows outbound IPv6 traffic while preventing unsolicited inbound IPv6 from the internet.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "VPC",
+          "Internet Gateway",
+          "IPv6"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between a Security Group and a Network ACL?",
+      "options": [
+        "Security Groups are stateless; NACLs are stateful",
+        "Security Groups are stateful; NACLs are stateless",
+        "Both are stateful",
+        "Both are stateless"
+      ],
+      "answer": 1,
+      "explanation": "Security Groups are stateful (return traffic automatically allowed). NACLs are stateless (must explicitly allow both inbound and outbound rules).",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SCS-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "VPC",
+          "Security Groups",
+          "NACLs"
+        ],
+        "domains": {
+          "ANS-C01": "domain_4",
+          "SCS-C02": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the maximum CIDR block size you can use when creating a VPC?",
+      "options": [
+        "/28",
+        "/16",
+        "/20",
+        "/24"
+      ],
+      "answer": 1,
+      "explanation": "VPCs support CIDR blocks from /16 (65,536 IPs) to /28 (16 IPs). The largest is /16.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "VPC"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How many IP addresses does AWS reserve in each subnet?",
+      "options": [
+        "5",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 0,
+      "explanation": "AWS reserves 5 IPs in each subnet: network address, VPC router, DNS server, future use, and broadcast address.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "VPC",
+          "Subnets"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which type of VPC endpoint is FREE with no data processing charges?",
+      "options": [
+        "Interface Endpoint",
+        "Gateway Endpoint",
+        "Gateway Load Balancer Endpoint",
+        "All endpoints are free"
+      ],
+      "answer": 1,
+      "explanation": "Gateway Endpoints (for S3 and DynamoDB) are free with no hourly or data processing charges. Interface Endpoints have hourly and per-GB charges.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "VPC",
+          "VPC Endpoints",
+          "S3",
+          "DynamoDB"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1",
+          "SAP-C02": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What happens if you have overlapping CIDR blocks in two VPCs you want to peer?",
+      "options": [
+        "AWS automatically adjusts the CIDR blocks",
+        "VPC peering connection cannot be created",
+        "Only non-overlapping ranges can communicate",
+        "VPC peering uses NAT to resolve conflicts"
+      ],
+      "answer": 1,
+      "explanation": "VPC peering cannot be established between VPCs with overlapping CIDR blocks. You must use non-overlapping ranges or use PrivateLink for specific services.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "VPC",
+          "VPC Peering"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of a route table in a VPC?",
+      "options": [
+        "To determine where network traffic is directed",
+        "To filter traffic based on IP addresses",
+        "To assign IP addresses to instances",
+        "To encrypt traffic between subnets"
+      ],
+      "answer": 0,
+      "explanation": "Route tables contain rules (routes) that determine where network traffic from subnets or gateways is directed.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "VPC",
+          "Route Tables"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which VPC component allows instances in a private subnet to initiate outbound connections to the internet?",
+      "options": [
+        "Virtual Private Gateway",
+        "NAT Gateway or NAT Instance",
+        "VPC Endpoint",
+        "Internet Gateway alone"
+      ],
+      "answer": 1,
+      "explanation": "NAT Gateway (or NAT Instance) allows instances in private subnets to initiate outbound connections while preventing inbound connections from the internet.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "VPC",
+          "NAT Gateway"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the default limit for security groups per network interface?",
+      "options": [
+        "3",
+        "Unlimited",
+        "10",
+        "5"
+      ],
+      "answer": 3,
+      "explanation": "By default, you can associate up to 5 security groups per network interface. This limit can be increased via a service quota request.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "VPC",
+          "Security Groups",
+          "ENI"
+        ],
+        "domains": {
+          "ANS-C01": "domain_4",
+          "SCS-C02": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company needs to connect 50 VPCs across 3 regions with full mesh connectivity. They want centralized network management and need to minimize operational overhead while keeping costs reasonable.",
+      "requirements": [
+        "Full mesh connectivity between all VPCs",
+        "Centralized management",
+        "Cross-region connectivity",
+        "Cost effective at scale"
+      ],
+      "solution": "Use **AWS Transit Gateway** in each region with **Transit Gateway inter-region peering**. Attach all VPCs in each region to their regional Transit Gateway, then peer the Transit Gateways across regions. This provides hub-and-spoke architecture that scales well and centralizes routing.",
+      "key_points": [
+        "Transit Gateway supports up to 5,000 attachments per gateway",
+        "Inter-region peering uses AWS backbone (no internet)",
+        "Consider Transit Gateway route tables for network segmentation",
+        "More cost-effective than full mesh VPC peering at scale (50+ VPCs)"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "VPC",
+          "Transit Gateway"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1",
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An application runs in private subnets and needs outbound internet access for patching. The security team requires no inbound internet access and resiliency across AZs.",
+      "requirements": [
+        "Outbound-only internet access",
+        "No inbound internet access",
+        "High availability across AZs"
+      ],
+      "solution": "Deploy **NAT Gateways** in each AZ and route private subnets to the NAT Gateway in the same AZ. Attach an **Internet Gateway** to the VPC for outbound connectivity. This provides AZ\u2011local egress and prevents inbound access.",
+      "key_points": [
+        "Use one NAT Gateway per AZ for resilience",
+        "Route private subnets to the NAT in the same AZ to avoid cross\u2011AZ charges",
+        "Security groups and NACLs still control outbound access"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "VPC",
+          "NAT Gateway",
+          "Internet Gateway"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A workload in private subnets must call AWS APIs (S3, SSM, KMS) without using NAT or public IPs.",
+      "requirements": [
+        "Private access to AWS services",
+        "No internet or NAT",
+        "Restrict access to specific services"
+      ],
+      "solution": "Use **VPC endpoints**: **Gateway Endpoints** for S3/DynamoDB and **Interface Endpoints** (PrivateLink) for services like SSM and KMS. Update route tables and endpoint policies as needed.",
+      "key_points": [
+        "Gateway Endpoints are used for S3 and DynamoDB",
+        "Interface Endpoints provide private access to most AWS APIs",
+        "Endpoint policies can further restrict access"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SCS-C02"
+        ],
+        "services": [
+          "VPC",
+          "VPC Endpoints",
+          "PrivateLink",
+          "S3",
+          "SSM",
+          "KMS"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1",
+          "SCS-C02": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A security team needs to troubleshoot why traffic between two subnets is failing and wants visibility into allowed and denied traffic.",
+      "requirements": [
+        "Visibility into accepted and rejected traffic",
+        "Minimal performance impact",
+        "Actionable troubleshooting data"
+      ],
+      "solution": "Enable **VPC Flow Logs** for the relevant subnets or ENIs. Use **Traffic Mirroring** only if packet-level inspection is required. Analyze logs in CloudWatch Logs or S3.",
+      "key_points": [
+        "Flow Logs capture accepted and rejected traffic metadata",
+        "Traffic Mirroring is heavier and used for deep packet inspection",
+        "Log analysis helps identify NACL or SG issues"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "VPC",
+          "VPC Flow Logs",
+          "Traffic Mirroring"
+        ],
+        "domains": {
+          "ANS-C01": "domain_3",
+          "SCS-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An application cannot reach a database in another subnet, and the team needs a deterministic way to validate the route and security path.",
+      "requirements": [
+        "Deterministic reachability validation",
+        "Identify blocking component",
+        "No packet capture required"
+      ],
+      "solution": "Use **VPC Reachability Analyzer** to test the path between the source and destination ENIs. It will identify blocking security groups, NACLs, or missing routes.",
+      "key_points": [
+        "Reachability Analyzer provides deterministic path analysis",
+        "Identifies the exact blocking component",
+        "Useful for complex routing and security troubleshooting"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "VPC",
+          "Reachability Analyzer"
+        ],
+        "domains": {
+          "ANS-C01": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What does a DHCP option set in a VPC control?",
+      "options": [
+        "Subnet routing decisions",
+        "IP address allocation for EC2 instances",
+        "Security group rules for instances",
+        "DNS servers, domain name, NTP servers, and NetBIOS settings"
+      ],
+      "answer": 3,
+      "explanation": "DHCP option sets control DNS servers (domain-name-servers), domain name (domain-name), NTP servers (ntp-servers), and NetBIOS settings. They do NOT control IP allocation - that's handled by the subnet's CIDR.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "VPC",
+          "DHCP Option Sets"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is AmazonProvidedDNS in a VPC?",
+      "options": [
+        "The Route 53 Resolver at the VPC's base CIDR + 2 address",
+        "The on-premises DNS server",
+        "A DNS server you must provision separately",
+        "A public DNS service like 8.8.8.8"
+      ],
+      "answer": 0,
+      "explanation": "AmazonProvidedDNS is the Route 53 Resolver running at the VPC's base network address + 2 (e.g., 10.0.0.2 for a 10.0.0.0/16 VPC). It resolves public DNS and private hosted zones associated with the VPC.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "VPC",
+          "DHCP Option Sets",
+          "Route 53 Resolver"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Can you modify an existing DHCP option set?",
+      "options": [
+        "Yes, but only the DNS servers field",
+        "Yes, but changes take 24 hours to propagate",
+        "Yes, you can edit any field at any time",
+        "No, you must create a new one and associate it with the VPC"
+      ],
+      "answer": 3,
+      "explanation": "DHCP option sets are immutable. To change settings, you must create a new DHCP option set and associate it with the VPC. Instances pick up the new settings on their next DHCP lease renewal.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "VPC",
+          "DHCP Option Sets"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How many DHCP option sets can be associated with a VPC at one time?",
+      "options": [
+        "One per subnet",
+        "Unlimited",
+        "One",
+        "Five"
+      ],
+      "answer": 2,
+      "explanation": "A VPC can only have one DHCP option set associated at a time. To change settings, associate a different option set with the VPC.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "VPC",
+          "DHCP Option Sets"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "When do EC2 instances receive updated DHCP options after you associate a new DHCP option set with a VPC?",
+      "options": [
+        "On instance reboot only",
+        "Immediately",
+        "On next DHCP lease renewal or instance reboot",
+        "After 24 hours automatically"
+      ],
+      "answer": 2,
+      "explanation": "Instances receive new DHCP options on their next DHCP lease renewal (typically every few hours) or when they're rebooted. You can also manually renew the lease from within the instance.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "VPC",
+          "DHCP Option Sets"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which DHCP option set parameter sets the DNS search suffix for instances?",
+      "options": [
+        "domain-name-servers",
+        "domain-name",
+        "ntp-servers",
+        "netbios-name-servers"
+      ],
+      "answer": 1,
+      "explanation": "The 'domain-name' parameter sets the DNS search suffix. For example, setting it to 'corp.example.com' allows instances to resolve 'server1' as 'server1.corp.example.com'.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "VPC",
+          "DHCP Option Sets"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What happens if you specify custom DNS servers in a DHCP option set but they become unreachable?",
+      "options": [
+        "DNS resolution fails for instances in the VPC",
+        "AWS sends an alert and switches to public DNS",
+        "Instances use cached DNS entries indefinitely",
+        "AWS automatically falls back to AmazonProvidedDNS"
+      ],
+      "answer": 0,
+      "explanation": "If custom DNS servers in a DHCP option set become unreachable, DNS resolution fails. There is no automatic fallback to AmazonProvidedDNS. You should ensure high availability of custom DNS servers.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "VPC",
+          "DHCP Option Sets"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company is migrating to AWS and wants instances to use their on-premises Active Directory DNS servers for name resolution while also being able to resolve AWS service endpoints.",
+      "requirements": [
+        "Use on-premises AD DNS for internal names",
+        "Resolve AWS service endpoints and public DNS",
+        "Maintain consistent DNS configuration across VPCs"
+      ],
+      "solution": "Configure the on-premises DNS servers to forward AWS-specific domains (amazonaws.com, etc.) to the **Route 53 Resolver inbound endpoint**. Create a DHCP option set with the on-premises DNS servers and associate it with the VPC. Alternatively, use **Route 53 Resolver outbound endpoints** with forwarding rules to send specific domains to on-premises DNS while keeping AmazonProvidedDNS as the primary.",
+      "key_points": [
+        "DHCP option set can point to on-premises DNS",
+        "On-premises DNS should forward AWS domains to Route 53 Resolver",
+        "Route 53 Resolver endpoints enable bidirectional DNS resolution",
+        "Consider DNS high availability - use multiple DNS servers"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "VPC",
+          "DHCP Option Sets",
+          "Route 53 Resolver"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "lab",
+      "title": "Multi-Tier VPC with Public and Private Subnets",
+      "objective": "Build a production-ready VPC with public subnets for web servers and private subnets for application/database tiers, using NAT Gateway for outbound internet access from private subnets.",
+      "difficulty": "beginner",
+      "estimated_time": "30-45 min",
+      "services": [
+        "VPC",
+        "Subnets",
+        "Internet Gateway",
+        "NAT Gateway",
+        "Route Tables",
+        "Security Groups"
+      ],
+      "prerequisites": [
+        "AWS account with permissions to create VPC resources",
+        "Basic understanding of CIDR notation"
+      ],
+      "requirements": [
+        "Create a VPC with CIDR 10.0.0.0/16",
+        "Create 2 public subnets (10.0.1.0/24, 10.0.2.0/24) in different AZs",
+        "Create 2 private subnets (10.0.10.0/24, 10.0.11.0/24) in different AZs",
+        "Attach an Internet Gateway to the VPC",
+        "Create a NAT Gateway in one public subnet",
+        "Configure route tables: public subnets route to IGW, private subnets route to NAT Gateway",
+        "Create a security group allowing SSH (22) from your IP only",
+        "Launch an EC2 instance in a public subnet and verify internet connectivity",
+        "Launch an EC2 instance in a private subnet and verify it can reach the internet via NAT"
+      ],
+      "hints": [
+        "Enable auto-assign public IP on public subnets for easier testing",
+        "NAT Gateway needs an Elastic IP - allocate one first",
+        "Remember to associate route tables with subnets explicitly",
+        "Use Session Manager instead of SSH if you don't want to manage keys"
+      ],
+      "validation_criteria": [
+        "Public instance can be SSHed into from your IP",
+        "Public instance can ping 8.8.8.8 (or curl a public URL)",
+        "Private instance can be accessed from public instance",
+        "Private instance can ping 8.8.8.8 (outbound via NAT)",
+        "Private instance cannot be directly accessed from the internet"
+      ],
+      "solution_overview": "Create the VPC and subnets first. Attach an IGW to the VPC. Create a public route table with 0.0.0.0/0 -> IGW and associate it with public subnets. Allocate an EIP, create a NAT Gateway in a public subnet with that EIP. Create a private route table with 0.0.0.0/0 -> NAT Gateway and associate with private subnets. Security groups control instance-level access.",
+      "cleanup": [
+        "Terminate all EC2 instances",
+        "Delete NAT Gateway (wait for it to fully delete)",
+        "Release the Elastic IP",
+        "Delete the VPC (this removes subnets, route tables, IGW, security groups)"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "VPC",
+          "Subnets",
+          "NAT Gateway",
+          "Internet Gateway"
+        ]
+      }
+    },
+    {
+      "type": "lab",
+      "title": "VPC Peering Between Two VPCs",
+      "objective": "Create two VPCs and establish a peering connection between them, enabling private communication across VPCs without traversing the internet.",
+      "difficulty": "beginner",
+      "estimated_time": "25-35 min",
+      "services": [
+        "VPC",
+        "VPC Peering",
+        "Route Tables",
+        "Security Groups"
+      ],
+      "prerequisites": [
+        "AWS account with VPC permissions",
+        "Understanding that VPC peering is non-transitive"
+      ],
+      "requirements": [
+        "Create VPC-A with CIDR 10.0.0.0/16 and one subnet (10.0.1.0/24)",
+        "Create VPC-B with CIDR 10.1.0.0/16 and one subnet (10.1.1.0/24)",
+        "Create a VPC peering connection from VPC-A to VPC-B",
+        "Accept the peering connection",
+        "Update route tables in both VPCs to route to the peer VPC CIDR via the peering connection",
+        "Update security groups to allow ICMP (ping) from the peer VPC CIDR",
+        "Launch an EC2 instance in each VPC",
+        "Verify instances can ping each other using private IPs"
+      ],
+      "hints": [
+        "Peering connections must be explicitly accepted (even in the same account)",
+        "Routes must be added in BOTH VPCs for bidirectional communication",
+        "Security groups must allow traffic from the peer VPC CIDR",
+        "DNS resolution across peered VPCs requires enabling DNS resolution in peering settings"
+      ],
+      "validation_criteria": [
+        "VPC peering connection shows 'Active' status",
+        "Route tables in both VPCs have routes to peer CIDR via peering connection",
+        "Instance in VPC-A can ping instance in VPC-B using private IP",
+        "Instance in VPC-B can ping instance in VPC-A using private IP"
+      ],
+      "solution_overview": "Create both VPCs with non-overlapping CIDRs. Initiate a peering request from VPC-A to VPC-B, then accept it. Add a route in VPC-A's route table: 10.1.0.0/16 -> pcx-xxxxx. Add a route in VPC-B's route table: 10.0.0.0/16 -> pcx-xxxxx. Update security groups to allow inbound from peer CIDR.",
+      "cleanup": [
+        "Terminate EC2 instances in both VPCs",
+        "Delete the VPC peering connection",
+        "Delete both VPCs"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "VPC",
+          "VPC Peering"
+        ]
+      }
+    },
+    {
+      "type": "lab",
+      "title": "VPC Endpoint for S3 (Gateway Endpoint)",
+      "objective": "Configure a Gateway Endpoint to allow private instances to access S3 without using a NAT Gateway or internet access, reducing data transfer costs.",
+      "difficulty": "intermediate",
+      "estimated_time": "30-40 min",
+      "services": [
+        "VPC",
+        "VPC Endpoints",
+        "S3",
+        "Route Tables",
+        "IAM"
+      ],
+      "prerequisites": [
+        "Existing VPC with private subnets (or complete the Multi-Tier VPC lab first)",
+        "An S3 bucket to test with"
+      ],
+      "requirements": [
+        "Create or use an existing VPC with a private subnet",
+        "Launch an EC2 instance in the private subnet with an IAM role that allows S3 access",
+        "Initially verify the instance CANNOT reach S3 (no NAT, no endpoint)",
+        "Create a Gateway Endpoint for S3 in the VPC",
+        "Associate the endpoint with the private subnet's route table",
+        "Verify the instance CAN now list S3 buckets and access objects",
+        "Optionally: Add an endpoint policy to restrict which buckets can be accessed"
+      ],
+      "hints": [
+        "Gateway Endpoints are free - no hourly or data charges",
+        "The endpoint automatically adds routes to your route table",
+        "Use 'aws s3 ls' from the instance to test S3 access",
+        "Endpoint policies can restrict access to specific buckets"
+      ],
+      "validation_criteria": [
+        "Gateway Endpoint shows in VPC console with 'available' status",
+        "Route table shows prefix list (pl-xxxxx) route pointing to endpoint",
+        "EC2 instance can run 'aws s3 ls' successfully",
+        "VPC Flow Logs (if enabled) show traffic to S3 via endpoint, not NAT"
+      ],
+      "solution_overview": "Create a Gateway Endpoint selecting S3 as the service and your private route table. AWS automatically adds a route using an S3 prefix list. The instance's IAM role needs s3:ListBucket and s3:GetObject permissions. Traffic to S3 now stays within AWS network via the endpoint.",
+      "cleanup": [
+        "Terminate the EC2 instance",
+        "Delete the VPC Endpoint",
+        "Delete the VPC if created for this lab"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SCS-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "VPC",
+          "VPC Endpoints",
+          "S3"
+        ]
+      }
+    },
+    {
+      "type": "lab",
+      "title": "Network ACLs - Stateless Subnet Firewall",
+      "objective": "Understand the difference between stateful Security Groups and stateless NACLs by configuring subnet-level traffic filtering.",
+      "difficulty": "beginner",
+      "estimated_time": "25-35 min",
+      "services": [
+        "VPC",
+        "NACLs",
+        "Security Groups",
+        "EC2"
+      ],
+      "prerequisites": [
+        "VPC with at least one subnet",
+        "Understanding of TCP/IP basics"
+      ],
+      "requirements": [
+        "Launch an EC2 instance with a Security Group allowing SSH (22) from your IP",
+        "SSH into the instance to verify access works",
+        "Create a custom Network ACL for the subnet",
+        "Add inbound rule: Allow SSH (22) from your IP",
+        "Associate the custom NACL with the instance's subnet",
+        "Attempt SSH - it will FAIL (even though SG allows it)",
+        "Add outbound rule: Allow ephemeral ports (1024-65535) to your IP",
+        "SSH now works - understand WHY the outbound rule was needed",
+        "Experiment: Block ICMP inbound, verify ping fails; allow it, ping works"
+      ],
+      "hints": [
+        "NACLs are STATELESS - you must allow BOTH directions explicitly",
+        "SSH response traffic uses ephemeral ports (1024-65535), not port 22",
+        "Rules are evaluated in order by rule number - lower numbers first",
+        "The default NACL allows all traffic; custom NACLs deny all by default"
+      ],
+      "validation_criteria": [
+        "Custom NACL is associated with the subnet",
+        "SSH works only when BOTH inbound 22 AND outbound ephemeral are allowed",
+        "SSH fails when either rule is removed",
+        "Can articulate why NACLs need bidirectional rules (stateless)",
+        "Understand rule number ordering (100 before 200, etc.)"
+      ],
+      "solution_overview": "NACLs are stateless firewalls at the subnet level. Unlike Security Groups (stateful - return traffic auto-allowed), NACLs require explicit rules for both directions. For SSH: inbound rule allows port 22, but the response goes out on an ephemeral port (1024-65535), which also needs an outbound allow rule. This is the key difference from Security Groups.",
+      "cleanup": [
+        "Associate the default NACL back to the subnet (or delete custom NACL)",
+        "Delete the custom NACL",
+        "Terminate the EC2 instance"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SCS-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "VPC",
+          "NACLs",
+          "Security Groups"
+        ]
+      }
+    }
+  ]
+}

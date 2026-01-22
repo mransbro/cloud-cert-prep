@@ -1,0 +1,346 @@
+{
+  "topic": "Data Security Controls",
+  "exam": "associate",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is the difference between SSE-S3 and SSE-KMS for S3 encryption?",
+      "options": [
+        "SSE-S3 uses customer-provided keys",
+        "SSE-KMS provides key usage auditing and key management control",
+        "SSE-KMS doesn't encrypt data",
+        "SSE-S3 is more expensive"
+      ],
+      "answer": 1,
+      "explanation": "SSE-KMS uses AWS KMS keys, providing audit trails via CloudTrail, key rotation control, and fine-grained access policies. SSE-S3 uses S3-managed keys with less visibility and control.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SCS-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "Data Security"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which encryption type requires you to manage encryption keys outside of AWS?",
+      "options": [
+        "Default encryption",
+        "SSE-C (Customer-Provided Keys)",
+        "SSE-S3",
+        "SSE-KMS"
+      ],
+      "answer": 1,
+      "explanation": "SSE-C requires you to provide and manage your own encryption keys. You send the key with each request, and AWS uses it to encrypt/decrypt but doesn't store the key.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SCS-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "Data Security"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do you enforce encryption for all objects uploaded to an S3 bucket?",
+      "options": [
+        "Set default encryption and use a bucket policy to deny unencrypted uploads",
+        "Enable MFA Delete",
+        "Use S3 Transfer Acceleration",
+        "Enable versioning"
+      ],
+      "answer": 0,
+      "explanation": "Enable default encryption on the bucket and add a bucket policy that denies s3:PutObject requests without the x-amz-server-side-encryption header. This ensures all objects are encrypted.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SCS-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "Data Security"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What does AWS Certificate Manager (ACM) provide?",
+      "options": [
+        "Free SSL/TLS certificates for AWS services",
+        "IAM user certificates",
+        "Database encryption",
+        "VPN certificates"
+      ],
+      "answer": 0,
+      "explanation": "ACM provides free public SSL/TLS certificates for use with AWS services like CloudFront, ALB, and API Gateway. It handles certificate renewal automatically.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SCS-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "Data Security"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is encryption at rest?",
+      "options": [
+        "Encrypting data while it's stored on disk",
+        "Encrypting data in memory",
+        "Encrypting API calls",
+        "Encrypting data while it's being transmitted"
+      ],
+      "answer": 0,
+      "explanation": "Encryption at rest protects data stored on disk (S3 objects, EBS volumes, RDS databases). Encryption in transit protects data while moving between systems (HTTPS, TLS).",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SCS-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "Data Security"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which service should you use to encrypt EBS volumes?",
+      "options": [
+        "AWS KMS",
+        "AWS CloudHSM only",
+        "AWS Secrets Manager",
+        "AWS Certificate Manager"
+      ],
+      "answer": 0,
+      "explanation": "EBS encryption uses AWS KMS keys. You can use the default AWS-managed key or create a customer-managed CMK for more control. Encryption is AES-256.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SCS-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "Data Security"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What happens when you enable RDS encryption?",
+      "options": [
+        "Only manual snapshots are encrypted",
+        "The database, snapshots, automated backups, and read replicas are encrypted",
+        "Only new data is encrypted",
+        "Encryption can be disabled later"
+      ],
+      "answer": 1,
+      "explanation": "When you enable RDS encryption, the database instance, storage, automated backups, snapshots, and read replicas are all encrypted. Encryption cannot be disabled once enabled.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SCS-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "Data Security"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do you encrypt an unencrypted EBS volume?",
+      "options": [
+        "Create an encrypted snapshot, then create a new encrypted volume from it",
+        "It's not possible",
+        "Enable encryption on the existing volume",
+        "Use AWS CLI to encrypt in place"
+      ],
+      "answer": 0,
+      "explanation": "You cannot encrypt an existing unencrypted volume directly. Create a snapshot, copy the snapshot with encryption enabled, then create a new volume from the encrypted snapshot.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SCS-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "Data Security"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of AWS KMS key policies?",
+      "options": [
+        "To encrypt data",
+        "To rotate keys automatically",
+        "To control who can use and manage KMS keys",
+        "To create keys"
+      ],
+      "answer": 2,
+      "explanation": "KMS key policies are resource-based policies that control access to KMS keys. They define who can use the key for cryptographic operations and who can manage the key.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SCS-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "Data Security"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is envelope encryption?",
+      "options": [
+        "Encrypting email",
+        "A type of TLS",
+        "Encrypting the encryption key with another key",
+        "Double-encrypting data"
+      ],
+      "answer": 2,
+      "explanation": "Envelope encryption encrypts data with a data key, then encrypts the data key with a master key (KMS key). This is efficient for large data and allows key rotation without re-encrypting all data.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SCS-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "Data Security"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A healthcare application stores patient records in S3 and must comply with HIPAA encryption requirements.",
+      "requirements": [
+        "Encrypt all data at rest",
+        "Audit key usage",
+        "Control key access"
+      ],
+      "solution": "Enable **S3 default encryption** with **SSE-KMS** using a **customer-managed CMK**. Create a **bucket policy** denying unencrypted uploads. Enable **CloudTrail** for KMS API logging to audit key usage.",
+      "key_points": [
+        "SSE-KMS provides audit trail via CloudTrail",
+        "Customer-managed CMK gives full control",
+        "Bucket policy enforces encryption",
+        "Key policy controls who can use the key"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SCS-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "Data Security"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An application needs to communicate securely with users over HTTPS. The team wants automatic certificate management.",
+      "requirements": [
+        "HTTPS for user traffic",
+        "Automatic certificate renewal",
+        "No certificate management overhead"
+      ],
+      "solution": "Request a public certificate from **AWS Certificate Manager**. Associate the certificate with **CloudFront** or **Application Load Balancer**. ACM automatically renews certificates before expiration.",
+      "key_points": [
+        "ACM public certificates are free",
+        "Automatic renewal prevents expiration",
+        "Works with CloudFront, ALB, API Gateway",
+        "Domain validation via DNS or email"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SCS-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "Data Security"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company needs to migrate an unencrypted RDS database to an encrypted one with minimal downtime.",
+      "requirements": [
+        "Encrypt existing database",
+        "Minimal downtime",
+        "Maintain data integrity"
+      ],
+      "solution": "Create an **encrypted read replica** of the unencrypted database (if supported). Promote the replica to a standalone encrypted instance during a maintenance window. Update application connection strings. Alternatively, use **AWS DMS** to migrate data to a new encrypted instance.",
+      "key_points": [
+        "Cannot encrypt existing RDS instance directly",
+        "Encrypted read replica is the easiest path",
+        "DMS works for all database engines",
+        "Plan for DNS/connection string updates"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SCS-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "Data Security"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Data Security"
+  ]
+}

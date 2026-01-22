@@ -1,0 +1,939 @@
+{
+  "topic": "Containers and Compute Services",
+  "category": "architect",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "Which EC2 placement group strategy places instances on distinct underlying hardware to reduce correlated failures?",
+      "options": [
+        "Cluster placement group",
+        "Spread placement group",
+        "Partition placement group",
+        "Default placement"
+      ],
+      "answer": 1,
+      "explanation": "Spread placement groups place instances on distinct hardware racks, each with its own network and power. This reduces the risk of simultaneous failures. Limited to 7 instances per AZ. Cluster groups pack instances together for low latency. Partition groups spread across logical partitions with shared hardware within partitions.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "EC2"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "A company runs a distributed Hadoop cluster on EC2 and needs to ensure that replica data blocks are spread across failure domains. Which placement group type is most appropriate?",
+      "options": [
+        "Spread placement group",
+        "Cluster placement group",
+        "Partition placement group",
+        "No placement group needed"
+      ],
+      "answer": 2,
+      "explanation": "Partition placement groups divide instances into logical partitions across different racks. Each partition has its own set of racks with independent network and power. This is ideal for distributed workloads like HDFS, HBase, and Cassandra that need to control replica placement across failure domains. Spread groups are limited to 7 instances per AZ.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "EC2"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the key difference between EC2 Dedicated Hosts and Dedicated Instances?",
+      "options": [
+        "Dedicated Hosts are only available for Linux",
+        "Dedicated Hosts provide visibility into sockets/cores and support BYOL; Dedicated Instances do not",
+        "Dedicated Instances provide better performance",
+        "Dedicated Hosts are cheaper than Dedicated Instances"
+      ],
+      "answer": 1,
+      "explanation": "Dedicated Hosts give you visibility and control over the physical server, including socket and core counts. This enables Bring Your Own License (BYOL) for software licensed per-socket or per-core. Dedicated Instances ensure hardware isolation but don't provide visibility into the underlying host or BYOL support.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "EC2"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which EC2 instance family is optimized for memory-intensive workloads like in-memory databases?",
+      "options": [
+        "T-family (T3, T4g)",
+        "R-family (R6i, R7g)",
+        "M-family (M6i, M7g)",
+        "C-family (C6i, C7g)"
+      ],
+      "answer": 1,
+      "explanation": "R-family instances are memory-optimized with high memory-to-CPU ratios, ideal for in-memory databases, caching, and real-time analytics. C-family is compute-optimized. T-family is burstable. M-family is general-purpose with balanced compute/memory.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "EC2"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is an ECS task definition?",
+      "options": [
+        "A cluster of EC2 instances",
+        "A load balancer configuration",
+        "A running instance of a container",
+        "A blueprint that describes how containers should be launched"
+      ],
+      "answer": 3,
+      "explanation": "A task definition is a JSON template that describes one or more containers (up to 10) including image, CPU/memory, port mappings, environment variables, logging configuration, and IAM roles. It's like a blueprint - a task is the actual running instance of that definition.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "ECS"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between an ECS task and an ECS service?",
+      "options": [
+        "Tasks are stateless; services are stateful",
+        "Tasks run on Fargate; services run on EC2",
+        "A task is a running container set; a service maintains a desired count of tasks",
+        "There is no difference"
+      ],
+      "answer": 2,
+      "explanation": "A task is one or more running containers from a task definition. An ECS service maintains a specified number of task instances, handles replacement of failed tasks, integrates with load balancers, and supports deployment strategies. Use tasks for batch jobs; use services for long-running applications.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "ECS"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is an ECS capacity provider?",
+      "options": [
+        "A metric that measures cluster capacity",
+        "A network configuration option",
+        "A strategy that manages compute capacity for tasks, including Auto Scaling",
+        "A pricing model for ECS"
+      ],
+      "answer": 2,
+      "explanation": "Capacity providers manage the infrastructure for running ECS tasks. For EC2 launch type, they integrate with Auto Scaling groups to scale instances based on task demand. For Fargate, AWS provides FARGATE and FARGATE_SPOT capacity providers. You can define capacity provider strategies to mix Spot and On-Demand.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "ECS"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "When should you choose ECS on EC2 launch type over Fargate?",
+      "options": [
+        "When you want serverless containers with no infrastructure management",
+        "When you want per-second billing",
+        "When running batch jobs",
+        "When you need GPU instances, Windows containers, or have sustained high utilization"
+      ],
+      "answer": 3,
+      "explanation": "Choose EC2 launch type when you need GPU instances, Windows containers (limited Fargate support), specific instance types, persistent storage on instance store, or have sustained high utilization where reserved capacity is cheaper. Fargate is better for variable workloads, simpler operations, and when you want to avoid managing instances.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "ECS"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of the ECS task execution role?",
+      "options": [
+        "Permissions for the load balancer",
+        "Permissions for ECS agent to pull images and write logs",
+        "Permissions for your application code to call AWS services",
+        "Permissions for Auto Scaling"
+      ],
+      "answer": 1,
+      "explanation": "The task execution role grants the ECS agent permissions to pull container images from ECR, send logs to CloudWatch, and retrieve secrets from Secrets Manager or Parameter Store. This is different from the task role, which grants your application code permissions to call AWS services.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "ECS",
+          "IAM"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What are EKS managed node groups?",
+      "options": [
+        "Control plane nodes",
+        "EC2 instances provisioned and managed by EKS for running pods",
+        "Fargate profiles for EKS",
+        "Kubernetes pods managed by EKS"
+      ],
+      "answer": 1,
+      "explanation": "Managed node groups automate the provisioning and lifecycle management of EC2 worker nodes for EKS. EKS handles node provisioning, updates, and draining during upgrades. You specify instance types and scaling configuration. This reduces operational overhead compared to self-managed nodes.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "EKS",
+          "EC2"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is an EKS Fargate profile?",
+      "options": [
+        "An IAM role for Fargate",
+        "A configuration that defines which pods run on Fargate based on namespace and labels",
+        "A networking configuration for Fargate pods",
+        "A Fargate task definition for EKS"
+      ],
+      "answer": 1,
+      "explanation": "A Fargate profile specifies which pods should run on Fargate using selectors based on namespace and optional labels. When a pod matches a Fargate profile's selectors, it runs on Fargate instead of EC2 nodes. Each profile also specifies subnets and a pod execution role.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "EKS",
+          "Fargate"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is IRSA (IAM Roles for Service Accounts) in EKS?",
+      "options": [
+        "A method to rotate IAM credentials",
+        "A service account for the EKS control plane",
+        "A way to assign IAM roles to individual pods via Kubernetes service accounts",
+        "A way to assign IAM roles to EC2 worker nodes"
+      ],
+      "answer": 2,
+      "explanation": "IRSA allows you to associate IAM roles with Kubernetes service accounts. Pods using that service account can then assume the IAM role to access AWS services. This provides fine-grained, pod-level permissions instead of node-level permissions, following the principle of least privilege.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "EKS",
+          "IAM"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between Lambda reserved concurrency and provisioned concurrency?",
+      "options": [
+        "Reserved concurrency limits maximum instances; provisioned concurrency pre-warms instances to eliminate cold starts",
+        "Reserved concurrency pre-warms instances; provisioned concurrency limits maximum instances",
+        "They are the same thing",
+        "Reserved concurrency is for synchronous invocations only"
+      ],
+      "answer": 0,
+      "explanation": "Reserved concurrency sets a maximum limit on concurrent executions for a function (and reserves that capacity from your account limit). Provisioned concurrency pre-initializes a specified number of execution environments to eliminate cold starts for latency-sensitive applications. Provisioned concurrency has additional costs.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Lambda"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What are Lambda layers used for?",
+      "options": [
+        "Adding network interfaces to Lambda functions",
+        "Configuring VPC access",
+        "Sharing code, libraries, or dependencies across multiple functions",
+        "Defining concurrency limits"
+      ],
+      "answer": 2,
+      "explanation": "Lambda layers are ZIP archives containing libraries, custom runtimes, or other dependencies. A function can use up to 5 layers. Layers help reduce deployment package size, share code across functions, and separate business logic from dependencies. Total unzipped size (function + layers) must be under 250 MB.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Lambda"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What are Lambda destinations used for?",
+      "options": [
+        "Sending invocation results (success/failure) to another AWS service asynchronously",
+        "Configuring dead letter queues",
+        "Defining VPC endpoints",
+        "Routing traffic to different Lambda versions"
+      ],
+      "answer": 0,
+      "explanation": "Lambda destinations route asynchronous invocation results to other AWS services (SQS, SNS, Lambda, EventBridge) based on success or failure. Unlike DLQs which only capture failures, destinations can handle both outcomes and include more invocation context. They're configured separately for OnSuccess and OnFailure.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Lambda"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is required to enable a Lambda function to access resources in a VPC?",
+      "options": [
+        "Only specify the VPC ID",
+        "Use a VPC endpoint for Lambda",
+        "Specify VPC, subnets, and security groups; ensure the execution role has EC2 network interface permissions",
+        "Create a NAT Gateway in the VPC"
+      ],
+      "answer": 2,
+      "explanation": "To enable VPC access, you must configure subnets and security groups for the function. The execution role needs permissions to create/delete/describe ENIs (AWSLambdaVPCAccessExecutionRole). Lambda creates Hyperplane ENIs in your subnets. For internet access from VPC-connected functions, you need a NAT Gateway.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Lambda",
+          "VPC"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "A VPC-connected Lambda function needs to call a public API on the internet. What is required?",
+      "options": [
+        "Configure a NAT Gateway in a public subnet and route private subnet traffic through it",
+        "Use VPC peering with an internet-connected VPC",
+        "VPC-connected Lambda functions automatically have internet access",
+        "Attach an Elastic IP to the Lambda function"
+      ],
+      "answer": 0,
+      "explanation": "VPC-connected Lambda functions lose direct internet access. To reach the internet, deploy the function in private subnets that route internet-bound traffic through a NAT Gateway (or NAT Instance) in a public subnet. Alternatively, use VPC endpoints for AWS services to avoid internet entirely.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Lambda",
+          "VPC",
+          "NAT Gateway"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is an AWS Batch compute environment?",
+      "options": [
+        "A storage bucket for batch job data",
+        "Managed or unmanaged compute resources (EC2/Fargate) where Batch jobs run",
+        "A scheduling configuration",
+        "A set of Lambda functions for batch processing"
+      ],
+      "answer": 1,
+      "explanation": "A compute environment defines the compute resources for running Batch jobs. Managed compute environments let AWS provision and scale EC2 instances or Fargate based on job queue demand. You specify instance types, vCPU limits, and Spot/On-Demand mix. Unmanaged environments let you control the instances yourself.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "AWS Batch"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is an AWS Batch job queue?",
+      "options": [
+        "A FIFO queue in SQS for batch jobs",
+        "A queue where submitted jobs wait until compute capacity is available, with priority ordering",
+        "A DynamoDB table tracking job status",
+        "A CloudWatch log group for batch jobs"
+      ],
+      "answer": 1,
+      "explanation": "Job queues hold submitted jobs until compute resources are available. Each queue has a priority (higher priority queues are scheduled first) and is associated with one or more compute environments. Jobs submitted to a queue are dispatched to compute environments in the order defined by the queue's compute environment order.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "AWS Batch"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the AWS Batch job definition?",
+      "options": [
+        "A template specifying how jobs should run: container image, vCPUs, memory, IAM role, and commands",
+        "A compute environment configuration",
+        "A job queue priority setting",
+        "The status of a running job"
+      ],
+      "answer": 0,
+      "explanation": "A job definition is a template that specifies how jobs should run. It includes the container image, vCPU and memory requirements, job role (IAM permissions), mount points, environment variables, and the command to execute. Think of it like an ECS task definition but for batch workloads.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "AWS Batch"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which ECS networking mode gives each task its own elastic network interface (ENI)?",
+      "options": [
+        "host mode",
+        "bridge mode",
+        "none mode",
+        "awsvpc mode"
+      ],
+      "answer": 3,
+      "explanation": "awsvpc mode assigns each task its own ENI with a private IP from the subnet. This enables task-level security groups and is required for Fargate. Bridge mode uses Docker's virtual network. Host mode uses the host's network directly. awsvpc provides better isolation and security control.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "ECS",
+          "VPC"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the maximum number of containers that can be defined in a single ECS task definition?",
+      "options": [
+        "Unlimited",
+        "5",
+        "10",
+        "20"
+      ],
+      "answer": 2,
+      "explanation": "A single ECS task definition can define up to 10 containers. These containers share resources and can communicate via localhost. Common patterns include sidecar containers for logging, proxies, or init containers.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "ECS"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the EKS Pod Identity feature?",
+      "options": [
+        "A way to identify pods by their IP address",
+        "A way to encrypt pod traffic",
+        "A simplified method to grant IAM permissions to pods without OIDC provider setup",
+        "A pod naming convention"
+      ],
+      "answer": 2,
+      "explanation": "EKS Pod Identity is a newer, simpler alternative to IRSA for granting IAM permissions to pods. It doesn't require setting up an OIDC provider or modifying service accounts with annotations. You create Pod Identity associations that map service accounts to IAM roles directly through EKS.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "EKS",
+          "IAM"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the default Lambda concurrent execution limit per AWS account per region?",
+      "options": [
+        "500",
+        "10,000",
+        "1,000",
+        "100"
+      ],
+      "answer": 2,
+      "explanation": "The default concurrent execution limit is 1,000 per region per account. This is a soft limit that can be increased via a service quota request. Unreserved concurrency is shared across all functions. Reserved concurrency guarantees capacity for specific functions but counts against this limit.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Lambda"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What happens when a Lambda function with reserved concurrency of 100 receives 150 concurrent requests?",
+      "options": [
+        "All 150 requests are processed with a delay",
+        "The requests queue in SQS",
+        "Lambda automatically increases concurrency",
+        "The extra 50 requests are throttled and return a 429 error (for synchronous) or are retried (for asynchronous)"
+      ],
+      "answer": 3,
+      "explanation": "When concurrency exceeds the limit, additional synchronous invocations are throttled with a 429 TooManyRequestsException. Asynchronous invocations are retried automatically (twice with delays). Event source mappings (like SQS) may retry or park records. Reserved concurrency acts as both a guarantee and a ceiling.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Lambda"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which placement group strategy provides the lowest network latency between EC2 instances?",
+      "options": [
+        "Cluster placement group",
+        "Default placement",
+        "Spread placement group",
+        "Partition placement group"
+      ],
+      "answer": 0,
+      "explanation": "Cluster placement groups pack instances close together in a single Availability Zone, often on the same rack. This provides the lowest latency and highest throughput (up to 25 Gbps between instances). Ideal for HPC, tightly-coupled workloads. Tradeoff is reduced fault tolerance since instances share infrastructure.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "EC2"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the ECS Service Connect feature?",
+      "options": [
+        "A way to connect ECS to on-premises services",
+        "A monitoring dashboard for ECS services",
+        "A service mesh capability that simplifies service-to-service communication with automatic service discovery",
+        "A VPN connection for ECS"
+      ],
+      "answer": 2,
+      "explanation": "ECS Service Connect provides service mesh functionality including automatic service discovery, traffic management, and observability. Services communicate using logical names instead of IPs. It uses a proxy sidecar container to handle traffic routing, retries, and metrics collection without requiring external tools like App Mesh.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "ECS"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A financial services company needs to run HPC workloads for risk calculations. The workloads require extremely low latency between nodes and use MPI for inter-node communication. Calculations run for 2-4 hours and are scheduled nightly.",
+      "requirements": [
+        "Ultra-low latency between compute nodes",
+        "Support for MPI workloads",
+        "Cost optimization for scheduled batch workloads",
+        "High network throughput between nodes"
+      ],
+      "solution": "Use **EC2 instances in a Cluster placement group** with **Elastic Fabric Adapter (EFA)** enabled for low-latency MPI communication. Choose compute-optimized instances (C6i/C7i) or HPC-optimized (Hpc6a/Hpc7g). Use **Spot Instances** with capacity reservations or On-Demand fallback for cost savings on interruptible batch workloads. Consider **AWS Batch** to orchestrate job submission and manage compute environments.",
+      "key_points": [
+        "Cluster placement group provides lowest latency but is single-AZ",
+        "EFA enables HPC-grade networking for MPI without OS bypass limitations",
+        "Spot instances can provide up to 90% savings for batch workloads",
+        "AWS Batch automates scaling and job scheduling",
+        "Consider ParallelCluster for more complex HPC environment management"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "EC2",
+          "AWS Batch",
+          "EFA"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company is migrating microservices to containers. They have teams with Kubernetes expertise and teams new to containers. They want a unified platform but need flexibility in how different teams manage their workloads.",
+      "requirements": [
+        "Support both Kubernetes-native and simpler container workflows",
+        "Minimize operational overhead for teams new to containers",
+        "Allow Kubernetes teams to use familiar tools",
+        "Centralized governance and security"
+      ],
+      "solution": "Deploy **Amazon EKS** for Kubernetes-native teams. Use **EKS Fargate profiles** for teams that want serverless pods without node management. Create **managed node groups** for teams needing specific instance types or GPU support. Implement **IRSA (IAM Roles for Service Accounts)** for fine-grained pod permissions. For teams new to containers, consider **ECS on Fargate** with simpler task definitions.",
+      "key_points": [
+        "EKS supports both EC2 and Fargate compute options",
+        "Fargate profiles let specific namespaces run serverless",
+        "Managed node groups reduce EC2 operational overhead",
+        "IRSA provides pod-level IAM without node-level permissions",
+        "Consider ECS for teams that don't need Kubernetes complexity"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "EKS",
+          "ECS",
+          "Fargate"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An e-commerce company's checkout API experiences cold start latency issues during flash sales. The API runs on Lambda and calls DynamoDB. During normal traffic, latency is acceptable, but the first requests after idle periods take 3-5 seconds.",
+      "requirements": [
+        "Eliminate cold start latency for checkout API",
+        "Handle traffic spikes during flash sales",
+        "Maintain cost efficiency during low-traffic periods",
+        "Sub-second response times required"
+      ],
+      "solution": "Configure **Lambda Provisioned Concurrency** for the checkout function with a baseline that covers normal traffic. Use **Application Auto Scaling** to scale provisioned concurrency based on a schedule (higher during sale events) or utilization metrics. Keep **reserved concurrency** higher than provisioned to handle bursts. Consider **Lambda SnapStart** if using Java runtime for faster cold starts without provisioned concurrency costs.",
+      "key_points": [
+        "Provisioned concurrency eliminates cold starts but has hourly costs",
+        "Auto Scaling can adjust provisioned concurrency on schedule or metrics",
+        "SnapStart (Java only) reduces cold starts from seconds to <200ms",
+        "Unreserved account concurrency handles spikes beyond provisioned",
+        "Monitor ProvisionedConcurrencySpilloverInvocations metric"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Lambda",
+          "DynamoDB"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A media company processes video uploads with variable demand - from 100 to 50,000 videos per day. Each video requires 10-60 minutes of transcoding. They want to minimize costs while ensuring all videos are processed within 2 hours of upload.",
+      "requirements": [
+        "Process variable workload (100 to 50,000 videos/day)",
+        "Processing time: 10-60 minutes per video",
+        "Complete processing within 2 hours of upload",
+        "Minimize compute costs"
+      ],
+      "solution": "Use **AWS Batch** with **Fargate Spot compute environment** as primary and **Fargate On-Demand** as fallback. Submit jobs to an **SQS queue** triggered by S3 upload events, then have a Lambda function submit Batch jobs. Configure **job retries** to handle Spot interruptions. Set up **managed compute environments** with appropriate vCPU limits based on SLA requirements.",
+      "key_points": [
+        "AWS Batch automatically scales compute based on job queue depth",
+        "Fargate Spot provides up to 70% savings for interruptible workloads",
+        "Job retries handle Spot interruptions gracefully",
+        "Multiple compute environments enable Spot/On-Demand fallback",
+        "Array jobs can process multiple videos in parallel",
+        "Consider job timeouts to meet 2-hour SLA"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "AWS Batch",
+          "Fargate",
+          "S3",
+          "SQS"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company runs a microservices application on ECS where services need to communicate with each other. They currently use Application Load Balancers for service-to-service communication but want to simplify service discovery and add observability.",
+      "requirements": [
+        "Simplified service-to-service communication",
+        "Automatic service discovery without managing DNS",
+        "Built-in observability for inter-service traffic",
+        "Minimize additional infrastructure"
+      ],
+      "solution": "Enable **ECS Service Connect** for the cluster and configure services to use it. Each service gets a logical name that other services use for communication. Service Connect deploys a sidecar proxy that handles service discovery, load balancing, and telemetry. Metrics are automatically sent to **CloudWatch** including request counts, latency, and errors per service.",
+      "key_points": [
+        "Service Connect provides service mesh without external tools",
+        "Services communicate using logical names, not IPs or DNS",
+        "Sidecar proxy handles retries, timeouts, and circuit breaking",
+        "Built-in CloudWatch metrics for observability",
+        "Simpler than App Mesh for ECS-only environments",
+        "Can replace internal ALBs for service-to-service traffic"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "ECS",
+          "CloudWatch"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company uses EKS and needs their pods to access S3 and DynamoDB. Currently, all pods share the worker node's IAM role, which has broad permissions. Security team requires least-privilege access per application.",
+      "requirements": [
+        "Pod-level IAM permissions instead of node-level",
+        "Different pods get different AWS permissions",
+        "Follow least privilege principle",
+        "Work with existing Kubernetes service accounts"
+      ],
+      "solution": "Implement **IAM Roles for Service Accounts (IRSA)**. Create IAM roles with specific permissions for each application. Configure an **OIDC identity provider** for the EKS cluster. Annotate Kubernetes service accounts with the IAM role ARN. Pods using the annotated service account automatically receive temporary credentials for that role via the projected service account token.",
+      "key_points": [
+        "IRSA uses OIDC federation - no long-term credentials in pods",
+        "Each service account maps to one IAM role",
+        "Pods use STS AssumeRoleWithWebIdentity",
+        "Alternatively use EKS Pod Identity for simpler setup (no OIDC required)",
+        "Remove broad permissions from node instance role",
+        "Credentials are automatically rotated"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "EKS",
+          "IAM",
+          "S3",
+          "DynamoDB"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company wants to use Lambda for an API but the function needs a 500 MB machine learning library. The deployment package exceeds Lambda's 250 MB limit.",
+      "requirements": [
+        "Deploy Lambda with 500 MB ML library",
+        "Minimize deployment package size",
+        "Keep library updated independently of function code",
+        "Reuse library across multiple functions"
+      ],
+      "solution": "Use **Lambda container images** which support up to 10 GB image size. Package the ML library and function code in a container image stored in **Amazon ECR**. Alternatively, use a **Lambda layer** for the library if it fits within the 250 MB layer limit, keeping total unzipped size (function + layers) under 250 MB. For container approach, use multi-stage builds to minimize image size.",
+      "key_points": [
+        "Container images support up to 10 GB",
+        "Layers are limited to 250 MB unzipped each",
+        "Total unzipped (function + all layers) must be under 250 MB for .zip deployments",
+        "Container images enable standard Docker tooling",
+        "Base images available for Lambda runtimes in ECR Public",
+        "Container images may have longer cold starts than .zip packages"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Lambda",
+          "ECR"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the maximum size for a Lambda container image?",
+      "options": [
+        "10 GB",
+        "5 GB",
+        "250 MB",
+        "1 GB"
+      ],
+      "answer": 0,
+      "explanation": "Lambda container images can be up to 10 GB in size, compared to 250 MB for .zip deployment packages. This enables deploying functions with large dependencies like ML frameworks. Container images must be stored in Amazon ECR in the same region as the function.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Lambda",
+          "ECR"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is AWS Batch multi-node parallel jobs feature used for?",
+      "options": [
+        "Running the same job on multiple accounts",
+        "Submitting multiple independent jobs at once",
+        "Running tightly-coupled HPC workloads that span multiple EC2 instances",
+        "Distributing job logs across nodes"
+      ],
+      "answer": 2,
+      "explanation": "Multi-node parallel jobs allow a single Batch job to span multiple EC2 instances for tightly-coupled HPC workloads using MPI or similar frameworks. You specify the number of nodes, and Batch coordinates launching all nodes and setting up communication between them. Not supported on Fargate.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "AWS Batch",
+          "EC2"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of ECS capacity provider managed scaling?",
+      "options": [
+        "Scaling IAM permissions",
+        "Scaling the number of tasks in a service",
+        "Automatically scaling EC2 instances based on pending tasks in the cluster",
+        "Scaling EBS volumes attached to containers"
+      ],
+      "answer": 2,
+      "explanation": "Capacity provider managed scaling automatically scales the Auto Scaling group based on task demand. When tasks are pending because there's no capacity, it scales out. When instances are underutilized, it scales in. This replaces manually configuring ASG scaling policies based on cluster metrics.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "ECS",
+          "Auto Scaling"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    }
+  ]
+}

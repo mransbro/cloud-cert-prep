@@ -1,0 +1,332 @@
+{
+  "topic": "Compute",
+  "exam": "architect",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "Which EC2 purchasing option provides the highest discount but requires a 1 or 3 year commitment?",
+      "options": [
+        "On-Demand Instances",
+        "Spot Instances",
+        "Reserved Instances / Savings Plans",
+        "Dedicated Hosts"
+      ],
+      "answer": 2,
+      "explanation": "Reserved Instances and Savings Plans offer up to 72% discount compared to On-Demand pricing in exchange for a 1 or 3 year commitment. Savings Plans offer more flexibility (Compute Savings Plans work across instance families, regions, and even Fargate/Lambda).",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Compute"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the maximum execution timeout for an AWS Lambda function?",
+      "options": [
+        "5 minutes",
+        "10 minutes",
+        "15 minutes",
+        "30 minutes"
+      ],
+      "answer": 2,
+      "explanation": "Lambda functions have a maximum timeout of 15 minutes (900 seconds). For longer-running workloads, consider Step Functions, ECS/Fargate, or breaking the work into smaller chunks with SQS.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Compute"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which service should you use to run containers without managing servers and with per-second billing?",
+      "options": [
+        "EKS on EC2",
+        "ECS on Fargate",
+        "ECS on EC2",
+        "EC2 with Docker installed"
+      ],
+      "answer": 1,
+      "explanation": "ECS on Fargate is serverless - you don't manage EC2 instances. You pay per vCPU and memory per second. EKS on Fargate is also an option for Kubernetes workloads. EC2-based options require managing the underlying instances.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Compute"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What happens when an EC2 Spot instance is interrupted?",
+      "options": [
+        "AWS provides a 2-minute warning before interruption",
+        "The instance is immediately terminated with no warning",
+        "The instance is paused until capacity is available",
+        "AWS automatically migrates to On-Demand"
+      ],
+      "answer": 0,
+      "explanation": "When Spot capacity is needed back, AWS provides a 2-minute warning via instance metadata and CloudWatch Events. The instance is then terminated, stopped, or hibernated based on your settings.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Compute"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between ECS and EKS?",
+      "options": [
+        "ECS is AWS-native orchestration; EKS is managed Kubernetes",
+        "ECS is for Windows containers only",
+        "There is no difference",
+        "EKS is serverless only"
+      ],
+      "answer": 0,
+      "explanation": "ECS (Elastic Container Service) is AWS's native container orchestration. EKS (Elastic Kubernetes Service) is managed Kubernetes for teams that need Kubernetes compatibility.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Compute"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is an EC2 placement group?",
+      "options": [
+        "A security group variant",
+        "A billing group for EC2 instances",
+        "A VPC subnet configuration",
+        "A logical grouping that influences instance placement for performance or availability"
+      ],
+      "answer": 3,
+      "explanation": "Placement groups influence how instances are placed: Cluster (low latency), Spread (fault isolation), or Partition (distributed workloads like HDFS).",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Compute"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is EC2 Instance Store?",
+      "options": [
+        "Object storage on the instance",
+        "Network-attached storage like EBS",
+        "Managed NFS storage",
+        "Temporary block storage physically attached to the host"
+      ],
+      "answer": 3,
+      "explanation": "Instance Store provides temporary block storage on disks physically attached to the host. Data is lost when the instance stops, terminates, or the disk fails.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Compute"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of an EC2 Launch Template?",
+      "options": [
+        "To schedule instance termination",
+        "To create AMIs",
+        "To encrypt EBS volumes",
+        "To define instance configuration for consistent launches"
+      ],
+      "answer": 3,
+      "explanation": "Launch Templates define instance configuration (AMI, instance type, key pair, security groups, etc.) for consistent and versioned launches. They're required for Auto Scaling groups.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Compute"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is AWS Batch used for?",
+      "options": [
+        "Database batch operations",
+        "Real-time stream processing",
+        "Running batch computing workloads at scale",
+        "S3 batch uploads"
+      ],
+      "answer": 2,
+      "explanation": "AWS Batch dynamically provisions the optimal quantity and type of compute resources (Spot, On-Demand, Fargate) based on the volume and requirements of batch jobs.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Compute"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the maximum memory you can allocate to a Lambda function?",
+      "options": [
+        "10 GB",
+        "3 GB",
+        "6 GB",
+        "16 GB"
+      ],
+      "answer": 0,
+      "explanation": "Lambda functions can be configured with up to 10,240 MB (10 GB) of memory. CPU power scales proportionally with memory allocation.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Compute"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A media company needs to process video uploads. Each video takes 5-30 minutes to process. Traffic is highly variable - 10 uploads per hour at night but 10,000 per hour during live events. Cost optimization is critical.",
+      "requirements": [
+        "Handle variable processing load (10 to 10,000/hour)",
+        "Processing time: 5-30 minutes per video",
+        "Cost optimized for variable workloads",
+        "Reliable processing - no lost jobs"
+      ],
+      "solution": "Use **SQS** to queue video processing jobs for reliability. Process with **ECS on Fargate Spot** or **EC2 Spot Instances** in an Auto Scaling Group. Configure scaling based on SQS queue depth (ApproximateNumberOfMessagesVisible). Use Spot for cost savings with On-Demand fallback.",
+      "key_points": [
+        "SQS provides durability - jobs survive instance termination",
+        "Spot instances offer up to 90% savings for interruptible workloads",
+        "Scale on queue depth, not CPU - better matches actual work",
+        "Consider Step Functions if workflow has multiple stages"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Compute"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company is migrating a legacy monolith to AWS and wants to containerize it with minimal changes while maintaining high availability.",
+      "requirements": [
+        "Containerize monolith",
+        "High availability",
+        "Minimal operational overhead"
+      ],
+      "solution": "Use **AWS App2Container** to containerize the app, then deploy on **ECS Fargate** with tasks spread across AZs. Use an **Application Load Balancer** for traffic distribution and health checks.",
+      "key_points": [
+        "App2Container simplifies containerization",
+        "Fargate eliminates EC2 management",
+        "ALB provides HA and health-based routing"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Compute"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company runs a Kubernetes cluster on-premises and wants to extend to AWS while using familiar tools.",
+      "requirements": [
+        "Kubernetes compatibility",
+        "Hybrid deployment support",
+        "Familiar tooling"
+      ],
+      "solution": "Use **Amazon EKS** for managed Kubernetes. Optionally use **EKS Anywhere** for on-premises clusters managed by EKS. Deploy with **Fargate** for serverless pods or **managed node groups** for EC2-based workers.",
+      "key_points": [
+        "EKS is managed Kubernetes",
+        "EKS Anywhere extends to on-premises",
+        "Fargate eliminates node management for supported workloads"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Compute"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Compute"
+  ]
+}

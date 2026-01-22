@@ -1,0 +1,288 @@
+{
+  "topic": "Systems Manager Security",
+  "exam": "security",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is AWS Systems Manager Session Manager?",
+      "options": [
+        "A session timeout manager",
+        "A database connection manager",
+        "A secure shell access to instances without opening inbound ports or managing SSH keys",
+        "A VPN client"
+      ],
+      "answer": 2,
+      "explanation": "Session Manager provides secure, auditable shell access to EC2 instances and on-premises servers without requiring bastion hosts, SSH keys, or open inbound ports.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Systems Manager"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What are the security benefits of Session Manager over traditional SSH?",
+      "options": [
+        "Faster connections only",
+        "Lower cost only",
+        "No inbound ports, IAM-based access, full audit logging, no SSH key management",
+        "Better graphics support"
+      ],
+      "answer": 2,
+      "explanation": "Session Manager requires no open inbound ports, uses IAM for access control, logs all session activity to CloudWatch/S3, and eliminates SSH key distribution.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Systems Manager"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is required for an EC2 instance to use Session Manager?",
+      "options": [
+        "Public IP address",
+        "Security group allowing all traffic",
+        "SSM Agent installed and IAM instance profile with SSM permissions",
+        "SSH port 22 open"
+      ],
+      "answer": 2,
+      "explanation": "Instances need the SSM Agent (pre-installed on many AMIs), an IAM instance profile with SSM permissions, and outbound HTTPS access to SSM endpoints.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Systems Manager"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is Systems Manager Patch Manager?",
+      "options": [
+        "A network patch management tool",
+        "A code patching tool",
+        "A service to automate OS and application patching for managed instances",
+        "A database update service"
+      ],
+      "answer": 2,
+      "explanation": "Patch Manager automates the process of patching managed instances with security-related updates and other types of updates for OS and applications.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Systems Manager"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a patch baseline in Patch Manager?",
+      "options": [
+        "A list of installed patches",
+        "A patch download location",
+        "A backup of patch files",
+        "Rules that define which patches should be auto-approved for installation"
+      ],
+      "answer": 3,
+      "explanation": "A patch baseline defines rules for auto-approving patches (e.g., all critical security patches released more than 7 days ago) and can specify patches to explicitly include or exclude.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Systems Manager"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How can Session Manager sessions be encrypted?",
+      "options": [
+        "Encryption is not supported",
+        "Using KMS keys for session data encryption",
+        "Only via VPN",
+        "Using SSL certificates"
+      ],
+      "answer": 1,
+      "explanation": "Session Manager supports KMS encryption for session data. You can configure a KMS key in Session Manager preferences to encrypt all session data.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Systems Manager"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is Run Command in Systems Manager?",
+      "options": [
+        "A code execution service",
+        "A feature to remotely execute commands on managed instances at scale",
+        "A container orchestration feature",
+        "A CLI tool only"
+      ],
+      "answer": 1,
+      "explanation": "Run Command lets you remotely execute commands and scripts on managed instances without SSH, with IAM access control and CloudTrail logging.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Systems Manager"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is State Manager in Systems Manager?",
+      "options": [
+        "A database state manager",
+        "A session state manager",
+        "A load balancer state manager",
+        "A service to maintain instances in a defined state (configuration drift prevention)"
+      ],
+      "answer": 3,
+      "explanation": "State Manager automatically applies configurations to instances on a schedule, ensuring they maintain a desired state (e.g., antivirus installed, specific agent running).",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Systems Manager"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A security team needs to provide developers shell access to EC2 instances without managing SSH keys or opening port 22.",
+      "requirements": [
+        "No SSH keys to manage",
+        "No inbound ports required",
+        "Audit all sessions",
+        "IAM-based access control"
+      ],
+      "solution": "Deploy **Session Manager** by ensuring SSM Agent is installed and instances have the `AmazonSSMManagedInstanceCore` policy. Grant developers IAM permissions for `ssm:StartSession`. Enable **session logging** to CloudWatch Logs and S3.",
+      "key_points": [
+        "Session Manager uses IAM for access control",
+        "All session activity is logged",
+        "No bastion hosts or SSH keys needed",
+        "KMS encryption available for session data"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Systems Manager"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company needs to ensure all EC2 instances have critical security patches applied within 7 days of release.",
+      "requirements": [
+        "Automated patching",
+        "Critical patches prioritized",
+        "Compliance reporting",
+        "Minimal downtime"
+      ],
+      "solution": "Configure **Patch Manager** with a custom **patch baseline** that auto-approves critical security patches after 7 days. Create **maintenance windows** during off-hours. Use **patch compliance** reports to verify status. Integrate with **Config** for compliance tracking.",
+      "key_points": [
+        "Patch baselines define approval rules",
+        "Maintenance windows control patch timing",
+        "Patch compliance shows current status",
+        "SSM Agent required on all instances"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Systems Manager"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A security team wants to ensure all instances maintain a specific security configuration (antivirus agent running, firewall enabled) and automatically remediate drift.",
+      "requirements": [
+        "Configuration enforcement",
+        "Automatic drift remediation",
+        "Compliance visibility",
+        "Scheduled checks"
+      ],
+      "solution": "Use **State Manager** associations to apply configurations (SSM documents) on a schedule. Define documents that verify and install required agents. Configure association to run every 30 minutes. Monitor compliance in **Systems Manager Compliance** dashboard.",
+      "key_points": [
+        "State Manager enforces desired state",
+        "Associations run on schedule or on events",
+        "Automatic remediation of drift",
+        "Compliance dashboard shows status"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Systems Manager"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Systems Manager"
+  ]
+}

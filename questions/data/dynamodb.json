@@ -1,0 +1,399 @@
+{
+  "topic": "DynamoDB",
+  "exam": "architect",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is a common cause of uneven performance in DynamoDB tables?",
+      "options": [
+        "Using TTL",
+        "Hot partitions due to skewed partition key values",
+        "Too many GSIs",
+        "Using on-demand capacity"
+      ],
+      "answer": 1,
+      "explanation": "If many requests target the same partition key values, DynamoDB creates hot partitions, causing throttling and uneven latency.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "DynamoDB"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which feature automatically expires items without deleting the table?",
+      "options": [
+        "Point-in-time recovery",
+        "Time to Live (TTL)",
+        "Streams",
+        "Global Tables"
+      ],
+      "answer": 1,
+      "explanation": "TTL lets you set an expiration time on items, and DynamoDB deletes them automatically after the TTL timestamp.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "DynamoDB"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which statement is true about DynamoDB Global Tables?",
+      "options": [
+        "They are only available in provisioned capacity",
+        "They are multi-region, multi-writer with eventual consistency",
+        "They provide read-only replication",
+        "They require manual conflict resolution"
+      ],
+      "answer": 1,
+      "explanation": "Global Tables provide multi-region, active-active replication with eventual consistency and last-writer-wins conflict resolution.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "DynamoDB"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the maximum item size in DynamoDB?",
+      "options": [
+        "400 KB",
+        "1 MB",
+        "64 KB",
+        "256 KB"
+      ],
+      "answer": 0,
+      "explanation": "The maximum item size in DynamoDB is 400 KB, including attribute names and values.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "DynamoDB"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between provisioned and on-demand capacity mode?",
+      "options": [
+        "On-demand is pay-per-request; provisioned requires capacity planning",
+        "Provisioned is pay-per-request; on-demand requires capacity planning",
+        "On-demand doesn't support auto-scaling",
+        "They have the same pricing model"
+      ],
+      "answer": 0,
+      "explanation": "On-demand mode charges per request with no capacity planning. Provisioned mode requires you to specify read/write capacity units, with optional auto-scaling.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "DynamoDB"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a Local Secondary Index (LSI)?",
+      "options": [
+        "An index with the same partition key but different sort key",
+        "An index that uses a different partition key",
+        "An index that spans multiple regions",
+        "An eventually consistent copy of the table"
+      ],
+      "answer": 0,
+      "explanation": "LSIs share the same partition key as the base table but have a different sort key. They must be created at table creation time.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "DynamoDB"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is DAX (DynamoDB Accelerator)?",
+      "options": [
+        "An in-memory cache for DynamoDB with microsecond latency",
+        "A data migration tool",
+        "A schema validation service",
+        "A backup service for DynamoDB"
+      ],
+      "answer": 0,
+      "explanation": "DAX is a fully managed, in-memory cache that provides microsecond response times for DynamoDB reads. It's compatible with existing DynamoDB API calls.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "DynamoDB"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How many Global Secondary Indexes (GSIs) can a DynamoDB table have?",
+      "options": [
+        "10",
+        "20",
+        "5",
+        "Unlimited"
+      ],
+      "answer": 1,
+      "explanation": "A DynamoDB table can have up to 20 GSIs. GSIs can be added after table creation and have their own provisioned throughput.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "DynamoDB"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which query operation is more efficient: Query or Scan?",
+      "options": [
+        "Scan, because it reads all items",
+        "It depends on the item size",
+        "They have the same efficiency",
+        "Query, because it uses the partition key to find items directly"
+      ],
+      "answer": 3,
+      "explanation": "Query is more efficient because it uses the partition key to locate items directly. Scan reads every item in the table, consuming more capacity.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "DynamoDB"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which DynamoDB feature captures item-level changes for downstream processing?",
+      "options": [
+        "Global Tables",
+        "Streams",
+        "DAX",
+        "Time to Live (TTL)"
+      ],
+      "answer": 1,
+      "explanation": "DynamoDB Streams captures item-level changes and can trigger Lambda or other consumers.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "DynamoDB"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A global application needs low-latency reads and writes in North America, Europe, and Asia with automatic failover.",
+      "requirements": [
+        "Multi-region reads and writes",
+        "Low latency for local users",
+        "Automatic replication and failover"
+      ],
+      "solution": "Use **DynamoDB Global Tables** with replicas in each region. This provides active-active replication with automatic multi-region failover.",
+      "key_points": [
+        "Global Tables are multi-writer, active-active",
+        "Replication is asynchronous (eventual consistency)",
+        "Design for last-writer-wins conflict resolution"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "DynamoDB"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An IoT platform writes millions of events per minute and is experiencing throttling due to hot partitions on a single partition key.",
+      "requirements": [
+        "High write throughput",
+        "Avoid hot partitions",
+        "Minimal application changes"
+      ],
+      "solution": "Redesign the partition key to improve cardinality (e.g., add a random suffix or time-based sharding) and enable **Auto Scaling** or **On-Demand** capacity to handle bursty traffic.",
+      "key_points": [
+        "Hot keys cause throttling and uneven performance",
+        "Sharding the partition key spreads writes across partitions",
+        "On-Demand capacity simplifies scaling for spikes"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "DynamoDB"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A payments system needs to capture item-level changes and process them in near real time for downstream analytics.",
+      "requirements": [
+        "Near real-time change capture",
+        "Reliable processing",
+        "Minimal impact on the main table"
+      ],
+      "solution": "Enable **DynamoDB Streams** and process stream records with **AWS Lambda**. Use retry and DLQ handling for reliability.",
+      "key_points": [
+        "Streams capture insert, modify, and remove events",
+        "Lambda provides serverless processing with retries",
+        "Use DLQs or on-failure destinations for robustness"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "DynamoDB"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A support portal needs to search tickets by status, priority, and assigned team without scanning the entire table.",
+      "requirements": [
+        "Query by multiple attributes",
+        "Avoid full table scans",
+        "Maintain predictable performance"
+      ],
+      "solution": "Add **Global Secondary Indexes (GSIs)** tailored to the most common access patterns (e.g., `status#priority`, `assignedTeam#status`). Use sparse indexes when possible.",
+      "key_points": [
+        "GSIs enable alternate query patterns",
+        "Design indexes for specific access patterns",
+        "Sparse indexes reduce storage and improve performance"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "DynamoDB"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A workload experiences sudden bursts that exceed provisioned throughput, causing throttling during peak hours.",
+      "requirements": [
+        "Handle unpredictable bursts",
+        "Reduce throttling",
+        "Maintain steady cost when possible"
+      ],
+      "solution": "Use **On-Demand capacity** or enable **Auto Scaling** with appropriate target utilization. Consider **adaptive capacity** by spreading access across partition keys.",
+      "key_points": [
+        "On-Demand handles unpredictable spikes",
+        "Auto Scaling adjusts provisioned capacity based on usage",
+        "Adaptive capacity helps absorb uneven traffic"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "DynamoDB"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "DynamoDB"
+  ]
+}

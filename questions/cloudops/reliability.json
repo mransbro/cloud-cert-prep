@@ -1,0 +1,645 @@
+{
+  "topic": "Reliability and Business Continuity",
+  "category": "cloudops",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is the difference between ELB health checks and EC2 Auto Scaling health checks?",
+      "options": [
+        "They are the same",
+        "ELB checks application health via HTTP/TCP; EC2 checks only instance status (running, impaired)",
+        "EC2 health checks are more thorough",
+        "ELB only checks network connectivity"
+      ],
+      "answer": 1,
+      "explanation": "ELB health checks verify application health by sending HTTP/HTTPS/TCP requests to a specified endpoint and checking the response. EC2 health checks only verify the instance is running and not impaired at the infrastructure level. Auto Scaling groups can use EC2 health checks alone or add ELB health checks for deeper application-level verification.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "ELB",
+          "Auto Scaling"
+        ],
+        "domains": {
+          "SOA-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What ELB health check settings control how quickly unhealthy targets are detected?",
+      "options": [
+        "The deregistration delay",
+        "Only the timeout setting",
+        "Only the health check interval",
+        "Health check interval, timeout, and unhealthy threshold (consecutive failures)"
+      ],
+      "answer": 3,
+      "explanation": "Detection time depends on: Interval (time between checks, 5-300 seconds), Timeout (time to wait for response, must be less than interval), and Unhealthy Threshold (consecutive failures before marking unhealthy, 2-10). Total detection time = Interval \u00d7 Unhealthy Threshold. Lower values mean faster detection but more load balancer overhead.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "ELB"
+        ],
+        "domains": {
+          "SOA-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of the target group health check path for ALB?",
+      "options": [
+        "The S3 path for health check logs",
+        "The Route 53 health check endpoint",
+        "The endpoint on targets that ALB queries to determine health (should return 200 OK when healthy)",
+        "The URL where the ALB is accessed"
+      ],
+      "answer": 2,
+      "explanation": "The health check path is a URL path on your targets (e.g., /health or /api/status) that the ALB requests to verify health. The target should return a 200-399 status code when healthy. Choose a lightweight endpoint that verifies the application is working but doesn't consume significant resources.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "ALB"
+        ],
+        "domains": {
+          "SOA-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What happens when all targets in a target group fail health checks?",
+      "options": [
+        "The load balancer returns 503 errors to clients",
+        "The load balancer stops accepting traffic",
+        "The load balancer routes traffic to all targets anyway (fail-open behavior)",
+        "The load balancer automatically provisions new targets"
+      ],
+      "answer": 2,
+      "explanation": "When all targets fail health checks, ALB/NLB exhibit fail-open behavior - they route traffic to all targets anyway. The reasoning is that partial functionality is better than complete failure. This also handles cases where health checks might be misconfigured. Monitor for all-unhealthy situations and fix the underlying issue.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "ELB",
+          "ALB",
+          "NLB"
+        ],
+        "domains": {
+          "SOA-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is Aurora cluster backtrack and how does it differ from point-in-time recovery?",
+      "options": [
+        "Backtrack rewinds the existing cluster in-place quickly; PITR creates a new cluster from backups",
+        "They are the same feature",
+        "Backtrack works across regions; PITR is single-region",
+        "PITR is faster than backtrack"
+      ],
+      "answer": 0,
+      "explanation": "Backtrack rewinds an Aurora MySQL cluster to a previous point in time without creating a new cluster - it's done in place within minutes. PITR restores to a NEW cluster from automated backups and transaction logs, taking longer. Backtrack requires pre-configuration (up to 72-hour window) and is MySQL-only. PITR is available for all RDS/Aurora.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Aurora"
+        ],
+        "domains": {
+          "SOA-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is Aurora cloning used for?",
+      "options": [
+        "Creating a copy of a cluster that initially shares storage (copy-on-write) for testing or development",
+        "Backing up to S3",
+        "Cross-region replication",
+        "Creating read replicas"
+      ],
+      "answer": 0,
+      "explanation": "Aurora cloning creates a new cluster that initially shares the same data pages as the source using copy-on-write. Cloning completes in minutes regardless of database size. Storage is only consumed for data that changes after cloning. Ideal for testing against production data, creating dev environments, or running analytics without impacting production.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Aurora"
+        ],
+        "domains": {
+          "SOA-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between RDS automated backups and manual snapshots?",
+      "options": [
+        "Manual snapshots are incremental; automated are full",
+        "Automated backups are retained based on retention period and deleted with the instance; manual snapshots persist until explicitly deleted",
+        "Automated backups support cross-region; manual do not",
+        "They are stored in different regions"
+      ],
+      "answer": 1,
+      "explanation": "Automated backups have a retention period (1-35 days) and are deleted when that period expires or the instance is deleted. Manual snapshots persist until you explicitly delete them, surviving instance deletion. Both support cross-region copy. Automated backups enable point-in-time recovery; manual snapshots restore to snapshot time only.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "RDS"
+        ],
+        "domains": {
+          "SOA-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do EBS snapshots work and are they incremental?",
+      "options": [
+        "Each snapshot is a full copy of the volume",
+        "Snapshots are incremental; only blocks changed since the last snapshot are saved, but each snapshot is independently restorable",
+        "Snapshots are compressed copies stored on the EBS volume",
+        "Only the first snapshot is full; subsequent ones are differential only"
+      ],
+      "answer": 1,
+      "explanation": "EBS snapshots are incremental - only blocks that have changed since the previous snapshot are saved. However, each snapshot is independently restorable to a full volume. If you delete an earlier snapshot, data needed by later snapshots is preserved. Snapshots are stored in S3 (managed by AWS). You only pay for changed blocks.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "EBS"
+        ],
+        "domains": {
+          "SOA-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the Amazon Data Lifecycle Manager (DLM) used for?",
+      "options": [
+        "Managing RDS backups",
+        "Managing data in S3 lifecycle policies",
+        "Lifecycle management for DynamoDB",
+        "Automating the creation, retention, and deletion of EBS snapshots and EBS-backed AMIs"
+      ],
+      "answer": 3,
+      "explanation": "Amazon DLM automates EBS snapshot and AMI lifecycle management. You create policies that define: which volumes/instances to back up (using tags), snapshot frequency (schedules), retention rules (count or age), and cross-region copy settings. DLM eliminates manual snapshot management and ensures consistent backup policies.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "EBS",
+          "DLM"
+        ],
+        "domains": {
+          "SOA-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do you copy an EBS snapshot to another region?",
+      "options": [
+        "Use the copy snapshot action specifying the destination region; the copy is independent of the source",
+        "Snapshots are automatically replicated to all regions",
+        "Snapshots cannot be copied across regions",
+        "Export to S3 and import in the other region"
+      ],
+      "answer": 0,
+      "explanation": "Use the CopySnapshot API or console to copy a snapshot to another region. The copy is independent - deleting the source doesn't affect it. Cross-region copies can be encrypted (even if source is unencrypted) and can use a different KMS key. Useful for disaster recovery and migrating workloads between regions.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "EBS"
+        ],
+        "domains": {
+          "SOA-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is Aurora Global Database failover and how long does it take?",
+      "options": [
+        "Failover requires restoring from backup",
+        "Failover is automatic and instant",
+        "Manual or managed planned failover promotes a secondary region to primary; typically under 1 minute with RPO of ~1 second",
+        "Automatic failover takes about 1 minute with no data loss"
+      ],
+      "answer": 2,
+      "explanation": "Aurora Global Database failover promotes a secondary region to become the new primary. Planned failover (managed) synchronizes before switching. Unplanned failover (disaster scenario) may have data loss equal to replication lag (typically <1 second). Failover typically completes in under 1 minute. Applications need to reconnect to the new endpoint.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Aurora"
+        ],
+        "domains": {
+          "SOA-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the RDS Multi-AZ deployment and what triggers automatic failover?",
+      "options": [
+        "A synchronous standby replica in another AZ; failover triggers on primary failure, AZ outage, or maintenance",
+        "Multiple read replicas across AZs; failover is manual",
+        "Multiple active primary databases",
+        "Asynchronous replication to another AZ"
+      ],
+      "answer": 0,
+      "explanation": "Multi-AZ maintains a synchronous standby replica in a different AZ. Automatic failover occurs for: primary instance failure, storage failure, AZ outage, instance type change, or manual reboot with failover. Failover typically takes 1-2 minutes. The standby becomes the new primary with the same endpoint.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "RDS"
+        ],
+        "domains": {
+          "SOA-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is AWS Backup and what services does it support?",
+      "options": [
+        "A centralized backup service supporting EC2, EBS, RDS, Aurora, DynamoDB, EFS, FSx, Storage Gateway, and more",
+        "A service for backing up only S3 data",
+        "Only supports database backups",
+        "A backup service for on-premises only"
+      ],
+      "answer": 0,
+      "explanation": "AWS Backup is a centralized service for managing backups across AWS services. Supports: EC2, EBS, RDS, Aurora, DynamoDB, EFS, FSx, Storage Gateway, DocumentDB, Neptune, and more. Features include backup plans (schedules/retention), backup vaults, cross-region/cross-account copy, and compliance reporting.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "AWS Backup"
+        ],
+        "domains": {
+          "SOA-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is an AWS Backup vault lock?",
+      "options": [
+        "A password for accessing backups",
+        "Encryption for backup vaults",
+        "An immutability feature that prevents backup deletion, even by root, for compliance requirements",
+        "A lock on backup schedules"
+      ],
+      "answer": 2,
+      "explanation": "Backup Vault Lock enforces immutability - backups in a locked vault cannot be deleted by anyone, including the root user, until the retention period expires. This supports compliance requirements (SEC, FINRA) for data retention. Once locked in compliance mode, the lock cannot be removed. Governance mode allows authorized users to modify settings.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "AWS Backup"
+        ],
+        "domains": {
+          "SOA-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the Fast Snapshot Restore (FSR) feature for EBS?",
+      "options": [
+        "Faster cross-region copy",
+        "Compression for smaller snapshots",
+        "Eliminates initialization latency when creating volumes from snapshots by pre-warming data",
+        "Faster snapshot creation"
+      ],
+      "answer": 2,
+      "explanation": "Normally, volumes created from snapshots have latency on first access while data is loaded from S3. Fast Snapshot Restore pre-initializes data so volumes have full performance immediately. FSR is enabled per snapshot per AZ and has an hourly charge. Useful for auto-scaling scenarios or when you need immediate full performance.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "EBS"
+        ],
+        "domains": {
+          "SOA-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do you restore an RDS instance to a specific point in time?",
+      "options": [
+        "Contact AWS support",
+        "Create a new RDS instance from automated backups and transaction logs; restore to any second within the retention period",
+        "Revert the existing instance to that point",
+        "Restore from a manual snapshot only"
+      ],
+      "answer": 1,
+      "explanation": "Point-in-time recovery (PITR) creates a NEW RDS instance restored to any point within the backup retention period (up to the last 5 minutes). It uses automated backups plus transaction logs. You cannot restore in-place - a new instance is created. After restoring, redirect your application to the new instance.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "RDS"
+        ],
+        "domains": {
+          "SOA-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company's web application behind an ALB is experiencing intermittent 5xx errors. Some EC2 instances in the Auto Scaling group appear healthy in EC2 status checks but are returning errors to users.",
+      "requirements": [
+        "Detect application-level failures, not just instance status",
+        "Automatically remove unhealthy instances from the load balancer",
+        "Replace instances that consistently fail",
+        "Minimize user impact"
+      ],
+      "solution": "Configure **ALB target group health checks** with an appropriate health check path (e.g., /health) that verifies application functionality. Set **Auto Scaling health check type to ELB** (in addition to EC2) so instances failing ELB health checks are terminated and replaced. Tune health check settings: lower interval and unhealthy threshold for faster detection.",
+      "key_points": [
+        "By default, Auto Scaling only uses EC2 health checks",
+        "Setting health check type to ELB includes ALB health check status",
+        "Health check grace period prevents premature termination during startup",
+        "Create a health check endpoint that verifies dependencies (DB, cache)",
+        "Use CloudWatch alarms on UnHealthyHostCount for alerting"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "ALB",
+          "Auto Scaling",
+          "EC2"
+        ],
+        "domains": {
+          "SOA-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A database administrator accidentally deleted important data from an RDS MySQL database. The deletion happened 2 hours ago. They need to recover the data with minimal impact to the production database that is still running.",
+      "requirements": [
+        "Recover data deleted 2 hours ago",
+        "Don't disrupt the running production database",
+        "Minimize data loss",
+        "Get the recovered data back into production"
+      ],
+      "solution": "Use **RDS point-in-time recovery** to restore to a new instance at a time just before the deletion (e.g., 2 hours and 5 minutes ago). This creates a new RDS instance with data as it existed at that time. Once restored, extract the deleted data using queries and insert it back into the production database. Alternatively, use the restored instance as the new production and migrate applications.",
+      "key_points": [
+        "PITR creates a NEW instance, doesn't affect running production",
+        "Can restore to any second within backup retention period",
+        "New instance will have a different endpoint",
+        "Use mysqldump or queries to extract and merge needed data",
+        "For Aurora MySQL, consider Backtrack instead (faster, in-place)"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "RDS"
+        ],
+        "domains": {
+          "SOA-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company needs to implement a disaster recovery solution for their EC2-based application. RPO is 1 hour, RTO is 4 hours. They want automated backups with the ability to restore in another region.",
+      "requirements": [
+        "RPO of 1 hour (max 1 hour data loss)",
+        "RTO of 4 hours (recover within 4 hours)",
+        "Cross-region recovery capability",
+        "Automated backup management"
+      ],
+      "solution": "Use **AWS Backup** to create a backup plan that takes hourly EBS snapshots and EC2 AMIs. Configure **cross-region copy** to automatically replicate backups to the DR region. Store backups in a **backup vault** in the DR region. To recover, use AWS Backup to restore EC2 instances from the copied AMIs in the DR region. Document and test the recovery procedure.",
+      "key_points": [
+        "Hourly backups meet 1-hour RPO",
+        "Cross-region copy provides DR capability",
+        "4-hour RTO is achievable with documented restore procedures",
+        "Tag resources for backup selection",
+        "Consider using CloudFormation/Terraform to rebuild infrastructure",
+        "Test DR regularly to validate RTO"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "AWS Backup",
+          "EC2",
+          "EBS"
+        ],
+        "domains": {
+          "SOA-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An Auto Scaling group launches new EC2 instances when scaling out, but the new instances are immediately marked unhealthy and terminated before the application finishes starting up. The application takes 3 minutes to initialize.",
+      "requirements": [
+        "Allow time for application to start before health checks",
+        "Still detect genuinely unhealthy instances",
+        "Prevent churning of instances during scale-out",
+        "Maintain application availability"
+      ],
+      "solution": "Increase the **health check grace period** on the Auto Scaling group to at least 180 seconds (3 minutes) to give applications time to start. Also verify the **ELB target group health check interval and thresholds** allow enough time. Alternatively, implement a health check endpoint that returns healthy only after the application is fully initialized.",
+      "key_points": [
+        "Health check grace period delays health checks after launch",
+        "Grace period should exceed application startup time",
+        "Only applies to instances launched, not existing instances",
+        "Also consider using lifecycle hooks for initialization",
+        "ELB deregistration delay affects scaling in (not out)"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "Auto Scaling",
+          "EC2",
+          "ELB"
+        ],
+        "domains": {
+          "SOA-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company wants to enforce that all EBS volumes and RDS databases across all accounts in their organization have backups. They need to ensure compliance and audit backup coverage.",
+      "requirements": [
+        "Enforce backups organization-wide",
+        "Centralized backup management",
+        "Compliance reporting and auditing",
+        "Protection against backup deletion"
+      ],
+      "solution": "Use **AWS Backup** with **AWS Organizations** integration. Create backup policies at the organization level and apply them to OUs. Enable **cross-account management** to centrally manage backups. Use **Backup Audit Manager** for compliance reporting. Apply **Vault Lock** in compliance mode for critical backups to prevent deletion. Use **Config rules** to detect resources without backup plans.",
+      "key_points": [
+        "AWS Backup integrates with Organizations for central management",
+        "Backup policies can be applied at OU or account level",
+        "Backup Audit Manager provides compliance frameworks",
+        "Vault Lock prevents deletion even by administrators",
+        "Cross-account backup copies add extra protection",
+        "Use AWS Config aws-backup-recovery-point-manual-deletion-disabled rule"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "AWS Backup",
+          "Organizations",
+          "Config"
+        ],
+        "domains": {
+          "SOA-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between RDS Multi-AZ and Read Replicas for high availability?",
+      "options": [
+        "Multi-AZ is synchronous standby for failover (HA); Read Replicas are asynchronous for read scaling and can be promoted manually",
+        "Multi-AZ is for read scaling",
+        "Read Replicas provide automatic failover",
+        "They provide the same functionality"
+      ],
+      "answer": 0,
+      "explanation": "Multi-AZ provides high availability with synchronous replication to a standby that automatically becomes primary on failure. Read Replicas provide read scaling with asynchronous replication; they can be manually promoted to standalone but this is not automatic failover. For HA: use Multi-AZ. For read scaling: use Read Replicas. You can use both together.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "RDS"
+        ],
+        "domains": {
+          "SOA-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the deregistration delay (connection draining) setting on a target group?",
+      "options": [
+        "Time before an unhealthy target is terminated",
+        "Time to wait before registering new targets",
+        "Time between health checks",
+        "Time to allow in-flight requests to complete before removing a target from the load balancer"
+      ],
+      "answer": 3,
+      "explanation": "Deregistration delay (default 300 seconds) is the time the load balancer waits before completing deregistration of a target. During this time, existing connections continue to be served, but no new connections are sent. This allows in-flight requests to complete gracefully. Reduce for faster scaling in; increase for long-running requests.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "ELB",
+          "ALB",
+          "NLB"
+        ],
+        "domains": {
+          "SOA-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does Aurora automatic failover work?",
+      "options": [
+        "Aurora automatically promotes a read replica to primary, typically within 30 seconds, using the same cluster endpoint",
+        "Aurora restores from backup on failover",
+        "Failover requires creating a new cluster",
+        "You must manually initiate failover"
+      ],
+      "answer": 0,
+      "explanation": "Aurora automatically promotes a read replica to primary when the primary fails. Failover typically completes within 30 seconds. The cluster endpoint automatically points to the new primary - no application changes needed. If no replica exists, Aurora creates a new primary instance (takes longer). Set failover priority on replicas to control promotion order.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Aurora"
+        ],
+        "domains": {
+          "SOA-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the maximum backup retention period for RDS automated backups?",
+      "options": [
+        "90 days",
+        "35 days",
+        "14 days",
+        "7 days"
+      ],
+      "answer": 1,
+      "explanation": "RDS automated backup retention can be set from 1 to 35 days. Setting it to 0 disables automated backups (not recommended). Within the retention period, you can perform point-in-time recovery to any second. For longer retention, use manual snapshots or AWS Backup with custom retention policies.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "RDS"
+        ],
+        "domains": {
+          "SOA-C02": "domain_2"
+        }
+      }
+    }
+  ]
+}

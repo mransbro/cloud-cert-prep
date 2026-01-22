@@ -1,0 +1,285 @@
+{
+  "domain": "Network Security, Compliance, and Governance",
+  "domain_id": "domain_4",
+  "weight": 24,
+  "exam": "ANS-C01",
+  "topics": [
+    "network_firewall",
+    "gateway_load_balancer",
+    "dnssec",
+    "vpc"
+  ],
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is the difference between a Security Group and a Network ACL?",
+      "options": [
+        "Security Groups are stateless; NACLs are stateful",
+        "Security Groups are stateful; NACLs are stateless",
+        "Both are stateless",
+        "Both are stateful"
+      ],
+      "answer": 1,
+      "explanation": "Security Groups are stateful (return traffic automatically allowed). NACLs are stateless (must explicitly allow both inbound and outbound rules).",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Security Groups",
+          "NACLs"
+        ],
+        "domains": {
+          "ANS-C01": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is AWS Network Firewall?",
+      "options": [
+        "A service that manages security groups",
+        "A managed stateful firewall with IPS/IDS capabilities for VPCs",
+        "A WAF for web applications",
+        "A DDoS protection service"
+      ],
+      "answer": 1,
+      "explanation": "AWS Network Firewall is a managed, stateful network firewall with intrusion prevention (IPS) and deep packet inspection for protecting VPCs.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "VPC",
+          "Network Firewall"
+        ],
+        "domains": {
+          "ANS-C01": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What rule types does AWS Network Firewall support?",
+      "options": [
+        "Security group rules only",
+        "Stateless rules, stateful rules, and Suricata-compatible IPS rules",
+        "Web ACL rules only",
+        "NACL rules only"
+      ],
+      "answer": 1,
+      "explanation": "Network Firewall supports stateless rules (5-tuple filtering), stateful rules (domain/protocol filtering), and Suricata-compatible IPS rules for advanced threat detection.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Network Firewall"
+        ],
+        "domains": {
+          "ANS-C01": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of Gateway Load Balancer?",
+      "options": [
+        "To load balance web applications",
+        "To deploy and scale third-party virtual appliances like firewalls",
+        "To distribute DNS queries",
+        "To accelerate global traffic"
+      ],
+      "answer": 1,
+      "explanation": "Gateway Load Balancer enables deployment of third-party virtual appliances (firewalls, IDS/IPS) at scale while maintaining traffic flow using GENEVE encapsulation.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Elastic Load Balancing"
+        ],
+        "domains": {
+          "ANS-C01": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is DNSSEC in Route 53?",
+      "options": [
+        "Encryption of DNS queries",
+        "Authentication of DNS responses to prevent spoofing",
+        "Private DNS for VPCs",
+        "DNS-based load balancing"
+      ],
+      "answer": 1,
+      "explanation": "DNSSEC provides DNS response authentication through cryptographic signatures, protecting against DNS spoofing and cache poisoning attacks.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Route 53"
+        ],
+        "domains": {
+          "ANS-C01": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which VPC component provides outbound IPv6 access to the internet without allowing inbound IPv6?",
+      "options": [
+        "Internet Gateway",
+        "Egress-Only Internet Gateway",
+        "NAT Gateway",
+        "VPC Endpoint"
+      ],
+      "answer": 1,
+      "explanation": "An Egress-Only Internet Gateway allows outbound IPv6 traffic while preventing unsolicited inbound IPv6 from the internet.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "VPC",
+          "Internet Gateway"
+        ],
+        "domains": {
+          "ANS-C01": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which type of VPC endpoint is FREE with no data processing charges?",
+      "options": [
+        "Interface Endpoint",
+        "Gateway Endpoint",
+        "Gateway Load Balancer Endpoint",
+        "All endpoints are free"
+      ],
+      "answer": 1,
+      "explanation": "Gateway Endpoints (for S3 and DynamoDB) are free with no hourly or data processing charges. Interface Endpoints have hourly and per-GB charges.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "VPC",
+          "VPC Endpoints"
+        ],
+        "domains": {
+          "ANS-C01": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What protocol does Gateway Load Balancer use for encapsulation?",
+      "options": [
+        "VXLAN",
+        "GENEVE",
+        "GRE",
+        "IPsec"
+      ],
+      "answer": 1,
+      "explanation": "Gateway Load Balancer uses GENEVE (Generic Network Virtualization Encapsulation) protocol at port 6081 to encapsulate traffic to and from appliances.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Elastic Load Balancing"
+        ],
+        "domains": {
+          "ANS-C01": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company needs to inspect all traffic leaving their VPC for data exfiltration attempts, including TLS-encrypted traffic to unauthorized domains.",
+      "requirements": [
+        "Inspect outbound traffic including TLS",
+        "Block traffic to unauthorized domains",
+        "Centralized management"
+      ],
+      "solution": "Deploy **AWS Network Firewall** in a dedicated inspection subnet. Configure **TLS inspection** (requires ACM certificate) to decrypt and inspect HTTPS traffic. Use domain list rules to block unauthorized destinations. Route all egress traffic through the firewall using VPC route tables.",
+      "key_points": [
+        "Network Firewall supports TLS inspection with ACM certificates",
+        "Domain filtering works for both HTTP and HTTPS (with SNI)",
+        "Deploy in centralized inspection VPC for multi-VPC architectures",
+        "Stateful rules can detect patterns across sessions"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "VPC",
+          "Network Firewall"
+        ],
+        "domains": {
+          "ANS-C01": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company runs stateful inspection appliances in a dedicated VPC and requires all traffic between VPCs to traverse those appliances without asymmetric routing.",
+      "requirements": [
+        "All inter-VPC traffic must pass through inspection appliances",
+        "Maintain flow symmetry for stateful inspection",
+        "Centralized routing control"
+      ],
+      "solution": "Use **Gateway Load Balancer** to front the appliances, providing transparent insertion. Create **GWLB endpoints** in spoke VPCs. Route traffic through the endpoint, which forwards to GWLB, then to appliances, then back via GWLB. GENEVE encapsulation preserves original packet metadata.",
+      "key_points": [
+        "GWLB provides transparent traffic insertion",
+        "GENEVE encapsulation preserves source/destination IPs",
+        "GWLB handles health checks and scaling of appliances",
+        "Appliances must support GENEVE protocol"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "VPC",
+          "Elastic Load Balancing"
+        ],
+        "domains": {
+          "ANS-C01": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A workload in private subnets must call AWS APIs (S3, SSM, KMS) without using NAT or public IPs.",
+      "requirements": [
+        "Private access to AWS services",
+        "No internet or NAT",
+        "Restrict access to specific services"
+      ],
+      "solution": "Use **VPC endpoints**: **Gateway Endpoints** for S3/DynamoDB and **Interface Endpoints** (PrivateLink) for services like SSM and KMS. Update route tables and endpoint policies as needed.",
+      "key_points": [
+        "Gateway Endpoints are free (S3, DynamoDB only)",
+        "Interface Endpoints provide private access to most AWS APIs",
+        "Endpoint policies can further restrict access"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "VPC",
+          "VPC Endpoints"
+        ],
+        "domains": {
+          "ANS-C01": "domain_4"
+        }
+      }
+    }
+  ]
+}

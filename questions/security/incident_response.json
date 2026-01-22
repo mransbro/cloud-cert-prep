@@ -1,0 +1,278 @@
+{
+  "topic": "Incident Response",
+  "exam": "security",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is the first step when responding to a potential EC2 compromise?",
+      "options": [
+        "Ignore it until confirmed",
+        "Delete the instance immediately",
+        "Reboot the instance",
+        "Isolate the instance, preserve evidence (snapshot), then investigate"
+      ],
+      "answer": 3,
+      "explanation": "Containment (isolation via security groups), then evidence preservation (EBS snapshots, memory capture), followed by investigation is the standard approach.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Incident Response"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How can you isolate a compromised EC2 instance?",
+      "options": [
+        "Only by terminating it",
+        "Delete its ENI",
+        "Move it to another VPC",
+        "Replace its security group with one that denies all traffic except forensic access"
+      ],
+      "answer": 3,
+      "explanation": "Replace the instance's security group with an isolation security group that blocks all inbound/outbound traffic except for forensic investigation access.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Incident Response"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the Automated Forensics Orchestrator for Amazon EC2?",
+      "options": [
+        "A backup service",
+        "A manual forensics tool",
+        "An AWS solution that automates forensic artifact collection from EC2 instances",
+        "A patching service"
+      ],
+      "answer": 2,
+      "explanation": "The Automated Forensics Orchestrator is an AWS solution that automates isolation, EBS snapshot creation, memory capture, and artifact collection for forensic analysis.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Incident Response"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What forensic artifacts should be preserved from a compromised EC2 instance?",
+      "options": [
+        "Only the AMI",
+        "Only application logs",
+        "EBS snapshots, memory dump, network traffic, logs, and instance metadata",
+        "Only CloudTrail logs"
+      ],
+      "answer": 2,
+      "explanation": "Key artifacts include EBS volume snapshots, memory dumps (volatile data), VPC Flow Logs, CloudTrail logs, application logs, and instance metadata.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Incident Response"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is AWS Resilience Hub?",
+      "options": [
+        "A compute service",
+        "A network service",
+        "A service that helps define, validate, and track resilience of applications including incident readiness",
+        "A backup service"
+      ],
+      "answer": 2,
+      "explanation": "Resilience Hub helps you define resilience policies, assess your applications against them, and identify improvements for disaster recovery and incident response.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Incident Response"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How can you test incident response procedures in AWS?",
+      "options": [
+        "Only in production",
+        "Using AWS Fault Injection Service (FIS) to simulate failures",
+        "Only manually",
+        "You cannot test incident response"
+      ],
+      "answer": 1,
+      "explanation": "AWS Fault Injection Service can simulate various failure conditions (EC2 failures, network issues) to test your incident response procedures safely.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Incident Response"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of Systems Manager OpsCenter in incident response?",
+      "options": [
+        "Patching systems",
+        "Cost tracking",
+        "Centralizing and managing operational issues (OpsItems) with runbooks",
+        "Backup management"
+      ],
+      "answer": 2,
+      "explanation": "OpsCenter aggregates operational issues from various sources and links them to runbooks for standardized response procedures.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Incident Response"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How should compromised IAM credentials be handled?",
+      "options": [
+        "Wait and monitor",
+        "Only change the password",
+        "Ignore if no impact seen",
+        "Immediately disable/delete the credentials, review CloudTrail for unauthorized actions, and rotate"
+      ],
+      "answer": 3,
+      "explanation": "Immediately disable access keys or user, review CloudTrail for unauthorized actions, assess impact, and implement new credentials with rotation.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Incident Response"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "GuardDuty detects unusual API activity from an IAM user suggesting credential compromise. Automated response is needed.",
+      "requirements": [
+        "Automatic credential revocation",
+        "Evidence preservation",
+        "Notification to security team",
+        "Minimal manual intervention"
+      ],
+      "solution": "Configure **EventBridge rule** for GuardDuty findings matching credential compromise. Trigger a **Step Functions** workflow that: 1) Disables the access key, 2) Logs the event to S3, 3) Creates CloudTrail Insights snapshot, 4) Sends SNS notification to security team.",
+      "key_points": [
+        "EventBridge enables real-time automation",
+        "Step Functions orchestrates multi-step response",
+        "Preserve evidence before credential rotation",
+        "Notify team for investigation"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Incident Response"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A security team needs to establish incident response procedures for EC2 compromises with documented runbooks.",
+      "requirements": [
+        "Documented procedures",
+        "Repeatable process",
+        "Evidence collection",
+        "Post-incident review"
+      ],
+      "solution": "Create **Systems Manager Automation documents** (runbooks) for: 1) Instance isolation (security group swap), 2) EBS snapshot creation, 3) Memory capture, 4) Log collection. Store runbooks in **OpsCenter** linked to incident types. Test with **AWS FIS**.",
+      "key_points": [
+        "Automation documents codify response procedures",
+        "OpsCenter centralizes incident management",
+        "Regular testing validates procedures",
+        "Post-incident reviews improve runbooks"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Incident Response"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An organization needs to contain a ransomware attack that has encrypted files on multiple EC2 instances.",
+      "requirements": [
+        "Rapid containment",
+        "Prevent lateral movement",
+        "Recover from backups",
+        "Preserve evidence"
+      ],
+      "solution": "1) **Isolate affected instances** with deny-all security groups. 2) **Snapshot EBS volumes** for forensics before any recovery. 3) **Block known malicious IPs** via NACL/Network Firewall. 4) **Restore from AWS Backup** (ensure Vault Lock prevented backup deletion). 5) Rotate all credentials.",
+      "key_points": [
+        "Network isolation prevents lateral movement",
+        "Preserve evidence before recovery",
+        "Vault Lock protects backup integrity",
+        "Credential rotation prevents persistence",
+        "Review CloudTrail for initial access vector"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Incident Response"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Incident Response"
+  ]
+}

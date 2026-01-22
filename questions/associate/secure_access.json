@@ -1,0 +1,333 @@
+{
+  "topic": "Secure Access to AWS Resources",
+  "exam": "associate",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is the recommended way to grant an EC2 instance access to S3?",
+      "options": [
+        "Store credentials in the application code",
+        "Use the root account credentials",
+        "Attach an IAM role to the instance",
+        "Store access keys in environment variables"
+      ],
+      "answer": 2,
+      "explanation": "IAM roles provide temporary credentials that are automatically rotated. Never store long-term credentials on EC2 instances or in code. Roles are the AWS best practice for granting AWS service access.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SCS-C02"
+        ],
+        "services": [
+          "Secure Access"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which IAM feature should you use to require MFA for sensitive API operations?",
+      "options": [
+        "IAM policy conditions",
+        "Resource-based policies",
+        "Service control policies",
+        "IAM groups"
+      ],
+      "answer": 0,
+      "explanation": "IAM policy conditions with aws:MultiFactorAuthPresent can require MFA for specific actions. This adds an extra layer of security for sensitive operations like deleting resources.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SCS-C02"
+        ],
+        "services": [
+          "Secure Access"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the principle of least privilege?",
+      "options": [
+        "Granting only the permissions needed to perform a task",
+        "Using the root account for daily tasks",
+        "Sharing credentials between team members",
+        "Granting all users admin access"
+      ],
+      "answer": 0,
+      "explanation": "Least privilege means granting only the minimum permissions required. This reduces the blast radius if credentials are compromised and is a core AWS security best practice.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SCS-C02"
+        ],
+        "services": [
+          "Secure Access"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which service provides temporary security credentials for federated users?",
+      "options": [
+        "AWS STS (Security Token Service)",
+        "Amazon Cognito user pools only",
+        "AWS Secrets Manager",
+        "IAM users"
+      ],
+      "answer": 0,
+      "explanation": "AWS STS provides temporary credentials for federated access, cross-account access, and IAM roles. Temporary credentials expire automatically, improving security over long-term access keys.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SCS-C02"
+        ],
+        "services": [
+          "Secure Access"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of an IAM policy's 'Resource' element?",
+      "options": [
+        "To specify the AWS Region",
+        "To specify the policy version",
+        "To specify who can assume the policy",
+        "To specify which AWS resources the policy applies to"
+      ],
+      "answer": 3,
+      "explanation": "The Resource element specifies the AWS resources (using ARNs) that the policy statement applies to. You can use wildcards (*) for broader access or specific ARNs for fine-grained control.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SCS-C02"
+        ],
+        "services": [
+          "Secure Access"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which statement about IAM roles is TRUE?",
+      "options": [
+        "Roles provide temporary credentials that automatically rotate",
+        "Roles cannot be used for cross-account access",
+        "Roles require access keys to be stored",
+        "Roles can only be used by EC2 instances"
+      ],
+      "answer": 0,
+      "explanation": "IAM roles provide temporary security credentials that are automatically rotated by AWS. Roles can be assumed by users, applications, or AWS services for cross-account or federated access.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SCS-C02"
+        ],
+        "services": [
+          "Secure Access"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between an IAM user and an IAM role?",
+      "options": [
+        "Users have permanent credentials; roles provide temporary credentials",
+        "Roles can only be used by AWS services",
+        "Users are more secure than roles",
+        "There is no difference"
+      ],
+      "answer": 0,
+      "explanation": "IAM users have long-term credentials (passwords, access keys). IAM roles provide temporary credentials and can be assumed by users, applications, or services. Roles are preferred for applications.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SCS-C02"
+        ],
+        "services": [
+          "Secure Access"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which service should you use to centrally manage access across multiple AWS accounts?",
+      "options": [
+        "AWS IAM Identity Center (SSO)",
+        "Creating duplicate users",
+        "IAM users in each account",
+        "Sharing root account credentials"
+      ],
+      "answer": 0,
+      "explanation": "IAM Identity Center (formerly AWS SSO) provides centralized access management across multiple AWS accounts and business applications with a single sign-on experience.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SCS-C02"
+        ],
+        "services": [
+          "Secure Access"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What does an IAM policy's explicit deny do?",
+      "options": [
+        "It only applies to root users",
+        "It can be overridden by an allow",
+        "It is the same as not having a policy",
+        "It always takes precedence over any allow"
+      ],
+      "answer": 3,
+      "explanation": "An explicit deny in any policy always overrides any allows. This is useful for creating guardrails that cannot be bypassed, even by admin users.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SCS-C02"
+        ],
+        "services": [
+          "Secure Access"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a resource-based policy?",
+      "options": [
+        "A policy managed by AWS",
+        "A policy that defines resource limits",
+        "A policy attached directly to a resource (like an S3 bucket)",
+        "A policy attached to IAM users"
+      ],
+      "answer": 2,
+      "explanation": "Resource-based policies are attached directly to resources (S3 buckets, SQS queues, etc.) and specify who can access that resource. They can grant cross-account access without requiring role assumption.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SCS-C02"
+        ],
+        "services": [
+          "Secure Access"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company has developers who need to deploy Lambda functions but should not be able to modify IAM roles or access production databases.",
+      "requirements": [
+        "Allow Lambda deployment",
+        "Prevent IAM modifications",
+        "Block production database access"
+      ],
+      "solution": "Create an **IAM policy** that allows Lambda actions (lambda:*) and denies IAM write actions (iam:Create*, iam:Delete*, iam:Update*). Use resource conditions to exclude production database ARNs. Attach to a **developers IAM group**.",
+      "key_points": [
+        "Use explicit denies for sensitive actions",
+        "Group users for easier management",
+        "Resource ARNs provide fine-grained control",
+        "Review with IAM Access Analyzer"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SCS-C02"
+        ],
+        "services": [
+          "Secure Access"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An application running on EC2 needs to read objects from an S3 bucket and write messages to an SQS queue.",
+      "requirements": [
+        "Secure credential management",
+        "No hardcoded credentials",
+        "Automatic credential rotation"
+      ],
+      "solution": "Create an **IAM role** with policies granting s3:GetObject on the bucket and sqs:SendMessage on the queue. Attach the role to the EC2 instance. The application uses the **instance metadata service** to get temporary credentials.",
+      "key_points": [
+        "IAM roles eliminate stored credentials",
+        "Credentials rotate automatically",
+        "Use IMDSv2 for enhanced security",
+        "Policy should follow least privilege"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SCS-C02"
+        ],
+        "services": [
+          "Secure Access"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company wants to allow a third-party auditor to review CloudTrail logs in their AWS account without giving them permanent access.",
+      "requirements": [
+        "Temporary access only",
+        "Read-only permissions",
+        "Auditable access"
+      ],
+      "solution": "Create an **IAM role** with read-only CloudTrail and S3 permissions. Configure a **trust policy** allowing the auditor's AWS account to assume the role. The auditor uses **STS AssumeRole** to get temporary credentials.",
+      "key_points": [
+        "Cross-account roles enable secure sharing",
+        "Trust policy controls who can assume",
+        "Temporary credentials expire automatically",
+        "CloudTrail logs all AssumeRole calls"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SCS-C02"
+        ],
+        "services": [
+          "Secure Access"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Secure Access"
+  ]
+}

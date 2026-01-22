@@ -1,0 +1,452 @@
+{
+  "topic": "Data Governance",
+  "category": "data_engineer",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is the primary purpose of AWS Lake Formation fine-grained access control?",
+      "options": [
+        "To encrypt data at rest",
+        "To compress data files",
+        "To optimize query performance",
+        "To grant permissions at database, table, column, and row level instead of managing S3 bucket policies"
+      ],
+      "answer": 3,
+      "explanation": "Lake Formation provides fine-grained access control that goes beyond S3 bucket policies. You can grant SELECT permission on specific columns or rows, hiding sensitive data from unauthorized users. This centralizes data lake security without complex IAM and S3 policies.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Lake Formation"
+        ],
+        "domains": {
+          "DEA-C01": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does Lake Formation column-level security work?",
+      "options": [
+        "It encrypts specific columns",
+        "It moves columns to separate tables",
+        "It masks column data automatically",
+        "It grants or excludes access to specific columns when granting table permissions"
+      ],
+      "answer": 3,
+      "explanation": "When granting SELECT permission on a table, you can include or exclude specific columns. Users with column-level grants can only see and query the permitted columns. Queries referencing excluded columns fail with permission errors. This is enforced across Athena, Redshift Spectrum, and EMR.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Lake Formation"
+        ],
+        "domains": {
+          "DEA-C01": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is Lake Formation row-level security (data filtering)?",
+      "options": [
+        "Deleting rows that don't match criteria",
+        "Defining filter expressions that restrict which rows a principal can access",
+        "Encrypting specific rows",
+        "Filtering rows during ETL processing"
+      ],
+      "answer": 1,
+      "explanation": "Data filters define row-level filter expressions (e.g., region='US-EAST'). When granting permissions with a data filter, users can only see rows matching the filter. Multiple filters can be combined. This enables multi-tenant data access without physical data separation.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Lake Formation"
+        ],
+        "domains": {
+          "DEA-C01": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What are Lake Formation LF-Tags used for?",
+      "options": [
+        "Tagging S3 objects for lifecycle policies",
+        "Data classification for Macie",
+        "Cost allocation tracking",
+        "Attribute-based access control by assigning tags to resources and principals"
+      ],
+      "answer": 3,
+      "explanation": "LF-Tags enable tag-based access control (LF-TBAC). Assign tags to databases, tables, and columns (e.g., classification=confidential). Grant permissions based on tag values rather than explicit resource names. One tag grant can cover thousands of resources, simplifying permission management at scale.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Lake Formation"
+        ],
+        "domains": {
+          "DEA-C01": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do you grant Lake Formation permissions using LF-Tags?",
+      "options": [
+        "Attach tags to IAM policies",
+        "Tags automatically grant permissions",
+        "Create tag expressions matching resource tags and grant permissions on the expression",
+        "Use S3 bucket tags"
+      ],
+      "answer": 2,
+      "explanation": "First, define LF-Tags and assign them to catalog resources. Then grant permissions using tag expressions (e.g., grant SELECT where classification=public). When resources match the tag expression, the permission applies automatically. New resources with matching tags inherit permissions without explicit grants.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Lake Formation"
+        ],
+        "domains": {
+          "DEA-C01": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of the Glue Data Catalog resource policy?",
+      "options": [
+        "To encrypt catalog metadata",
+        "To control cross-account access to the Data Catalog",
+        "To set crawler schedules",
+        "To define ETL job permissions"
+      ],
+      "answer": 1,
+      "explanation": "The Data Catalog resource policy controls which AWS accounts and principals can access catalog resources (databases, tables). It enables cross-account data sharing - granting another account permission to access your catalog metadata. Combined with S3 bucket policies, it enables cross-account data lake access.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Glue"
+        ],
+        "domains": {
+          "DEA-C01": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do you encrypt the Glue Data Catalog?",
+      "options": [
+        "Use S3 server-side encryption only",
+        "Enable encryption settings in Data Catalog, specifying a KMS key for metadata encryption",
+        "Catalog encryption is not supported",
+        "Encrypt IAM policies"
+      ],
+      "answer": 1,
+      "explanation": "Enable Data Catalog encryption in Glue settings, specifying a KMS key. This encrypts catalog metadata (database definitions, table schemas, partition information) at rest. Connection passwords can also be encrypted. Once enabled, all catalog objects are encrypted with the specified key.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Glue",
+          "KMS"
+        ],
+        "domains": {
+          "DEA-C01": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the Lake Formation data lake administrator role?",
+      "options": [
+        "A principal with permissions to manage Lake Formation settings, register locations, and grant permissions to others",
+        "A read-only auditor role",
+        "An automated backup service",
+        "An IAM role that runs Glue jobs"
+      ],
+      "answer": 0,
+      "explanation": "Data lake administrators have broad permissions to configure Lake Formation: register S3 data locations, create databases, manage LF-Tags, and grant/revoke permissions to other principals. They're designated in Lake Formation settings and can delegate some permissions to database creators.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Lake Formation"
+        ],
+        "domains": {
+          "DEA-C01": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What must you do before Lake Formation can manage permissions on S3 data?",
+      "options": [
+        "Register the S3 location with Lake Formation",
+        "Disable S3 bucket policies",
+        "Create IAM users for all data consumers",
+        "Enable S3 versioning"
+      ],
+      "answer": 0,
+      "explanation": "Register S3 data locations with Lake Formation to enable permission management. During registration, you specify an IAM role that Lake Formation uses to access the data. Lake Formation then manages access through its permissions rather than direct S3 policies.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Lake Formation",
+          "S3"
+        ],
+        "domains": {
+          "DEA-C01": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does Lake Formation integrate with Glue Data Catalog?",
+      "options": [
+        "It replaces the Glue Data Catalog",
+        "Lake Formation uses Glue Data Catalog for metadata and adds a permission layer on top",
+        "They are completely separate services",
+        "Lake Formation only works with Redshift"
+      ],
+      "answer": 1,
+      "explanation": "Lake Formation uses the Glue Data Catalog as its metadata store. Databases, tables, and partitions defined in Glue are the resources that Lake Formation secures. Lake Formation adds fine-grained permissions on top of the catalog, controlling who can access what data through services like Athena and EMR.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Lake Formation",
+          "Glue"
+        ],
+        "domains": {
+          "DEA-C01": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of Lake Formation governed tables?",
+      "options": [
+        "Tables with ACID transactions, automatic compaction, and time-travel queries",
+        "Tables stored in Redshift",
+        "Tables that only administrators can access",
+        "Tables with row-level security only"
+      ],
+      "answer": 0,
+      "explanation": "Governed tables provide ACID transaction support for S3 data lakes. They enable consistent reads during writes, automatic data compaction for performance, and time-travel queries to access historical data. This brings data warehouse reliability to data lake storage.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Lake Formation"
+        ],
+        "domains": {
+          "DEA-C01": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do you track data lineage in AWS data lakes?",
+      "options": [
+        "Only through manual documentation",
+        "Using S3 object tags exclusively",
+        "Data lineage is not supported",
+        "Use Glue Data Catalog with column-level lineage tracking, or integrate with third-party tools"
+      ],
+      "answer": 3,
+      "explanation": "Glue provides data lineage tracking showing how data flows through ETL jobs. Glue Studio visualizes lineage diagrams. For comprehensive lineage, integrate with services like Amazon DataZone or third-party tools like Apache Atlas. CloudTrail logs API calls for audit trails.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Glue",
+          "DataZone"
+        ],
+        "domains": {
+          "DEA-C01": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between Lake Formation permissions and IAM permissions for data access?",
+      "options": [
+        "They are identical",
+        "IAM controls AWS API access; Lake Formation controls data-level access within the data lake",
+        "Lake Formation replaces IAM completely",
+        "IAM is only for EC2"
+      ],
+      "answer": 1,
+      "explanation": "IAM controls who can call AWS APIs (like Athena:StartQueryExecution). Lake Formation controls which data that principal can access when running queries. Both are needed: IAM permits the service action, Lake Formation permits access to specific databases, tables, columns, and rows.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Lake Formation",
+          "IAM"
+        ],
+        "domains": {
+          "DEA-C01": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do you implement cell-level security in Lake Formation?",
+      "options": [
+        "Use S3 object-level permissions",
+        "Cell-level security is not supported",
+        "Encrypt individual cells",
+        "Combine column-level security with row-level data filters"
+      ],
+      "answer": 3,
+      "explanation": "Cell-level security combines column-level and row-level controls. Grant access to specific columns with data filters restricting rows. The intersection provides cell-level access. For example: grant access to 'salary' column only for rows where 'department=HR'.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Lake Formation"
+        ],
+        "domains": {
+          "DEA-C01": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A healthcare company has a data lake with patient records. Analysts need access to aggregate statistics, but individual patient data (name, SSN, diagnosis) must be restricted. Data scientists studying specific conditions need access to diagnosis but not identity information.",
+      "requirements": [
+        "Hide PII columns from general analysts",
+        "Allow data scientists to see diagnosis but not identity",
+        "Centralized permission management",
+        "Audit all data access"
+      ],
+      "solution": "Use **Lake Formation column-level security**. Create permission grants: for analysts, grant SELECT excluding PII columns (name, SSN, diagnosis). For data scientists, grant SELECT excluding identity columns (name, SSN) but including diagnosis. Use **LF-Tags** to classify columns (tag PII columns as 'sensitivity=high'). Grant permissions using tag expressions for scalable management. Enable **CloudTrail** integration for audit logging of all Lake Formation permission checks.",
+      "key_points": [
+        "Column-level grants control which columns each role can access",
+        "Different roles can have different column access to the same table",
+        "LF-Tags enable permission management based on data classification",
+        "CloudTrail logs all access for compliance auditing"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Lake Formation",
+          "CloudTrail"
+        ],
+        "domains": {
+          "DEA-C01": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A multi-tenant SaaS company stores all customer data in a shared data lake. Each customer's analysts should only see their own company's data. The company has 500 customers and growing.",
+      "requirements": [
+        "Isolate customer data without physical separation",
+        "Scale permission management for hundreds of customers",
+        "New customers automatically get appropriate access",
+        "Support compliance audits per customer"
+      ],
+      "solution": "Implement **Lake Formation row-level security** using data filters. Create a data filter for each customer with expression `customer_id = 'CUSTOMER_X'`. Assign customer analysts to IAM roles per customer. Grant each role SELECT with their customer's data filter. Alternatively, use **LF-Tags** with a `customer` tag and grant permissions based on tag matching. For auditing, enable **CloudTrail** and filter logs by customer role.",
+      "key_points": [
+        "Data filters restrict rows without physical data separation",
+        "Each customer role sees only their rows across all tables",
+        "New tables automatically inherit filter-based permissions",
+        "Single shared infrastructure reduces costs while maintaining isolation"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Lake Formation",
+          "CloudTrail"
+        ],
+        "domains": {
+          "DEA-C01": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company has thousands of tables in their Glue Data Catalog across multiple domains (finance, marketing, operations). Managing individual table permissions is becoming unmanageable as the organization scales.",
+      "requirements": [
+        "Simplify permission management at scale",
+        "New tables automatically inherit appropriate permissions",
+        "Support data classification for compliance",
+        "Enable self-service data discovery"
+      ],
+      "solution": "Implement **Lake Formation tag-based access control (LF-TBAC)**. Define LF-Tags for classification dimensions: `domain` (finance, marketing, operations), `sensitivity` (public, internal, confidential), `pii` (true, false). Tag all tables and columns appropriately. Grant permissions using tag expressions: e.g., grant marketing team SELECT where domain=marketing AND sensitivity!=confidential. New tables tagged correctly automatically get proper permissions. Use **Amazon DataZone** for data discovery and governance workflows.",
+      "key_points": [
+        "LF-Tags decouple permissions from individual resources",
+        "Tag expressions can cover thousands of tables with single grant",
+        "New resources with matching tags inherit permissions automatically",
+        "Reduces permission management from O(tables) to O(classifications)"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Lake Formation",
+          "DataZone",
+          "Glue"
+        ],
+        "domains": {
+          "DEA-C01": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A financial services firm needs to share curated datasets from their central data lake with analytics teams in different AWS accounts. Each team should only access specific datasets, and all access must be auditable.",
+      "requirements": [
+        "Cross-account data access",
+        "Granular control per consuming account",
+        "No data duplication",
+        "Complete audit trail"
+      ],
+      "solution": "Use **Lake Formation cross-account sharing**. Register data locations and create databases in the central account. Use **Glue Data Catalog resource policy** to allow cross-account access to catalog metadata. Grant **Lake Formation permissions** to external account principals or use **AWS RAM** to share resources. Consumer accounts create **resource links** to access shared databases. Enable **CloudTrail** in all accounts with logs centralized to a security account for unified audit trail.",
+      "key_points": [
+        "Lake Formation supports cross-account permission grants",
+        "Resource links in consumer accounts reference shared resources",
+        "Data remains in producer account S3 - no copying required",
+        "Centralized CloudTrail provides complete cross-account audit"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Lake Formation",
+          "Glue",
+          "RAM",
+          "CloudTrail"
+        ],
+        "domains": {
+          "DEA-C01": "domain_4"
+        }
+      }
+    }
+  ]
+}

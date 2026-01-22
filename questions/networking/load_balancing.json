@@ -1,0 +1,687 @@
+{
+  "topic": "Elastic Load Balancing",
+  "category": "networking",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "Which load balancer operates at Layer 7 and supports path-based routing?",
+      "options": [
+        "Application Load Balancer",
+        "Network Load Balancer",
+        "Classic Load Balancer",
+        "Gateway Load Balancer"
+      ],
+      "answer": 0,
+      "explanation": "ALB operates at Layer 7 (HTTP/HTTPS) and supports path-based routing, host-based routing, and HTTP header conditions.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Elastic Load Balancing"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which load balancer provides the lowest latency and supports static IP addresses?",
+      "options": [
+        "Network Load Balancer",
+        "Gateway Load Balancer",
+        "Application Load Balancer",
+        "Classic Load Balancer"
+      ],
+      "answer": 0,
+      "explanation": "NLB operates at Layer 4 with ultra-low latency and supports static/Elastic IPs per AZ. It can handle millions of requests per second.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Elastic Load Balancing"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is cross-zone load balancing?",
+      "options": [
+        "Automatic failover between zones",
+        "Load balancing across AWS regions",
+        "Load balancing between VPCs",
+        "Distributing traffic evenly across all registered targets in all enabled AZs"
+      ],
+      "answer": 3,
+      "explanation": "Cross-zone load balancing distributes traffic evenly across all targets in all AZs, rather than only within each AZ. It's enabled by default for ALB.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Elastic Load Balancing"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is sticky sessions (session affinity)?",
+      "options": [
+        "Caching session data at the load balancer",
+        "Routing requests from the same client to the same target",
+        "Encrypting session data",
+        "Replicating sessions across targets"
+      ],
+      "answer": 1,
+      "explanation": "Sticky sessions route requests from the same client to the same target using cookies. Useful for stateful applications but can cause uneven load distribution.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Elastic Load Balancing"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Where does TLS termination occur with an ALB?",
+      "options": [
+        "At the ALB (load balancer decrypts traffic)",
+        "At the target instances",
+        "TLS is not supported",
+        "At CloudFront only"
+      ],
+      "answer": 0,
+      "explanation": "TLS termination at the ALB offloads decryption from targets. The ALB can re-encrypt to targets (end-to-end encryption) or send unencrypted traffic to the VPC.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Elastic Load Balancing"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What target types does an ALB support?",
+      "options": [
+        "Only EC2 instances",
+        "Instances, IP addresses, and Lambda functions",
+        "Only IP addresses",
+        "Only containers"
+      ],
+      "answer": 1,
+      "explanation": "ALB target groups support instance IDs, IP addresses (including on-premises via Direct Connect/VPN), and Lambda functions.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Elastic Load Balancing"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of the X-Forwarded-For header?",
+      "options": [
+        "To preserve the original client IP address",
+        "To route traffic to specific targets",
+        "To encrypt traffic",
+        "To enable sticky sessions"
+      ],
+      "answer": 0,
+      "explanation": "X-Forwarded-For contains the original client IP. Since the load balancer terminates the connection, targets see the LB's IP without this header.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Elastic Load Balancing"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which load balancer should you use for TCP/UDP traffic that requires extreme performance?",
+      "options": [
+        "Classic Load Balancer",
+        "Application Load Balancer",
+        "Network Load Balancer",
+        "Gateway Load Balancer"
+      ],
+      "answer": 2,
+      "explanation": "NLB handles TCP/UDP at Layer 4 with millions of requests per second, ultra-low latency, and preserves the source IP address.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Elastic Load Balancing"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is connection draining (deregistration delay)?",
+      "options": [
+        "Immediately terminating all connections",
+        "Allowing in-flight requests to complete before deregistering a target",
+        "Reducing the number of connections",
+        "Draining the connection pool"
+      ],
+      "answer": 1,
+      "explanation": "Deregistration delay allows existing connections to complete (default 300 seconds) before a target is fully deregistered, preventing dropped requests.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Elastic Load Balancing"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What protocol does NLB use for health checks by default?",
+      "options": [
+        "HTTP only",
+        "ICMP ping",
+        "TCP, HTTP, or HTTPS",
+        "UDP only"
+      ],
+      "answer": 2,
+      "explanation": "NLB supports TCP, HTTP, and HTTPS health checks. TCP checks verify the port is reachable; HTTP/HTTPS checks verify application response.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Elastic Load Balancing"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How can you enable user authentication directly at the ALB without modifying application code?",
+      "options": [
+        "Configure ALB authentication actions with Amazon Cognito or any OIDC-compliant identity provider",
+        "Enable IAM authentication on the target group",
+        "Use NLB with TLS termination",
+        "ALB does not support authentication"
+      ],
+      "answer": 0,
+      "explanation": "ALB supports built-in authentication using Amazon Cognito User Pools or any OIDC-compliant IdP (Okta, Auth0, Azure AD). Authentication is configured as a listener rule action that runs before forwarding to targets. Unauthenticated users are redirected to the IdP login page.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Elastic Load Balancing",
+          "Cognito"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do you expose an NLB as a PrivateLink service for other AWS accounts to consume?",
+      "options": [
+        "Share the NLB using AWS RAM",
+        "Create a VPC peering connection",
+        "NLB cannot be used with PrivateLink",
+        "Create a VPC endpoint service pointing to the NLB, then consumers create interface endpoints"
+      ],
+      "answer": 3,
+      "explanation": "Create a VPC endpoint service with the NLB as the target. Consumers in other accounts/VPCs create interface VPC endpoints to connect. Traffic flows over AWS's private network without traversing the internet. You can require endpoint acceptance and control which principals can create endpoints.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Elastic Load Balancing",
+          "PrivateLink"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What listener protocols does NLB support?",
+      "options": [
+        "TCP only",
+        "HTTP and HTTPS only",
+        "TCP, UDP, TLS, and TCP_UDP",
+        "All application layer protocols"
+      ],
+      "answer": 2,
+      "explanation": "NLB supports TCP, UDP, TLS (TCP with TLS termination at the NLB), and TCP_UDP (for applications using both protocols on the same port). It operates at Layer 4, so it doesn't inspect application-layer content like HTTP headers.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Elastic Load Balancing"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the key difference in cross-zone load balancing behavior between ALB and NLB?",
+      "options": [
+        "NLB has it enabled by default; ALB requires manual configuration",
+        "Both have identical default behavior",
+        "ALB has it enabled by default (free); NLB has it disabled by default (charges apply when enabled)",
+        "Neither supports cross-zone load balancing"
+      ],
+      "answer": 2,
+      "explanation": "ALB enables cross-zone load balancing by default at no extra charge. NLB disables it by default, and enabling it incurs data transfer charges between AZs. This difference affects cost and traffic distribution patterns.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Elastic Load Balancing"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What ALB routing condition allows you to route requests based on the domain name in the Host header?",
+      "options": [
+        "Path-based routing",
+        "Query string routing",
+        "Method-based routing",
+        "Host-based routing"
+      ],
+      "answer": 3,
+      "explanation": "Host-based routing examines the Host header to route requests to different target groups based on domain name. This enables hosting multiple websites/applications on a single ALB (e.g., api.example.com to API targets, www.example.com to web targets).",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Elastic Load Balancing"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does ALB handle sticky sessions differently than NLB?",
+      "options": [
+        "Both use identical cookie-based stickiness",
+        "ALB doesn't support sticky sessions",
+        "NLB doesn't support any form of session affinity",
+        "ALB uses application or duration-based cookies; NLB uses source IP affinity"
+      ],
+      "answer": 3,
+      "explanation": "ALB supports application-controlled cookies (set by the app) or duration-based cookies (generated by ALB). NLB uses source IP affinity - requests from the same source IP go to the same target. NLB stickiness is based on the 5-tuple (source IP, source port, dest IP, dest port, protocol).",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Elastic Load Balancing"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of slow start mode in ALB target groups?",
+      "options": [
+        "To gradually increase health check frequency",
+        "To slow down deregistration of unhealthy targets",
+        "To reduce ALB startup time",
+        "To gradually increase traffic to newly registered targets over a configurable period"
+      ],
+      "answer": 3,
+      "explanation": "Slow start mode gradually increases traffic to new targets over 30-900 seconds (configurable). This prevents overwhelming newly launched instances that may need time to warm up caches, establish connections, or complete initialization before handling full load.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Elastic Load Balancing"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "When should you use NLB instead of ALB?",
+      "options": [
+        "When you need to authenticate users",
+        "When you need to inspect HTTP headers",
+        "When you need static IPs, extreme performance, or non-HTTP protocols (TCP/UDP)",
+        "When you need path-based routing"
+      ],
+      "answer": 2,
+      "explanation": "Use NLB for: static/Elastic IPs for whitelisting, extreme performance (millions of requests/sec), non-HTTP protocols (TCP, UDP, TLS), preserving client source IP without headers, or exposing services via PrivateLink. Use ALB for HTTP/HTTPS with Layer 7 features.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Elastic Load Balancing"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A SaaS company wants to offer their internal API as a service to enterprise customers. Customers require private connectivity without exposing traffic to the internet, and each customer should access the service from their own VPC.",
+      "requirements": [
+        "Private connectivity over AWS network",
+        "No internet exposure",
+        "Support multiple customer accounts",
+        "Customers use their own VPC IP ranges"
+      ],
+      "solution": "Deploy the API behind a **Network Load Balancer**. Create a **VPC endpoint service** pointing to the NLB. Enable **acceptance required** for customer endpoint requests. Customers create **interface VPC endpoints** in their VPCs to connect. The endpoint appears as an ENI in the customer's VPC with a private IP from their subnet.",
+      "key_points": [
+        "Only NLB supports VPC endpoint services (PrivateLink), not ALB",
+        "Traffic stays on AWS backbone, never touches the internet",
+        "Provider controls which accounts can connect via endpoint policies",
+        "Each customer gets a private endpoint in their VPC address space"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Elastic Load Balancing",
+          "PrivateLink"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company runs a microservices application where different URL paths should route to different backend services. They need WebSocket support and the ability to route based on HTTP headers.",
+      "requirements": [
+        "Path-based routing (/api/*, /web/*)",
+        "WebSocket support",
+        "HTTP header-based routing",
+        "TLS termination"
+      ],
+      "solution": "Use an **Application Load Balancer** with multiple target groups. Configure listener rules for path-based routing to different target groups. ALB natively supports WebSocket and HTTP header conditions.",
+      "key_points": [
+        "ALB supports path, host, header, query string, and source IP conditions",
+        "WebSocket is supported natively on ALB",
+        "Use ACM certificates for TLS termination",
+        "Consider sticky sessions if services are stateful"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Elastic Load Balancing"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A financial trading application requires ultra-low latency, millions of connections per second, and must preserve the client source IP for compliance logging.",
+      "requirements": [
+        "Sub-millisecond latency",
+        "Preserve source IP address",
+        "Handle millions of concurrent connections",
+        "Static IP for firewall whitelisting"
+      ],
+      "solution": "Use a **Network Load Balancer** which operates at Layer 4 with minimal latency. NLB preserves source IP by default and supports Elastic IPs for static addressing.",
+      "key_points": [
+        "NLB preserves client IP without X-Forwarded-For",
+        "Assign Elastic IPs for static IP addresses per AZ",
+        "NLB scales automatically to millions of requests",
+        "Consider cross-zone load balancing for even distribution"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Elastic Load Balancing"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An application team needs to route traffic to on-premises servers through Direct Connect while also serving traffic to EC2 instances in AWS.",
+      "requirements": [
+        "Route to on-premises IPs via Direct Connect",
+        "Route to EC2 instances in AWS",
+        "Single load balancer endpoint",
+        "Health checks for all targets"
+      ],
+      "solution": "Use an **ALB or NLB with IP target type**. Register on-premises server IPs (reachable via Direct Connect) and EC2 instance IPs in the same target group.",
+      "key_points": [
+        "IP target type allows any routable IP (on-premises or AWS)",
+        "Health checks work across hybrid environments",
+        "Ensure routing (Direct Connect/VPN) allows LB to reach on-premises",
+        "Consider latency differences between AWS and on-premises targets"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Elastic Load Balancing"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "lab",
+      "title": "Application Load Balancer with Path-Based Routing",
+      "objective": "Build an ALB that routes traffic to different target groups based on URL path - simulating a microservices architecture with /api/* and /web/* paths.",
+      "difficulty": "beginner",
+      "estimated_time": "35-45 min",
+      "services": [
+        "Application Load Balancer",
+        "EC2",
+        "Target Groups"
+      ],
+      "prerequisites": [
+        "VPC with public subnets in 2 AZs",
+        "Basic understanding of HTTP"
+      ],
+      "requirements": [
+        "Launch 2 EC2 instances for 'API' service (install nginx, customize index.html to say 'API Server')",
+        "Launch 2 EC2 instances for 'Web' service (install nginx, customize to say 'Web Server')",
+        "Create Target Group 'api-tg' with the API instances",
+        "Create Target Group 'web-tg' with the Web instances",
+        "Create an Application Load Balancer in public subnets",
+        "Create listener rules: /api/* routes to api-tg, /web/* routes to web-tg",
+        "Create a default rule returning 404 for unmatched paths",
+        "Test: curl ALB-DNS/api/ returns 'API Server', /web/ returns 'Web Server'"
+      ],
+      "hints": [
+        "ALB requires subnets in at least 2 AZs",
+        "Security group for ALB must allow inbound HTTP (80)",
+        "Security group for instances must allow HTTP from the ALB security group",
+        "Listener rules are evaluated in priority order"
+      ],
+      "validation_criteria": [
+        "ALB shows 'active' state with healthy targets in both groups",
+        "curl http://ALB-DNS/api/ returns API server response",
+        "curl http://ALB-DNS/web/ returns Web server response",
+        "curl http://ALB-DNS/other returns 404",
+        "Traffic is distributed across instances in each target group"
+      ],
+      "solution_overview": "ALB listener rules match request attributes (path, host, headers) and route to different target groups. Create two target groups with their respective instances. Add listener rules in priority order: /api/* -> api-tg (priority 1), /web/* -> web-tg (priority 2), default -> fixed 404 response.",
+      "cleanup": [
+        "Delete the Application Load Balancer",
+        "Delete both Target Groups",
+        "Terminate all 4 EC2 instances",
+        "Delete security groups created for this lab"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Elastic Load Balancing",
+          "EC2"
+        ]
+      }
+    },
+    {
+      "type": "lab",
+      "title": "ALB with Host-Based Routing and HTTPS",
+      "objective": "Configure an ALB to route traffic based on hostname (api.example.com vs www.example.com) with TLS termination using ACM certificates.",
+      "difficulty": "intermediate",
+      "estimated_time": "40-50 min",
+      "services": [
+        "Application Load Balancer",
+        "ACM",
+        "Route 53"
+      ],
+      "prerequisites": [
+        "A domain name you control (or use Route 53 for a test domain)",
+        "VPC with public subnets"
+      ],
+      "requirements": [
+        "Request an ACM certificate for *.yourdomain.com (or two specific subdomains)",
+        "Validate the certificate via DNS (add CNAME records)",
+        "Launch EC2 instances for two different 'services'",
+        "Create an ALB with HTTPS listener (443) using the ACM certificate",
+        "Add host-based routing rules: api.yourdomain.com -> api-tg, www.yourdomain.com -> web-tg",
+        "Create Route 53 alias records pointing both subdomains to the ALB",
+        "Test HTTPS access to both hostnames"
+      ],
+      "hints": [
+        "ACM certificates are free but must be validated",
+        "Use DNS validation for automated renewal",
+        "Wildcard certs (*.domain.com) cover multiple subdomains",
+        "ALB can have both HTTP (80) and HTTPS (443) listeners - consider HTTP->HTTPS redirect"
+      ],
+      "validation_criteria": [
+        "ACM certificate shows 'Issued' status",
+        "ALB HTTPS listener uses the ACM certificate",
+        "https://api.yourdomain.com returns API service response",
+        "https://www.yourdomain.com returns Web service response",
+        "Browser shows valid certificate (green padlock)"
+      ],
+      "solution_overview": "ACM provides free TLS certificates that auto-renew. Create a cert, validate via DNS, then attach it to an ALB HTTPS listener. Host-based routing rules examine the Host header to route requests. Route 53 alias records point your domains to the ALB without extra charges.",
+      "cleanup": [
+        "Delete Route 53 records (alias and validation CNAMEs)",
+        "Delete the Application Load Balancer",
+        "Delete Target Groups",
+        "Delete or leave the ACM certificate (free, no charges)",
+        "Terminate EC2 instances"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Elastic Load Balancing",
+          "ACM",
+          "Route 53"
+        ]
+      }
+    }
+  ]
+}

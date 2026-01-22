@@ -1,0 +1,252 @@
+{
+  "topic": "VPC Lattice",
+  "exam": "networking",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is VPC Lattice used for?",
+      "options": [
+        "Encrypting EBS volumes",
+        "Global content delivery",
+        "Service-to-service connectivity across VPCs and accounts",
+        "Managing IAM policies"
+      ],
+      "answer": 2,
+      "explanation": "VPC Lattice provides application networking for service-to-service connectivity across VPCs and accounts.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "VPC Lattice"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which VPC Lattice component groups services for discovery and access control?",
+      "options": [
+        "Route table",
+        "Service network",
+        "Internet Gateway",
+        "Target group"
+      ],
+      "answer": 1,
+      "explanation": "Service networks group services and define who can access them.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "VPC Lattice"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does VPC Lattice handle authentication and authorization?",
+      "options": [
+        "Only via IAM policies",
+        "Only via security groups",
+        "No auth is supported",
+        "Via IAM policies and optional auth policies at the service/network level"
+      ],
+      "answer": 3,
+      "explanation": "VPC Lattice supports IAM and auth policies at service and service network levels.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "VPC Lattice"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What types of targets can a VPC Lattice target group have?",
+      "options": [
+        "Only containers",
+        "Only EC2 instances",
+        "EC2 instances, IP addresses, Lambda functions, and ALBs",
+        "Only Lambda functions"
+      ],
+      "answer": 2,
+      "explanation": "VPC Lattice target groups can include EC2 instances, IP addresses, Lambda functions, and Application Load Balancers.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "VPC Lattice"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a VPC Lattice listener?",
+      "options": [
+        "A protocol/port configuration that checks for connection requests",
+        "A monitoring agent",
+        "An encryption service",
+        "A DNS resolver"
+      ],
+      "answer": 0,
+      "explanation": "A listener checks for connection requests using the protocol and port you configure, and routes requests to registered targets.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "VPC Lattice"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How is VPC Lattice different from AWS PrivateLink?",
+      "options": [
+        "Lattice requires VPC peering",
+        "Lattice is application-layer focused with built-in routing; PrivateLink is network-layer focused",
+        "They are identical services",
+        "PrivateLink supports more protocols"
+      ],
+      "answer": 1,
+      "explanation": "VPC Lattice operates at Layer 7 with application routing and discovery. PrivateLink operates at Layer 4 and requires explicit endpoint creation.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "VPC Lattice"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A retail company has grown through acquisitions and now has 15 AWS accounts across 3 business units: e-commerce, logistics, and customer service. Each business unit runs microservices that need to communicate: the e-commerce order service calls the logistics inventory API, and customer service agents need access to order history from e-commerce. Currently, they've created a mesh of 20+ VPC peering connections and Transit Gateway attachments, each requiring security group updates, route table entries, and cross-account IAM roles. The platform team spends 40% of their time managing this connectivity, and a recent audit found inconsistent security policies across the peering connections. They want service-to-service connectivity that doesn't require network-level configuration for each new integration.",
+      "requirements": [
+        "Services in different accounts must discover and call each other without VPC peering setup",
+        "Centralized policy for which services can call which other services",
+        "New service integrations should not require network team involvement",
+        "Authentication of service-to-service calls (not just network-level access)",
+        "Support for services running on ECS, Lambda, and EC2 across different accounts"
+      ],
+      "solution": "Create a **VPC Lattice service network** owned by the platform team's central account and share it with all business unit accounts via **AWS RAM**. Each team registers their microservices as **VPC Lattice services** with appropriate **target groups** (ECS tasks, Lambda functions, EC2 instances). Associate each VPC with the shared service network - this automatically enables connectivity without route tables or peering. Define **auth policies** at the service network level to control which services can call which: for example, allow the order-service's IAM role to invoke the inventory-api. Services authenticate using **SigV4 signing**, so every request carries caller identity. The platform team manages the service network and global policies; application teams manage their own service definitions.",
+      "key_points": [
+        "VPC Lattice operates at Layer 7 (HTTP/HTTPS/gRPC) - it's application networking, not network routing",
+        "Service networks can be shared across accounts via AWS RAM without VPC peering or Transit Gateway",
+        "Associating a VPC with a service network automatically enables connectivity to all services in that network",
+        "Auth policies use IAM conditions to allow/deny based on the caller's identity (authenticated via SigV4)",
+        "VPC Lattice provides a managed DNS name for each service - no need to manage private hosted zones",
+        "Target groups abstract the compute type - you can migrate from EC2 to Lambda without changing callers",
+        "Lattice is regional - for multi-region, you need service networks in each region"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "VPC Lattice"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A fintech company is modernizing their payment processing platform. The legacy payment validation service runs on EC2 instances, the new fraud detection service is a Lambda function, and they're migrating the transaction processing service from EC2 to ECS Fargate. All three services need to call each other, and the API gateway needs to route to all of them. The team wants to perform canary deployments: when releasing a new version of the fraud detection Lambda, they want to send 5% of traffic to the new version while monitoring error rates before full rollout. They've been managing service discovery through a combination of internal ALBs, Cloud Map, and hardcoded IPs - it's become unmaintainable.",
+      "requirements": [
+        "Single service mesh supporting EC2, Lambda, and ECS Fargate targets",
+        "Automatic service discovery without managing DNS records or Cloud Map namespaces",
+        "Weighted traffic distribution for canary and blue/green deployments",
+        "Health checks appropriate for each compute type",
+        "Ability to migrate services between compute types without changing callers"
+      ],
+      "solution": "Create a **VPC Lattice service** for each microservice (payment-validation, fraud-detection, transaction-processing). For each service, create **target groups** matching the compute type: instance target groups for EC2, Lambda target groups for Lambda functions, and IP target groups for ECS Fargate tasks. Configure **listeners** on each service with routing rules. For canary deployments, create two target groups (e.g., fraud-detection-v1 and fraud-detection-v2) and configure **weighted routing** in the listener rule: 95% to v1, 5% to v2. Lattice provides a managed DNS name for each service (e.g., fraud-detection.vpc-lattice-xxx.amazonaws.com) that callers use - no Cloud Map required. Health checks are configured per target group with appropriate protocols and paths for each compute type.",
+      "key_points": [
+        "VPC Lattice target groups support four types: INSTANCE, IP, LAMBDA, and ALB",
+        "Weighted routing is configured in listener rules - you can have multiple target groups with percentage splits",
+        "Each service gets a generated DNS name, or you can configure custom domain names",
+        "Lambda targets use Lambda function ARNs - Lattice invokes them directly without API Gateway",
+        "IP target groups work for ECS Fargate, EKS pods, or any IP-addressable resource",
+        "Health check settings differ by target type: Lambda uses invocation success, EC2/IP use HTTP/TCP probes",
+        "Migrating from EC2 to Fargate means creating a new IP target group and shifting weight - callers unchanged"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "VPC Lattice"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A healthcare platform runs multiple microservices handling sensitive patient data. Compliance requires strict service-to-service authorization: the patient-records service should only be callable by the clinical-portal and billing services, never by the marketing-analytics service. Currently, they rely on security groups for network-level isolation, but a recent penetration test showed that a compromised marketing service could call patient-records if it knew the internal DNS name - security groups only check IP, not caller identity. The security team wants zero-trust service mesh where every call is authenticated and authorized based on the calling service's identity, with centralized policies they can audit.",
+      "requirements": [
+        "Service-to-service calls must be authenticated (verify caller identity, not just network path)",
+        "Authorization policies must specify which services can call which endpoints",
+        "Patient-records service must reject calls from unauthorized services even if network path allows it",
+        "Centralized, auditable policies (not scattered across security groups)",
+        "Must work across accounts (clinical-portal in Account A, patient-records in Account B)"
+      ],
+      "solution": "Register all services in a **VPC Lattice service network** shared across accounts. Configure services to require **IAM authentication** (SigV4). Each calling service assumes an IAM role with a specific identity. Create **auth policies** on the patient-records service specifying allowed callers: allow requests where `aws:PrincipalArn` matches the clinical-portal or billing service roles, deny all others. Auth policies are JSON documents attached to services or service networks - they're auditable in version control and visible in the console. Use **CloudWatch Logs** access logging on the service network to record all requests with caller identity for compliance audits. Security groups still provide defense-in-depth at the network layer, but auth policies enforce identity-based zero-trust.",
+      "key_points": [
+        "Auth policies are evaluated AFTER network connectivity - a request must pass both security groups AND auth policy",
+        "SigV4 signing authenticates the caller's IAM identity - this is cryptographically verified, not spoofable",
+        "Auth policies can reference aws:PrincipalArn, aws:PrincipalOrgID, aws:PrincipalAccount for conditions",
+        "Policies can be attached at service network level (apply to all services) or individual service level",
+        "When both network and service policies exist, BOTH must allow the request (AND logic, not OR)",
+        "Access logs include the caller's principal ARN - essential for security audits and incident response",
+        "Services can require authenticated requests only (NONE auth type) or allow both authenticated and unauthenticated (AWS_IAM)"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "VPC Lattice"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "VPC Lattice"
+  ]
+}

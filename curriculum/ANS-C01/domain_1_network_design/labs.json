@@ -1,0 +1,168 @@
+{
+  "domain": "Network Design",
+  "domain_id": "domain_1",
+  "labs": [
+    {
+      "id": "lab_multi_vpc_transit_gateway",
+      "title": "Multi-VPC Hub-and-Spoke with Transit Gateway",
+      "difficulty": "intermediate",
+      "duration_minutes": 60,
+      "cost_estimate": "$2-5",
+      "description": "Build a hub-and-spoke network connecting multiple VPCs through Transit Gateway with network segmentation using route tables.",
+      "objectives": [
+        "Create a Transit Gateway and attach multiple VPCs",
+        "Configure Transit Gateway route tables for segmentation",
+        "Test connectivity between allowed VPCs",
+        "Verify isolation between segmented VPCs"
+      ],
+      "services": ["VPC", "Transit Gateway", "EC2"],
+      "checklist": [
+        "Create 3 VPCs: shared-services, app-1, app-2 with non-overlapping CIDRs",
+        "Create Transit Gateway with default route table association disabled",
+        "Create TGW attachments for each VPC (use dedicated subnets)",
+        "Create 2 route tables: 'shared' and 'isolated'",
+        "Associate shared-services with 'shared' table, propagate all VPCs",
+        "Associate app VPCs with 'isolated' table, only propagate shared-services",
+        "Update VPC route tables to route 10.0.0.0/8 to TGW attachment",
+        "Launch test EC2 instances in each VPC",
+        "Verify: app-1 can reach shared-services",
+        "Verify: app-1 CANNOT reach app-2 (isolation working)"
+      ],
+      "watch_out_for": [
+        "TGW attachments need subnets in each AZ you want to route through",
+        "VPC route tables must be updated to point to TGW attachment",
+        "Security groups must allow traffic - TGW doesn't bypass SGs",
+        "Propagation vs association: association controls egress, propagation controls ingress routes"
+      ],
+      "cleanup": [
+        "Delete EC2 instances",
+        "Delete TGW attachments (wait for deletion)",
+        "Delete Transit Gateway",
+        "Delete VPCs"
+      ],
+      "iac_prompt": "Create Terraform/CloudFormation for a Transit Gateway hub-and-spoke architecture with 3 VPCs (shared-services, app-1, app-2). Implement network segmentation so app VPCs can only reach shared-services but not each other. Include TGW route tables, attachments, and VPC route table updates."
+    },
+    {
+      "id": "lab_global_accelerator_failover",
+      "title": "Global Accelerator with Multi-Region Failover",
+      "difficulty": "intermediate",
+      "duration_minutes": 45,
+      "cost_estimate": "$5-10",
+      "description": "Deploy AWS Global Accelerator with endpoints in two regions and test automatic failover when the primary region becomes unhealthy.",
+      "objectives": [
+        "Create Global Accelerator with static IPs",
+        "Configure endpoint groups in two regions",
+        "Set up health checks",
+        "Test failover behavior"
+      ],
+      "services": ["Global Accelerator", "EC2", "ALB"],
+      "checklist": [
+        "Deploy a simple web server (ALB + EC2) in us-east-1",
+        "Deploy the same in eu-west-1",
+        "Create a Global Accelerator",
+        "Add listener for port 80",
+        "Create endpoint group for us-east-1 (traffic dial 100%)",
+        "Create endpoint group for eu-west-1 (traffic dial 100%)",
+        "Add ALB endpoints to each group",
+        "Configure health checks (path: /health, interval: 10s)",
+        "Test: access via GA static IP, verify us-east-1 responds",
+        "Simulate failure: stop EC2 in us-east-1 or break health check",
+        "Verify: traffic automatically routes to eu-west-1"
+      ],
+      "watch_out_for": [
+        "GA charges per hour + data transfer - don't leave running",
+        "Health check configuration determines failover speed",
+        "Endpoint weights within a group control load distribution",
+        "Traffic dials control % of traffic to each region"
+      ],
+      "cleanup": [
+        "Delete Global Accelerator",
+        "Delete ALBs in both regions",
+        "Terminate EC2 instances",
+        "Delete security groups"
+      ],
+      "iac_prompt": "Create Terraform/CloudFormation for AWS Global Accelerator with ALB endpoints in us-east-1 and eu-west-1. Include health checks, endpoint groups with traffic dials, and sample EC2 instances behind each ALB."
+    },
+    {
+      "id": "lab_route53_failover_health_checks",
+      "title": "Route 53 Failover with Health Checks",
+      "difficulty": "beginner",
+      "duration_minutes": 30,
+      "cost_estimate": "$1-2",
+      "description": "Configure Route 53 failover routing with health checks to automatically redirect traffic when the primary endpoint fails.",
+      "objectives": [
+        "Create Route 53 health checks",
+        "Configure failover routing policy",
+        "Test automatic DNS failover"
+      ],
+      "services": ["Route 53", "EC2"],
+      "checklist": [
+        "Deploy EC2 instance in us-east-1 with simple web server",
+        "Deploy EC2 instance in us-west-2 with simple web server",
+        "Create Route 53 hosted zone (or use existing)",
+        "Create health check for us-east-1 instance (HTTP, port 80)",
+        "Create health check for us-west-2 instance",
+        "Create failover record: primary -> us-east-1 IP, associate health check",
+        "Create failover record: secondary -> us-west-2 IP",
+        "Wait for health checks to show healthy",
+        "Test: dig/nslookup returns us-east-1 IP",
+        "Stop web server on us-east-1",
+        "Wait for health check failure (observe in console)",
+        "Test: DNS now returns us-west-2 IP"
+      ],
+      "watch_out_for": [
+        "Health check intervals affect failover time (10s, 30s options)",
+        "Route 53 health checkers come from multiple locations",
+        "Security groups must allow health checker IPs (or use 0.0.0.0/0 for test)",
+        "DNS TTL affects how fast clients see the change"
+      ],
+      "cleanup": [
+        "Delete Route 53 records",
+        "Delete health checks",
+        "Terminate EC2 instances"
+      ],
+      "iac_prompt": "Create Terraform/CloudFormation for Route 53 failover routing between two EC2 instances in different regions. Include health checks for both endpoints and failover DNS records."
+    },
+    {
+      "id": "lab_cloudfront_s3_origin",
+      "title": "CloudFront Distribution with S3 Origin",
+      "difficulty": "beginner",
+      "duration_minutes": 30,
+      "cost_estimate": "$0-1",
+      "description": "Create a CloudFront distribution with an S3 bucket origin using Origin Access Control (OAC) for secure content delivery.",
+      "objectives": [
+        "Create S3 bucket with static content",
+        "Configure CloudFront with OAC",
+        "Restrict S3 access to CloudFront only",
+        "Test global content delivery"
+      ],
+      "services": ["CloudFront", "S3"],
+      "checklist": [
+        "Create S3 bucket (block all public access)",
+        "Upload test content (index.html, images)",
+        "Create CloudFront distribution",
+        "Set S3 bucket as origin",
+        "Create Origin Access Control (OAC)",
+        "Copy the bucket policy CloudFront generates",
+        "Apply bucket policy to S3 bucket",
+        "Set default root object to index.html",
+        "Wait for distribution to deploy (5-10 min)",
+        "Test: access content via CloudFront URL",
+        "Verify: direct S3 URL returns 403 Forbidden"
+      ],
+      "watch_out_for": [
+        "OAC is the newer method (vs OAI) - use OAC for new distributions",
+        "Bucket policy must allow s3:GetObject from CloudFront service principal",
+        "Distribution deployment takes several minutes",
+        "Cache invalidation needed after content updates"
+      ],
+      "cleanup": [
+        "Disable CloudFront distribution",
+        "Wait for disabled state",
+        "Delete CloudFront distribution",
+        "Empty and delete S3 bucket"
+      ],
+      "iac_prompt": "Create Terraform/CloudFormation for a CloudFront distribution with S3 origin using Origin Access Control. Include the S3 bucket with proper bucket policy, and configure default root object."
+    }
+  ]
+}

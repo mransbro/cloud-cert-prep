@@ -1,0 +1,333 @@
+{
+  "topic": "Secure Workloads and Applications",
+  "exam": "associate",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is the difference between security groups and network ACLs?",
+      "options": [
+        "Security groups are stateless; NACLs are stateful",
+        "Security groups are stateful; NACLs are stateless",
+        "NACLs only work with EC2",
+        "They are the same thing"
+      ],
+      "answer": 1,
+      "explanation": "Security groups are stateful (return traffic is automatically allowed). NACLs are stateless (you must explicitly allow both inbound and outbound traffic). Security groups operate at instance level; NACLs at subnet level.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SCS-C02"
+        ],
+        "services": [
+          "Secure Workloads"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which service protects web applications from common exploits like SQL injection?",
+      "options": [
+        "AWS WAF",
+        "AWS Shield",
+        "Amazon GuardDuty",
+        "AWS Firewall Manager"
+      ],
+      "answer": 0,
+      "explanation": "AWS WAF (Web Application Firewall) protects against common web exploits like SQL injection, XSS, and can block requests based on rules. Shield protects against DDoS; GuardDuty detects threats.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SCS-C02"
+        ],
+        "services": [
+          "Secure Workloads"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is AWS Shield Standard?",
+      "options": [
+        "Automatic DDoS protection included free for all AWS customers",
+        "A paid DDoS protection service",
+        "A firewall service",
+        "An intrusion detection system"
+      ],
+      "answer": 0,
+      "explanation": "AWS Shield Standard is automatically enabled for all AWS customers at no additional cost. It protects against common, most frequently occurring network and transport layer DDoS attacks.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SCS-C02"
+        ],
+        "services": [
+          "Secure Workloads"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Where should you store database credentials for an application?",
+      "options": [
+        "In a public S3 bucket",
+        "In environment variables on EC2",
+        "In the application source code",
+        "In AWS Secrets Manager"
+      ],
+      "answer": 3,
+      "explanation": "AWS Secrets Manager securely stores and automatically rotates credentials. Applications retrieve secrets at runtime using the Secrets Manager API with proper IAM permissions.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SCS-C02"
+        ],
+        "services": [
+          "Secure Workloads"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of a NAT Gateway?",
+      "options": [
+        "To allow outbound internet traffic from private subnets",
+        "To provide DNS resolution",
+        "To connect two VPCs",
+        "To allow inbound internet traffic to private subnets"
+      ],
+      "answer": 0,
+      "explanation": "NAT Gateway allows instances in private subnets to initiate outbound connections to the internet (for updates, API calls) while preventing unsolicited inbound connections.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SCS-C02"
+        ],
+        "services": [
+          "Secure Workloads"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which service provides managed threat detection using machine learning?",
+      "options": [
+        "Amazon Inspector",
+        "AWS WAF",
+        "Amazon GuardDuty",
+        "AWS Shield"
+      ],
+      "answer": 2,
+      "explanation": "Amazon GuardDuty uses machine learning to analyze CloudTrail, VPC Flow Logs, and DNS logs to detect threats like compromised instances, reconnaissance, and account compromise.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SCS-C02"
+        ],
+        "services": [
+          "Secure Workloads"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a bastion host (jump box)?",
+      "options": [
+        "A load balancer for SSH traffic",
+        "A hardened server in a public subnet for accessing private instances",
+        "A database server",
+        "A type of firewall"
+      ],
+      "answer": 1,
+      "explanation": "A bastion host is a hardened EC2 instance in a public subnet that administrators use to SSH/RDP into instances in private subnets. It's the single point of entry for administrative access.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SCS-C02"
+        ],
+        "services": [
+          "Secure Workloads"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What does Amazon Cognito provide?",
+      "options": [
+        "Log analysis",
+        "User authentication and authorization for applications",
+        "Network security",
+        "Database encryption"
+      ],
+      "answer": 1,
+      "explanation": "Amazon Cognito provides user sign-up, sign-in, and access control for web and mobile apps. User Pools handle authentication; Identity Pools provide temporary AWS credentials.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SCS-C02"
+        ],
+        "services": [
+          "Secure Workloads"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which is a valid use case for VPC endpoints?",
+      "options": [
+        "Connecting to on-premises data centers",
+        "Accessing AWS services without traversing the internet",
+        "DNS resolution",
+        "Load balancing traffic"
+      ],
+      "answer": 1,
+      "explanation": "VPC endpoints allow private connections to AWS services (like S3, DynamoDB) without using an internet gateway, NAT device, or VPN. This keeps traffic on the AWS network.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SCS-C02"
+        ],
+        "services": [
+          "Secure Workloads"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What type of VPC endpoint should you use for S3?",
+      "options": [
+        "Interface endpoint only",
+        "Internet Gateway",
+        "Gateway endpoint (free) or Interface endpoint",
+        "NAT Gateway"
+      ],
+      "answer": 2,
+      "explanation": "S3 supports both Gateway endpoints (free, uses route tables) and Interface endpoints (uses ENIs, costs per hour and data). Gateway endpoints are typically preferred for cost.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SCS-C02"
+        ],
+        "services": [
+          "Secure Workloads"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A three-tier web application needs to be deployed securely. The web tier must be accessible from the internet, but the application and database tiers should not be directly accessible.",
+      "requirements": [
+        "Web tier publicly accessible",
+        "App and database tiers private",
+        "Secure communication between tiers"
+      ],
+      "solution": "Create a VPC with **public subnets** for web servers (with ALB) and **private subnets** for app and database tiers. Use **security groups** to allow web\u2192app on app port, app\u2192database on DB port. Use **NAT Gateway** for outbound updates.",
+      "key_points": [
+        "Public subnets have route to Internet Gateway",
+        "Private subnets route through NAT Gateway",
+        "Security groups control tier-to-tier traffic",
+        "ALB in public subnet terminates user traffic"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SCS-C02"
+        ],
+        "services": [
+          "Secure Workloads"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An application needs to access DynamoDB tables, but security policy requires that traffic never traverse the public internet.",
+      "requirements": [
+        "Private connectivity to DynamoDB",
+        "No internet traversal",
+        "Cost-effective solution"
+      ],
+      "solution": "Create a **Gateway VPC endpoint** for DynamoDB. Update **route tables** for subnets that need access. Use **endpoint policies** to restrict which tables can be accessed through the endpoint.",
+      "key_points": [
+        "Gateway endpoints for S3/DynamoDB are free",
+        "Traffic stays on AWS network",
+        "Route tables direct traffic to endpoint",
+        "Endpoint policies add access control"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SCS-C02"
+        ],
+        "services": [
+          "Secure Workloads"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company is concerned about DDoS attacks on their public-facing application and wants protection without significant cost.",
+      "requirements": [
+        "DDoS protection",
+        "Minimal cost",
+        "Easy to implement"
+      ],
+      "solution": "Use **AWS Shield Standard** (automatic, free) for basic protection. Place application behind **CloudFront** and **ALB** for additional resilience. Consider **AWS WAF** for application-layer protection with managed rules.",
+      "key_points": [
+        "Shield Standard is free for all customers",
+        "CloudFront absorbs DDoS at edge",
+        "WAF protects against application attacks",
+        "Shield Advanced for enhanced protection (paid)"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SCS-C02"
+        ],
+        "services": [
+          "Secure Workloads"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Secure Workloads"
+  ]
+}

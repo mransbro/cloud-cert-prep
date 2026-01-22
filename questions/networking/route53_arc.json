@@ -1,0 +1,178 @@
+{
+  "topic": "Route 53 ARC",
+  "exam": "networking",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is the primary purpose of Route 53 Application Recovery Controller (ARC)?",
+      "options": [
+        "Blocking malicious domains",
+        "DNS caching for lower latency",
+        "Load balancing across regions",
+        "Coordinating and auditing application recovery"
+      ],
+      "answer": 3,
+      "explanation": "ARC helps coordinate and audit recovery actions for highly available applications.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Route 53 ARC"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which ARC component allows safe failover by enforcing readiness checks?",
+      "options": [
+        "Routing control",
+        "Readiness check",
+        "Cluster",
+        "Recovery group"
+      ],
+      "answer": 1,
+      "explanation": "Readiness checks verify that resources in a recovery group are ready before failover.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Route 53 ARC"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What does a routing control do in ARC?",
+      "options": [
+        "Routes DNS queries to different regions",
+        "Manages VPC route tables",
+        "Creates CloudFront distributions",
+        "Controls traffic flow by toggling endpoints"
+      ],
+      "answer": 3,
+      "explanation": "Routing controls toggle traffic between endpoints during recovery operations.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Route 53 ARC"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A financial services company runs a trading platform across us-east-1 (primary) and us-west-2 (DR). After a recent incident where an engineer accidentally failed over to an unprepared DR region during a minor outage, leadership mandates that all future regional failovers must be deliberate, auditable, and prevented if the target region isn't fully ready. The compliance team requires a clear audit trail of who initiated failover and when, and the operations team wants guardrails that prevent failover if database replication lag exceeds 30 seconds or if the DR region's Auto Scaling groups haven't reached minimum capacity.",
+      "requirements": [
+        "Human-controlled failover decisions (no automatic region failover)",
+        "Audit trail of all failover actions with timestamps and identity",
+        "Pre-failover validation that DR database replication is current",
+        "Pre-failover validation that DR compute capacity is ready",
+        "Ability to prevent failover if readiness checks fail"
+      ],
+      "solution": "Implement **Route 53 ARC** with a **recovery group** containing both regions. Configure **readiness checks** against the DR region's RDS replica (checking replication lag via CloudWatch) and Auto Scaling groups (checking InService instance count). Create **routing controls** in a **cluster** to toggle traffic between regions - the cluster spans multiple AZs for control plane resilience. Use **safety rules** to prevent both routing controls from being disabled simultaneously. IAM policies restrict who can toggle routing controls, and **CloudTrail** captures all ARC API calls for the audit trail. Integrate with an approval workflow using Step Functions or ServiceNow before allowing routing control changes.",
+      "key_points": [
+        "Recovery groups define the scope of resources ARC monitors for readiness",
+        "Readiness checks can validate CloudWatch alarms, Auto Scaling health, and resource quotas",
+        "Safety rules prevent dangerous configurations like disabling all routing controls",
+        "Routing control changes are captured in CloudTrail for compliance",
+        "ARC clusters should span multiple AZs to ensure control plane availability during regional issues"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Route 53 ARC"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An e-commerce company runs their storefront in us-east-1 (primary) and us-west-2 (standby). They need to perform quarterly maintenance on the us-east-1 RDS cluster including a major version upgrade that requires a 30-minute downtime window. The platform team wants to shift all customer traffic to us-west-2 before the maintenance begins, verify us-west-2 is handling traffic correctly, perform the maintenance, then shift traffic back. Last quarter, they attempted this using Route 53 health checks, but the health checks kept flapping during the maintenance, causing uncontrolled traffic oscillation between regions. They need deterministic, operator-controlled failover - not automatic health-check-based failover.",
+      "requirements": [
+        "Operator-initiated traffic shift (not automatic health-check triggered)",
+        "Verify us-west-2 is ready before shifting traffic (database replica caught up, ASG at capacity)",
+        "Ability to quickly rollback to us-east-1 if us-west-2 has issues during maintenance window",
+        "Prevent accidental disabling of both regions simultaneously",
+        "Maintain control plane availability even during regional issues"
+      ],
+      "solution": "Create an **ARC routing control cluster** spanning 5 AZs across multiple regions for high availability of the control plane itself. Create two **routing controls**: rc-east-1 (ON) and rc-west-2 (OFF), linked to Route 53 health checks that Route 53 traffic policies evaluate. Create a **safety rule** (assertion rule) requiring at least one routing control to be ON at all times - this prevents accidentally disabling both regions. Before maintenance, verify **readiness checks** confirm us-west-2 is ready: RDS replica lag under threshold, ASG InService count at minimum, and no ongoing deployments. Use the ARC API or console to toggle rc-east-1 to OFF and rc-west-2 to ON - Route 53 immediately shifts DNS to us-west-2. After maintenance completes and us-east-1 is verified healthy, toggle the routing controls back. The routing control state change is instantaneous and deterministic - no DNS TTL delays because the health check status change propagates to Route 53 immediately.",
+      "key_points": [
+        "Routing controls provide deterministic operator-initiated failover, unlike automatic health checks",
+        "Routing control state changes propagate to linked Route 53 health checks within seconds",
+        "Safety rules prevent dangerous configurations - assertion rules enforce invariants like 'at least one ON'",
+        "Gating rules can prevent changes unless preconditions are met (e.g., readiness checks passing)",
+        "ARC clusters span multiple AZs/regions so routing controls remain accessible during regional impairment",
+        "Always verify readiness checks before toggling - a routing control ON doesn't mean the region is ready",
+        "Routing control changes are idempotent and audited in CloudTrail"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Route 53 ARC"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A video streaming platform runs a critical encoding service on EC2 instances behind a Network Load Balancer across 3 AZs in us-east-1. Their NLB has cross-zone load balancing disabled for performance reasons (encoding traffic is bandwidth-heavy and cross-AZ data transfer is expensive). During a recent incident, one AZ experienced a 'gray failure' - instances were technically healthy (passing TCP health checks) but had degraded network performance causing encoding jobs to timeout. The NLB continued routing 33% of traffic to the impaired AZ because health checks passed. By the time the team diagnosed the issue and manually drained the AZ, thousands of encoding jobs had failed. They need a way to quickly shift traffic away from a suspect AZ without waiting for health checks to fail or manually deregistering targets.",
+      "requirements": [
+        "Shift traffic away from a specific AZ within minutes of detecting gray failure",
+        "Work with existing NLB (cross-zone disabled) without modifying target registrations",
+        "Temporary shift that auto-expires (don't forget to re-enable the AZ later)",
+        "No changes required to application code or health check configuration",
+        "Support for both ALB and NLB resources"
+      ],
+      "solution": "Enable **Route 53 ARC Zonal Shift** for the NLB (this is a one-time registration). When a gray failure is detected in us-east-1a, use the ARC console or StartZonalShift API to shift traffic away from that AZ. Specify a duration (e.g., 1 hour) after which the shift automatically expires. ARC immediately stops routing new connections to targets in the impaired AZ - existing connections drain naturally. The shift works by modifying the load balancer's behavior at the infrastructure level, not by changing Route 53 DNS or deregistering targets. Monitor the shift via the ARC console and extend the duration if needed using UpdateZonalShift. When the AZ recovers, cancel the shift or let it expire - traffic automatically resumes to the AZ. For proactive testing, use **zonal autoshift practice runs** during low-traffic windows to verify your application handles zonal shifts gracefully.",
+      "key_points": [
+        "Zonal Shift is for AZ-level failures; Routing Controls are for region-level failover - different tools",
+        "Works immediately at the load balancer level - no DNS TTL delays",
+        "Requires cross-zone load balancing to be DISABLED; if cross-zone is enabled, zonal shift has no effect",
+        "Shift has a mandatory expiry (1 minute to 3 days) preventing forgotten shifts that reduce capacity",
+        "Gray failures (degraded but not failed) don't trigger health checks - zonal shift provides manual control",
+        "Zonal autoshift (preview) can automatically shift away from AZs based on AWS-detected impairments",
+        "Target instances remain registered during shift - when shift ends, they immediately receive traffic again"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Route 53 ARC"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Route 53 ARC"
+  ]
+}

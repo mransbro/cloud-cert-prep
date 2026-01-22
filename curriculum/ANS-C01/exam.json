@@ -1,0 +1,62 @@
+{
+  "exam_code": "ANS-C01",
+  "exam_name": "AWS Certified Advanced Networking - Specialty",
+  "version": "ANS-C01",
+  "passing_score": 750,
+  "duration_minutes": 170,
+  "question_count": 65,
+  "domains": [
+    {
+      "id": "domain_1",
+      "name": "Network Design",
+      "weight": 30,
+      "folder": "domain_1_network_design",
+      "objectives": [
+        "Design a solution that incorporates edge networking services to optimize user performance and traffic management",
+        "Design DNS solutions that meet public, private, and hybrid requirements",
+        "Design solutions that integrate load balancing to meet elasticity, high availability, and performance requirements",
+        "Define logging and monitoring requirements across AWS and hybrid networks",
+        "Design a routing strategy and connectivity architecture for various networks"
+      ]
+    },
+    {
+      "id": "domain_2",
+      "name": "Network Implementation",
+      "weight": 26,
+      "folder": "domain_2_network_implementation",
+      "objectives": [
+        "Implement routing and connectivity between on-premises and AWS networks",
+        "Implement routing and connectivity across multiple AWS accounts, Regions, and VPCs",
+        "Implement complex hybrid and multi-account DNS architectures",
+        "Automate and configure network infrastructure"
+      ]
+    },
+    {
+      "id": "domain_3",
+      "name": "Network Management and Operations",
+      "weight": 20,
+      "folder": "domain_3_network_operations",
+      "objectives": [
+        "Maintain routing and connectivity across multiple networks",
+        "Monitor and analyze network traffic to troubleshoot and optimize connectivity",
+        "Optimize AWS networks for performance, reliability, and cost"
+      ]
+    },
+    {
+      "id": "domain_4",
+      "name": "Network Security, Compliance, and Governance",
+      "weight": 24,
+      "folder": "domain_4_network_security",
+      "objectives": [
+        "Implement and maintain network features to meet security and compliance requirements",
+        "Validate and audit security using tools and services",
+        "Implement and maintain confidentiality of data, and integrity of network traffic"
+      ]
+    }
+  ],
+  "resources": {
+    "exam_guide": "https://d1.awsstatic.com/training-and-certification/docs-advnetworking-spec/AWS-Certified-Advanced-Networking-Specialty_Exam-Guide.pdf",
+    "sample_questions": "https://d1.awsstatic.com/training-and-certification/docs-advnetworking-spec/AWS-Certified-Advanced-Networking-Specialty_Sample-Questions.pdf",
+    "aws_training": "https://aws.amazon.com/certification/certified-advanced-networking-specialty/"
+  }
+}

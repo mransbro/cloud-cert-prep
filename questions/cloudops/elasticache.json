@@ -1,0 +1,336 @@
+{
+  "topic": "ElastiCache",
+  "exam": "cloudops",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is Amazon ElastiCache?",
+      "options": [
+        "A database backup service",
+        "A DNS caching service",
+        "A managed in-memory caching service (Redis/Memcached)",
+        "A CDN service"
+      ],
+      "answer": 2,
+      "explanation": "ElastiCache provides managed Redis or Memcached for sub-millisecond latency data access. Used for caching, session stores, and real-time analytics.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "ElastiCache"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the main difference between ElastiCache for Redis and Memcached?",
+      "options": [
+        "Redis supports persistence, replication, and data structures; Memcached is simpler",
+        "Memcached is faster",
+        "No difference",
+        "Redis doesn't support clustering"
+      ],
+      "answer": 0,
+      "explanation": "Redis supports data persistence, replication, clustering, pub/sub, and complex data types. Memcached is simpler, multi-threaded, and best for basic caching.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "ElastiCache"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is ElastiCache cluster mode for Redis?",
+      "options": [
+        "Data partitioning across multiple shards for scalability",
+        "A security mode",
+        "A backup mode",
+        "A logging mode"
+      ],
+      "answer": 0,
+      "explanation": "Cluster mode enables data partitioning (sharding) across multiple node groups. Provides horizontal scaling for both capacity and throughput.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "ElastiCache"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does ElastiCache provide high availability for Redis?",
+      "options": [
+        "No HA support",
+        "Manual failover only",
+        "Multi-AZ with automatic failover using replica nodes",
+        "S3 backups"
+      ],
+      "answer": 2,
+      "explanation": "ElastiCache Redis supports Multi-AZ with automatic failover. Replica nodes in different AZs are promoted to primary if the primary fails.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "ElastiCache"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What caching strategies can be used with ElastiCache?",
+      "options": [
+        "No strategies available",
+        "Lazy loading (read-through) and write-through",
+        "Only read-through",
+        "Only write-through"
+      ],
+      "answer": 1,
+      "explanation": "Lazy loading loads data into cache on miss. Write-through writes to cache and database simultaneously. Each has trade-offs for consistency and performance.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "ElastiCache"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a cache eviction policy?",
+      "options": [
+        "An access policy",
+        "A security policy",
+        "A backup policy",
+        "Rules determining which data to remove when cache is full"
+      ],
+      "answer": 3,
+      "explanation": "When memory is full, eviction policies (LRU, LFU, TTL) determine which keys to remove. Configure maxmemory-policy in Redis parameter groups.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "ElastiCache"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do you monitor ElastiCache performance?",
+      "options": [
+        "CloudWatch metrics (CPU, memory, cache hits/misses, evictions)",
+        "S3 logs only",
+        "Manual inspection",
+        "Only through application logs"
+      ],
+      "answer": 0,
+      "explanation": "CloudWatch provides ElastiCache metrics including CPUUtilization, FreeableMemory, CacheHits, CacheMisses, Evictions, and ReplicationLag.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "ElastiCache"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a common cause of low cache hit ratio?",
+      "options": [
+        "Too much memory",
+        "Too many replicas",
+        "Multi-AZ enabled",
+        "TTL too short, cache too small, or ineffective cache keys"
+      ],
+      "answer": 3,
+      "explanation": "Low hit ratio can result from: TTL expiring too quickly, cache too small causing evictions, poor cache key design, or application not using cache effectively.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "ElastiCache"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is ElastiCache Global Datastore?",
+      "options": [
+        "A monitoring dashboard",
+        "A backup feature",
+        "A CDN integration",
+        "Cross-region replication for Redis with sub-second lag"
+      ],
+      "answer": 3,
+      "explanation": "Global Datastore provides cross-region replication for Redis with typically sub-second replication lag. Supports disaster recovery and low-latency global reads.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "ElastiCache"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of ElastiCache reserved nodes?",
+      "options": [
+        "Guaranteed capacity",
+        "Cost savings with 1 or 3 year commitment",
+        "Higher performance",
+        "Priority support"
+      ],
+      "answer": 1,
+      "explanation": "Reserved nodes provide significant cost savings (up to 55%) compared to on-demand pricing in exchange for a 1 or 3 year commitment.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "ElastiCache"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A web application experiences slow database queries for frequently accessed data. The team wants to reduce database load and improve response times.",
+      "requirements": [
+        "Sub-millisecond response times",
+        "Reduce database load",
+        "Handle read-heavy workload",
+        "High availability"
+      ],
+      "solution": "Deploy **ElastiCache for Redis** with Multi-AZ enabled. Implement **lazy loading** (cache-aside) pattern: check cache first, on miss query database and populate cache. Set appropriate TTL for data freshness.",
+      "key_points": [
+        "Lazy loading only caches data that's actually requested",
+        "TTL prevents stale data",
+        "Multi-AZ provides automatic failover",
+        "Monitor CacheHitRatio to measure effectiveness"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "ElastiCache"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An e-commerce application needs to store user sessions that persist across multiple application servers and survive server failures.",
+      "requirements": [
+        "Centralized session storage",
+        "High availability",
+        "Fast access",
+        "Automatic session expiration"
+      ],
+      "solution": "Use **ElastiCache for Redis** as a session store. Configure Multi-AZ for HA. Use Redis **EXPIRE** command or TTL to automatically expire sessions. Application servers connect to Redis instead of local session storage.",
+      "key_points": [
+        "Redis TTL handles automatic session cleanup",
+        "Multi-AZ ensures sessions survive AZ failure",
+        "Centralized store enables sticky session-free load balancing",
+        "Consider encryption at rest and in transit"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "ElastiCache"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An ElastiCache cluster is experiencing high eviction rates and the application is seeing increased cache misses.",
+      "requirements": [
+        "Reduce evictions",
+        "Improve hit ratio",
+        "Maintain performance",
+        "Cost-effective scaling"
+      ],
+      "solution": "Analyze CloudWatch metrics for **BytesUsedForCache** and **Evictions**. Options: scale vertically (larger node type), scale horizontally (add shards in cluster mode), review TTL settings, or optimize cached data size.",
+      "key_points": [
+        "High evictions indicate memory pressure",
+        "Cluster mode enables horizontal scaling",
+        "Review what's being cached (remove unnecessary data)",
+        "Consider data compression for large objects"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "ElastiCache"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "ElastiCache"
+  ]
+}

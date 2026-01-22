@@ -1,0 +1,375 @@
+{
+  "topic": "Cost-Optimized Architectures",
+  "exam": "associate",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "Which EC2 purchasing option offers the highest discount for a 3-year commitment?",
+      "options": [
+        "Reserved Instances (All Upfront, 3-year)",
+        "Savings Plans (No Upfront, 1-year)",
+        "Spot Instances",
+        "On-Demand"
+      ],
+      "answer": 0,
+      "explanation": "Reserved Instances with All Upfront payment for 3 years provide the highest discount (up to 72%). Savings Plans offer similar discounts with more flexibility.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03",
+          "SOA-C02"
+        ],
+        "services": [
+          "Cost Optimization"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the main advantage of Savings Plans over Reserved Instances?",
+      "options": [
+        "Flexibility to change instance family, size, OS, region, and tenancy",
+        "No commitment required",
+        "Higher discount rates",
+        "Automatic capacity reservation"
+      ],
+      "answer": 0,
+      "explanation": "Compute Savings Plans offer flexibility to change instance attributes while maintaining discounts. EC2 Reserved Instances are tied to specific instance types and regions.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03",
+          "SOA-C02"
+        ],
+        "services": [
+          "Cost Optimization"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "When is S3 One Zone-IA an appropriate storage choice?",
+      "options": [
+        "For archive data",
+        "For critical data requiring high durability",
+        "For infrequently accessed data that can be recreated if lost",
+        "For frequently accessed data"
+      ],
+      "answer": 2,
+      "explanation": "S3 One Zone-IA stores data in a single AZ at 20% lower cost than Standard-IA. Use it for infrequently accessed data that can be recreated, like thumbnails or secondary backups.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03",
+          "SOA-C02"
+        ],
+        "services": [
+          "Cost Optimization"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What does AWS Cost Explorer help you do?",
+      "options": [
+        "Visualize, understand, and manage AWS costs and usage over time",
+        "Monitor application performance",
+        "Create AWS resources",
+        "Deploy applications"
+      ],
+      "answer": 0,
+      "explanation": "Cost Explorer provides graphs and reports to analyze spending patterns, forecast future costs, and identify cost optimization opportunities like underutilized resources.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03",
+          "SOA-C02"
+        ],
+        "services": [
+          "Cost Optimization"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which service provides rightsizing recommendations for EC2 instances?",
+      "options": [
+        "AWS CloudTrail",
+        "AWS CloudFormation",
+        "AWS Compute Optimizer",
+        "AWS Config"
+      ],
+      "answer": 2,
+      "explanation": "AWS Compute Optimizer analyzes CloudWatch metrics to recommend optimal EC2 instance types, EBS volumes, and Lambda memory configurations to reduce costs and improve performance.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03",
+          "SOA-C02"
+        ],
+        "services": [
+          "Cost Optimization"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the most cost-effective way to run a steady-state, predictable workload 24/7?",
+      "options": [
+        "A mix of all types",
+        "Reserved Instances or Savings Plans",
+        "On-Demand Instances",
+        "Spot Instances"
+      ],
+      "answer": 1,
+      "explanation": "For steady-state 24/7 workloads, Reserved Instances or Savings Plans provide up to 72% discount compared to On-Demand. Spot is for interruptible workloads.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03",
+          "SOA-C02"
+        ],
+        "services": [
+          "Cost Optimization"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which S3 feature automatically moves objects to the most cost-effective tier?",
+      "options": [
+        "S3 Transfer Acceleration",
+        "S3 Versioning",
+        "S3 Object Lock",
+        "S3 Intelligent-Tiering"
+      ],
+      "answer": 3,
+      "explanation": "S3 Intelligent-Tiering automatically moves objects between access tiers based on usage patterns. There are no retrieval fees when objects move between tiers.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03",
+          "SOA-C02"
+        ],
+        "services": [
+          "Cost Optimization"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is AWS Budgets used for?",
+      "options": [
+        "Automatically reducing costs",
+        "Encrypting data",
+        "Creating resources",
+        "Setting custom budgets and receiving alerts when thresholds are exceeded"
+      ],
+      "answer": 3,
+      "explanation": "AWS Budgets allows you to set custom cost, usage, and reservation budgets. You receive alerts when actuals or forecasts exceed thresholds.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03",
+          "SOA-C02"
+        ],
+        "services": [
+          "Cost Optimization"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a cost-effective way to reduce NAT Gateway data processing charges?",
+      "options": [
+        "Use VPC endpoints for AWS services like S3 and DynamoDB",
+        "Use more NAT Gateways",
+        "Increase NAT Gateway size",
+        "Use public subnets for all instances"
+      ],
+      "answer": 0,
+      "explanation": "VPC Gateway endpoints for S3 and DynamoDB are free and keep traffic on the AWS network. This eliminates NAT Gateway charges for accessing these services from private subnets.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03",
+          "SOA-C02"
+        ],
+        "services": [
+          "Cost Optimization"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which pricing model charges per request and is best for unpredictable workloads?",
+      "options": [
+        "Provisioned capacity",
+        "Spot pricing",
+        "Reserved capacity",
+        "On-demand/pay-per-request"
+      ],
+      "answer": 3,
+      "explanation": "On-demand or pay-per-request pricing (Lambda, DynamoDB on-demand, Fargate) charges only for actual usage. It's cost-effective for unpredictable or spiky workloads.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03",
+          "SOA-C02"
+        ],
+        "services": [
+          "Cost Optimization"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company runs web servers 24/7 with predictable baseline traffic and occasional spikes during marketing campaigns.",
+      "requirements": [
+        "Cost optimization for baseline",
+        "Handle traffic spikes",
+        "No commitment for spike capacity"
+      ],
+      "solution": "Purchase **Savings Plans** or **Reserved Instances** for baseline capacity. Use **Auto Scaling** with **On-Demand** instances for spikes. Consider **Spot Instances** for non-critical background processing.",
+      "key_points": [
+        "Reserved/Savings Plans for predictable baseline",
+        "On-Demand for variable capacity",
+        "Spot for fault-tolerant workloads",
+        "Auto Scaling matches capacity to demand"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03",
+          "SOA-C02"
+        ],
+        "services": [
+          "Cost Optimization"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A data lake in S3 contains petabytes of data with varying access patterns. Some data is accessed frequently, some rarely, and some is kept for compliance but never accessed.",
+      "requirements": [
+        "Optimize storage costs",
+        "Handle varying access patterns",
+        "Maintain compliance retention"
+      ],
+      "solution": "Use **S3 Intelligent-Tiering** for data with unknown access patterns. Create **Lifecycle policies** to transition known cold data to **S3 Glacier** and archive data to **Glacier Deep Archive**. Use **S3 Storage Lens** for insights.",
+      "key_points": [
+        "Intelligent-Tiering for unpredictable patterns",
+        "Lifecycle policies for known patterns",
+        "Glacier/Deep Archive for archive",
+        "Storage Lens identifies optimization opportunities"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03",
+          "SOA-C02"
+        ],
+        "services": [
+          "Cost Optimization"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A development team uses multiple EC2 instances that are only needed during business hours (8am-6pm, Monday-Friday).",
+      "requirements": [
+        "Reduce costs for dev instances",
+        "Instances off outside business hours",
+        "Automated schedule"
+      ],
+      "solution": "Use **AWS Instance Scheduler** or **EventBridge** with **Lambda** to stop instances outside business hours. Consider **Savings Plans** if steady use during business hours. Tag instances for easy identification.",
+      "key_points": [
+        "Instance Scheduler automates start/stop",
+        "~70% cost reduction for 10-hour workdays",
+        "Savings Plans still apply when running",
+        "Use tags for management"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03",
+          "SOA-C02"
+        ],
+        "services": [
+          "Cost Optimization"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company wants to identify and eliminate unused or underutilized resources across multiple AWS accounts.",
+      "requirements": [
+        "Find unused resources",
+        "Rightsizing recommendations",
+        "Multi-account visibility"
+      ],
+      "solution": "Enable **AWS Cost Explorer** with rightsizing recommendations. Use **AWS Compute Optimizer** for detailed EC2, EBS, and Lambda recommendations. Check **Trusted Advisor** for idle resources. Use **Cost and Usage Reports** for detailed analysis.",
+      "key_points": [
+        "Cost Explorer shows spending patterns",
+        "Compute Optimizer for rightsizing",
+        "Trusted Advisor identifies idle resources",
+        "Regular review prevents waste"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03",
+          "SOA-C02"
+        ],
+        "services": [
+          "Cost Optimization"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Cost Optimization"
+  ]
+}

@@ -1,0 +1,478 @@
+{
+  "topic": "Data Operations",
+  "category": "data_engineer",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is the minimum environment class available for Amazon MWAA?",
+      "options": [
+        "mw1.large",
+        "mw1.medium",
+        "mw1.micro",
+        "mw1.small"
+      ],
+      "answer": 3,
+      "explanation": "MWAA offers three environment classes: mw1.small (1 vCPU, 2 GB), mw1.medium (2 vCPU, 4 GB), and mw1.large (4 vCPU, 8 GB). There is no micro option. The environment class determines the resources allocated to the Airflow scheduler and workers.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "MWAA",
+          "Amazon Managed Workflows for Apache Airflow"
+        ],
+        "domains": {
+          "DEA-C01": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How are DAG files deployed to an Amazon MWAA environment?",
+      "options": [
+        "Push via Git integration",
+        "Deploy using AWS Lambda",
+        "Upload directly through the MWAA console",
+        "Copy to an Amazon S3 bucket configured for the environment"
+      ],
+      "answer": 3,
+      "explanation": "MWAA DAG files must be stored in an S3 bucket. You specify the S3 bucket and dags folder when creating the environment. MWAA automatically syncs DAGs from S3. There is no direct console upload or built-in Git integration.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "MWAA",
+          "S3"
+        ],
+        "domains": {
+          "DEA-C01": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which networking configuration is required for Amazon MWAA?",
+      "options": [
+        "Public subnets with VPC endpoints only",
+        "Single private subnet with NAT gateway",
+        "Private subnets in at least two Availability Zones",
+        "Public subnets with internet gateway"
+      ],
+      "answer": 2,
+      "explanation": "MWAA requires private subnets in at least two AZs for high availability. The subnets need NAT gateway or VPC endpoints for outbound connectivity to AWS services. MWAA schedulers and workers run in these private subnets.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "MWAA",
+          "VPC"
+        ],
+        "domains": {
+          "DEA-C01": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does Amazon MWAA handle worker scaling?",
+      "options": [
+        "Auto-scaling based on queued tasks between min and max worker limits",
+        "Scaling requires environment recreation",
+        "Fixed number of workers defined at creation",
+        "Manual scaling only through the console"
+      ],
+      "answer": 0,
+      "explanation": "MWAA auto-scales workers based on the number of queued and running tasks. You define minimum and maximum worker counts (1-25). MWAA adds workers when tasks queue up and removes them when idle, optimizing costs.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "MWAA"
+        ],
+        "domains": {
+          "DEA-C01": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which Airflow operator should you use to run an AWS Glue ETL job from MWAA?",
+      "options": [
+        "PythonOperator",
+        "LambdaInvokeFunctionOperator",
+        "GlueJobOperator",
+        "BashOperator"
+      ],
+      "answer": 2,
+      "explanation": "The GlueJobOperator (from amazon.aws.operators.glue) is the native operator for running Glue jobs. It handles job submission, monitoring, and status retrieval. While you could use BashOperator with AWS CLI, GlueJobOperator provides better integration and error handling.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "MWAA",
+          "Glue"
+        ],
+        "domains": {
+          "DEA-C01": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do you install custom Python packages in Amazon MWAA?",
+      "options": [
+        "Upload a requirements.txt file to the S3 bucket",
+        "Packages cannot be customized in MWAA",
+        "Use the MWAA console package manager",
+        "SSH into the scheduler and run pip install"
+      ],
+      "answer": 0,
+      "explanation": "MWAA installs custom packages from a requirements.txt file in your S3 bucket. You specify the file path when configuring the environment. MWAA installs packages when the environment starts. You cannot SSH into MWAA instances.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "MWAA",
+          "S3"
+        ],
+        "domains": {
+          "DEA-C01": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is required when transferring data from an on-premises file system using AWS DataSync?",
+      "options": [
+        "AWS Direct Connect only",
+        "VPN connection only",
+        "DataSync agent deployed on-premises",
+        "No agent required, DataSync connects directly"
+      ],
+      "answer": 2,
+      "explanation": "DataSync requires an agent (VM) deployed on-premises or in your data center to transfer data from on-premises storage. The agent connects to DataSync via the internet or Direct Connect. For AWS-to-AWS transfers, no agent is needed.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "DataSync"
+        ],
+        "domains": {
+          "DEA-C01": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which storage systems can AWS DataSync transfer data FROM?",
+      "options": [
+        "Any TCP-based storage protocol",
+        "S3 and EFS only",
+        "On-premises NFS and SMB only",
+        "NFS, SMB, HDFS, self-managed object storage, S3, EFS, FSx"
+      ],
+      "answer": 3,
+      "explanation": "DataSync supports NFS, SMB, HDFS, and self-managed object storage (including S3-compatible) as sources. It can also transfer between AWS services (S3, EFS, FSx for Windows/Lustre/OpenZFS/NetApp ONTAP). This makes it versatile for hybrid and cloud migrations.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "DataSync",
+          "S3",
+          "EFS",
+          "FSx"
+        ],
+        "domains": {
+          "DEA-C01": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does AWS DataSync verify data integrity during transfers?",
+      "options": [
+        "Automatic checksum validation during and after transfer",
+        "Manual checksums after transfer completes",
+        "Relies on underlying protocol checksums only",
+        "No integrity verification is available"
+      ],
+      "answer": 0,
+      "explanation": "DataSync automatically calculates and verifies checksums during transfer (in-transit) and after transfer (at-rest verification). This ensures data integrity without manual intervention. You can also configure additional verification options in task settings.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "DataSync"
+        ],
+        "domains": {
+          "DEA-C01": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of DataSync task filtering?",
+      "options": [
+        "To encrypt sensitive data",
+        "To compress data during transfer",
+        "To limit bandwidth usage",
+        "To include or exclude specific files based on patterns"
+      ],
+      "answer": 3,
+      "explanation": "DataSync task filtering lets you include or exclude files based on patterns (e.g., *.log, /temp/*). This helps you transfer only needed data, reducing transfer time and costs. Filters support wildcards and can be based on file names, paths, or modification times.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "DataSync"
+        ],
+        "domains": {
+          "DEA-C01": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How can you schedule recurring AWS DataSync transfers?",
+      "options": [
+        "Use Step Functions exclusively",
+        "Configure a cron expression in the DataSync task",
+        "Use AWS Lambda to trigger tasks",
+        "DataSync only supports manual execution"
+      ],
+      "answer": 1,
+      "explanation": "DataSync tasks support native scheduling with cron expressions or rate expressions. You configure the schedule when creating or updating the task. This eliminates the need for external orchestration for regular transfers.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "DataSync"
+        ],
+        "domains": {
+          "DEA-C01": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What bandwidth throttling option does AWS DataSync provide?",
+      "options": [
+        "Fixed bandwidth limits only (1, 10, 100 Mbps)",
+        "No bandwidth control available",
+        "Automatic bandwidth management only",
+        "Configurable bandwidth limit in MiB/s"
+      ],
+      "answer": 3,
+      "explanation": "DataSync allows you to set a bandwidth limit in MiB/s for each task. This prevents DataSync from consuming all available bandwidth, ensuring other applications can function. You can also leave it unlimited for maximum transfer speed.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "DataSync"
+        ],
+        "domains": {
+          "DEA-C01": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which protocols does AWS Transfer Family support?",
+      "options": [
+        "SFTP, FTPS, FTP, and AS2",
+        "FTP and HTTP",
+        "SFTP only",
+        "SFTP and SCP"
+      ],
+      "answer": 0,
+      "explanation": "Transfer Family supports SFTP (SSH File Transfer Protocol), FTPS (FTP over SSL), FTP (File Transfer Protocol), and AS2 (Applicability Statement 2) for B2B transfers. Each protocol can be enabled on the same server or separate servers.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Transfer Family"
+        ],
+        "domains": {
+          "DEA-C01": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Where does AWS Transfer Family store uploaded files?",
+      "options": [
+        "Amazon S3 or Amazon EFS",
+        "Transfer Family managed storage",
+        "Amazon EBS volumes only",
+        "Amazon S3 only"
+      ],
+      "answer": 0,
+      "explanation": "Transfer Family stores files in Amazon S3 or Amazon EFS as the backend storage. You choose the storage backend when configuring users. S3 is best for object-based workflows; EFS for file system access patterns requiring POSIX permissions.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Transfer Family",
+          "S3",
+          "EFS"
+        ],
+        "domains": {
+          "DEA-C01": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which identity provider options are available for AWS Transfer Family user authentication?",
+      "options": [
+        "Service-managed, AWS Directory Service, or custom identity provider (Lambda/API Gateway)",
+        "Active Directory only",
+        "IAM users only",
+        "SAML federation only"
+      ],
+      "answer": 0,
+      "explanation": "Transfer Family supports three identity provider types: service-managed (SSH keys stored in Transfer Family), AWS Directory Service (AD or Managed AD), and custom identity providers via Lambda or API Gateway for integration with existing user directories.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Transfer Family",
+          "Lambda",
+          "Directory Service"
+        ],
+        "domains": {
+          "DEA-C01": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What are AWS Transfer Family managed workflows used for?",
+      "options": [
+        "Automating file processing after upload (copy, tag, decrypt, custom Lambda)",
+        "Orchestrating multi-step ETL jobs",
+        "Scheduling file transfers",
+        "Managing user authentication flows"
+      ],
+      "answer": 0,
+      "explanation": "Transfer Family managed workflows automate post-upload processing. Workflow steps include copy, tag, decrypt (PGP), delete, and custom Lambda functions. You can chain steps and handle exceptions, enabling serverless file processing pipelines.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Transfer Family",
+          "Lambda"
+        ],
+        "domains": {
+          "DEA-C01": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company needs to orchestrate complex data pipelines that include Glue ETL jobs, EMR Spark jobs, data quality checks, and notifications. The pipelines run daily and have dependencies between steps. The team wants a managed Airflow service without managing infrastructure.",
+      "requirements": [
+        "Apache Airflow DAGs for orchestration",
+        "Managed service with no infrastructure overhead",
+        "Support for AWS service operators",
+        "Highly available across AZs"
+      ],
+      "solution": "Deploy **Amazon MWAA** with an environment sized appropriately (start with mw1.medium). Store DAG files and requirements.txt in **S3**. Configure the environment with private subnets across two AZs with NAT gateway for outbound connectivity. Use AWS provider operators (GlueJobOperator, EmrAddStepsOperator, SnsPublishOperator) in DAGs. Enable MWAA auto-scaling for workers.",
+      "key_points": [
+        "MWAA handles Airflow scheduler, workers, and metadata database",
+        "DAGs sync automatically from S3 (configurable interval)",
+        "Environment class affects scheduler performance; worker scaling is separate",
+        "Use connections and variables stored in Secrets Manager for credentials"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "MWAA",
+          "S3",
+          "Glue",
+          "EMR"
+        ],
+        "domains": {
+          "DEA-C01": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A data engineering team needs to migrate 50 TB of data from an on-premises NFS server to Amazon S3. The migration must complete within a week, minimize network impact on other applications, and verify data integrity. After initial migration, they need incremental daily syncs.",
+      "requirements": [
+        "Transfer 50 TB from on-premises NFS to S3",
+        "Complete within one week",
+        "Limit bandwidth impact on production systems",
+        "Ongoing incremental synchronization"
+      ],
+      "solution": "Deploy a **DataSync agent** on-premises (VMware, Hyper-V, or EC2 for cloud-adjacent). Create a source location for NFS and destination location for S3. Configure the task with bandwidth throttling (e.g., 500 MiB/s) to protect production traffic. Enable verification for data integrity. After initial transfer, schedule the task to run daily for incremental sync (DataSync only transfers changed files).",
+      "key_points": [
+        "DataSync agent requires minimum 4 vCPU, 32 GB RAM for large transfers",
+        "Single task can use up to 10 Gbps with parallel transfers",
+        "Incremental sync only transfers new/changed files using checksums",
+        "Task reports show transfer statistics and verification results"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "DataSync",
+          "S3"
+        ],
+        "domains": {
+          "DEA-C01": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A financial services company receives daily batch files from partners via SFTP. Files must be decrypted (PGP), validated, and processed automatically. The company wants to eliminate their self-managed SFTP servers while maintaining existing partner connectivity and automating the processing workflow.",
+      "requirements": [
+        "Managed SFTP endpoint for partner uploads",
+        "Automatic PGP decryption",
+        "Custom validation and processing logic",
+        "No changes required for partners"
+      ],
+      "solution": "Create an **AWS Transfer Family** server with SFTP protocol. Configure a custom identity provider using **Lambda** to authenticate partners against your existing user store. Set up **managed workflows** with steps: 1) Copy to processing bucket, 2) Decrypt using PGP step, 3) Invoke custom Lambda for validation and processing, 4) Move to archive or error folder based on result. Use custom hostname (CNAME) to maintain existing endpoint for partners.",
+      "key_points": [
+        "Transfer Family supports custom hostnames for seamless migration",
+        "Managed workflows execute automatically on file upload completion",
+        "PGP decryption step requires keys stored in Secrets Manager",
+        "Exception handling in workflows routes failures to error folder/notification"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Transfer Family",
+          "Lambda",
+          "S3",
+          "Secrets Manager"
+        ],
+        "domains": {
+          "DEA-C01": "domain_3"
+        }
+      }
+    }
+  ]
+}

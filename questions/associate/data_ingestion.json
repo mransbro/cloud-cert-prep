@@ -1,0 +1,361 @@
+{
+  "topic": "Data Ingestion and Transformation",
+  "exam": "associate",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "Which service should you use for real-time streaming data ingestion?",
+      "options": [
+        "Amazon S3",
+        "Amazon Kinesis Data Streams",
+        "Amazon Athena",
+        "AWS Glue"
+      ],
+      "answer": 1,
+      "explanation": "Kinesis Data Streams captures and processes streaming data in real-time. It can ingest hundreds of thousands of records per second from sources like IoT devices, clickstreams, and logs.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "DEA-C01"
+        ],
+        "services": [
+          "Data Ingestion"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is AWS Glue primarily used for?",
+      "options": [
+        "Database backups",
+        "Real-time data streaming",
+        "Data visualization",
+        "Serverless ETL (Extract, Transform, Load) and data cataloging"
+      ],
+      "answer": 3,
+      "explanation": "AWS Glue is a serverless ETL service that discovers, catalogs, and transforms data. The Glue Data Catalog stores metadata for use by Athena, Redshift Spectrum, and EMR.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "DEA-C01"
+        ],
+        "services": [
+          "Data Ingestion"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which service allows you to query data in S3 using standard SQL without loading it into a database?",
+      "options": [
+        "Amazon Redshift",
+        "Amazon Athena",
+        "Amazon RDS",
+        "AWS Glue"
+      ],
+      "answer": 1,
+      "explanation": "Amazon Athena is a serverless query service that analyzes data directly in S3 using SQL. You pay only for the queries you run, with no infrastructure to manage.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "DEA-C01"
+        ],
+        "services": [
+          "Data Ingestion"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is Amazon Kinesis Data Firehose?",
+      "options": [
+        "A fully managed service to load streaming data into data stores",
+        "A data visualization tool",
+        "A real-time analytics service",
+        "A database migration service"
+      ],
+      "answer": 0,
+      "explanation": "Kinesis Data Firehose is the easiest way to load streaming data into S3, Redshift, OpenSearch, and Splunk. It can batch, compress, and transform data before delivery.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "DEA-C01"
+        ],
+        "services": [
+          "Data Ingestion"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which service is best for interactive business intelligence dashboards?",
+      "options": [
+        "Amazon Kinesis",
+        "Amazon QuickSight",
+        "AWS Glue",
+        "Amazon Athena"
+      ],
+      "answer": 1,
+      "explanation": "Amazon QuickSight is a serverless BI service for creating interactive dashboards and visualizations. It integrates with various data sources including Athena, RDS, Redshift, and S3.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "DEA-C01"
+        ],
+        "services": [
+          "Data Ingestion"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the AWS Glue Data Catalog?",
+      "options": [
+        "A data visualization tool",
+        "A backup service",
+        "A persistent metadata store for data assets",
+        "A data streaming service"
+      ],
+      "answer": 2,
+      "explanation": "The Glue Data Catalog is a centralized metadata repository storing table definitions, schemas, and partitions. It's used by Athena, EMR, and Redshift Spectrum for querying data.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "DEA-C01"
+        ],
+        "services": [
+          "Data Ingestion"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which service should you use to migrate on-premises data to S3 continuously?",
+      "options": [
+        "AWS DataSync",
+        "AWS Snowball",
+        "S3 Transfer Acceleration",
+        "AWS Direct Connect"
+      ],
+      "answer": 0,
+      "explanation": "AWS DataSync automates and accelerates moving data between on-premises storage and AWS. It handles scheduling, monitoring, and data validation for ongoing synchronization.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "DEA-C01"
+        ],
+        "services": [
+          "Data Ingestion"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What file format provides the best query performance in Athena?",
+      "options": [
+        "Parquet or ORC (columnar formats)",
+        "JSON",
+        "XML",
+        "CSV"
+      ],
+      "answer": 0,
+      "explanation": "Columnar formats like Parquet and ORC provide better query performance and lower costs in Athena because they allow reading only the columns needed and compress data efficiently.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "DEA-C01"
+        ],
+        "services": [
+          "Data Ingestion"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is Amazon EMR used for?",
+      "options": [
+        "Big data processing with frameworks like Spark, Hadoop, and Hive",
+        "Real-time streaming",
+        "Relational database management",
+        "Data visualization"
+      ],
+      "answer": 0,
+      "explanation": "Amazon EMR (Elastic MapReduce) is a managed cluster platform for big data frameworks. It processes vast amounts of data using Spark, Hadoop, Hive, and other tools.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "DEA-C01"
+        ],
+        "services": [
+          "Data Ingestion"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which service provides real-time analytics on streaming data?",
+      "options": [
+        "AWS Glue",
+        "Amazon S3",
+        "Amazon Athena",
+        "Amazon Kinesis Data Analytics"
+      ],
+      "answer": 3,
+      "explanation": "Kinesis Data Analytics processes and analyzes streaming data in real-time using SQL or Apache Flink. It can read from Kinesis Data Streams and Kinesis Data Firehose.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "DEA-C01"
+        ],
+        "services": [
+          "Data Ingestion"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company wants to analyze web server logs stored in S3 without setting up any infrastructure.",
+      "requirements": [
+        "Query logs in S3",
+        "No infrastructure management",
+        "Pay per query"
+      ],
+      "solution": "Use **AWS Glue crawler** to discover the schema and create a table in the **Glue Data Catalog**. Query the data using **Amazon Athena** with SQL. Convert logs to **Parquet** format for better performance.",
+      "key_points": [
+        "Glue crawler auto-discovers schema",
+        "Athena queries data in place",
+        "Parquet reduces query cost and time",
+        "Pay only for data scanned"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "DEA-C01"
+        ],
+        "services": [
+          "Data Ingestion"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "IoT sensors generate thousands of events per second that need to be stored for real-time dashboards and long-term analysis.",
+      "requirements": [
+        "Ingest high-volume streaming data",
+        "Real-time processing",
+        "Long-term storage"
+      ],
+      "solution": "Use **Kinesis Data Streams** to ingest events. Connect **Kinesis Data Analytics** for real-time processing and dashboards. Use **Kinesis Data Firehose** to deliver data to **S3** in Parquet format for long-term storage.",
+      "key_points": [
+        "Kinesis handles high-throughput ingestion",
+        "Data Analytics for real-time SQL queries",
+        "Firehose for reliable delivery to S3",
+        "Parquet for efficient long-term storage"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "DEA-C01"
+        ],
+        "services": [
+          "Data Ingestion"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A data team needs to transform raw JSON data in S3 into a cleaned, aggregated format for reporting, running nightly.",
+      "requirements": [
+        "Transform JSON data",
+        "Schedule nightly runs",
+        "No servers to manage"
+      ],
+      "solution": "Create an **AWS Glue ETL job** to read JSON from S3, transform (clean, aggregate), and write to a new S3 location in Parquet. Schedule the job with **Glue triggers** or **EventBridge**.",
+      "key_points": [
+        "Glue is serverless ETL",
+        "Built-in transformations and custom Python/Scala",
+        "Output to Parquet for performance",
+        "Glue triggers or EventBridge for scheduling"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "DEA-C01"
+        ],
+        "services": [
+          "Data Ingestion"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An analytics team needs self-service dashboards to visualize sales data from multiple sources including Redshift and S3.",
+      "requirements": [
+        "Interactive dashboards",
+        "Multiple data sources",
+        "Self-service for business users"
+      ],
+      "solution": "Use **Amazon QuickSight** connected to **Redshift** and **S3** (via Athena). Create datasets, analyses, and dashboards. Enable **SPICE** (in-memory engine) for fast performance. Share dashboards with business users.",
+      "key_points": [
+        "QuickSight is serverless BI",
+        "SPICE provides fast in-memory queries",
+        "Connects to multiple data sources",
+        "Pay per session for readers"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "DEA-C01"
+        ],
+        "services": [
+          "Data Ingestion"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Data Ingestion"
+  ]
+}

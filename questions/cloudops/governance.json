@@ -1,0 +1,422 @@
+{
+  "topic": "Governance and Compliance",
+  "category": "cloudops",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is the difference between AWS Config managed rules and custom rules?",
+      "options": [
+        "Managed rules are free; custom rules cost extra",
+        "Managed rules are pre-built by AWS; custom rules use Lambda functions you create",
+        "Custom rules are faster",
+        "Managed rules support more services"
+      ],
+      "answer": 1,
+      "explanation": "Managed rules are pre-built by AWS for common compliance checks (e.g., s3-bucket-ssl-requests-only). Custom rules use Lambda functions you write for organization-specific requirements. Both evaluate resource configurations and report compliance status.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "AWS Config"
+        ],
+        "domains": {
+          "SOA-C02": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do AWS Config remediation actions work?",
+      "options": [
+        "They require manual approval for every action",
+        "They execute SSM Automation documents or Lambda functions to fix non-compliant resources",
+        "They automatically delete non-compliant resources",
+        "They only send notifications"
+      ],
+      "answer": 1,
+      "explanation": "Remediation actions automatically fix non-compliant resources using SSM Automation documents (AWS-provided or custom) or Lambda functions. For example, if a security group allows 0.0.0.0/0 SSH, remediation can automatically remove that rule. Can be automatic or manual trigger.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "AWS Config",
+          "Systems Manager"
+        ],
+        "domains": {
+          "SOA-C02": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of AWS Config aggregators?",
+      "options": [
+        "To merge S3 buckets",
+        "To combine multiple rules into one",
+        "To aggregate CloudWatch metrics",
+        "To collect Config data from multiple accounts and regions into a single view"
+      ],
+      "answer": 3,
+      "explanation": "Config aggregators collect resource configuration and compliance data from multiple accounts (via Organizations or individual account authorization) and regions into a central aggregator account. This provides organization-wide visibility into compliance status from a single dashboard.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "AWS Config"
+        ],
+        "domains": {
+          "SOA-C02": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What are AWS Config conformance packs?",
+      "options": [
+        "Bundles of EC2 instances",
+        "CloudFormation templates only",
+        "Collections of Config rules and remediation actions packaged as a single entity",
+        "Security group configurations"
+      ],
+      "answer": 2,
+      "explanation": "Conformance packs bundle multiple Config rules and remediation actions into a single deployable entity. AWS provides sample packs for frameworks like CIS, PCI-DSS, and HIPAA. You can create custom packs and deploy them across an organization using Organizations integration.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "AWS Config"
+        ],
+        "domains": {
+          "SOA-C02": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What are the five categories of AWS Trusted Advisor checks?",
+      "options": [
+        "Development, Testing, Staging, Production, Disaster Recovery",
+        "IAM, VPC, EC2, S3, RDS",
+        "Compute, Storage, Database, Network, Security",
+        "Cost Optimization, Performance, Security, Fault Tolerance, Service Limits"
+      ],
+      "answer": 3,
+      "explanation": "Trusted Advisor checks cover: Cost Optimization (unused resources, right-sizing), Performance (over-utilized resources), Security (open ports, IAM), Fault Tolerance (backups, Multi-AZ), and Service Limits (approaching quotas). Basic Support gets core security checks; Business/Enterprise gets all checks.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "Trusted Advisor"
+        ],
+        "domains": {
+          "SOA-C02": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between Trusted Advisor and Security Hub for security checks?",
+      "options": [
+        "Trusted Advisor provides best practice checks; Security Hub aggregates findings from multiple security services with compliance frameworks",
+        "They are identical",
+        "Trusted Advisor is more comprehensive",
+        "Security Hub only works with GuardDuty"
+      ],
+      "answer": 0,
+      "explanation": "Trusted Advisor provides point-in-time best practice checks across categories. Security Hub aggregates security findings from GuardDuty, Inspector, Macie, Config, and third-party tools, normalizing them to a standard format and mapping to compliance frameworks (CIS, PCI-DSS).",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "Trusted Advisor",
+          "Security Hub"
+        ],
+        "domains": {
+          "SOA-C02": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How often can you refresh Trusted Advisor checks?",
+      "options": [
+        "Every minute",
+        "Refresh is not available",
+        "Only once per day",
+        "Individual checks can be refreshed every 5 minutes; all checks refresh automatically every 24 hours"
+      ],
+      "answer": 3,
+      "explanation": "Individual Trusted Advisor checks can be manually refreshed with a 5-minute cooldown between refreshes. All checks automatically refresh every 24 hours. Business and Enterprise Support customers can use the API for programmatic refresh and can access all checks.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "Trusted Advisor"
+        ],
+        "domains": {
+          "SOA-C02": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which AWS Support plan is required to access all Trusted Advisor checks?",
+      "options": [
+        "All plans have full access",
+        "Basic Support (free)",
+        "Business Support or higher",
+        "Developer Support"
+      ],
+      "answer": 2,
+      "explanation": "Basic and Developer Support only get core security checks (S3 bucket permissions, security groups, IAM use, MFA on root, EBS snapshots public). Business and Enterprise Support get all checks across all five categories plus API access and CloudWatch integration.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "Trusted Advisor"
+        ],
+        "domains": {
+          "SOA-C02": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do you trigger Config rule evaluation?",
+      "options": [
+        "Only at resource creation",
+        "Configuration changes trigger evaluation, or periodic evaluation (1/3/6/12/24 hours)",
+        "Rules evaluate only on manual trigger",
+        "Once per day only"
+      ],
+      "answer": 1,
+      "explanation": "Config rules can be triggered by configuration changes (evaluated when relevant resource changes) or periodically (1, 3, 6, 12, or 24 hours). Change-triggered rules provide near-real-time compliance. Periodic rules catch drift and evaluate resources without recent changes.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "AWS Config"
+        ],
+        "domains": {
+          "SOA-C02": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of Config rule scope?",
+      "options": [
+        "To set geographic boundaries",
+        "To specify which resource types or specific resources the rule evaluates",
+        "To define time windows",
+        "To limit rule costs"
+      ],
+      "answer": 1,
+      "explanation": "Rule scope defines which resources trigger evaluation: all resources, specific resource types (e.g., AWS::EC2::SecurityGroup), resources with specific tags, or specific resource IDs. Narrowing scope improves performance and reduces evaluation costs for large environments.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "AWS Config"
+        ],
+        "domains": {
+          "SOA-C02": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do you deploy conformance packs across an AWS Organization?",
+      "options": [
+        "Use organization conformance packs deployed from the management or delegated administrator account",
+        "Use CloudFormation StackSets only",
+        "Manual deployment to each account",
+        "Copy rules individually"
+      ],
+      "answer": 0,
+      "explanation": "Organization conformance packs deploy from the management account or a delegated Config administrator to all accounts in specified OUs. They use a service-linked role in each member account. Changes to the pack automatically propagate to all target accounts.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "AWS Config",
+          "Organizations"
+        ],
+        "domains": {
+          "SOA-C02": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What does the Config delivery channel do?",
+      "options": [
+        "Manages IAM policies",
+        "Delivers EC2 instances",
+        "Specifies S3 bucket for configuration snapshots and SNS topic for notifications",
+        "Routes network traffic"
+      ],
+      "answer": 2,
+      "explanation": "The delivery channel defines where Config sends data: S3 bucket for configuration history and snapshots (required), and optionally an SNS topic for configuration change notifications. Each region needs its own delivery channel. S3 bucket can be centralized cross-region.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "AWS Config"
+        ],
+        "domains": {
+          "SOA-C02": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How can you receive notifications when Trusted Advisor finds issues?",
+      "options": [
+        "Configure Trusted Advisor preferences for weekly email notifications, or use EventBridge for real-time alerts",
+        "Only via API polling",
+        "Trusted Advisor cannot send notifications",
+        "Only through the console"
+      ],
+      "answer": 0,
+      "explanation": "Trusted Advisor can send weekly notification emails summarizing check status. For real-time alerts, Trusted Advisor integrates with EventBridge (Business/Enterprise Support) to trigger Lambda, SNS, or other actions when check status changes. CloudWatch alarms can also monitor Trusted Advisor metrics.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "Trusted Advisor",
+          "EventBridge"
+        ],
+        "domains": {
+          "SOA-C02": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is automatic remediation vs manual remediation in Config?",
+      "options": [
+        "Automatic only works with Lambda",
+        "Manual is faster",
+        "Automatic executes remediation immediately on non-compliance; manual requires user action to trigger",
+        "There is no difference"
+      ],
+      "answer": 2,
+      "explanation": "Automatic remediation triggers the remediation action immediately when a resource becomes non-compliant. Manual remediation requires an administrator to review and explicitly trigger the action. Use automatic for safe, reversible fixes; manual for changes requiring review.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "AWS Config"
+        ],
+        "domains": {
+          "SOA-C02": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company needs to ensure all S3 buckets across their organization have encryption enabled and public access blocked. They have 50 AWS accounts and need centralized visibility and automatic remediation.",
+      "requirements": [
+        "Check all S3 buckets organization-wide",
+        "Centralized compliance dashboard",
+        "Automatic remediation of non-compliant buckets",
+        "Deploy rules consistently across accounts"
+      ],
+      "solution": "Create an **organization conformance pack** with managed rules `s3-bucket-server-side-encryption-enabled` and `s3-bucket-public-read-prohibited`. Configure **automatic remediation** using SSM Automation documents to enable default encryption and block public access. Deploy from the **management account** to all OUs. Set up a **Config aggregator** in a central security account for organization-wide visibility. Create **CloudWatch dashboard** showing compliance metrics across accounts.",
+      "key_points": [
+        "Organization conformance packs deploy rules to all member accounts automatically",
+        "Aggregator provides single-pane compliance view across 50 accounts",
+        "SSM Automation documents execute remediation actions",
+        "Automatic remediation ensures continuous compliance without manual intervention"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "AWS Config",
+          "Systems Manager",
+          "Organizations"
+        ],
+        "domains": {
+          "SOA-C02": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A SysOps team needs to monitor AWS infrastructure for security best practices, cost optimization opportunities, and service limit warnings. They want weekly summary reports and real-time alerts for critical security issues.",
+      "requirements": [
+        "Monitor security, cost, and service limits",
+        "Weekly summary reports",
+        "Real-time alerts for critical issues",
+        "Actionable recommendations"
+      ],
+      "solution": "Enable **Trusted Advisor** (Business Support required for all checks). Configure **notification preferences** for weekly email summaries to the operations team. Create **EventBridge rules** to capture Trusted Advisor check status changes for critical security checks (exposed access keys, open security groups). Route critical events to **SNS topic** for immediate PagerDuty/Slack alerts. Use **Trusted Advisor dashboard** for regular review. For service limits, enable **Service Quotas** integration to request increases before hitting limits.",
+      "key_points": [
+        "Business/Enterprise Support required for full Trusted Advisor access",
+        "Weekly emails provide regular summary without constant monitoring",
+        "EventBridge enables real-time alerting for critical findings",
+        "Service limit checks prevent unexpected capacity issues"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "Trusted Advisor",
+          "EventBridge",
+          "SNS"
+        ],
+        "domains": {
+          "SOA-C02": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An organization must demonstrate compliance with CIS AWS Foundations Benchmark for an upcoming audit. They need continuous compliance monitoring with evidence of remediation activities.",
+      "requirements": [
+        "CIS Benchmark compliance checks",
+        "Continuous monitoring",
+        "Audit evidence and history",
+        "Remediation tracking"
+      ],
+      "solution": "Deploy the **AWS Config conformance pack for CIS AWS Foundations Benchmark** (AWS provides pre-built pack). Enable **Config recording** for all resource types to maintain configuration history. Configure **S3 delivery** for long-term storage of configuration snapshots as audit evidence. Use **Config timeline** to show resource compliance history. Enable **AWS Security Hub** with CIS standard for aggregated compliance scoring. Document remediation by tracking Config rule compliance state changes over time in the Config console and S3 records.",
+      "key_points": [
+        "Pre-built CIS conformance pack implements benchmark checks",
+        "Config history provides audit trail of resource configurations",
+        "S3 stores snapshots for long-term evidence retention",
+        "Security Hub provides compliance score dashboard for executives"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "AWS Config",
+          "Security Hub",
+          "S3"
+        ],
+        "domains": {
+          "SOA-C02": "domain_4"
+        }
+      }
+    }
+  ]
+}

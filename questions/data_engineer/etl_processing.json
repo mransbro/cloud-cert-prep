@@ -1,0 +1,1107 @@
+{
+  "topic": "ETL Processing",
+  "category": "data_engineer",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What are the main AWS Glue job types and when would you use each?",
+      "options": [
+        "Spark ETL for large-scale processing, Python Shell for lightweight scripts, Ray for distributed Python",
+        "Python only for ETL, Spark for ML",
+        "Spark for batch, Flink for streaming",
+        "There is only one job type: Spark"
+      ],
+      "answer": 0,
+      "explanation": "Glue offers three job types: 1) Spark ETL - for large-scale distributed data processing using PySpark or Scala. 2) Python Shell - for lightweight tasks not requiring Spark overhead (small data, simple transforms, orchestration). 3) Ray - for distributed Python workloads, ML training, and inference at scale. Choose based on data volume and processing needs.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Glue"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is an AWS Glue workflow?",
+      "options": [
+        "A single ETL job",
+        "An orchestration tool that coordinates multiple crawlers, jobs, and triggers into a pipeline",
+        "A monitoring dashboard",
+        "A data catalog schema"
+      ],
+      "answer": 1,
+      "explanation": "A Glue workflow orchestrates multiple ETL activities (crawlers, jobs, triggers) into a single pipeline. Workflows provide a visual representation of the pipeline, track execution status, and enable complex dependencies. Triggers start jobs/crawlers based on schedules, events, or completion of other jobs.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Glue"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a Glue trigger and what types are available?",
+      "options": [
+        "A trigger is a data validation rule",
+        "A trigger is an error handler",
+        "A component that starts crawlers/jobs; types include scheduled, on-demand, and conditional (event-based)",
+        "A trigger is a database index"
+      ],
+      "answer": 2,
+      "explanation": "Glue triggers start crawlers or jobs. Types: 1) Scheduled - run on a cron schedule. 2) On-demand - manual start. 3) Conditional/Event - start when other jobs complete (success, failure, or any). Conditional triggers enable job chaining and complex workflows with dependencies.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Glue"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a Glue crawler and what does it produce?",
+      "options": [
+        "A component that scans data sources to infer schema and creates/updates tables in the Data Catalog",
+        "A data validation tool",
+        "A tool that moves data between S3 buckets",
+        "A job scheduler"
+      ],
+      "answer": 0,
+      "explanation": "Glue crawlers scan data sources (S3, JDBC, DynamoDB) to infer schema (column names, data types) and create or update table definitions in the Glue Data Catalog. Crawlers can detect new partitions and schema changes. They use classifiers to determine data format (CSV, JSON, Parquet, etc.).",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Glue",
+          "Glue Crawlers"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a Glue classifier?",
+      "options": [
+        "A job priority setting",
+        "A security classification",
+        "A component that determines the schema and format of data (built-in or custom patterns)",
+        "A machine learning model"
+      ],
+      "answer": 2,
+      "explanation": "Classifiers help crawlers identify data format and schema. Glue has built-in classifiers for common formats (JSON, CSV, Parquet, Avro, XML). Custom classifiers can be created using Grok patterns, XML tags, or JSON paths for non-standard formats. Crawlers try classifiers in order until one succeeds.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Glue",
+          "Glue Crawlers"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the Glue Data Catalog?",
+      "options": [
+        "A data storage service",
+        "A job execution history",
+        "A data transformation library",
+        "A persistent metadata store containing table definitions, schemas, and partition information"
+      ],
+      "answer": 3,
+      "explanation": "The Glue Data Catalog is a centralized metadata repository. It stores table definitions (schema, location, format), database definitions, and partition information. It's compatible with Hive metastore and integrates with Athena, Redshift Spectrum, and EMR. One Data Catalog per AWS account per region.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Glue",
+          "Glue Data Catalog"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do partitions work in the Glue Data Catalog?",
+      "options": [
+        "Partitions split jobs across workers",
+        "Partitions are not supported",
+        "Partitions organize data by key columns (like date); the catalog stores partition locations for query optimization",
+        "Partitions are only for DynamoDB"
+      ],
+      "answer": 2,
+      "explanation": "Partitions in the Data Catalog map to physical data organization (e.g., S3 folders like year=2024/month=01/). When you query with partition filters, only relevant partitions are scanned, improving performance and reducing cost. Crawlers can detect partitions automatically, or you can add them manually via API.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Glue",
+          "Glue Data Catalog"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the Glue Schema Registry?",
+      "options": [
+        "A version control for Glue jobs",
+        "A service for managing and enforcing schemas for streaming data (Kafka, Kinesis)",
+        "A crawler configuration store",
+        "A database for storing table schemas"
+      ],
+      "answer": 1,
+      "explanation": "Glue Schema Registry manages schemas for streaming data. It provides schema versioning, compatibility checks (backward, forward, full), and integrates with Kinesis, MSK, and Apache Kafka. Producers/consumers validate data against registered schemas, ensuring data quality in streaming pipelines.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Glue",
+          "Glue Schema Registry"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What are EMR cluster types and when would you use each?",
+      "options": [
+        "Transient clusters for batch jobs that terminate after; long-running clusters for interactive/continuous workloads",
+        "Development and production clusters only",
+        "There is only one cluster type",
+        "Spark clusters and Hadoop clusters"
+      ],
+      "answer": 0,
+      "explanation": "EMR supports: 1) Transient clusters - spin up, run job, terminate. Cost-efficient for batch processing. 2) Long-running clusters - stay running for interactive queries (notebooks), streaming, or frequent batch jobs. Also: EMR on EC2 (traditional), EMR on EKS (Kubernetes), and EMR Serverless (no cluster management).",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "EMR"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What are EMR steps?",
+      "options": [
+        "Monitoring checkpoints",
+        "Units of work submitted to a cluster, like Spark jobs, Hive scripts, or custom JARs",
+        "Configuration settings for cluster size",
+        "Pricing tiers for EMR"
+      ],
+      "answer": 1,
+      "explanation": "EMR steps are units of work submitted to a cluster. Examples: Spark applications, Hive scripts, Pig scripts, custom JARs. Steps run sequentially by default. For transient clusters, you can configure the cluster to terminate after all steps complete. Steps can be added to running clusters.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "EMR"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is EMRFS?",
+      "options": [
+        "A monitoring service",
+        "EMR's internal storage",
+        "An implementation of HDFS that allows EMR to directly access S3 as if it were a file system",
+        "A file format for EMR"
+      ],
+      "answer": 2,
+      "explanation": "EMRFS (EMR File System) allows EMR clusters to access Amazon S3 as if it were HDFS. It provides consistent view of S3 data, S3 server-side encryption support, and EMRFS-specific optimizations. Use s3:// URIs in your code. This enables compute/storage separation and persistent storage beyond cluster lifetime.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "EMR",
+          "S3"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is EMR on EKS?",
+      "options": [
+        "EMR with enhanced security",
+        "EMR for edge computing",
+        "Running EMR clusters inside EC2",
+        "Running EMR workloads on Amazon EKS, enabling Kubernetes-based resource management"
+      ],
+      "answer": 3,
+      "explanation": "EMR on EKS runs Spark workloads on Amazon EKS clusters. Benefits: share Kubernetes infrastructure with other applications, use Kubernetes tooling for resource management, faster startup than EMR on EC2. You submit jobs to EMR virtual clusters mapped to EKS namespaces.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "EMR",
+          "EKS"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is EMR Serverless?",
+      "options": [
+        "EMR without HDFS",
+        "EMR for small datasets only",
+        "EMR running on Lambda",
+        "A deployment option where AWS manages compute resources; you just submit jobs without managing clusters"
+      ],
+      "answer": 3,
+      "explanation": "EMR Serverless automatically provisions and scales compute resources for Spark and Hive workloads. No cluster management needed - just create an application and submit jobs. It scales to zero when idle (pay only when running). Ideal for variable workloads and users who don't want to manage infrastructure.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "EMR"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "When should you use Step Functions for ETL orchestration instead of Glue workflows?",
+      "options": [
+        "Step Functions cannot orchestrate ETL",
+        "Only for real-time processing",
+        "When you need to orchestrate services beyond Glue (Lambda, ECS, EMR) or need complex branching logic",
+        "Always use Glue workflows for ETL"
+      ],
+      "answer": 2,
+      "explanation": "Use Step Functions when orchestrating multiple AWS services (Lambda, ECS, EMR, Glue, Athena), need complex conditional logic (Choice states), parallel execution, error handling, or human approval steps. Glue workflows are simpler but limited to Glue crawlers and jobs. Step Functions is more flexible for complex pipelines.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Step Functions",
+          "Glue"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "When is Lambda appropriate for ETL transformations?",
+      "options": [
+        "For all ETL workloads",
+        "Never - always use Glue",
+        "For lightweight transformations, small data volumes, or event-driven processing within 15-minute timeout",
+        "Only for streaming data"
+      ],
+      "answer": 2,
+      "explanation": "Lambda is good for lightweight ETL: small files, simple transformations, event-driven processing (S3 triggers), and quick operations within the 15-minute timeout. For large datasets, complex joins, or long-running jobs, use Glue or EMR. Lambda is often used in combination with Glue - e.g., Lambda triggers Glue jobs.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Lambda"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a Glue DynamicFrame?",
+      "options": [
+        "An animated data visualization",
+        "Glue's native data structure similar to Spark DataFrame but with additional features like schema flexibility",
+        "A temporary table",
+        "A streaming buffer"
+      ],
+      "answer": 1,
+      "explanation": "DynamicFrame is Glue's native data structure, similar to Spark DataFrame but with additional features: handles semi-structured data with schema inconsistencies (choice types), supports nested data transformations, and integrates with Data Catalog. You can convert between DynamicFrame and DataFrame as needed.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Glue"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is Glue job bookmarking?",
+      "options": [
+        "A cost optimization feature",
+        "A feature that tracks processed data to avoid reprocessing and enable incremental ETL",
+        "A debugging tool",
+        "A way to save favorite jobs"
+      ],
+      "answer": 1,
+      "explanation": "Job bookmarking tracks which data has been processed so subsequent runs only process new data (incremental loads). It works by tracking input sources (S3 paths, JDBC tables). Enable it for jobs that run repeatedly on growing datasets. Bookmarks can be reset or paused. Only available for S3 and JDBC sources.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Glue"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What are Glue Data Quality rules used for?",
+      "options": [
+        "Encrypting data",
+        "Compressing output files",
+        "Managing job permissions",
+        "Defining and evaluating data quality checks during ETL (completeness, uniqueness, validity)"
+      ],
+      "answer": 3,
+      "explanation": "Glue Data Quality lets you define rules to check data during ETL: completeness (non-null), uniqueness, referential integrity, valid ranges, patterns, and custom expressions. Rules can be auto-recommended based on data profiling. Failed records can be filtered or cause job failure. Results go to CloudWatch.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Glue"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do you handle schema evolution in Glue?",
+      "options": [
+        "Only supported for JSON data",
+        "Crawlers can detect and merge schema changes; use schema versioning and updateBehavior settings",
+        "Schemas cannot evolve - you must recreate tables",
+        "Schema evolution is automatic with no configuration"
+      ],
+      "answer": 1,
+      "explanation": "Glue handles schema evolution through crawler settings: UPDATE_IN_DATABASE merges new columns, LOG prevents changes, ADD_NEW_COLUMNS adds columns but doesn't remove. Schema versioning tracks changes over time. For streaming, Schema Registry provides compatibility modes (backward, forward, full compatibility).",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Glue",
+          "Glue Data Catalog"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What DPU (Data Processing Unit) means in Glue and how does it affect performance?",
+      "options": [
+        "DPU measures data volume processed",
+        "DPU is a data format",
+        "DPU is a measure of processing capacity (4 vCPUs, 16 GB memory); more DPUs = more parallelism and cost",
+        "DPU is a data quality metric"
+      ],
+      "answer": 2,
+      "explanation": "A DPU (Data Processing Unit) provides 4 vCPUs and 16 GB of memory. Glue jobs are billed by DPU-hours. More DPUs enable more parallel processing (faster for large datasets). Standard workers use 1 DPU each. G.1X workers have 1 DPU with more memory. G.2X workers have 2 DPUs. Choose based on data volume and job complexity.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Glue"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of Glue connections?",
+      "options": [
+        "Linking multiple Glue jobs",
+        "Connecting Glue to the internet",
+        "Storing connection information for data sources like JDBC databases, Redshift, or resources in a VPC",
+        "Connecting to the Glue console"
+      ],
+      "answer": 2,
+      "explanation": "Glue connections store connection properties (JDBC URL, credentials, VPC config) for accessing data sources. Needed for: JDBC databases (RDS, Redshift), Kafka/MSK, MongoDB, and any resources in a VPC. Connections use secrets from Secrets Manager for credentials. VPC connections require proper security group and subnet configuration.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Glue"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What EMR node types exist and what are their purposes?",
+      "options": [
+        "Primary (master) node manages cluster; core nodes store HDFS data and run tasks; task nodes only run tasks (no storage)",
+        "Only worker nodes exist",
+        "Leader and follower nodes",
+        "Compute and storage nodes"
+      ],
+      "answer": 0,
+      "explanation": "EMR has three node types: 1) Primary (master) - runs cluster management services, coordinates work distribution. 2) Core nodes - run tasks AND store HDFS data; must have at least one. 3) Task nodes - only run tasks, no HDFS storage. Task nodes are optional and good for scaling compute without storage. Use Spot for task nodes.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "EMR"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between Glue Spark ETL and EMR?",
+      "options": [
+        "EMR doesn't support Spark",
+        "They are identical",
+        "Glue is faster",
+        "Glue is serverless with simpler management; EMR gives more control, supports more frameworks, and is better for large/complex workloads"
+      ],
+      "answer": 3,
+      "explanation": "Glue Spark is serverless (no cluster management), integrates with Data Catalog, has built-in features (DynamicFrame, bookmarking). EMR gives more control over cluster config, supports more frameworks (Hive, Presto, Flink, etc.), is more cost-effective for large/long-running workloads, and suits complex requirements.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Glue",
+          "EMR"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A retail company receives daily sales files from multiple stores in various formats (CSV, JSON, some with inconsistent schemas). They need to catalog the data, transform it into a consistent Parquet format, and make it queryable via Athena.",
+      "requirements": [
+        "Automatically discover and catalog incoming data",
+        "Handle multiple file formats and schema variations",
+        "Transform to Parquet for efficient querying",
+        "Data should be queryable in Athena"
+      ],
+      "solution": "Create a **Glue crawler** with custom classifiers if needed to scan the S3 landing zone and populate the **Data Catalog**. Build a **Glue ETL job** that reads from the cataloged tables, uses DynamicFrame's schema handling for inconsistent data, performs transformations, and writes to S3 in Parquet format partitioned by date. Create another crawler or manually add the output table to the catalog. Athena can then query the Parquet data.",
+      "key_points": [
+        "Crawlers auto-detect schema and create catalog tables",
+        "DynamicFrame handles schema inconsistencies with ResolveChoice",
+        "Parquet is columnar and compresses well for analytics",
+        "Partition by date for efficient queries and cost savings",
+        "Enable job bookmarking for incremental processing"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Glue",
+          "Glue Crawlers",
+          "Athena"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A data team needs to run complex Spark jobs that join terabytes of data, use custom Python libraries, and require specific Spark configurations. Jobs run for 4-6 hours and need tight cost control.",
+      "requirements": [
+        "Process terabytes of data with Spark",
+        "Use custom Python libraries",
+        "Custom Spark configurations needed",
+        "Cost optimization for long-running jobs"
+      ],
+      "solution": "Use **Amazon EMR** for this workload. Create a cluster with custom Spark configurations in the EMR configuration classification. Use **bootstrap actions** to install custom Python libraries. Configure **Spot Instances for task nodes** to reduce cost, with On-Demand for core nodes to protect HDFS data. Use **transient clusters** that terminate after steps complete to avoid idle costs, or use **EMR Managed Scaling** for long-running clusters.",
+      "key_points": [
+        "EMR provides full control over Spark configuration",
+        "Bootstrap actions install dependencies before jobs run",
+        "Spot for task nodes can save up to 90% on compute",
+        "Keep core nodes On-Demand to protect HDFS (or use S3 with EMRFS)",
+        "Consider EMR Serverless if you don't need custom cluster config"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "EMR"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company has a multi-step ETL pipeline: extract from RDS, transform with Spark, validate data quality, load to Redshift, and send notification. If any step fails, they need alerting and the ability to retry.",
+      "requirements": [
+        "Multi-step pipeline coordination",
+        "Multiple AWS services involved",
+        "Error handling and retry logic",
+        "Notifications on completion/failure"
+      ],
+      "solution": "Use **AWS Step Functions** to orchestrate the pipeline. Define states for: 1) Glue job for RDS extraction, 2) Glue Spark job for transformation, 3) Glue Data Quality evaluation, 4) Glue job or Redshift Data API for loading, 5) SNS for notifications. Use **Catch** blocks for error handling and **Retry** configurations for transient failures. Step Functions provides visual monitoring and execution history.",
+      "key_points": [
+        "Step Functions is better than Glue workflows for cross-service orchestration",
+        "Built-in retry with exponential backoff for transient errors",
+        "Catch blocks handle errors and route to recovery or notification",
+        "Choice states enable conditional logic (skip steps, different paths)",
+        "Parallel states can run independent steps concurrently"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Step Functions",
+          "Glue",
+          "Redshift",
+          "SNS"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "New data files land in S3 continuously throughout the day. The team wants to process each file as it arrives rather than waiting for a daily batch. Processing is simple filtering and format conversion.",
+      "requirements": [
+        "Process files as they arrive (event-driven)",
+        "Simple transformations (filter, convert)",
+        "Low latency processing",
+        "Cost efficient for many small files"
+      ],
+      "solution": "Configure **S3 Event Notifications** to trigger a **Lambda function** when new files are uploaded. Lambda performs the simple transformation (filter, convert format) and writes output to the destination S3 bucket. For slightly more complex transforms or larger files approaching Lambda limits, have Lambda trigger a **Glue job** with the file path as a parameter.",
+      "key_points": [
+        "S3 events can trigger Lambda directly or via EventBridge",
+        "Lambda is cost-effective for small, quick transforms",
+        "Lambda has 15-minute timeout and memory limits (10 GB)",
+        "For larger files or complex processing, Lambda triggers Glue",
+        "Consider SQS between S3 and Lambda for batching small files"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Lambda",
+          "S3",
+          "Glue"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A Glue job processes millions of records daily but sometimes encounters bad records (corrupt data, wrong types). Currently, one bad record fails the entire job. The team wants to handle bad records gracefully.",
+      "requirements": [
+        "Continue processing despite bad records",
+        "Capture bad records for investigation",
+        "Report on data quality issues",
+        "Don't fail entire job for individual bad records"
+      ],
+      "solution": "Implement error handling in the Glue job: 1) Use **Glue Data Quality** rules to evaluate and route bad records to a separate \"quarantine\" location. 2) Use DynamicFrame's **errorsAsDynamicFrame** option when converting to DataFrame to capture conversion failures. 3) Wrap transformations in try-catch and write failed records to a dead-letter S3 path. 4) Use CloudWatch metrics to track bad record counts and alert on thresholds.",
+      "key_points": [
+        "Glue Data Quality can filter or quarantine records that fail rules",
+        "ResolveChoice handles schema inconsistencies without failing",
+        "Write bad records to separate location for review",
+        "Log bad record counts to CloudWatch for monitoring",
+        "Set thresholds to fail job if too many records are bad"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Glue"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A data lake has grown to petabytes with thousands of tables. Different teams need access to different datasets. The company wants to avoid managing individual IAM policies for each table and user combination.",
+      "requirements": [
+        "Centralized data governance",
+        "Table and column-level access control",
+        "Scale to thousands of tables",
+        "Simplify permission management"
+      ],
+      "solution": "Use **AWS Lake Formation** to manage data lake permissions. Register S3 locations with Lake Formation and use it to grant permissions instead of IAM policies. Lake Formation provides: **table and column-level** permissions, **tag-based access control** for scalable permission management, and centralized audit logging. Grant permissions to IAM users/roles or SAML principals through the Lake Formation console or API.",
+      "key_points": [
+        "Lake Formation permissions layer on top of IAM (both must allow)",
+        "Tag-based access control scales better than per-table grants",
+        "Column-level security hides sensitive columns from unauthorized users",
+        "Row-level security filters rows based on user attributes",
+        "Works with Glue Data Catalog tables"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Lake Formation",
+          "Glue Data Catalog"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of Glue pushdown predicates?",
+      "options": [
+        "To prioritize job execution",
+        "To filter data at the source (S3 partitions, JDBC) reducing data read into Spark",
+        "To enforce security predicates",
+        "To push data to downstream systems"
+      ],
+      "answer": 1,
+      "explanation": "Pushdown predicates filter data at the source level before loading into Spark. For S3 with partitioned data, only matching partitions are read. For JDBC, the predicate becomes a WHERE clause in the SQL query. This dramatically reduces data transfer and processing time. Enable with push_down_predicate parameter.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Glue"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is Glue Auto Scaling?",
+      "options": [
+        "A feature that automatically adjusts the number of workers during job execution based on workload",
+        "Automatically scaling the Data Catalog",
+        "Automatic job scheduling",
+        "Scaling crawler capacity"
+      ],
+      "answer": 0,
+      "explanation": "Glue Auto Scaling (for Glue 3.0+) automatically adds or removes workers during job execution based on workload. You set max workers, and Glue scales within that limit. This optimizes cost (fewer workers when not needed) and performance (more workers for heavy phases). Only pay for workers actually used.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Glue"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between Glue streaming ETL and Kinesis Data Analytics?",
+      "options": [
+        "Glue streaming is real-time; Kinesis is batch",
+        "Kinesis only works with Kinesis streams",
+        "Glue streaming uses Spark Structured Streaming (micro-batch); Kinesis Data Analytics uses Flink (true streaming) with lower latency",
+        "They are identical"
+      ],
+      "answer": 2,
+      "explanation": "Glue streaming ETL uses Spark Structured Streaming with micro-batch processing (seconds latency). Kinesis Data Analytics for Apache Flink provides true real-time streaming with millisecond latency. Use Glue streaming for ETL with seconds latency tolerance; use Kinesis Data Analytics for sub-second requirements or complex event processing.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Glue",
+          "Kinesis Data Analytics"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do you optimize Glue job performance for large datasets?",
+      "options": [
+        "Increase DPUs, use pushdown predicates, enable auto-scaling, repartition data appropriately, use columnar formats",
+        "Use more crawlers",
+        "Only run jobs at night",
+        "Use Python shell jobs"
+      ],
+      "answer": 0,
+      "explanation": "Optimize Glue jobs by: 1) Using pushdown predicates to filter at source, 2) Increasing DPUs for more parallelism, 3) Enabling auto-scaling, 4) Repartitioning to avoid skew, 5) Using Parquet/ORC output, 6) Enabling job bookmarking for incremental loads, 7) Caching DataFrames reused multiple times, 8) Using groupFiles to handle many small files.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Glue"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the Glue interactive sessions feature?",
+      "options": [
+        "Live job monitoring",
+        "A web-based Glue console",
+        "Serverless Spark with notebook integration for interactive development and debugging",
+        "Interactive schema editing"
+      ],
+      "answer": 2,
+      "explanation": "Glue interactive sessions provide on-demand, serverless Spark environments for interactive development. Use them from Jupyter notebooks, IDEs, or AWS console. Benefits: quick startup (seconds), pay per session, test code before running full jobs. Sessions can be converted to Glue jobs when ready.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Glue"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is Glue DataBrew?",
+      "options": [
+        "A visual data preparation tool for cleaning and normalizing data without writing code",
+        "A monitoring dashboard for Glue jobs",
+        "A database management tool",
+        "A streaming data processor"
+      ],
+      "answer": 0,
+      "explanation": "AWS Glue DataBrew is a visual data preparation tool. It provides 250+ built-in transformations (clean, normalize, aggregate) without writing code. Features: data profiling, visual recipes, integration with S3/Redshift/RDS. Good for data analysts who don't code. Recipes can be applied to new data automatically.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Glue DataBrew"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company needs to process 100,000 small JSON files (each 1-10 MB) that accumulate in S3 daily. Current Glue jobs are slow because Spark creates too many tasks for small files.",
+      "requirements": [
+        "Process many small files efficiently",
+        "Reduce Spark task overhead",
+        "Maintain processing throughput",
+        "Output as larger, optimized files"
+      ],
+      "solution": "Use Glue's **groupFiles** option to combine small files into larger groups before processing. Set groupFiles='inPartition' and configure groupSize (e.g., 128 MB). This reduces the number of Spark tasks. Also use **coalesce** or **repartition** before writing output to create fewer, larger Parquet files. Consider using **S3 Inventory** to list files efficiently instead of S3 listing.",
+      "key_points": [
+        "groupFiles combines small files into larger splits for Spark",
+        "groupSize controls target size of combined files",
+        "coalesce reduces output file count without shuffle",
+        "Small files problem (many small files) is common in data lakes",
+        "Alternatively, use S3 batch operations or Lambda to pre-combine files"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Glue",
+          "S3"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of Glue's ResolveChoice transformation?",
+      "options": [
+        "To select the best job configuration",
+        "To resolve merge conflicts",
+        "To choose between Glue and EMR",
+        "To handle columns with mixed data types by casting, making struct, or keeping both"
+      ],
+      "answer": 3,
+      "explanation": "ResolveChoice handles columns where data has inconsistent types (e.g., some rows have string, some have int). Options: 'cast' to convert all to one type, 'make_struct' to keep both types in a struct, 'make_cols' to create separate columns, or 'project' to project one type. Essential for handling semi-structured data.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Glue"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is EMR Managed Scaling?",
+      "options": [
+        "Automatic job optimization",
+        "Automatic instance type selection",
+        "AWS managing all EMR configuration",
+        "Automatic scaling of cluster nodes based on workload metrics like YARN pending containers"
+      ],
+      "answer": 3,
+      "explanation": "EMR Managed Scaling automatically adds or removes instances based on cluster metrics (YARN pending/allocated memory and containers). You set minimum, maximum, and on-demand/spot limits. It responds within minutes to workload changes. More sophisticated than target tracking policies because it understands EMR-specific metrics.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "EMR"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "lab",
+      "title": "Glue Crawler and Data Catalog",
+      "objective": "Use Glue Crawlers to automatically discover schema from S3 data and populate the Glue Data Catalog for querying with Athena.",
+      "difficulty": "beginner",
+      "estimated_time": "25-35 min",
+      "services": [
+        "Glue",
+        "S3",
+        "Athena"
+      ],
+      "prerequisites": [
+        "Sample data files (CSV or JSON)",
+        "Basic SQL knowledge"
+      ],
+      "requirements": [
+        "Create an S3 bucket and upload sample CSV files (e.g., sales data with headers)",
+        "Create a Glue database to hold the catalog tables",
+        "Create a Glue Crawler pointing to the S3 location",
+        "Configure crawler: IAM role, database target, schedule (on-demand for lab)",
+        "Run the crawler and wait for completion",
+        "Examine the created table in the Glue Data Catalog (schema, partitions, properties)",
+        "Open Athena and query the table using SQL",
+        "Add more CSV files with same schema - rerun crawler and verify table updates"
+      ],
+      "hints": [
+        "Crawler IAM role needs S3 read and Glue catalog write permissions",
+        "CSV files should have consistent headers",
+        "Crawler infers data types - review and adjust if needed",
+        "Partitioned data: organize by folder structure like year=2024/month=01/"
+      ],
+      "validation_criteria": [
+        "Crawler completes successfully",
+        "Table appears in Glue Data Catalog with correct columns",
+        "Athena can query the table and return results",
+        "Schema matches the CSV structure",
+        "Understand crawler's role in data lake architecture"
+      ],
+      "solution_overview": "Glue Crawlers automate schema discovery, eliminating manual table definitions. The Data Catalog serves as the central metadata repository for the data lake. Athena, Redshift Spectrum, EMR, and Glue jobs all query through the catalog. This is foundational for any AWS data lake.",
+      "cleanup": [
+        "Delete the Glue table",
+        "Delete the Glue database",
+        "Delete the Glue crawler",
+        "Empty and delete the S3 bucket"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Glue",
+          "Athena",
+          "S3"
+        ]
+      }
+    },
+    {
+      "type": "lab",
+      "title": "Glue ETL Job: CSV to Parquet",
+      "objective": "Create a Glue ETL job that reads CSV data, transforms it, and writes optimized Parquet output for analytics.",
+      "difficulty": "intermediate",
+      "estimated_time": "35-45 min",
+      "services": [
+        "Glue",
+        "S3",
+        "Athena"
+      ],
+      "prerequisites": [
+        "Completed Glue Crawler lab",
+        "Basic Python/PySpark understanding helpful"
+      ],
+      "requirements": [
+        "Use existing Glue catalog table from crawler (or create one)",
+        "Create a Glue ETL job using the Visual Editor or script",
+        "Job should: read from catalog table, apply transformations (filter rows, rename columns, add computed column), write to S3 in Parquet format partitioned by date",
+        "Configure job: 2 DPUs (minimum for cost), Glue 4.0, Python 3",
+        "Run the job and monitor progress in the console",
+        "Verify Parquet files are created in S3 with correct partitioning",
+        "Create/update catalog table for output and query with Athena",
+        "Compare query performance: CSV source vs Parquet output"
+      ],
+      "hints": [
+        "Use DynamicFrame for Glue-native operations, convert to DataFrame for Spark SQL",
+        "Parquet is columnar - dramatically faster for analytics queries",
+        "Partition by frequently filtered columns (date, region)",
+        "Enable job bookmarking for incremental processing"
+      ],
+      "validation_criteria": [
+        "Job completes without errors",
+        "Parquet files created with correct partitioning structure",
+        "Transformations applied correctly (filtered, renamed, computed)",
+        "Athena queries work on output table",
+        "Understand DPU cost model"
+      ],
+      "solution_overview": "Glue ETL jobs transform raw data into analytics-optimized formats. Parquet provides columnar storage, compression, and predicate pushdown. Partitioning enables query engines to skip irrelevant data. This is the core pattern for data lake ETL.",
+      "cleanup": [
+        "Delete the Glue ETL job",
+        "Delete output catalog tables",
+        "Empty output S3 location"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Glue",
+          "S3",
+          "Athena"
+        ]
+      }
+    },
+    {
+      "type": "lab",
+      "title": "Step Functions ETL Orchestration",
+      "objective": "Orchestrate a multi-step ETL pipeline using Step Functions to coordinate Glue crawlers, jobs, and data quality checks.",
+      "difficulty": "intermediate",
+      "estimated_time": "40-50 min",
+      "services": [
+        "Step Functions",
+        "Glue",
+        "Lambda",
+        "SNS"
+      ],
+      "prerequisites": [
+        "Existing Glue crawler and ETL job",
+        "Basic understanding of state machines"
+      ],
+      "requirements": [
+        "Create a Step Functions state machine with these steps: 1) Start Glue Crawler, 2) Wait for crawler completion (use GetCrawler in loop), 3) Run Glue ETL job, 4) Wait for job completion, 5) Lambda for data validation, 6) SNS notification on success/failure",
+        "Add error handling: Catch blocks for each step, retry logic for transient failures",
+        "Add a Choice state after validation: if quality check fails, send alert and stop",
+        "Execute the state machine and watch the visual workflow",
+        "Test failure handling by providing invalid input"
+      ],
+      "hints": [
+        "Use Glue API actions: StartCrawler, GetCrawler, StartJobRun, GetJobRun",
+        "Crawler states: RUNNING, STOPPING, READY",
+        "Job states: RUNNING, SUCCEEDED, FAILED, STOPPED",
+        "Use Wait states with GetCrawler/GetJobRun in loop for status polling"
+      ],
+      "validation_criteria": [
+        "State machine executes in correct sequence",
+        "Crawler and job complete successfully",
+        "Data validation Lambda runs and returns result",
+        "Success notification sent via SNS",
+        "Error handling catches and routes failures correctly"
+      ],
+      "solution_overview": "Step Functions is the preferred orchestrator for complex ETL pipelines that span multiple AWS services. It provides visual monitoring, built-in retry logic, and error handling. Unlike Glue Workflows, it can orchestrate any AWS service. This pattern is essential for production data pipelines.",
+      "cleanup": [
+        "Delete the Step Functions state machine",
+        "Delete Lambda validation function",
+        "Delete SNS topic"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Step Functions",
+          "Glue",
+          "Lambda",
+          "SNS"
+        ]
+      }
+    }
+  ]
+}

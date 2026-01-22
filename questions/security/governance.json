@@ -1,0 +1,390 @@
+{
+  "topic": "Security Governance",
+  "category": "security",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is the difference between AWS Config managed rules and custom rules?",
+      "options": [
+        "Managed rules are free; custom rules cost extra",
+        "Managed rules are pre-built by AWS; custom rules use Lambda functions you create for custom logic",
+        "Custom rules run faster",
+        "Managed rules only work in us-east-1"
+      ],
+      "answer": 1,
+      "explanation": "Managed rules are pre-built by AWS covering common compliance scenarios (e.g., s3-bucket-public-read-prohibited, encrypted-volumes). Custom rules use Lambda functions you write to evaluate configurations against your own requirements. Both have the same pricing model. Managed rules are easier to set up; custom rules provide flexibility.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Config"
+        ],
+        "domains": {
+          "SCS-C02": "domain_6"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What are the trigger types for AWS Config rules?",
+      "options": [
+        "Only scheduled triggers",
+        "Configuration changes (when resources change) and periodic (scheduled evaluation)",
+        "Only on resource creation",
+        "Manual triggers only"
+      ],
+      "answer": 1,
+      "explanation": "Config rules can be triggered by: 1) Configuration changes - evaluates when specified resource types change (e.g., when an S3 bucket is modified). 2) Periodic - evaluates on a schedule (1, 3, 6, 12, or 24 hours). Some rules support both triggers. Choose based on how quickly you need to detect non-compliance.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Config"
+        ],
+        "domains": {
+          "SCS-C02": "domain_6"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is AWS Config remediation and how does it work?",
+      "options": [
+        "Remediation actions (manual or automatic) can be attached to rules to fix non-compliant resources using SSM documents or Lambda",
+        "Remediation deletes non-compliant resources",
+        "Config sends emails about non-compliance",
+        "Config automatically fixes all non-compliant resources"
+      ],
+      "answer": 0,
+      "explanation": "Config remediation lets you attach actions to rules that fix non-compliant resources. Use SSM Automation documents (pre-built or custom) or Lambda functions. Can be automatic (immediately remediate) or manual (require approval). Example: automatically enable S3 bucket encryption when detected as non-compliant.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Config",
+          "Systems Manager"
+        ],
+        "domains": {
+          "SCS-C02": "domain_6"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is an AWS Config aggregator?",
+      "options": [
+        "A tool to combine Config data from multiple accounts and regions into a single view",
+        "A backup for Config data",
+        "A rule that combines multiple checks",
+        "A way to aggregate CloudWatch metrics"
+      ],
+      "answer": 0,
+      "explanation": "Config aggregators collect Config data from multiple accounts and regions into a single aggregator account. Useful for organization-wide compliance visibility. Can aggregate from individual accounts or all accounts in an AWS Organization. The aggregated view shows compliance status across the entire organization.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Config"
+        ],
+        "domains": {
+          "SCS-C02": "domain_6"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a conformance pack in AWS Config?",
+      "options": [
+        "A backup of Config rules",
+        "A pricing bundle",
+        "A way to export Config data",
+        "A collection of Config rules and remediation actions packaged together as a single unit for compliance frameworks"
+      ],
+      "answer": 3,
+      "explanation": "Conformance packs bundle Config rules and remediation actions into a single deployable unit. AWS provides sample packs for frameworks like CIS, NIST, PCI-DSS, and HIPAA. You can create custom packs. Deploy across multiple accounts via Organizations. Simplifies applying consistent compliance checks organization-wide.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Config"
+        ],
+        "domains": {
+          "SCS-C02": "domain_6"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What are the main categories of Trusted Advisor checks?",
+      "options": [
+        "Only security checks",
+        "Compliance and governance only",
+        "Cost optimization, performance, security, fault tolerance, and service limits",
+        "Network and compute only"
+      ],
+      "answer": 2,
+      "explanation": "Trusted Advisor provides checks in 5 categories: 1) Cost Optimization - unused resources, reserved instance opportunities. 2) Performance - overutilized resources, bottlenecks. 3) Security - open ports, IAM issues, MFA. 4) Fault Tolerance - backups, AZ distribution. 5) Service Limits - approaching quotas.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SOA-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Trusted Advisor"
+        ],
+        "domains": {
+          "SCS-C02": "domain_6"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between Trusted Advisor and Security Hub?",
+      "options": [
+        "Security Hub replaces Trusted Advisor",
+        "Trusted Advisor is for security only",
+        "Trusted Advisor provides general best practice checks; Security Hub aggregates security findings from multiple services with compliance frameworks",
+        "They provide identical functionality"
+      ],
+      "answer": 2,
+      "explanation": "Trusted Advisor provides general AWS best practice recommendations across cost, performance, security, fault tolerance, and limits. Security Hub is security-focused: aggregates findings from GuardDuty, Inspector, Macie, IAM Access Analyzer, Firewall Manager, and Config. Security Hub provides compliance scoring against frameworks (CIS, PCI-DSS).",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Trusted Advisor",
+          "Security Hub"
+        ],
+        "domains": {
+          "SCS-C02": "domain_6"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which support plan is required for full Trusted Advisor checks?",
+      "options": [
+        "Basic (free) support includes all checks",
+        "Developer support",
+        "All plans have the same access",
+        "Business or Enterprise support for all checks; Basic/Developer get only core security checks"
+      ],
+      "answer": 3,
+      "explanation": "Basic and Developer support plans get only 7 core checks (mostly security and service limits). Business and Enterprise support get all 100+ Trusted Advisor checks including cost optimization, performance, and fault tolerance. API access to Trusted Advisor also requires Business or Enterprise support.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Trusted Advisor"
+        ],
+        "domains": {
+          "SCS-C02": "domain_6"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is AWS Service Catalog used for?",
+      "options": [
+        "A documentation repository",
+        "A service for creating and managing approved IT service portfolios that users can deploy via self-service",
+        "A marketplace to buy AWS services",
+        "A catalog of all AWS services"
+      ],
+      "answer": 1,
+      "explanation": "Service Catalog lets administrators create portfolios of approved CloudFormation products (EC2 configs, databases, complete architectures). End users can browse and deploy these pre-approved products without needing full IAM permissions. Enforces governance while enabling self-service. Supports versioning, constraints, and access control.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Service Catalog"
+        ],
+        "domains": {
+          "SCS-C02": "domain_6"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What are Service Catalog launch constraints?",
+      "options": [
+        "IAM roles that define permissions used when launching a product, allowing users to deploy without needing those permissions directly",
+        "Time restrictions on launches",
+        "Region restrictions",
+        "Limits on how many products can be launched"
+      ],
+      "answer": 0,
+      "explanation": "Launch constraints specify an IAM role that Service Catalog assumes when launching a product. This lets users deploy products (like EC2 instances) without having direct IAM permissions for those resources. The constraint role has the permissions; users only need Service Catalog permissions. Enables least privilege while allowing self-service.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Service Catalog"
+        ],
+        "domains": {
+          "SCS-C02": "domain_6"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is AWS License Manager used for?",
+      "options": [
+        "Licensing AWS accounts",
+        "Managing SSL/TLS certificates",
+        "Managing, tracking, and controlling software license usage across AWS and on-premises",
+        "Managing AWS service pricing"
+      ],
+      "answer": 2,
+      "explanation": "License Manager helps manage software licenses (Windows Server, SQL Server, Oracle, etc.) across AWS and on-premises. Create license configurations that define rules (license type, count, tenancy). Track usage against entitlements. Enforce hard/soft limits. Integrates with Systems Manager for on-premises. Helps avoid compliance violations.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "License Manager"
+        ],
+        "domains": {
+          "SCS-C02": "domain_6"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company needs to ensure all S3 buckets across 50 AWS accounts have encryption enabled and block public access. When non-compliant buckets are found, they should be automatically fixed.",
+      "requirements": [
+        "Detect unencrypted S3 buckets organization-wide",
+        "Detect buckets with public access enabled",
+        "Automatically remediate non-compliant buckets",
+        "Centralized compliance visibility"
+      ],
+      "solution": "Use **AWS Config** with **Organization-wide rules** or deploy via conformance packs. Enable managed rules: `s3-bucket-server-side-encryption-enabled` and `s3-bucket-public-read-prohibited`. Attach **automatic remediation actions** using SSM Automation documents to enable encryption and block public access. Create a **Config aggregator** in a central account for organization-wide visibility.",
+      "key_points": [
+        "Organization rules deploy Config rules to all member accounts",
+        "Conformance packs bundle related rules together",
+        "Remediation uses SSM Automation runbooks",
+        "Aggregator provides single-pane-of-glass compliance view",
+        "Consider using Security Hub for compliance scoring dashboard"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Config",
+          "Organizations",
+          "S3"
+        ],
+        "domains": {
+          "SCS-C02": "domain_6"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company wants developers to be able to provision approved infrastructure (like web servers and databases) without giving them direct permissions to create EC2 instances or RDS databases. They need governance over what can be deployed.",
+      "requirements": [
+        "Self-service infrastructure provisioning",
+        "Pre-approved, standardized configurations only",
+        "Developers don't need EC2/RDS IAM permissions",
+        "Centralized control over available options"
+      ],
+      "solution": "Use **AWS Service Catalog** to create a portfolio of approved products (CloudFormation templates for web servers, databases, etc.). Define **launch constraints** with IAM roles that have permissions to create the underlying resources. Grant developers access to the portfolio. They can launch products through Service Catalog without needing direct EC2/RDS permissions.",
+      "key_points": [
+        "Service Catalog products are CloudFormation templates",
+        "Launch constraints provide permissions without granting IAM access to users",
+        "Portfolios can be shared across accounts via Organizations",
+        "Version control enables updating products without breaking existing deployments",
+        "TagOption library enforces consistent tagging"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Service Catalog",
+          "CloudFormation"
+        ],
+        "domains": {
+          "SCS-C02": "domain_6"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company uses Microsoft Windows Server and SQL Server across hundreds of EC2 instances. They have existing licenses they want to use (BYOL) and need to ensure they don't exceed their license entitlements.",
+      "requirements": [
+        "Track Windows and SQL Server license usage",
+        "Ensure compliance with license entitlements",
+        "Support BYOL on EC2",
+        "Alert before exceeding license limits"
+      ],
+      "solution": "Use **AWS License Manager** to create license configurations for Windows Server and SQL Server defining license counts and rules. Associate configurations with AMIs. Track usage through the License Manager dashboard. Set **hard limits** to prevent launching instances that would exceed entitlements, or **soft limits** for alerts. Use **Dedicated Hosts** for BYOL scenarios requiring per-socket licensing.",
+      "key_points": [
+        "License configurations define rules (count, tenancy requirements)",
+        "Associate with AMIs to track usage automatically",
+        "Hard limits block non-compliant launches; soft limits alert",
+        "Dedicated Hosts required for some BYOL scenarios (per-socket/per-core)",
+        "Integrates with Systems Manager for on-premises license tracking"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "License Manager",
+          "EC2"
+        ],
+        "domains": {
+          "SCS-C02": "domain_6"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How can you refresh Trusted Advisor checks?",
+      "options": [
+        "Manual refresh available in console or API; checks can be refreshed once every 5 minutes (some restrictions apply)",
+        "Requires support ticket",
+        "Checks refresh automatically every hour and cannot be manually refreshed",
+        "Only automatic daily refresh"
+      ],
+      "answer": 0,
+      "explanation": "Trusted Advisor checks can be manually refreshed via console or API. Individual checks can be refreshed every 5 minutes (some checks have longer intervals). Automatic refresh happens periodically (varies by check). For automation, use the Support API to refresh and retrieve check results programmatically (requires Business/Enterprise support).",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Trusted Advisor"
+        ],
+        "domains": {
+          "SCS-C02": "domain_6"
+        }
+      }
+    }
+  ]
+}

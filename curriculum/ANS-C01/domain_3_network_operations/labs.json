@@ -1,0 +1,136 @@
+{
+  "domain": "Network Management and Operations",
+  "domain_id": "domain_3",
+  "labs": [
+    {
+      "id": "lab_vpc_flow_logs",
+      "title": "VPC Flow Logs Analysis",
+      "difficulty": "beginner",
+      "duration_minutes": 30,
+      "cost_estimate": "$0-1",
+      "description": "Enable VPC Flow Logs, generate traffic, and analyze the logs to understand network patterns and troubleshoot connectivity.",
+      "objectives": [
+        "Enable VPC Flow Logs to CloudWatch and S3",
+        "Generate allowed and denied traffic",
+        "Analyze flow log records",
+        "Identify blocked traffic"
+      ],
+      "services": ["VPC", "CloudWatch Logs", "S3", "EC2"],
+      "checklist": [
+        "Create a VPC with public and private subnets",
+        "Create CloudWatch Log Group for flow logs",
+        "Create S3 bucket for flow logs",
+        "Enable VPC Flow Logs to CloudWatch (ALL traffic)",
+        "Enable VPC Flow Logs to S3 (custom format with extra fields)",
+        "Launch EC2 instance in public subnet",
+        "Configure security group to allow SSH from your IP only",
+        "SSH to the instance (generates ACCEPT log)",
+        "Try to access port 80 (should generate REJECT log)",
+        "Wait 10 minutes for logs to appear",
+        "Query CloudWatch Logs for REJECT actions",
+        "Identify the blocked traffic in S3 logs",
+        "Analyze source IP, destination port, and action"
+      ],
+      "watch_out_for": [
+        "Flow logs have 10-minute aggregation by default",
+        "IAM role needed for publishing to CloudWatch",
+        "S3 bucket policy needed for flow log delivery",
+        "Custom format gives more fields (tcp-flags, pkt-src-addr, etc.)"
+      ],
+      "cleanup": [
+        "Delete flow log subscriptions",
+        "Delete CloudWatch Log Group",
+        "Empty and delete S3 bucket",
+        "Terminate EC2 instance",
+        "Delete VPC"
+      ],
+      "iac_prompt": "Create Terraform/CloudFormation for a VPC with Flow Logs enabled to both CloudWatch Logs and S3. Include the IAM role for CloudWatch and bucket policy for S3. Use custom format with tcp-flags."
+    },
+    {
+      "id": "lab_reachability_analyzer",
+      "title": "Troubleshooting with Reachability Analyzer",
+      "difficulty": "beginner",
+      "duration_minutes": 25,
+      "cost_estimate": "$0-1",
+      "description": "Use VPC Reachability Analyzer to diagnose connectivity issues between resources and identify blocking components.",
+      "objectives": [
+        "Create intentionally broken network paths",
+        "Use Reachability Analyzer to identify issues",
+        "Fix the issues based on analysis results"
+      ],
+      "services": ["VPC", "Reachability Analyzer", "EC2"],
+      "checklist": [
+        "Create VPC with two subnets (10.0.1.0/24 and 10.0.2.0/24)",
+        "Launch EC2-A in subnet 1 with permissive security group",
+        "Launch EC2-B in subnet 2 with security group blocking all inbound",
+        "Create Reachability Analyzer path: EC2-A → EC2-B on port 22",
+        "Analyze the path - should show 'Not Reachable'",
+        "Identify the blocking component (security group)",
+        "Fix: Add inbound rule to EC2-B security group",
+        "Re-run analysis - should now show 'Reachable'",
+        "Break it again: Remove route to subnet 2 in route table",
+        "Re-run analysis - should identify missing route",
+        "Fix the route table",
+        "Final analysis - confirm reachability"
+      ],
+      "watch_out_for": [
+        "Reachability Analyzer charges per analysis",
+        "It analyzes configuration, not actual traffic",
+        "Can analyze cross-VPC paths (peering, TGW)",
+        "Results show the exact blocking component"
+      ],
+      "cleanup": [
+        "Delete Reachability Analyzer paths",
+        "Terminate EC2 instances",
+        "Delete VPC"
+      ],
+      "iac_prompt": "Create Terraform/CloudFormation for a VPC with two subnets and EC2 instances. Include intentionally misconfigured security groups for demonstrating Reachability Analyzer troubleshooting."
+    },
+    {
+      "id": "lab_traffic_mirroring",
+      "title": "Traffic Mirroring for Packet Inspection",
+      "difficulty": "advanced",
+      "duration_minutes": 60,
+      "cost_estimate": "$3-5",
+      "description": "Set up Traffic Mirroring to capture and analyze network packets for security monitoring and troubleshooting.",
+      "objectives": [
+        "Configure Traffic Mirroring session",
+        "Set up mirror target with packet analyzer",
+        "Capture and analyze mirrored traffic",
+        "Use filters to reduce data volume"
+      ],
+      "services": ["VPC", "Traffic Mirroring", "NLB", "EC2"],
+      "checklist": [
+        "Create VPC with subnets for source and target",
+        "Launch source EC2 (this will have traffic mirrored)",
+        "Launch target EC2 with packet analysis tools (tcpdump, Wireshark)",
+        "Create Network Load Balancer (UDP listener for VXLAN)",
+        "Register target EC2 with NLB target group",
+        "Create Traffic Mirror Target pointing to NLB",
+        "Create Traffic Mirror Filter (allow specific ports/protocols)",
+        "Create Traffic Mirror Session linking source ENI to target",
+        "Generate traffic on the source EC2 (curl, ping, etc.)",
+        "On target EC2, capture traffic with tcpdump",
+        "Verify VXLAN encapsulated packets are received",
+        "Decode and analyze the mirrored packets",
+        "Adjust filter rules and observe changes"
+      ],
+      "watch_out_for": [
+        "Mirrored traffic is VXLAN encapsulated (UDP 4789)",
+        "NLB must have UDP listener for traffic mirror target",
+        "Bandwidth: mirroring doubles traffic on the ENI",
+        "Filter rules help reduce data volume and cost",
+        "Not supported on all instance types"
+      ],
+      "cleanup": [
+        "Delete Traffic Mirror Session",
+        "Delete Traffic Mirror Target",
+        "Delete Traffic Mirror Filter",
+        "Delete NLB and target group",
+        "Terminate EC2 instances",
+        "Delete VPC"
+      ],
+      "iac_prompt": "Create Terraform/CloudFormation for a Traffic Mirroring setup with source EC2, NLB target, and filter rules. Include the target EC2 with user data to install tcpdump."
+    }
+  ]
+}

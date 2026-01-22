@@ -1,0 +1,379 @@
+{
+  "topic": "GuardDuty",
+  "exam": "security",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What data sources does GuardDuty analyze by default?",
+      "options": [
+        "Only CloudTrail data events",
+        "CloudTrail management events, VPC Flow Logs, and DNS logs",
+        "Only VPC Flow Logs",
+        "Only S3 access logs"
+      ],
+      "answer": 1,
+      "explanation": "GuardDuty analyzes CloudTrail management events, VPC Flow Logs, and DNS logs by default to detect threats.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "GuardDuty"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How can GuardDuty be centrally managed across multiple accounts?",
+      "options": [
+        "Manual enablement per account only",
+        "Using AWS Organizations with delegated admin",
+        "Only via AWS Control Tower",
+        "By sharing IAM users"
+      ],
+      "answer": 1,
+      "explanation": "GuardDuty can be managed using AWS Organizations with a delegated administrator account.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "GuardDuty"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What does GuardDuty Malware Protection for EC2 help detect?",
+      "options": [
+        "Malware on EBS volumes attached to EC2 instances",
+        "IAM policy misconfigurations",
+        "Outbound DDoS attacks",
+        "S3 bucket policy errors"
+      ],
+      "answer": 0,
+      "explanation": "Malware Protection for EC2 scans EBS volumes associated with EC2 instances when GuardDuty detects suspicious activity.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "GuardDuty"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a GuardDuty finding?",
+      "options": [
+        "An IAM policy",
+        "A potential security issue detected by GuardDuty",
+        "A billing alert",
+        "A compliance requirement"
+      ],
+      "answer": 1,
+      "explanation": "Findings are notifications of potential security issues, including details about the threat, affected resources, and recommended actions.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "GuardDuty"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How are GuardDuty findings classified by severity?",
+      "options": [
+        "Critical, Warning, Info",
+        "P1, P2, P3, P4",
+        "Red, Yellow, Green",
+        "Low, Medium, High"
+      ],
+      "answer": 3,
+      "explanation": "GuardDuty findings are classified as Low, Medium, or High severity based on the potential impact and confidence level.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "GuardDuty"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which GuardDuty feature detects threats in EKS clusters?",
+      "options": [
+        "GuardDuty for VPC",
+        "GuardDuty EKS Protection",
+        "GuardDuty S3 Protection",
+        "GuardDuty Lambda Protection"
+      ],
+      "answer": 1,
+      "explanation": "GuardDuty EKS Protection analyzes EKS audit logs and runtime activity to detect threats in Kubernetes workloads.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "GuardDuty"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a suppression rule in GuardDuty?",
+      "options": [
+        "A rule to delete findings",
+        "A filter to automatically archive low-priority findings",
+        "A rule to disable GuardDuty",
+        "A compliance rule"
+      ],
+      "answer": 1,
+      "explanation": "Suppression rules automatically archive findings that match specific criteria, useful for filtering out expected or low-priority detections.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "GuardDuty"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A financial services company with 80 AWS accounts across 4 business units has no centralized threat detection. Last month, a cryptocurrency mining attack ran undetected for 3 weeks in a development account, costing $45,000 in EC2 charges before someone noticed the bill. The CISO mandates organization-wide threat detection with automated response - when GuardDuty detects a high-severity finding like cryptocurrency mining or credential exfiltration, the affected resource must be automatically isolated within minutes, not hours. The security team (3 people) cannot manually monitor 80 accounts, so they need findings aggregated into their central security account with automated remediation for critical threats.",
+      "requirements": [
+        "Threat detection enabled across all 80 accounts automatically (including new accounts)",
+        "Findings from all accounts visible in a single security account",
+        "Automated isolation of EC2 instances involved in high-severity findings (severity 7+)",
+        "Alert security team via PagerDuty for all high-severity findings",
+        "Minimal ongoing operational overhead for the 3-person security team"
+      ],
+      "solution": "Designate the security account as the **GuardDuty delegated administrator** in AWS Organizations - this enables GuardDuty automatically in all member accounts and aggregates findings centrally. Enable all **protection plans** (S3, EKS, Malware, RDS, Lambda, Runtime Monitoring) for comprehensive coverage. Create an **EventBridge rule** in the delegated admin account matching GuardDuty findings with severity >= 7. Target a **Lambda function** that: (1) extracts the affected EC2 instance ID from the finding, (2) attaches a quarantine security group blocking all traffic, (3) creates a snapshot for forensics, and (4) sends an alert to PagerDuty via SNS. Use **GuardDuty auto-enable** organization settings so new accounts automatically get GuardDuty enabled with the same configuration.",
+      "key_points": [
+        "Delegated administrator automatically enables GuardDuty in all org accounts - no manual setup per account",
+        "Auto-enable setting ensures new accounts are protected immediately upon creation",
+        "EventBridge receives ALL findings from member accounts in the delegated admin account",
+        "Severity levels: Low (1-3.9), Medium (4-6.9), High (7-8.9) - filter automation to avoid alert fatigue",
+        "Quarantine security groups should have NO rules (blocks all traffic) - don't delete the instance (preserve evidence)",
+        "GuardDuty is regional - enable in all regions, or use a finding aggregation region",
+        "Malware Protection scans EBS volumes when suspicious activity is detected - no agent required"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "GuardDuty"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "After enabling GuardDuty organization-wide, the security team is overwhelmed with 200+ daily findings. Investigation reveals most are false positives: their penetration testing vendor (IP range 203.0.113.0/24) triggers 'Recon:EC2/PortProbeUnprotectedPort' findings during weekly scans, their SSH bastion hosts generate 'UnauthorizedAccess:EC2/SSHBruteForce' from legitimate admin access, and a third-party monitoring service causes 'Recon:IAMUser/MaliciousIPCaller' alerts. The team is spending 4 hours daily triaging these known-good findings, causing them to miss a real credential compromise that sat in the queue for 2 days. They need to filter out predictable false positives while ensuring real threats remain visible.",
+      "requirements": [
+        "Suppress findings from the pen testing vendor's IP range (203.0.113.0/24)",
+        "Suppress SSH brute force findings for bastion hosts (tagged Role=Bastion)",
+        "Whitelist the third-party monitoring service's known IPs",
+        "Keep suppressed findings searchable for audit purposes",
+        "Ensure suppression rules don't hide real attacks from similar-looking sources"
+      ],
+      "solution": "Create **GuardDuty suppression rules** with precise filter criteria. For the pen testing vendor: create a rule matching finding type 'Recon:EC2/PortProbeUnprotectedPort' AND actor IP in 203.0.113.0/24. For bastion hosts: create a rule matching 'UnauthorizedAccess:EC2/SSHBruteForce' AND resource tag 'Role=Bastion'. For the monitoring service, add their IP addresses to a **Trusted IP List** (uploaded as a text file to S3) - GuardDuty won't generate findings for traffic from trusted IPs. Suppressed findings are auto-archived but remain searchable in the console with 'Archived' filter. Set a calendar reminder to review suppression rules quarterly and verify they're still appropriate.",
+      "key_points": [
+        "Suppression rules auto-archive matching findings - they're not deleted, just filtered from active view",
+        "Trusted IP Lists prevent finding generation entirely - use only for highly trusted sources like your own offices",
+        "Threat Lists (opposite of Trusted) flag known malicious IPs for higher-priority alerting",
+        "Suppression rules support AND logic with multiple criteria - be specific to avoid over-suppression",
+        "Filter criteria include: finding type, severity, resource tags, account ID, IP address, and more",
+        "Review archived findings periodically - attackers may spoof trusted IPs or compromise bastion hosts",
+        "Suppression rules are regional - replicate across regions or use infrastructure-as-code"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "GuardDuty"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A healthcare company stores 50TB of patient records across 200 S3 buckets. After a competitor suffered a data breach from a compromised IAM credential that exfiltrated millions of records over 2 weeks, the CISO wants proactive detection of S3-based threats. Specifically, they're concerned about: (1) compromised credentials being used to bulk-download patient data, (2) insider threats accessing buckets they don't normally touch, (3) data being copied to external accounts, and (4) public bucket misconfigurations being exploited. The security team needs anomaly detection that learns normal access patterns and alerts on deviations, not just static rules that sophisticated attackers can evade.",
+      "requirements": [
+        "Detect bulk data downloads that deviate from normal user patterns",
+        "Identify access from unusual IP addresses or geolocations",
+        "Alert on S3 data being copied to external AWS accounts",
+        "Detect reconnaissance activity like ListBuckets from anomalous principals",
+        "Machine learning-based anomaly detection (not just static rules)"
+      ],
+      "solution": "Enable **GuardDuty S3 Protection** in the delegated administrator account - this analyzes CloudTrail S3 data events (GetObject, PutObject, DeleteObject, ListObjects) using machine learning to establish baseline access patterns for each principal. GuardDuty detects and alerts on: **Exfiltration:S3/MaliciousIPCaller** (access from known malicious IPs), **Exfiltration:S3/ObjectRead.Unusual** (anomalous download volume or patterns), **Impact:S3/MaliciousIPCaller** (data deletion from bad actors), **Discovery:S3/MaliciousIPCaller.Custom** (bucket enumeration). For detecting copies to external accounts, combine with **Macie** for data discovery and **CloudTrail** analysis of cross-account PutObject calls. Create EventBridge rules to alert the security team immediately when exfiltration-related findings occur.",
+      "key_points": [
+        "S3 Protection analyzes CloudTrail data events - ensure S3 data event logging is enabled in CloudTrail",
+        "GuardDuty establishes per-principal baselines - it learns what's 'normal' for each IAM user/role",
+        "Exfiltration findings detect unusual download volumes, not just known-bad IPs",
+        "S3 Protection adds cost based on CloudTrail data event volume - monitor costs in large environments",
+        "Finding types include Discovery (recon), Exfiltration (data theft), Impact (destruction), and Policy (misconfig)",
+        "Combine with Macie for data classification - GuardDuty detects threats, Macie identifies sensitive data",
+        "S3 Protection doesn't require any S3 bucket configuration changes - it reads CloudTrail events"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "GuardDuty"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "lab",
+      "title": "GuardDuty Setup and Sample Findings",
+      "objective": "Enable GuardDuty threat detection and generate sample findings to understand the types of threats it detects and how to investigate them.",
+      "difficulty": "beginner",
+      "estimated_time": "20-30 min",
+      "services": [
+        "GuardDuty",
+        "EventBridge"
+      ],
+      "prerequisites": [
+        "AWS account (GuardDuty has a 30-day free trial)"
+      ],
+      "requirements": [
+        "Enable GuardDuty in your account/region",
+        "Generate sample findings (Settings -> Generate sample findings)",
+        "Review the sample findings in the console",
+        "Understand finding types: Recon, UnauthorizedAccess, Trojan, CryptoCurrency, etc.",
+        "Examine a finding's details: affected resource, action, actor, evidence",
+        "Archive a finding (marks it as reviewed)",
+        "Create a suppression rule to filter known-good behavior",
+        "Set up an EventBridge rule to send findings to SNS email"
+      ],
+      "hints": [
+        "Sample findings have [SAMPLE] prefix - not real threats",
+        "Severity levels: Low (1-3.9), Medium (4-6.9), High (7-8.9), Critical (9-10)",
+        "Finding details show how to investigate and remediate",
+        "EventBridge event pattern: { 'source': ['aws.guardduty'] }"
+      ],
+      "validation_criteria": [
+        "GuardDuty shows 'Enabled' status",
+        "Sample findings appear across multiple finding types",
+        "Can identify the affected resource in a finding",
+        "Can identify the threat actor (IP, user, etc.) in a finding",
+        "EventBridge rule triggers SNS notification on findings"
+      ],
+      "solution_overview": "GuardDuty analyzes VPC Flow Logs, CloudTrail logs, and DNS logs to detect threats using machine learning and threat intelligence. Finding types include reconnaissance, instance compromise, account compromise, and cryptocurrency mining. Use EventBridge for automated response. Sample findings help you understand the format without real threats.",
+      "cleanup": [
+        "Disable GuardDuty (or keep for continued protection)",
+        "Delete EventBridge rule and SNS topic",
+        "Note: Disabling removes all findings and configurations"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "GuardDuty",
+          "EventBridge"
+        ]
+      }
+    },
+    {
+      "type": "lab",
+      "title": "GuardDuty Automated Remediation",
+      "objective": "Build an automated response to GuardDuty findings using EventBridge and Lambda to isolate compromised EC2 instances.",
+      "difficulty": "intermediate",
+      "estimated_time": "40-50 min",
+      "services": [
+        "GuardDuty",
+        "EventBridge",
+        "Lambda",
+        "EC2"
+      ],
+      "prerequisites": [
+        "GuardDuty enabled",
+        "Basic Lambda knowledge",
+        "Understanding of security groups"
+      ],
+      "requirements": [
+        "Create a 'quarantine' security group that blocks all inbound/outbound traffic",
+        "Create a Lambda function that replaces an EC2 instance's security groups with the quarantine SG",
+        "Lambda input: GuardDuty finding event with instance ID",
+        "Create an EventBridge rule matching high-severity EC2-related GuardDuty findings",
+        "Target the Lambda function from the EventBridge rule",
+        "Test with sample findings or create a test finding scenario",
+        "Verify the Lambda correctly extracts the instance ID and applies quarantine SG",
+        "Add SNS notification in the Lambda for alerting the team"
+      ],
+      "hints": [
+        "Event pattern: filter by detail.severity >= 7 and detail.resource.resourceType = 'Instance'",
+        "Instance ID is in: event['detail']['resource']['instanceDetails']['instanceId']",
+        "Lambda needs ec2:ModifyInstanceAttribute and ec2:DescribeSecurityGroups permissions",
+        "Use SNS to notify security team when auto-remediation triggers"
+      ],
+      "validation_criteria": [
+        "Quarantine security group blocks all traffic (no rules)",
+        "Lambda successfully parses GuardDuty event format",
+        "Lambda replaces instance security groups with quarantine SG",
+        "EventBridge rule only triggers for high-severity EC2 findings",
+        "SNS notification sent when remediation occurs"
+      ],
+      "solution_overview": "Automated remediation reduces response time from minutes to seconds. When GuardDuty detects a high-severity threat on an EC2 instance, EventBridge routes the finding to Lambda. Lambda isolates the instance by replacing its security groups with a quarantine group that blocks all traffic, preventing lateral movement while preserving evidence for investigation.",
+      "cleanup": [
+        "Delete the EventBridge rule",
+        "Delete the Lambda function",
+        "Delete the quarantine security group",
+        "Delete SNS topic if created"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "GuardDuty",
+          "EventBridge",
+          "Lambda",
+          "EC2"
+        ]
+      }
+    }
+  ],
+  "services": [
+    "GuardDuty"
+  ]
+}

@@ -1,0 +1,395 @@
+{
+  "topic": "IAM Access Analyzer",
+  "exam": "security",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is IAM Access Analyzer?",
+      "options": [
+        "A service for creating IAM policies",
+        "A service that identifies resources shared with external entities and validates policies",
+        "A service for managing IAM users",
+        "A service for rotating credentials"
+      ],
+      "answer": 1,
+      "explanation": "IAM Access Analyzer identifies resources (S3, IAM roles, KMS, Lambda, SQS, Secrets Manager) shared outside your account/organization and validates IAM policies.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "IAM Access Analyzer"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the zone of trust in Access Analyzer?",
+      "options": [
+        "The boundary (account or organization) within which resource sharing is considered internal",
+        "A network ACL",
+        "A VPC security zone",
+        "An IAM policy boundary"
+      ],
+      "answer": 0,
+      "explanation": "The zone of trust defines what's 'internal'. For an account-level analyzer, other accounts are external. For an organization analyzer, member accounts are internal.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "IAM Access Analyzer"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What are Access Analyzer findings?",
+      "options": [
+        "Network traffic reports",
+        "Alerts about resources accessible from outside the zone of trust",
+        "Compliance certificates",
+        "Billing alerts"
+      ],
+      "answer": 1,
+      "explanation": "Findings identify resources with policies that grant access to external principals (accounts, users, roles, federated users, or services) outside your zone of trust.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "IAM Access Analyzer"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is policy validation in Access Analyzer?",
+      "options": [
+        "Checking IAM policies against best practices and grammar rules",
+        "Deleting invalid policies",
+        "Encrypting policies",
+        "Copying policies between accounts"
+      ],
+      "answer": 0,
+      "explanation": "Policy validation analyzes IAM policies to identify errors, security warnings, and suggestions based on AWS best practices before deployment.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "IAM Access Analyzer"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is policy generation in Access Analyzer?",
+      "options": [
+        "Deleting unused policies",
+        "Manually writing policies",
+        "Copying existing policies",
+        "Generating least-privilege policies based on CloudTrail access activity"
+      ],
+      "answer": 3,
+      "explanation": "Policy generation analyzes CloudTrail logs to identify actual API calls made by a principal, then generates a least-privilege policy matching that activity.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "IAM Access Analyzer"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is unused access analysis in Access Analyzer?",
+      "options": [
+        "Finding unused S3 objects",
+        "Finding unused EC2 instances",
+        "Identifying IAM roles, users, and permissions that haven't been used",
+        "Finding unused VPCs"
+      ],
+      "answer": 2,
+      "explanation": "Unused access analysis identifies IAM roles, users, access keys, and permissions that haven't been used within a specified period, helping remove excess privileges.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "IAM Access Analyzer"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What resource types does Access Analyzer monitor for external access?",
+      "options": [
+        "S3, IAM roles, KMS keys, Lambda functions, SQS queues, Secrets Manager, SNS topics, EBS snapshots, RDS snapshots, ECR repositories",
+        "Only S3 buckets",
+        "Only IAM policies",
+        "Only EC2 instances"
+      ],
+      "answer": 0,
+      "explanation": "Access Analyzer monitors many resource types including S3, IAM roles, KMS, Lambda, SQS, SNS, Secrets Manager, EBS/RDS snapshots, and ECR repositories.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "IAM Access Analyzer"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How can Access Analyzer findings be integrated with remediation workflows?",
+      "options": [
+        "Via EventBridge to trigger automated remediation",
+        "Only manual remediation",
+        "Only via email",
+        "Findings cannot trigger automation"
+      ],
+      "answer": 0,
+      "explanation": "Access Analyzer integrates with EventBridge, enabling automated workflows to respond to findings, such as notifying teams or triggering remediation Lambda functions.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "IAM Access Analyzer"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A security team needs to identify all resources in their organization that are accessible from outside the organization.",
+      "requirements": [
+        "Organization-wide visibility",
+        "Identify external access",
+        "Continuous monitoring",
+        "Prioritize remediation"
+      ],
+      "solution": "Create an **organization-level Access Analyzer** in the management or delegated admin account. The analyzer continuously monitors all member accounts and generates findings for resources accessible externally. Review and remediate findings by priority.",
+      "key_points": [
+        "Organization analyzer treats all members as internal",
+        "Continuously monitors supported resource types",
+        "Findings show the external principal and conditions",
+        "Archive findings that are intentionally external"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "IAM Access Analyzer"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A team wants to create least-privilege IAM policies for an application based on its actual usage.",
+      "requirements": [
+        "Least-privilege policies",
+        "Based on actual usage",
+        "Avoid over-permissive policies",
+        "Reduce manual effort"
+      ],
+      "solution": "Use **Access Analyzer policy generation**. Select the IAM role and a CloudTrail trail with at least 90 days of history. Access Analyzer generates a policy based on actual API calls. Review and refine the generated policy before deployment.",
+      "key_points": [
+        "Policy generation analyzes CloudTrail logs",
+        "Longer trails provide more accurate policies",
+        "Review generated policies before applying",
+        "Helps achieve least privilege efficiently"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "IAM Access Analyzer"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An organization wants to identify and remove unused IAM permissions to reduce their attack surface.",
+      "requirements": [
+        "Find unused permissions",
+        "Identify unused roles and users",
+        "Continuous monitoring",
+        "Actionable recommendations"
+      ],
+      "solution": "Enable **unused access analysis** in Access Analyzer with an organization-level analyzer. Configure the analysis period (e.g., 90 days). Review findings for unused roles, users, access keys, and permissions. Remove or disable unused entities.",
+      "key_points": [
+        "Identifies unused roles, users, and access keys",
+        "Shows unused permissions within active roles",
+        "Configurable analysis period",
+        "Helps maintain least privilege over time"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "IAM Access Analyzer"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "lab",
+      "title": "IAM Access Analyzer - Find External Access",
+      "objective": "Use IAM Access Analyzer to identify resources in your account that are shared with external principals (other accounts, public access).",
+      "difficulty": "beginner",
+      "estimated_time": "25-35 min",
+      "services": [
+        "IAM Access Analyzer",
+        "S3",
+        "IAM"
+      ],
+      "prerequisites": [
+        "AWS account with IAM and S3 permissions"
+      ],
+      "requirements": [
+        "Create an IAM Access Analyzer for your account (zone of trust = account)",
+        "Create an S3 bucket with a bucket policy allowing public read (intentionally misconfigured)",
+        "Create an IAM role with a trust policy allowing another account (use a fake account ID)",
+        "Wait 1-2 minutes for Access Analyzer to scan",
+        "View the findings in the Access Analyzer console",
+        "Identify the finding for the public S3 bucket",
+        "Identify the finding for the externally-trusted IAM role",
+        "Archive the IAM role finding (if intentional) to show as reviewed",
+        "Fix the S3 bucket policy and verify the finding is resolved"
+      ],
+      "hints": [
+        "Access Analyzer continuously monitors - new findings appear automatically",
+        "Findings show the external principal and the access granted",
+        "Archive findings that are intentionally external",
+        "Resolved findings show when the issue is fixed"
+      ],
+      "validation_criteria": [
+        "Access Analyzer is active for the account",
+        "Finding generated for public S3 bucket",
+        "Finding generated for IAM role trusting external account",
+        "Archived finding shows in the Archived tab",
+        "Removing public access resolves the S3 finding"
+      ],
+      "solution_overview": "IAM Access Analyzer uses automated reasoning to identify resource policies that grant access to external principals. It continuously monitors S3, IAM roles, KMS keys, Lambda, SQS, SNS, Secrets Manager, EBS/RDS snapshots, and ECR. Findings help identify unintended external access. Archive findings that are intentionally external.",
+      "cleanup": [
+        "Delete the S3 bucket",
+        "Delete the IAM role",
+        "Delete the Access Analyzer (optional - it's free)"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "IAM Access Analyzer",
+          "S3",
+          "IAM"
+        ]
+      }
+    },
+    {
+      "type": "lab",
+      "title": "IAM Access Analyzer - Policy Validation",
+      "objective": "Use Access Analyzer policy validation to check IAM policies for security warnings and errors before deployment.",
+      "difficulty": "beginner",
+      "estimated_time": "20-25 min",
+      "services": [
+        "IAM Access Analyzer",
+        "IAM"
+      ],
+      "prerequisites": [
+        "Basic understanding of IAM policy structure"
+      ],
+      "requirements": [
+        "Open the IAM Policy Editor in the AWS Console",
+        "Create a new policy with intentional issues: overly permissive (s3:*), missing resource constraint",
+        "Use the 'Validate policy' feature (Access Analyzer integration)",
+        "Review the warnings and suggestions",
+        "Fix the policy based on recommendations",
+        "Create another policy with NotResource or NotAction",
+        "Validate and understand the security warnings for Not* elements",
+        "Use the policy generation feature: select a role and generate policy from CloudTrail activity"
+      ],
+      "hints": [
+        "Policy validation runs in the IAM console policy editor",
+        "Look for SECURITY_WARNING, ERROR, WARNING, SUGGESTION",
+        "NotAction and NotResource often grant more access than intended",
+        "Policy generation requires a CloudTrail trail with history"
+      ],
+      "validation_criteria": [
+        "Policy validation identifies overly permissive s3:* action",
+        "Validation warns about missing resource constraints",
+        "Validation flags NotAction/NotResource security concerns",
+        "Fixed policy passes validation with no errors",
+        "Understand the difference between ERROR, WARNING, SUGGESTION"
+      ],
+      "solution_overview": "Access Analyzer policy validation uses automated reasoning to check policies against AWS best practices and security standards. It identifies overly permissive policies, missing constraints, and risky constructs like NotAction. Use it before deploying policies to catch issues early. Policy generation creates least-privilege policies from actual CloudTrail usage.",
+      "cleanup": [
+        "Delete any test policies created"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "IAM Access Analyzer",
+          "IAM"
+        ]
+      }
+    }
+  ],
+  "services": [
+    "IAM Access Analyzer"
+  ]
+}

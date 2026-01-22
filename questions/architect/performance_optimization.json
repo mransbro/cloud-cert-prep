@@ -1,0 +1,401 @@
+{
+  "topic": "Performance Optimization",
+  "exam": "architect",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "When should you choose ElastiCache for Redis over Memcached?",
+      "options": [
+        "When you need the simplest caching solution",
+        "When you need persistence, replication, and complex data structures",
+        "When you only cache simple key-value pairs",
+        "When you need multi-threaded performance"
+      ],
+      "answer": 1,
+      "explanation": "Redis supports persistence (snapshots/AOF), replication, pub/sub, complex data types (lists, sets, sorted sets), and transactions. Memcached is simpler and multi-threaded but lacks these features.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Performance Optimization"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What caching strategy writes data to the cache only when a cache miss occurs?",
+      "options": [
+        "Write-behind (write-back)",
+        "Read-through",
+        "Lazy loading (cache-aside)",
+        "Write-through"
+      ],
+      "answer": 2,
+      "explanation": "Lazy loading (cache-aside) only populates the cache when data is requested and not found. This avoids caching unused data but can result in cache misses on first access.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Performance Optimization"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the PRIMARY difference between Global Accelerator and CloudFront?",
+      "options": [
+        "CloudFront caches content; Global Accelerator optimizes TCP/UDP traffic routing",
+        "CloudFront doesn't use edge locations",
+        "Global Accelerator only works with S3",
+        "Global Accelerator is cheaper"
+      ],
+      "answer": 0,
+      "explanation": "CloudFront is a CDN that caches content at edge locations. Global Accelerator provides static anycast IPs and routes TCP/UDP traffic over the AWS backbone to the optimal endpoint, without caching.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Performance Optimization"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which EC2 placement group provides the lowest network latency between instances?",
+      "options": [
+        "Spread placement group",
+        "Partition placement group",
+        "Cluster placement group",
+        "Default placement"
+      ],
+      "answer": 2,
+      "explanation": "Cluster placement groups pack instances close together in the same AZ, providing the lowest latency and highest network throughput (up to 100 Gbps). Used for HPC and tightly-coupled workloads.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Performance Optimization"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the benefit of using Enhanced Networking on EC2?",
+      "options": [
+        "Higher bandwidth, lower latency, and lower jitter",
+        "Increased storage IOPS",
+        "Automatic load balancing",
+        "Cross-region connectivity"
+      ],
+      "answer": 0,
+      "explanation": "Enhanced Networking uses SR-IOV to provide higher bandwidth (up to 100 Gbps), lower latency, and lower jitter compared to traditional virtualized networking. No additional cost.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Performance Optimization"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which DynamoDB feature automatically caches frequently accessed data with microsecond latency?",
+      "options": [
+        "DynamoDB Streams",
+        "On-demand capacity",
+        "DynamoDB Accelerator (DAX)",
+        "Global Tables"
+      ],
+      "answer": 2,
+      "explanation": "DAX is an in-memory cache for DynamoDB that reduces read latency from milliseconds to microseconds. It's API-compatible with DynamoDB, requiring minimal application changes.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Performance Optimization"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is CloudFront Origin Shield?",
+      "options": [
+        "An additional caching layer that reduces load on your origin",
+        "DDoS protection for CloudFront",
+        "An origin failover mechanism",
+        "A firewall for origins"
+      ],
+      "answer": 0,
+      "explanation": "Origin Shield adds a centralized caching layer between edge locations and your origin. This reduces origin load by consolidating requests and improves cache hit ratio.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Performance Optimization"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which RDS feature allows read traffic to be distributed across multiple database copies?",
+      "options": [
+        "RDS Proxy",
+        "Read replicas",
+        "Performance Insights",
+        "Multi-AZ deployment"
+      ],
+      "answer": 1,
+      "explanation": "Read replicas allow you to scale read traffic across multiple asynchronous copies of the primary database. Multi-AZ is for failover, not read scaling.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Performance Optimization"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What does RDS Proxy help with?",
+      "options": [
+        "Migrating databases",
+        "Backing up databases",
+        "Encrypting database connections",
+        "Managing database connections and improving scalability for serverless"
+      ],
+      "answer": 3,
+      "explanation": "RDS Proxy pools and shares database connections, reducing connection overhead. It's particularly useful for Lambda and other serverless workloads that create many short-lived connections.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Performance Optimization"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which metric indicates that an ElastiCache cluster needs more nodes or larger instance types?",
+      "options": [
+        "CacheHits",
+        "CPUUtilization consistently high and Evictions increasing",
+        "NetworkBytesIn",
+        "NewConnections"
+      ],
+      "answer": 1,
+      "explanation": "High CPU utilization combined with increasing evictions indicates the cache is under pressure. Evictions mean items are being removed to make room for new data, causing cache misses.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Performance Optimization"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A web application has slow database queries that are repeated frequently. The team wants to reduce database load and improve response times.",
+      "requirements": [
+        "Reduce database load",
+        "Improve read latency",
+        "Minimal application changes"
+      ],
+      "solution": "Implement **ElastiCache for Redis** with a **lazy loading** (cache-aside) strategy. For write-heavy workloads, consider **write-through** caching. Set appropriate **TTL** values based on data freshness requirements.",
+      "key_points": [
+        "Lazy loading only caches data when accessed",
+        "Write-through ensures cache is always current",
+        "TTL prevents stale data accumulation",
+        "Monitor hit rate and evictions for sizing"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Performance Optimization"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A global application needs to serve users with the lowest latency regardless of their location, but the backend is in a single region.",
+      "requirements": [
+        "Global low latency",
+        "Single-region backend",
+        "Non-HTTP/HTTPS traffic support"
+      ],
+      "solution": "Deploy **AWS Global Accelerator** with endpoints in your region. Users connect to the nearest edge location and traffic routes over the AWS backbone. For cacheable HTTP content, add **CloudFront** in front.",
+      "key_points": [
+        "Global Accelerator provides static anycast IPs",
+        "Traffic uses AWS backbone, not public internet",
+        "Works with TCP/UDP, not just HTTP",
+        "CloudFront for cacheable content, GA for dynamic/TCP"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Performance Optimization"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A high-performance computing workload requires the lowest possible network latency between nodes for distributed computation.",
+      "requirements": [
+        "Lowest network latency",
+        "High bandwidth between nodes",
+        "Tightly coupled workload"
+      ],
+      "solution": "Use a **cluster placement group** with instances that support **Enhanced Networking** (ENA). Choose instance types with high network bandwidth (e.g., c5n.18xlarge). Consider **EFA** (Elastic Fabric Adapter) for MPI workloads.",
+      "key_points": [
+        "Cluster placement provides lowest latency",
+        "ENA provides up to 100 Gbps bandwidth",
+        "EFA enables OS-bypass for HPC workloads",
+        "All instances should be same type in cluster"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Performance Optimization"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A DynamoDB table has read-heavy traffic with many repeated queries for the same items. Latency needs to be reduced from milliseconds to microseconds.",
+      "requirements": [
+        "Microsecond read latency",
+        "Handle repeated queries",
+        "Minimal code changes"
+      ],
+      "solution": "Deploy **DynamoDB Accelerator (DAX)** as an in-memory cache. Update the application to use the DAX client (API-compatible with DynamoDB). Configure cluster size based on read throughput requirements.",
+      "key_points": [
+        "DAX provides microsecond latency for cached reads",
+        "API-compatible means minimal code changes",
+        "Write-through caching keeps data current",
+        "Consider item and query caching behaviors"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Performance Optimization"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A serverless application using Lambda experiences database connection exhaustion during traffic spikes because each Lambda invocation opens a new connection.",
+      "requirements": [
+        "Handle connection spikes",
+        "Reduce database load",
+        "Support Lambda concurrency"
+      ],
+      "solution": "Implement **RDS Proxy** between Lambda and the database. RDS Proxy pools connections and handles the connection lifecycle, allowing thousands of Lambda connections to share a smaller pool of database connections.",
+      "key_points": [
+        "RDS Proxy pools and reuses connections",
+        "Supports MySQL, PostgreSQL, and Aurora",
+        "Enables IAM authentication for Lambda",
+        "Improves failover time for Multi-AZ"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Performance Optimization"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A media website serves the same images and videos to millions of users globally. Origin costs are high due to repeated requests.",
+      "requirements": [
+        "Reduce origin load",
+        "Global delivery",
+        "Cost optimization"
+      ],
+      "solution": "Use **CloudFront** with **Origin Shield** enabled in the region closest to your origin. Configure appropriate **cache behaviors** and **TTLs**. Use **S3** with CloudFront OAC for static assets.",
+      "key_points": [
+        "Origin Shield consolidates origin requests",
+        "Increases cache hit ratio",
+        "Reduces origin data transfer costs",
+        "Consider Lambda@Edge for dynamic customization"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Performance Optimization"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Performance Optimization"
+  ]
+}

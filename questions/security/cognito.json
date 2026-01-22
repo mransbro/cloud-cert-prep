@@ -1,0 +1,234 @@
+{
+  "topic": "Cognito",
+  "exam": "security",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is the primary purpose of a Cognito User Pool?",
+      "options": [
+        "Encrypt data at rest",
+        "Provide DDoS protection",
+        "Manage user sign-up and authentication",
+        "Federate AWS IAM roles for AWS API access"
+      ],
+      "answer": 2,
+      "explanation": "User Pools provide user registration, authentication, and token issuance.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Cognito"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the primary purpose of a Cognito Identity Pool?",
+      "options": [
+        "Manage user passwords",
+        "Issue TLS certificates",
+        "Provide temporary AWS credentials for authenticated/unauthenticated users",
+        "Manage MFA devices"
+      ],
+      "answer": 2,
+      "explanation": "Identity Pools provide temporary AWS credentials via IAM roles.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Cognito"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which statement is true about User Pools vs Identity Pools?",
+      "options": [
+        "User Pools issue AWS credentials directly",
+        "Identity Pools handle authentication only",
+        "User Pools handle authentication; Identity Pools provide AWS credentials",
+        "They are the same service"
+      ],
+      "answer": 2,
+      "explanation": "User Pools handle authentication and tokens; Identity Pools provide AWS credentials.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Cognito"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What types of tokens does Cognito User Pool issue?",
+      "options": [
+        "ID token, access token, and refresh token",
+        "AWS STS tokens",
+        "Only JWT tokens",
+        "Only access tokens"
+      ],
+      "answer": 0,
+      "explanation": "User Pools issue three tokens: ID token (user identity), access token (API authorization), and refresh token (for obtaining new tokens).",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Cognito"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which identity providers can Cognito User Pools federate with?",
+      "options": [
+        "Social providers (Google, Facebook, Apple, Amazon), SAML, and OIDC",
+        "Only SAML 2.0 providers",
+        "Only Amazon, Google, and Facebook",
+        "Only Active Directory"
+      ],
+      "answer": 0,
+      "explanation": "User Pools support federation with social identity providers, SAML 2.0 providers (like AD FS), and OIDC-compliant providers.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Cognito"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a Cognito hosted UI?",
+      "options": [
+        "An admin console",
+        "A custom-built UI for your application",
+        "A mobile SDK",
+        "A ready-to-use web UI for sign-up and sign-in"
+      ],
+      "answer": 3,
+      "explanation": "The hosted UI provides a customizable, ready-to-use authentication interface that handles sign-up, sign-in, and federated authentication flows.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Cognito"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A mobile app needs user sign-in and access to S3 resources without embedding AWS credentials.",
+      "requirements": [
+        "User authentication",
+        "Temporary AWS credentials",
+        "No hard-coded keys"
+      ],
+      "solution": "Use **Cognito User Pools** for authentication and **Identity Pools** to exchange tokens for temporary AWS credentials with scoped IAM roles.",
+      "key_points": [
+        "User Pools manage sign-in",
+        "Identity Pools provide temporary credentials",
+        "IAM roles enforce least privilege"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Cognito"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company wants users to sign in with their corporate Active Directory credentials to access a web application.",
+      "requirements": [
+        "SSO with corporate AD",
+        "No duplicate user management",
+        "Standard OAuth/OIDC tokens"
+      ],
+      "solution": "Configure a **Cognito User Pool** with **SAML federation** to the corporate AD (via ADFS or Azure AD). Users authenticate through the corporate IdP and receive Cognito tokens.",
+      "key_points": [
+        "User Pools support SAML and OIDC federation",
+        "Users authenticate via corporate IdP",
+        "No need to recreate users in Cognito"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Cognito"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A gaming app needs to allow guest users to save progress without signing up, but later link to a social login.",
+      "requirements": [
+        "Anonymous/guest access initially",
+        "Link to social identity later",
+        "Preserve user data across linking"
+      ],
+      "solution": "Use **Cognito Identity Pools** with unauthenticated access to provide guest credentials. When users sign in with a social provider, use **identity linking** to merge the guest identity with the authenticated one.",
+      "key_points": [
+        "Identity Pools support unauthenticated access",
+        "Identity linking preserves data across auth transitions",
+        "Supports Google, Facebook, Apple, and OIDC providers"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Cognito"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Cognito"
+  ]
+}

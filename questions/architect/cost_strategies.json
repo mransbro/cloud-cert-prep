@@ -1,0 +1,479 @@
+{
+  "topic": "Cost Optimization Strategies",
+  "category": "architect",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "How should you configure a Spot Fleet to maximize availability while minimizing cost?",
+      "options": [
+        "Use On-Demand instances as the primary capacity",
+        "Use a single instance type in one Availability Zone",
+        "Only use the cheapest instance type",
+        "Diversify across multiple instance types, sizes, and Availability Zones with capacity-optimized allocation"
+      ],
+      "answer": 3,
+      "explanation": "Diversification across instance types, sizes, and AZs reduces interruption risk since Spot capacity varies independently. Capacity-optimized allocation strategy selects pools with the most available capacity, further reducing interruptions compared to lowest-price strategy.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "EC2"
+        ],
+        "domains": {
+          "SAP-C02": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the Spot Instance capacity-optimized allocation strategy?",
+      "options": [
+        "Allocates capacity equally across all pools",
+        "Selects the lowest priced Spot pools",
+        "Selects Spot pools with the most available capacity to reduce interruption likelihood",
+        "Prioritizes specific instance types"
+      ],
+      "answer": 2,
+      "explanation": "Capacity-optimized strategy analyzes real-time capacity data and selects pools with the highest availability, reducing interruption probability. This is often better than lowest-price strategy for workloads sensitive to interruptions, even if slightly more expensive.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "EC2"
+        ],
+        "domains": {
+          "SAP-C02": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How can you handle Spot Instance interruptions gracefully in a containerized environment?",
+      "options": [
+        "Disable Spot interruption notices",
+        "Only run stateless containers",
+        "Spot interruptions cannot be handled in containers",
+        "Use ECS/EKS with Spot Instance draining, node termination handlers, and pod disruption budgets"
+      ],
+      "answer": 3,
+      "explanation": "ECS Spot Instance draining detects interruption notices and stops placing new tasks on the instance. For EKS, the AWS Node Termination Handler cordons and drains nodes. Pod disruption budgets ensure minimum replicas during disruptions. This enables graceful workload migration before termination.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "EC2",
+          "ECS",
+          "EKS"
+        ],
+        "domains": {
+          "SAP-C02": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between zonal and regional Reserved Instances?",
+      "options": [
+        "Zonal RIs can be shared across accounts",
+        "Zonal RIs provide capacity reservation in a specific AZ; regional RIs offer flexibility across AZs but no capacity reservation",
+        "There is no difference",
+        "Regional RIs are cheaper"
+      ],
+      "answer": 1,
+      "explanation": "Zonal RIs reserve capacity in a specific AZ, guaranteeing you can launch instances. Regional RIs don't reserve capacity but apply discounts across all AZs in the region automatically. Choose zonal for capacity guarantee, regional for AZ flexibility.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "EC2"
+        ],
+        "domains": {
+          "SAP-C02": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How can you share Reserved Instances across accounts in AWS Organizations?",
+      "options": [
+        "Use AWS RAM to share RIs",
+        "Enable RI sharing in the management account; RIs automatically apply to matching usage in member accounts",
+        "RIs cannot be shared",
+        "Copy RIs to each account"
+      ],
+      "answer": 1,
+      "explanation": "Enable RI sharing (discount sharing) in the Organizations management account's billing preferences. RIs purchased in any account then apply to matching usage across all accounts in the organization, maximizing utilization. Individual accounts can be excluded if needed.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "EC2",
+          "Organizations"
+        ],
+        "domains": {
+          "SAP-C02": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "When should you sell Reserved Instances in the RI Marketplace?",
+      "options": [
+        "When you need more capacity",
+        "RIs cannot be sold",
+        "To upgrade to Convertible RIs",
+        "When you no longer need the capacity and want to recover some value from Standard RIs"
+      ],
+      "answer": 3,
+      "explanation": "Sell Standard RIs (not Convertible) in the RI Marketplace when your needs change - instance family changes, workload decommissioned, or moving to Savings Plans. Buyers get discounts for the remaining term. You recover value rather than letting RIs go unused.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "EC2"
+        ],
+        "domains": {
+          "SAP-C02": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the key advantage of Savings Plans over Reserved Instances?",
+      "options": [
+        "Higher discounts",
+        "Capacity reservations",
+        "Automatic application across instance changes, regions, and even services (Fargate, Lambda)",
+        "No commitment required"
+      ],
+      "answer": 2,
+      "explanation": "Savings Plans commit to hourly spend rather than specific instances. Compute Savings Plans automatically apply to any EC2 instance (any family, size, region, OS) plus Fargate and Lambda. This provides flexibility when workloads change without managing exchanges or selling RIs.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "EC2",
+          "Lambda",
+          "Fargate"
+        ],
+        "domains": {
+          "SAP-C02": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does Cost Explorer rightsizing recommendations work?",
+      "options": [
+        "Analyzes CloudWatch metrics to recommend downsizing over-provisioned instances or upgrading under-provisioned ones",
+        "It only works with Reserved Instances",
+        "It automatically resizes instances",
+        "It only recommends instance termination"
+      ],
+      "answer": 0,
+      "explanation": "Cost Explorer analyzes 14 days of CloudWatch CPU/memory utilization to identify over-provisioned instances. It recommends specific instance type changes showing estimated savings. Recommendations consider RI coverage and can be filtered by tags, accounts, or instance families.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Cost Explorer",
+          "CloudWatch"
+        ],
+        "domains": {
+          "SAP-C02": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What does AWS Compute Optimizer analyze beyond Cost Explorer?",
+      "options": [
+        "They analyze the same data",
+        "Compute Optimizer uses ML on detailed metrics including memory, and recommends EBS volumes and Lambda memory",
+        "Compute Optimizer only analyzes network",
+        "Cost Explorer is more comprehensive"
+      ],
+      "answer": 1,
+      "explanation": "Compute Optimizer uses machine learning on 14+ days of CloudWatch metrics including memory (via CloudWatch agent). It recommends EC2 instances, Auto Scaling groups, EBS volumes, Lambda memory, and ECS on Fargate. It provides risk ratings for each recommendation.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Compute Optimizer"
+        ],
+        "domains": {
+          "SAP-C02": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do AWS Budgets Actions provide automated cost control?",
+      "options": [
+        "They automatically purchase Savings Plans",
+        "They only send notifications",
+        "They can apply IAM/SCP policies or stop EC2/RDS instances when budget thresholds are exceeded",
+        "They automatically delete resources"
+      ],
+      "answer": 2,
+      "explanation": "Budget Actions execute automatically when thresholds are exceeded: apply IAM policies to restrict actions, attach SCPs to accounts, or stop EC2/RDS instances. This provides guardrails to prevent runaway costs while maintaining control over which actions occur.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "AWS Budgets"
+        ],
+        "domains": {
+          "SAP-C02": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of Cost Allocation Tags?",
+      "options": [
+        "To encrypt cost data",
+        "To categorize and track AWS costs by project, team, environment, or custom dimensions",
+        "To allocate capacity",
+        "To reduce costs automatically"
+      ],
+      "answer": 1,
+      "explanation": "Cost Allocation Tags enable cost tracking by custom dimensions. Activate AWS-generated tags (aws:createdBy) or user-defined tags in Billing console. Tagged resources appear in Cost Explorer and Cost and Usage Reports, enabling chargeback, showback, and cost accountability by team/project.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Cost Explorer",
+          "Billing"
+        ],
+        "domains": {
+          "SAP-C02": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How can you forecast AWS costs for capacity planning?",
+      "options": [
+        "Only through third-party tools",
+        "Use Cost Explorer forecasting which projects costs up to 12 months based on historical patterns",
+        "AWS doesn't provide forecasting",
+        "By manually calculating from price sheets"
+      ],
+      "answer": 1,
+      "explanation": "Cost Explorer provides 12-month cost forecasting using machine learning on historical spending patterns. Forecasts include confidence intervals. Combine with AWS Pricing Calculator for new workload estimates. Budgets can also include forecasted spend alerts.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Cost Explorer"
+        ],
+        "domains": {
+          "SAP-C02": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What strategy optimizes Reserved Instance utilization across an organization?",
+      "options": [
+        "Only use On-Demand instances",
+        "Centralize RI purchases in management account with sharing enabled, using Cost Explorer recommendations",
+        "Purchase RIs in each account separately",
+        "Purchase maximum RIs upfront"
+      ],
+      "answer": 1,
+      "explanation": "Centralize RI purchasing in the management account with RI sharing enabled. Use Cost Explorer RI recommendations which analyze organization-wide usage. This maximizes utilization since RIs apply to matching usage across all accounts, avoiding unused capacity in individual accounts.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "EC2",
+          "Organizations",
+          "Cost Explorer"
+        ],
+        "domains": {
+          "SAP-C02": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "When should you use Spot Blocks (defined duration Spot)?",
+      "options": [
+        "For workloads longer than 6 hours",
+        "To guarantee lowest price",
+        "For all Spot workloads",
+        "Spot Blocks are deprecated; use Spot Instances with interruption handling instead"
+      ],
+      "answer": 3,
+      "explanation": "Spot Blocks (defined duration Spot Instances) are deprecated and no longer available for new usage. For workloads requiring uninterrupted execution, use Spot with interruption handling, On-Demand, or a mix. Design for interruption rather than trying to avoid it.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "EC2"
+        ],
+        "domains": {
+          "SAP-C02": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do you optimize costs for infrequently accessed EBS snapshots?",
+      "options": [
+        "Delete all old snapshots",
+        "EBS snapshots have only one pricing tier",
+        "Compress snapshots manually",
+        "Use EBS Snapshots Archive for snapshots accessed once per quarter or less, at 75% lower cost"
+      ],
+      "answer": 3,
+      "explanation": "EBS Snapshots Archive stores snapshots at 75% lower cost than standard tier. Archived snapshots take 24-72 hours to restore. Use for compliance archives, old AMI backups, or any snapshot accessed quarterly or less. Automate archival with Data Lifecycle Manager.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "EBS"
+        ],
+        "domains": {
+          "SAP-C02": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company runs a large-scale batch processing platform on EC2. Jobs run for 30 minutes to 4 hours and are restartable. Current On-Demand costs are $200,000/month. The platform uses mixed instance types (c5.xlarge, c5.2xlarge, m5.xlarge) based on job requirements.",
+      "requirements": [
+        "Reduce compute costs by 60%+",
+        "Jobs can be restarted if interrupted",
+        "Maintain processing throughput",
+        "Support multiple instance types"
+      ],
+      "solution": "Migrate to **Spot Fleet** with **capacity-optimized** allocation strategy. Define multiple instance pools (c5.xlarge, c5.2xlarge, c5a.xlarge, c5a.2xlarge, m5.xlarge, m5a.xlarge) across all AZs. Implement **checkpointing** to save job progress every 5 minutes. Use **Spot interruption notices** via instance metadata or EventBridge to save state before termination. Maintain a small **On-Demand base** (10-20%) for time-critical jobs using mixed instances policy.",
+      "key_points": [
+        "Diversification across instance types and AZs maximizes Spot availability",
+        "Capacity-optimized reduces interruptions vs lowest-price strategy",
+        "Checkpointing minimizes work loss on interruption",
+        "Mixed On-Demand/Spot provides balance of cost and reliability"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "EC2"
+        ],
+        "domains": {
+          "SAP-C02": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An enterprise has 500 AWS accounts in Organizations. Each team purchases their own Reserved Instances, resulting in poor overall utilization (65%). Some accounts have unused RIs while others run On-Demand for the same instance types.",
+      "requirements": [
+        "Improve RI utilization organization-wide",
+        "Maintain team cost accountability",
+        "Centralize purchasing decisions",
+        "Provide visibility into savings"
+      ],
+      "solution": "Enable **RI sharing** in the management account billing preferences. Centralize RI purchasing in a dedicated **cost optimization account** using **Cost Explorer RI recommendations** which analyze organization-wide usage. Use **Cost Allocation Tags** for team/project chargeback. Create **AWS Budgets** per team with allocated RI benefits. Consider migrating to **Savings Plans** for greater flexibility. Use **Cost and Usage Reports** with Athena for detailed analysis and chargeback calculations.",
+      "key_points": [
+        "Shared RIs apply to matching usage across all accounts automatically",
+        "Centralized purchasing optimizes based on aggregate demand",
+        "Cost allocation tags enable team-level accountability",
+        "Savings Plans provide more flexibility than RIs for changing workloads"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "EC2",
+          "Organizations",
+          "Cost Explorer"
+        ],
+        "domains": {
+          "SAP-C02": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company's AWS bill has grown 40% in 6 months without corresponding business growth. Leadership wants visibility into cost drivers and automated controls to prevent future surprises.",
+      "requirements": [
+        "Identify cost growth drivers",
+        "Implement proactive alerts",
+        "Automate cost controls",
+        "Enable forecasting for budgeting"
+      ],
+      "solution": "Enable **Cost Explorer** and analyze cost trends by service, account, and tag. Enable **AWS Compute Optimizer** for rightsizing recommendations. Implement **Cost Allocation Tags** (environment, team, project) and enforce via **SCPs** requiring tags on resource creation. Create **AWS Budgets** with alerts at 50%, 80%, 100% of expected spend. Configure **Budget Actions** to apply restrictive IAM policies when thresholds exceed. Use **Cost Anomaly Detection** to automatically alert on unusual spending patterns. Generate **Cost and Usage Reports** to S3 for detailed analysis with Athena/QuickSight.",
+      "key_points": [
+        "Cost Explorer shows historical trends and growth drivers by dimension",
+        "Mandatory tagging via SCP enables accurate cost attribution",
+        "Budget Actions provide automated guardrails against overspend",
+        "Cost Anomaly Detection catches unexpected changes automatically"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Cost Explorer",
+          "AWS Budgets",
+          "Compute Optimizer"
+        ],
+        "domains": {
+          "SAP-C02": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company is migrating workloads to AWS and needs to decide between Reserved Instances and Savings Plans. Workloads include steady-state production (EC2), containerized services (ECS Fargate), and serverless APIs (Lambda). Requirements may change as the cloud journey evolves.",
+      "requirements": [
+        "Discount coverage for EC2, Fargate, and Lambda",
+        "Flexibility as workloads evolve",
+        "Maximize savings for predictable baseline",
+        "Minimize management overhead"
+      ],
+      "solution": "Implement a tiered commitment strategy: (1) Purchase **Compute Savings Plans** for the predictable baseline across all compute (EC2, Fargate, Lambda) - provides flexibility if workloads shift between services. (2) Add **EC2 Instance Savings Plans** for stable, well-understood EC2 workloads where instance family won't change (higher discount). (3) Keep 20-30% On-Demand for variable/unpredictable workloads. Use **Cost Explorer Savings Plans recommendations** to right-size commitments. Review and adjust quarterly.",
+      "key_points": [
+        "Compute Savings Plans cover EC2, Fargate, and Lambda with full flexibility",
+        "EC2 Instance Savings Plans offer higher discounts but lock instance family",
+        "Layered approach optimizes between maximum discount and flexibility",
+        "Quarterly review adjusts commitments as understanding improves"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "EC2",
+          "Lambda",
+          "Fargate",
+          "Cost Explorer"
+        ],
+        "domains": {
+          "SAP-C02": "domain_3"
+        }
+      }
+    }
+  ]
+}

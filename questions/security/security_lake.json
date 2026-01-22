@@ -1,0 +1,277 @@
+{
+  "topic": "Amazon Security Lake",
+  "exam": "security",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is Amazon Security Lake?",
+      "options": [
+        "A VPC security feature",
+        "A centralized security data lake that normalizes data to OCSF format",
+        "An IAM service",
+        "A firewall service"
+      ],
+      "answer": 1,
+      "explanation": "Security Lake automatically collects and centralizes security data from AWS and third-party sources, normalizing it to the Open Cybersecurity Schema Framework (OCSF).",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Security Lake"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is OCSF (Open Cybersecurity Schema Framework)?",
+      "options": [
+        "A network protocol",
+        "An encryption standard",
+        "An open standard schema for normalizing security event data across sources",
+        "An AWS-proprietary format"
+      ],
+      "answer": 2,
+      "explanation": "OCSF is an open-source standard that provides a common schema for security data, enabling consistent analysis across different log sources and tools.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Security Lake"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which AWS sources can Security Lake automatically collect data from?",
+      "options": [
+        "Only CloudTrail",
+        "Only S3 access logs",
+        "Only GuardDuty",
+        "CloudTrail, VPC Flow Logs, Route 53 Resolver logs, Security Hub, Lambda, EKS, and S3 data events"
+      ],
+      "answer": 3,
+      "explanation": "Security Lake natively supports CloudTrail, VPC Flow Logs, Route 53 Resolver logs, Security Hub findings, Lambda data events, EKS audit logs, S3 data events, and WAF logs.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Security Lake"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does Security Lake store data?",
+      "options": [
+        "In Redshift only",
+        "In RDS",
+        "In S3 buckets using Apache Parquet format with partitioning",
+        "In DynamoDB"
+      ],
+      "answer": 2,
+      "explanation": "Security Lake stores normalized data in S3 using Parquet format, partitioned by source, region, and time for efficient querying.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Security Lake"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a subscriber in Security Lake?",
+      "options": [
+        "A VPC endpoint",
+        "A service or tool that consumes security data from the lake",
+        "A billing account",
+        "An IAM user"
+      ],
+      "answer": 1,
+      "explanation": "Subscribers are analytics tools, SIEM systems, or other services that access Security Lake data via S3 access or SQS notifications for new data.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Security Lake"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How can you query data in Security Lake?",
+      "options": [
+        "Only via CloudWatch",
+        "Only via the AWS Console",
+        "Only via proprietary APIs",
+        "Using Athena, third-party SIEM tools, or any tool that can read from S3"
+      ],
+      "answer": 3,
+      "explanation": "Security Lake data can be queried with Athena, integrated with SIEM tools via subscriber access, or accessed directly from S3 using any compatible analytics tool.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Security Lake"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the benefit of OCSF normalization?",
+      "options": [
+        "Reduced storage costs only",
+        "Faster data collection",
+        "Automatic threat detection",
+        "Consistent schema enables correlation across different log sources without custom parsing"
+      ],
+      "answer": 3,
+      "explanation": "OCSF normalization means all data follows the same schema, enabling security analysts to correlate events across sources without writing custom parsers.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Security Lake"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does Security Lake handle data from multiple accounts and regions?",
+      "options": [
+        "Only supports single account",
+        "Requires manual data copying",
+        "Data stays in each account",
+        "Rolls up data to a delegated administrator account with configurable regions"
+      ],
+      "answer": 3,
+      "explanation": "Security Lake uses a delegated administrator to collect data from all organization accounts, with configurable rollup regions for centralization.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Security Lake"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A security team needs to centralize security logs from CloudTrail, VPC Flow Logs, and third-party tools for SIEM analysis.",
+      "requirements": [
+        "Centralized security data",
+        "Normalized format",
+        "SIEM integration",
+        "Multi-account support"
+      ],
+      "solution": "Enable **Amazon Security Lake** with a delegated administrator. Configure sources for CloudTrail, VPC Flow Logs, and Security Hub. Add third-party sources using custom integrations. Create a **subscriber** for your SIEM with S3 access or SQS notifications.",
+      "key_points": [
+        "Security Lake centralizes diverse security data",
+        "OCSF normalization simplifies SIEM integration",
+        "Subscribers enable tool access",
+        "Supports AWS and third-party sources"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Security Lake"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A SOC analyst needs to investigate a security incident by correlating CloudTrail, VPC Flow Logs, and GuardDuty findings.",
+      "requirements": [
+        "Cross-source correlation",
+        "Unified query interface",
+        "Historical data access",
+        "Fast investigation"
+      ],
+      "solution": "Query **Security Lake** using **Amazon Athena** with SQL. The OCSF schema allows joining events across sources using common fields like `src_endpoint.ip` or `actor.user.name`. Use pre-built Athena queries for common investigation patterns.",
+      "key_points": [
+        "OCSF enables cross-source SQL joins",
+        "Athena provides serverless querying",
+        "Common fields simplify correlation",
+        "Parquet format enables fast queries"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Security Lake"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An organization wants to share security data with a third-party managed security service provider (MSSP) for monitoring.",
+      "requirements": [
+        "Share data with external partner",
+        "Controlled access",
+        "Near real-time data",
+        "Audit of access"
+      ],
+      "solution": "Create a **Security Lake subscriber** for the MSSP's AWS account with **S3 access** for historical data and **SQS notifications** for new data alerts. Configure subscriber permissions to limit access to specific sources if needed.",
+      "key_points": [
+        "Subscribers enable controlled data sharing",
+        "Cross-account access via subscriber configuration",
+        "SQS provides near real-time notifications",
+        "CloudTrail logs subscriber access"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Security Lake"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Security Lake"
+  ]
+}

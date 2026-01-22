@@ -1,0 +1,663 @@
+{
+  "topic": "Data Operations & Support",
+  "exam": "data",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "Which AWS service provides a serverless, interactive query service for analyzing data in S3 using standard SQL?",
+      "options": [
+        "Amazon Redshift",
+        "AWS Glue",
+        "Amazon EMR",
+        "Amazon Athena"
+      ],
+      "answer": 3,
+      "explanation": "Amazon Athena is a serverless query service that lets you analyze data in S3 using standard SQL. You pay only for the queries you run, with no infrastructure to manage.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SOA-C02"
+        ],
+        "services": [
+          "Operations Support"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is Amazon MWAA (Managed Workflows for Apache Airflow) used for?",
+      "options": [
+        "Real-time data streaming",
+        "Data visualization",
+        "Orchestrating complex data pipelines with DAGs",
+        "Machine learning model training"
+      ],
+      "answer": 2,
+      "explanation": "MWAA is a managed service for Apache Airflow that enables you to orchestrate complex data pipelines using Directed Acyclic Graphs (DAGs) written in Python.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SOA-C02"
+        ],
+        "services": [
+          "Operations Support"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which AWS service provides a visual interface for data preparation and transformation without writing code?",
+      "options": [
+        "AWS Glue DataBrew",
+        "AWS Glue Studio",
+        "Amazon QuickSight",
+        "Amazon SageMaker Canvas"
+      ],
+      "answer": 0,
+      "explanation": "AWS Glue DataBrew is a visual data preparation tool that allows data analysts to clean and normalize data without writing code, using over 250 pre-built transformations.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SOA-C02"
+        ],
+        "services": [
+          "Operations Support"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the primary difference between provisioned and serverless Amazon Redshift?",
+      "options": [
+        "Serverless automatically scales compute and you pay for usage; provisioned requires capacity management",
+        "Serverless doesn't support SQL",
+        "Serverless doesn't support Redshift Spectrum",
+        "Provisioned has better query performance"
+      ],
+      "answer": 0,
+      "explanation": "Redshift Serverless automatically provisions and scales compute capacity based on workload, and you pay for compute used. Provisioned requires you to manage cluster sizing and pay for reserved capacity.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SOA-C02"
+        ],
+        "services": [
+          "Operations Support"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which CloudWatch feature allows you to query and analyze log data using a purpose-built query language?",
+      "options": [
+        "CloudWatch Metrics",
+        "CloudWatch Alarms",
+        "CloudWatch Logs Insights",
+        "CloudWatch Dashboards"
+      ],
+      "answer": 2,
+      "explanation": "CloudWatch Logs Insights provides an interactive query language to search and analyze log data in CloudWatch Logs, with automatic field discovery and visualizations.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SOA-C02"
+        ],
+        "services": [
+          "Operations Support"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of AWS CloudTrail in data pipeline operations?",
+      "options": [
+        "To track API calls and user activity for auditing",
+        "To visualize data",
+        "To store application logs",
+        "To monitor application performance"
+      ],
+      "answer": 0,
+      "explanation": "CloudTrail records API calls made in your AWS account, providing an audit trail of who did what, when, and from where. Essential for security, compliance, and troubleshooting.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SOA-C02"
+        ],
+        "services": [
+          "Operations Support"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which Athena feature allows you to run Apache Spark applications for data processing?",
+      "options": [
+        "Athena CTAS",
+        "Athena for Apache Spark",
+        "Athena SQL",
+        "Athena Federated Query"
+      ],
+      "answer": 1,
+      "explanation": "Athena for Apache Spark allows you to run Spark applications and notebooks interactively without managing Spark infrastructure. It's serverless and integrates with the Glue Data Catalog.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SOA-C02"
+        ],
+        "services": [
+          "Operations Support"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of data aggregation in analytics?",
+      "options": [
+        "To replicate data across regions",
+        "To split data into smaller chunks",
+        "To encrypt data at rest",
+        "To combine multiple data values into summary statistics"
+      ],
+      "answer": 3,
+      "explanation": "Data aggregation combines multiple data values into summary statistics like SUM, AVG, COUNT, MIN, MAX. It reduces data volume and enables trend analysis and reporting.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SOA-C02"
+        ],
+        "services": [
+          "Operations Support"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a rolling average (moving average)?",
+      "options": [
+        "The difference between max and min values",
+        "The median value in a dataset",
+        "The total sum of all values",
+        "An average calculated over a sliding window of time periods"
+      ],
+      "answer": 3,
+      "explanation": "A rolling average calculates the average over a sliding window (e.g., last 7 days). It smooths out short-term fluctuations and highlights longer-term trends.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SOA-C02"
+        ],
+        "services": [
+          "Operations Support"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is data pivoting?",
+      "options": [
+        "Transforming rows into columns or vice versa",
+        "Sorting data by a key",
+        "Joining two tables",
+        "Deleting rows from a table"
+      ],
+      "answer": 0,
+      "explanation": "Pivoting transforms row-level data into columnar format (or vice versa). For example, transforming sales records with date rows into columns for each month.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SOA-C02"
+        ],
+        "services": [
+          "Operations Support"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which service is best for creating interactive dashboards and visualizations from AWS data sources?",
+      "options": [
+        "Amazon Athena",
+        "Amazon QuickSight",
+        "AWS Glue DataBrew",
+        "AWS Step Functions"
+      ],
+      "answer": 1,
+      "explanation": "Amazon QuickSight is a serverless BI service for creating interactive dashboards and visualizations. It natively connects to Athena, Redshift, S3, RDS, and many other data sources.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SOA-C02"
+        ],
+        "services": [
+          "Operations Support"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of AWS Step Functions in data operations?",
+      "options": [
+        "To store state data",
+        "To query data in S3",
+        "To manage database connections",
+        "To orchestrate multi-step workflows with visual monitoring and error handling"
+      ],
+      "answer": 3,
+      "explanation": "Step Functions orchestrates multi-step workflows (like ETL pipelines) with built-in error handling, retries, and visual monitoring. It coordinates Lambda, Glue, EMR, and other services.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SOA-C02"
+        ],
+        "services": [
+          "Operations Support"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does data sampling help in data quality assessment?",
+      "options": [
+        "By increasing data volume",
+        "By analyzing a representative subset to infer characteristics of the full dataset",
+        "By encrypting sensitive data",
+        "By compressing data for storage"
+      ],
+      "answer": 1,
+      "explanation": "Data sampling analyzes a representative subset of data to quickly assess quality, identify issues, and validate transformations without processing the entire dataset.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SOA-C02"
+        ],
+        "services": [
+          "Operations Support"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is data skew in distributed processing?",
+      "options": [
+        "When data is unevenly distributed across partitions, causing some workers to process more than others",
+        "When data is duplicated",
+        "When data has missing values",
+        "When data is encrypted unevenly"
+      ],
+      "answer": 0,
+      "explanation": "Data skew occurs when data is unevenly distributed across partitions, causing some workers to be overloaded while others are idle. This leads to poor performance and job failures.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SOA-C02"
+        ],
+        "services": [
+          "Operations Support"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which tool can you use to define and run data quality rules in AWS Glue?",
+      "options": [
+        "AWS Glue Crawlers",
+        "AWS Glue Studio",
+        "AWS Glue Triggers",
+        "AWS Glue Data Quality"
+      ],
+      "answer": 3,
+      "explanation": "AWS Glue Data Quality allows you to define rules (completeness, uniqueness, validity) and automatically evaluate data quality during ETL jobs, with recommendations based on data profiling.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SOA-C02"
+        ],
+        "services": [
+          "Operations Support"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of Amazon OpenSearch Service in log analytics?",
+      "options": [
+        "To encrypt log data",
+        "To provide search, analysis, and visualization of log and event data",
+        "To store raw log files",
+        "To stream logs in real-time"
+      ],
+      "answer": 1,
+      "explanation": "OpenSearch Service provides powerful search and analytics capabilities for log data, including full-text search, aggregations, and built-in dashboards (OpenSearch Dashboards).",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SOA-C02"
+        ],
+        "services": [
+          "Operations Support"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is CloudTrail Lake used for?",
+      "options": [
+        "Managing IAM policies",
+        "Storing S3 data",
+        "Running SQL queries across CloudTrail events for security and compliance analysis",
+        "Visualizing metrics"
+      ],
+      "answer": 2,
+      "explanation": "CloudTrail Lake is a managed data lake for CloudTrail events that lets you run SQL queries for security investigation, compliance auditing, and operational troubleshooting.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SOA-C02"
+        ],
+        "services": [
+          "Operations Support"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which AWS Glue feature allows you to create ETL jobs using a visual drag-and-drop interface?",
+      "options": [
+        "AWS Glue Studio",
+        "AWS Glue DataBrew",
+        "AWS Glue Triggers",
+        "AWS Glue Crawlers"
+      ],
+      "answer": 0,
+      "explanation": "AWS Glue Studio provides a visual interface for creating, running, and monitoring ETL jobs. You can drag and drop transforms and see the data flow visually.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SOA-C02"
+        ],
+        "services": [
+          "Operations Support"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the CTAS (Create Table As Select) operation in Athena commonly used for?",
+      "options": [
+        "Dropping tables",
+        "Creating a new table from query results, often for format conversion or partitioning",
+        "Creating external tables",
+        "Updating existing table data"
+      ],
+      "answer": 1,
+      "explanation": "CTAS creates a new table from query results. It's commonly used to convert data formats (CSV to Parquet), add partitioning, or create subsets of data for specific use cases.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SOA-C02"
+        ],
+        "services": [
+          "Operations Support"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do you handle failed records in an AWS Glue ETL job?",
+      "options": [
+        "Use error handling with try-catch and write failed records to a dead-letter location",
+        "Failed records are automatically deleted",
+        "Glue doesn't support error handling",
+        "Glue automatically retries all failed records indefinitely"
+      ],
+      "answer": 0,
+      "explanation": "Glue supports error handling through try-catch blocks in your ETL scripts. Failed records can be written to a separate S3 location (dead-letter) for investigation and reprocessing.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SOA-C02"
+        ],
+        "services": [
+          "Operations Support"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A data team needs to monitor their Glue ETL jobs for failures and long-running jobs. They want automated alerts when jobs fail or exceed expected duration.",
+      "requirements": [
+        "Automated failure notifications",
+        "Alert on jobs exceeding time threshold",
+        "Centralized monitoring dashboard",
+        "Integration with team communication tools"
+      ],
+      "solution": "Configure **CloudWatch Events** (EventBridge) rules to capture Glue job state changes. Create rules for FAILED, TIMEOUT, and SUCCEEDED events. Route alerts to **SNS topics** that notify the team via email or integrate with Slack/PagerDuty. Create **CloudWatch dashboards** showing job metrics. Enable **Glue job metrics** for detailed monitoring.",
+      "key_points": [
+        "EventBridge rules can filter on specific job names or all jobs",
+        "CloudWatch metrics include job duration, DPU usage, and bytes read/written",
+        "Use CloudWatch alarms for threshold-based alerting",
+        "Consider AWS Chatbot for Slack/Teams integration"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SOA-C02"
+        ],
+        "services": [
+          "Operations Support"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An analytics team needs to run ad-hoc SQL queries against petabytes of historical log data in S3 without provisioning any infrastructure. They want fast results for recent data and cost optimization for full scans.",
+      "requirements": [
+        "Serverless SQL queries",
+        "No infrastructure management",
+        "Cost optimization for large scans",
+        "Fast queries for recent data"
+      ],
+      "solution": "Use **Amazon Athena** to query data directly in S3. Partition data by date (year/month/day) to enable partition pruning. Store data in **Parquet** format with **Snappy compression** for optimal performance and cost. Use **Athena workgroups** with query result limits and byte-scanned limits for cost control.",
+      "key_points": [
+        "Partitioning reduces data scanned and query costs",
+        "Parquet columnar format reduces bytes read for selective queries",
+        "Workgroups enable cost allocation and query limits",
+        "Consider Athena Query Result Reuse for repeated queries"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SOA-C02"
+        ],
+        "services": [
+          "Operations Support"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company has complex data pipelines with multiple dependencies between Glue jobs, data quality checks, and downstream processes. They need visibility into pipeline status and the ability to handle failures gracefully.",
+      "requirements": [
+        "Visual workflow with dependencies",
+        "Automatic retry on failure",
+        "Pause pipeline on critical failures",
+        "End-to-end visibility"
+      ],
+      "solution": "Use **AWS Glue Workflows** to define the DAG of jobs, crawlers, and triggers. Configure triggers with retry logic and conditions (e.g., run job B only if job A succeeds). For more complex logic, use **AWS Step Functions** which provides richer error handling, parallel execution, and integration with non-Glue services.",
+      "key_points": [
+        "Glue Workflows are native to Glue with simple trigger-based orchestration",
+        "Step Functions provides more advanced control flow and error handling",
+        "Use Step Functions for cross-service orchestration (Glue + Lambda + EMR)",
+        "Both integrate with CloudWatch for monitoring"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SOA-C02"
+        ],
+        "services": [
+          "Operations Support"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A data engineer notices that a Spark job on EMR is running slowly. Investigation shows significant data skew where one partition has 10x more data than others, causing a single executor to bottleneck the job.",
+      "requirements": [
+        "Resolve data skew",
+        "Improve job performance",
+        "Minimal code changes",
+        "Prevent future occurrences"
+      ],
+      "solution": "Implement **salting** on the skewed key by adding a random prefix, then aggregating results. Alternatively, use **Spark's Adaptive Query Execution (AQE)** which automatically handles skewed joins. For Glue jobs, enable **Glue auto-scaling** and job bookmarks. Monitor partition sizes with Spark UI.",
+      "key_points": [
+        "Salting distributes skewed keys across multiple partitions",
+        "AQE (Spark 3.0+) automatically detects and handles skew",
+        "Broadcast joins work well when one table is small",
+        "Repartition data before processing if skew is predictable"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SOA-C02"
+        ],
+        "services": [
+          "Operations Support"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A business intelligence team needs to build executive dashboards showing sales trends, regional performance, and real-time inventory levels. Data comes from Redshift (historical) and Aurora (real-time).",
+      "requirements": [
+        "Interactive dashboards",
+        "Combine historical and real-time data",
+        "Self-service for business users",
+        "Scheduled email reports"
+      ],
+      "solution": "Use **Amazon QuickSight** to create dashboards. Connect directly to **Redshift** for historical data and **Aurora** for real-time metrics. Use QuickSight **SPICE** for in-memory caching of historical data. Create **calculated fields** for KPIs and use **parameters** for interactive filtering. Schedule **email reports** for executive distribution.",
+      "key_points": [
+        "SPICE provides fast, in-memory query performance",
+        "Direct Query mode for real-time data (Aurora)",
+        "QuickSight Q enables natural language queries",
+        "Row-level security controls data access per user"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SOA-C02"
+        ],
+        "services": [
+          "Operations Support"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A data quality team needs to ensure incoming data meets specific criteria: no null values in required fields, valid date formats, values within expected ranges, and no duplicate records.",
+      "requirements": [
+        "Automated data quality checks",
+        "Define reusable rules",
+        "Fail pipeline on quality issues",
+        "Generate quality reports"
+      ],
+      "solution": "Use **AWS Glue Data Quality** to define rules using Data Quality Definition Language (DQDL). Create rulesets for completeness, uniqueness, and validity checks. Integrate quality evaluation into Glue ETL jobs. Configure actions to fail jobs or route bad records to quarantine. Generate quality scores and reports for monitoring.",
+      "key_points": [
+        "Glue Data Quality recommends rules based on data profiling",
+        "Rules can be version controlled and reused across jobs",
+        "Quality scores help track data health over time",
+        "Combine with DataBrew for visual data profiling"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SOA-C02"
+        ],
+        "services": [
+          "Operations Support"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Operations Support"
+  ]
+}

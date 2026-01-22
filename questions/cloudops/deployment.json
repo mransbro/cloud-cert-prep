@@ -1,0 +1,709 @@
+{
+  "topic": "Deployment Automation",
+  "category": "cloudops",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is the difference between AWS OpsWorks Stacks, OpsWorks for Chef Automate, and OpsWorks for Puppet Enterprise?",
+      "options": [
+        "They are the same service with different names",
+        "Stacks is for infrastructure; Chef and Puppet are for application deployment only",
+        "Stacks is deprecated; only Chef Automate and Puppet are supported",
+        "Stacks uses AWS-managed Chef recipes; Chef Automate and Puppet are fully managed configuration management servers"
+      ],
+      "answer": 3,
+      "explanation": "OpsWorks Stacks is AWS's application lifecycle management service that uses Chef Solo (embedded Chef) with AWS-specific layers and recipes. OpsWorks for Chef Automate and OpsWorks for Puppet Enterprise are fully managed Chef and Puppet servers where you bring your own cookbooks/modules. Stacks is not deprecated and still supported. All three can manage both infrastructure and applications, but Stacks is more AWS-opinionated while Chef/Puppet give you full control with standard tooling.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "OpsWorks"
+        ],
+        "domains": {
+          "SOA-C02": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "In AWS OpsWorks Stacks, what are the five lifecycle events that can trigger Chef recipes?",
+      "options": [
+        "Setup, Configure, Deploy, Undeploy, Shutdown",
+        "Initialize, Configure, Deploy, Scale, Terminate",
+        "Create, Update, Deploy, Monitor, Destroy",
+        "Start, Stop, Restart, Update, Delete"
+      ],
+      "answer": 0,
+      "explanation": "OpsWorks Stacks has five lifecycle events: Setup (runs when instance first boots), Configure (runs on all instances when the stack configuration changes), Deploy (runs when you deploy an app), Undeploy (runs when you delete an app), and Shutdown (runs before instance is terminated). You assign Chef recipes to these events to automate configuration management. Understanding these events is crucial for properly configuring OpsWorks automation.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "OpsWorks"
+        ],
+        "domains": {
+          "SOA-C02": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "An Elastic Beanstalk application needs to be updated with zero downtime. Which deployment policy should be used?",
+      "options": [
+        "All at once",
+        "Rolling",
+        "Rolling with additional batch",
+        "Immutable or Blue/Green"
+      ],
+      "answer": 3,
+      "explanation": "For zero downtime, use Immutable or Blue/Green deployments. Immutable creates a new Auto Scaling group with new instances, shifts traffic gradually, then terminates old instances. Blue/Green swaps environment CNAMEs. All at once causes downtime (all instances updated simultaneously). Rolling reduces capacity during deployment. Rolling with additional batch maintains capacity but old and new versions run simultaneously. Only Immutable and Blue/Green guarantee zero downtime with instant rollback capability.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "Elastic Beanstalk"
+        ],
+        "domains": {
+          "SOA-C02": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of the .ebextensions directory in an Elastic Beanstalk application?",
+      "options": [
+        "To configure Elastic Beanstalk resources and settings using YAML/JSON files",
+        "To store environment variables",
+        "To hold deployment logs",
+        "To define IAM policies"
+      ],
+      "answer": 0,
+      "explanation": ".ebextensions contains configuration files (.config) that customize your Elastic Beanstalk environment. You can use them to install packages, create files, run commands, configure services, set environment properties, and create additional AWS resources (RDS, DynamoDB, etc.). Files must be in the .ebextensions directory at the root of your application source bundle. Environment variables can be set through .ebextensions but that's not its sole purpose. Logs are stored elsewhere, and IAM policies are defined separately.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "Elastic Beanstalk"
+        ],
+        "domains": {
+          "SOA-C02": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "An Elastic Beanstalk environment is experiencing slow response times during deployments. Which deployment policy is causing this, and what is the likely reason?",
+      "options": [
+        "Rolling - reduced capacity as instances are taken out of service for updates",
+        "Blue/Green - DNS propagation delays",
+        "Immutable - creating too many new instances",
+        "All at once - too many instances being updated"
+      ],
+      "answer": 0,
+      "explanation": "Rolling deployments update instances in batches, temporarily reducing capacity as each batch is taken out of service for updates. If your environment is already at or near capacity, removing even a few instances causes performance degradation. Rolling with additional batch solves this by launching new instances before removing old ones. All at once updates everything simultaneously (fast but causes downtime). Immutable and Blue/Green maintain full capacity throughout deployment. For performance-sensitive apps under load, use Rolling with additional batch or Immutable.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "Elastic Beanstalk"
+        ],
+        "domains": {
+          "SOA-C02": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of Elastic Beanstalk worker environments?",
+      "options": [
+        "To serve web traffic with higher performance than web environments",
+        "To manage database connections for web environments",
+        "To run background tasks by processing messages from SQS queues",
+        "To automatically scale web servers based on load"
+      ],
+      "answer": 2,
+      "explanation": "Worker environments are designed for running background tasks that process messages from SQS queues. Elastic Beanstalk creates an SQS queue, installs a daemon on worker instances that pulls messages from the queue, and POSTs them to your application endpoint. This is ideal for long-running tasks, scheduled jobs, or decoupling heavy processing from web tiers. Web environments serve HTTP traffic. Worker environments don't manage database connections specifically or scale web servers - they're a separate tier for asynchronous processing.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "Elastic Beanstalk",
+          "SQS"
+        ],
+        "domains": {
+          "SOA-C02": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How can you run scheduled tasks (cron jobs) in Elastic Beanstalk?",
+      "options": [
+        "Configure Auto Scaling scheduled actions",
+        "Use a worker environment with a cron.yaml file",
+        "Use CloudWatch Events to trigger Lambda",
+        "SSH into instances and configure crontab"
+      ],
+      "answer": 1,
+      "explanation": "Worker environments support scheduled tasks via a cron.yaml file in your application source. You define job name, URL, and schedule (cron expression). Elastic Beanstalk's worker daemon POSTs to your application at the specified times. This is the Beanstalk-native way to run scheduled tasks. Auto Scaling scheduled actions scale capacity, not run tasks. CloudWatch Events + Lambda works but is external to Beanstalk. Manually configuring crontab doesn't persist across deployments or scale with new instances.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "Elastic Beanstalk"
+        ],
+        "domains": {
+          "SOA-C02": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "In AWS CodePipeline, what is a stage?",
+      "options": [
+        "A logical unit containing one or more actions that must complete before the next stage",
+        "An environment where code is deployed (dev, test, prod)",
+        "A version of your application",
+        "A branch in your source repository"
+      ],
+      "answer": 0,
+      "explanation": "A stage is a logical grouping of one or more actions in a pipeline. Actions within a stage can run sequentially or in parallel. Stages execute in order - when all actions in a stage complete successfully, the pipeline proceeds to the next stage. Common stages include Source, Build, Test, and Deploy. Stages are not tied to repository branches (though a stage can pull from a specific branch). Environments are deployment targets, not stages themselves. Versions are artifacts passed between stages.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "CodePipeline"
+        ],
+        "domains": {
+          "SOA-C02": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "A CodePipeline deployment to production requires manager approval before proceeding. Which feature should be used?",
+      "options": [
+        "CodePipeline approval actions",
+        "SNS notifications",
+        "IAM policies restricting pipeline execution",
+        "CloudWatch Events with Lambda approval"
+      ],
+      "answer": 0,
+      "explanation": "CodePipeline approval actions pause the pipeline and wait for manual approval before continuing. When an approval action is reached, CodePipeline sends a notification (via SNS) and waits. Approvers review the deployment and approve/reject through the console, CLI, or API. This is the built-in mechanism for manual gates. IAM policies control who can approve but don't create the approval step. CloudWatch Events + Lambda could work but is unnecessarily complex. SNS notifications alone don't pause the pipeline.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "CodePipeline"
+        ],
+        "domains": {
+          "SOA-C02": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What artifact stores does AWS CodePipeline support?",
+      "options": [
+        "S3 only",
+        "S3, EFS, and CodeCommit",
+        "S3 and CodeCommit",
+        "S3 and EBS volumes"
+      ],
+      "answer": 0,
+      "explanation": "CodePipeline uses S3 as its artifact store. Each pipeline has a designated S3 bucket where artifacts are stored and passed between stages. While you can source code from CodeCommit, GitHub, or S3, the artifact store itself is always S3. CodePipeline automatically manages artifact storage, versioning, and retrieval. EBS and EFS are not supported as artifact stores. Understanding that S3 is the sole artifact store is important for troubleshooting permissions and storage issues.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "CodePipeline",
+          "S3"
+        ],
+        "domains": {
+          "SOA-C02": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What CodeDeploy deployment types are available for EC2/On-Premises deployments?",
+      "options": [
+        "All at once and Immutable",
+        "Canary and Linear only",
+        "Rolling only",
+        "In-place and Blue/Green"
+      ],
+      "answer": 3,
+      "explanation": "CodeDeploy supports two deployment types for EC2/On-Premises: In-place (rolling update where application is stopped, new version deployed, then restarted on existing instances) and Blue/Green (new instances launched, traffic shifted, old instances terminated). Within these types, you can configure traffic shifting patterns like AllAtOnce, HalfAtATime, OneAtATime for in-place, or Canary/Linear for Blue/Green with ALB/NLB. Canary and Linear are traffic shifting patterns, not deployment types. Immutable is an Elastic Beanstalk concept.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "CodeDeploy"
+        ],
+        "domains": {
+          "SOA-C02": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Where does CodeDeploy look for the AppSpec file during EC2/On-Premises deployments?",
+      "options": [
+        "In the EC2 instance user data",
+        "In the CodeDeploy console configuration",
+        "In the S3 bucket metadata",
+        "At the root of the application source (appspec.yml or appspec.yaml)"
+      ],
+      "answer": 3,
+      "explanation": "The AppSpec file (appspec.yml or appspec.yaml) must be in the root directory of your application source/revision. For EC2/On-Premises, it's YAML format. For Lambda and ECS, it can be YAML or JSON. The AppSpec file defines deployment actions: files to copy, permissions, lifecycle event hooks (scripts to run). CodeDeploy agent reads this file from the application revision. It's not stored in console configuration, S3 metadata, or user data - it must be version-controlled with your application code.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "CodeDeploy"
+        ],
+        "domains": {
+          "SOA-C02": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What are the CodeDeploy lifecycle event hooks for EC2/On-Premises deployments, in order?",
+      "options": [
+        "Start, BeforeInstall, Install, AfterInstall, ValidateService, Stop",
+        "ApplicationStop, DownloadBundle, BeforeInstall, Install, AfterInstall, ApplicationStart, ValidateService",
+        "BeforeInstall, Install, AfterInstall, Start, ValidateService",
+        "ApplicationStop, BeforeInstall, AfterInstall, ApplicationStart, ValidateService"
+      ],
+      "answer": 1,
+      "explanation": "The complete lifecycle event order is: ApplicationStop (stop old version), DownloadBundle (CodeDeploy downloads revision), BeforeInstall (pre-install scripts), Install (CodeDeploy copies files), AfterInstall (post-install scripts like configuration), ApplicationStart (start new version), ValidateService (verify deployment success). You write scripts for any of these hooks in the AppSpec file. Understanding this order is crucial for proper deployment automation, especially for complex applications requiring specific startup/shutdown sequences.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "CodeDeploy"
+        ],
+        "domains": {
+          "SOA-C02": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "A CodeDeploy deployment fails during the ApplicationStart lifecycle event. What happens next?",
+      "options": [
+        "The deployment automatically rolls back",
+        "CodeDeploy retries the ApplicationStart event three times",
+        "The deployment stops but instances remain in their current state",
+        "The deployment fails and executes the ApplicationStop event"
+      ],
+      "answer": 2,
+      "explanation": "When a deployment fails, CodeDeploy stops the deployment and marks it as failed. The instances remain in their current state (partially deployed). Automatic rollback only occurs if you've configured it in the deployment group settings. CodeDeploy doesn't automatically retry lifecycle events (you'd need to redeploy). It doesn't execute ApplicationStop on failure - that hook is for stopping the old application before installing the new one. For automatic rollback, enable 'Roll back when a deployment fails' in deployment group configuration.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "CodeDeploy"
+        ],
+        "domains": {
+          "SOA-C02": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is required for CodeDeploy to work with EC2 instances?",
+      "options": [
+        "IAM instance profile only",
+        "CodeDeploy agent only",
+        "CodeDeploy agent installed and an IAM instance profile with permissions",
+        "Security group allowing CodeDeploy service access"
+      ],
+      "answer": 2,
+      "explanation": "CodeDeploy requires both the CodeDeploy agent installed on instances and an IAM instance profile granting permissions to access S3 (to download application revisions) and communicate with CodeDeploy service. The agent is a software application that runs on instances and handles deployment operations. Without the agent, CodeDeploy can't deploy. Without proper IAM permissions, the agent can't download revisions or report status. Security groups aren't specifically required (agent initiates outbound connections to AWS services).",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "CodeDeploy",
+          "IAM"
+        ],
+        "domains": {
+          "SOA-C02": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does CodeDeploy determine which EC2 instances to deploy to?",
+      "options": [
+        "By instance ID specified in the deployment group",
+        "By subnet and security group",
+        "CodeDeploy automatically deploys to all EC2 instances in the account",
+        "By Auto Scaling group membership or instance tags specified in the deployment group"
+      ],
+      "answer": 3,
+      "explanation": "CodeDeploy deployment groups define target instances using either Auto Scaling groups or EC2 instance tags (or both). For example, you might tag instances with Environment=Production and Application=WebApp, then configure the deployment group to target instances with those tags. When instances match the criteria, CodeDeploy includes them in deployments. This provides flexible, dynamic targeting as instances scale or change. You don't specify individual instance IDs (that wouldn't scale). Subnet/security group aren't targeting mechanisms. CodeDeploy only deploys to instances in the specified deployment group.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "CodeDeploy"
+        ],
+        "domains": {
+          "SOA-C02": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between CodeDeploy deployment configurations OneAtATime, HalfAtATime, and AllAtOnce for in-place deployments?",
+      "options": [
+        "They control how traffic is shifted, not how instances are updated",
+        "OneAtATime deploys to one instance per minute; HalfAtATime to half per minute; AllAtOnce to all simultaneously",
+        "OneAtATime deploys to one instance at a time; HalfAtATime to half the instances; AllAtOnce to all simultaneously",
+        "They only apply to Blue/Green deployments"
+      ],
+      "answer": 2,
+      "explanation": "These deployment configurations control how many instances are updated at once during in-place deployments. OneAtATime updates one instance, waits for success, then moves to the next (slowest, safest). HalfAtATime updates half the instances at once (faster, still relatively safe). AllAtOnce updates all instances simultaneously (fastest, riskiest - causes downtime). These apply to in-place deployments. For Blue/Green with load balancers, you'd use traffic shifting configurations like Canary or Linear. Choose based on your tolerance for risk vs speed.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "CodeDeploy"
+        ],
+        "domains": {
+          "SOA-C02": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "A company wants to gradually shift traffic from the old application version to the new version over 30 minutes during a CodeDeploy deployment. Which deployment configuration should they use?",
+      "options": [
+        "CodeDeployDefault.Canary10Percent30Minutes",
+        "CodeDeployDefault.Linear10PercentEvery3Minutes",
+        "CodeDeployDefault.HalfAtATime",
+        "CodeDeployDefault.OneAtATime"
+      ],
+      "answer": 1,
+      "explanation": "For gradual traffic shifting over 30 minutes, use CodeDeployDefault.Linear10PercentEvery3Minutes. This shifts 10% of traffic every 3 minutes (10 intervals = 30 minutes total). Linear configurations shift traffic in equal increments. Canary shifts a percentage, waits, then shifts the rest (two steps, not gradual). OneAtATime and HalfAtATime are for in-place deployments and update instances, not shift traffic. Traffic shifting requires Blue/Green deployment with Application Load Balancer or Network Load Balancer.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "CodeDeploy"
+        ],
+        "domains": {
+          "SOA-C02": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "In a CodePipeline with multiple stages, an error occurs in the Build stage. What happens to subsequent stages?",
+      "options": [
+        "Only the Deploy stage is skipped; Test stage runs",
+        "Subsequent stages are skipped and the pipeline stops",
+        "The pipeline automatically retries the Build stage",
+        "All subsequent stages execute anyway"
+      ],
+      "answer": 1,
+      "explanation": "CodePipeline executes stages sequentially. If any action in a stage fails, subsequent stages are not executed and the pipeline stops. The pipeline execution is marked as failed. You must fix the issue and either retry the failed action (if possible) or restart the pipeline execution. CodePipeline doesn't automatically retry failed actions. This fail-fast behavior prevents deploying broken builds. You can configure notifications (SNS) to alert teams when pipeline executions fail.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "CodePipeline"
+        ],
+        "domains": {
+          "SOA-C02": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "An Elastic Beanstalk environment's EC2 instances need additional IAM permissions to access a DynamoDB table. How should this be configured?",
+      "options": [
+        "Configure permissions in .ebextensions",
+        "Add permissions directly to the EC2 instances via user data",
+        "Modify the Elastic Beanstalk service role",
+        "Create/modify the EC2 instance profile role attached to the environment"
+      ],
+      "answer": 3,
+      "explanation": "Elastic Beanstalk uses an EC2 instance profile (IAM role) that's attached to the EC2 instances in the environment. To grant instances permissions to AWS services like DynamoDB, you modify this instance profile by adding the required IAM policy. The Elastic Beanstalk service role is used by Elastic Beanstalk itself (not by your application instances). User data doesn't grant IAM permissions. While .ebextensions can reference IAM roles, the actual role must be created and configured outside Beanstalk, then attached to the environment.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "Elastic Beanstalk",
+          "IAM"
+        ],
+        "domains": {
+          "SOA-C02": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the maximum number of concurrent deployments allowed per CodeDeploy deployment group?",
+      "options": [
+        "Unlimited",
+        "1 (deployments are serialized)",
+        "5 concurrent deployments",
+        "10 concurrent deployments"
+      ],
+      "answer": 1,
+      "explanation": "CodeDeploy allows only one deployment per deployment group at a time. Deployments to a specific deployment group are serialized - if you start a new deployment while one is in progress, the new one is queued. This prevents conflicting deployments to the same instances. However, you can have concurrent deployments to different deployment groups (e.g., deploying to dev and prod simultaneously). If you need to deploy to the same instances more frequently, consider creating multiple deployment groups or using faster deployment configurations.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "CodeDeploy"
+        ],
+        "domains": {
+          "SOA-C02": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "A CodePipeline needs to deploy to multiple AWS accounts. What is the recommended approach?",
+      "options": [
+        "CodePipeline cannot deploy across accounts",
+        "Create separate pipelines for each account",
+        "Use CodePipeline with cross-account IAM roles and S3 bucket policies",
+        "Copy artifacts manually between accounts"
+      ],
+      "answer": 2,
+      "explanation": "CodePipeline supports cross-account deployments using cross-account IAM roles. You create a role in the target account that trusts the pipeline's account, configure the pipeline to assume that role, and set up S3 bucket policies to allow artifact access. The pipeline can then deploy to resources in the target account. Creating separate pipelines doesn't provide a unified deployment flow. Manual copying breaks automation. Cross-account deployment is a well-supported CodePipeline feature, essential for deploying to dev/test/prod accounts from a single pipeline.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "CodePipeline",
+          "IAM"
+        ],
+        "domains": {
+          "SOA-C02": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of the Procfile in an Elastic Beanstalk application?",
+      "options": [
+        "To configure load balancer settings",
+        "To list application dependencies",
+        "To define environment variables",
+        "To specify the command to start your application (for platforms like Docker or Go)"
+      ],
+      "answer": 3,
+      "explanation": "The Procfile specifies the command used to start your application. It's commonly used for Docker, Go, and other platforms where Elastic Beanstalk needs explicit instructions on how to run the application. Format: 'web: command to start app'. For example: 'web: java -jar app.jar' or 'web: npm start'. Environment variables are set via .ebextensions or console. Dependencies are in platform-specific files (requirements.txt, package.json, etc.). Load balancer settings are in .ebextensions or console. The Procfile is specifically for the application start command.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "Elastic Beanstalk"
+        ],
+        "domains": {
+          "SOA-C02": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "An OpsWorks Stack has multiple layers (Load Balancer, App Server, Database). An instance in the App Server layer needs to know the private IP of the database layer instances. How is this accomplished?",
+      "options": [
+        "Query the OpsWorks API from application code",
+        "Use AWS Systems Manager Parameter Store",
+        "Hardcode IPs in application configuration",
+        "Use Stack configuration and deployment JSON with instance discovery"
+      ],
+      "answer": 3,
+      "explanation": "OpsWorks provides stack configuration and deployment JSON that's available to Chef recipes and applications. This JSON includes detailed information about all layers and instances, including IP addresses, hostnames, and custom attributes. Applications and recipes can parse this JSON to discover other layer resources dynamically. This enables automatic configuration as instances scale. Hardcoding doesn't scale. Querying the API from application code is unnecessarily complex. Parameter Store could work but OpsWorks' built-in discovery is the native solution.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "OpsWorks"
+        ],
+        "domains": {
+          "SOA-C02": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company has a web application running on EC2 instances managed by an Auto Scaling group. They want to implement continuous deployment where code commits to the main branch automatically deploy to production with minimal downtime. Deployments should be gradual to allow monitoring for errors, with automatic rollback if health checks fail. The operations team needs visibility into deployment status and the ability to manually approve deployments during business hours.",
+      "requirements": [
+        "Automatic deployment on code commits to main branch",
+        "Gradual deployment with health check monitoring",
+        "Automatic rollback on health check failures",
+        "Manual approval during business hours (9 AM - 5 PM)",
+        "Zero or minimal downtime during deployments",
+        "Visibility into deployment status for operations team"
+      ],
+      "solution": "Implement AWS CodePipeline with the following stages: 1) Source stage pulling from CodeCommit (or GitHub) on main branch commits, 2) Build stage using CodeBuild to compile and test, 3) Approval stage with a Lambda function checking current time - if 9 AM-5 PM, pause for manual approval via SNS notification; otherwise, auto-approve, 4) Deploy stage using CodeDeploy with a Blue/Green deployment to the Auto Scaling group. Configure CodeDeploy with CodeDeployDefault.Linear10PercentEvery1Minute deployment configuration and enable automatic rollback on deployment failures or CloudWatch alarms (e.g., elevated 5xx errors, high response times). Attach an Application Load Balancer to enable traffic shifting. Create a CloudWatch dashboard showing pipeline execution status, deployment progress, and application health metrics. Configure SNS notifications for pipeline failures and deployment events.",
+      "key_points": [
+        "CodePipeline orchestrates the entire CD workflow from commit to production",
+        "Conditional approval action with Lambda enables time-based approval requirements",
+        "Blue/Green deployment with Linear10PercentEvery1Minute provides gradual rollout",
+        "CodeDeploy automatic rollback configuration monitors health and reverts on failure",
+        "Application Load Balancer enables traffic shifting for zero-downtime deployment",
+        "CloudWatch alarms integrated with CodeDeploy enable automatic rollback on application errors",
+        "SNS notifications keep operations team informed of deployment status",
+        "This solution provides fully automated CD with safety controls and manual gates"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "CodePipeline",
+          "CodeDeploy",
+          "CodeCommit",
+          "CodeBuild",
+          "Lambda",
+          "CloudWatch"
+        ],
+        "domains": {
+          "SOA-C02": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A microservices application consists of 5 different services deployed on EC2 instances. Each service has its own git repository, build process, and deployment schedule. The operations team struggles with deployment coordination - they need to track which version of each service is deployed in each environment (dev, staging, prod), ensure consistent deployment procedures, and minimize manual deployment steps. Some services deploy multiple times per day while others deploy weekly.",
+      "requirements": [
+        "Independent deployment pipelines for each service",
+        "Consistent deployment process across all services",
+        "Track deployed versions per environment",
+        "Different deployment frequencies per service",
+        "Minimal manual intervention in deployments",
+        "Deployment coordination visibility"
+      ],
+      "solution": "Create a separate CodePipeline for each microservice with standardized stages: Source (service's git repo), Build (CodeBuild with service-specific buildspec), Test, and Deploy (CodeDeploy). Use CodeDeploy deployment groups to represent environments (dev, staging, prod). For each service, create application tags in CodeDeploy like Service=AuthService, Version=$BUILD_ID, and Environment=prod. Configure different trigger rules per pipeline: high-frequency services trigger on every commit, while low-frequency services trigger on git tags or manual execution. Use AWS Systems Manager Parameter Store to maintain a service catalog of deployed versions: each deployment updates /deployed-versions/{environment}/{service} with version info. Create a Lambda function that generates a consolidated deployment dashboard in CloudWatch, querying Parameter Store and CodePipeline APIs. Standardize AppSpec files and deployment scripts using a shared S3 bucket of templates. Implement shared CloudWatch alarms for health checks across all services.",
+      "key_points": [
+        "Separate pipelines enable independent deployment cadences per service",
+        "Standardized pipeline structure ensures consistent deployment procedures",
+        "Parameter Store provides centralized version tracking accessible via API/CLI",
+        "Tags on CodeDeploy applications enable filtering and reporting by service/environment",
+        "Shared deployment scripts and templates reduce duplication and ensure consistency",
+        "Lambda-generated dashboard provides cross-service deployment visibility",
+        "Git tags as pipeline triggers enable controlled deployments for stable services",
+        "CodePipeline's stage structure naturally maps to dev/staging/prod promotion flow"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "CodePipeline",
+          "CodeDeploy",
+          "CodeBuild",
+          "Systems Manager",
+          "Lambda"
+        ],
+        "domains": {
+          "SOA-C02": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company runs a Python web application on Elastic Beanstalk. They need to install additional system packages (ImageMagick for image processing), configure nginx with custom settings, create application-specific directories with proper permissions, and run database migration scripts after each deployment. The solution should be version-controlled with the application code and work consistently across environments.",
+      "requirements": [
+        "Install system packages (ImageMagick, libpng, etc.)",
+        "Customize nginx configuration for image processing",
+        "Create application directories with specific permissions",
+        "Run database migration scripts after deployment",
+        "Version-control all configuration with application code",
+        "Work consistently in dev and production environments"
+      ],
+      "solution": "Create .ebextensions configuration files in the application source: 1) packages.config to install system packages using the 'packages' key (yum: ImageMagick, libpng-devel), 2) nginx.config using 'files' key to write custom nginx configuration to /etc/nginx/conf.d/custom.conf, and 'commands' key to reload nginx after config changes, 3) directories.config using 'commands' key to create directories with proper ownership (mkdir -p /var/app/uploads && chown webapp:webapp /var/app/uploads), 4) migrations.config using 'container_commands' key to run database migrations (these run after app deployment but before application start). Use environment variables for database connection strings, stored in Elastic Beanstalk environment configuration. Container commands have access to the deployed application code and run in the application directory. Use 'leader_only: true' for migration commands to ensure they run on only one instance during deployment.",
+      "key_points": [
+        ".ebextensions provides declarative infrastructure configuration as code",
+        "packages key handles system package installation consistently across environments",
+        "files key enables custom configuration file deployment",
+        "commands key runs during instance setup (before app deployment)",
+        "container_commands key runs after app deployment (ideal for migrations)",
+        "leader_only prevents duplicate migration execution during Auto Scaling deployments",
+        "Environment variables separate configuration from code for security",
+        "All configuration is version-controlled with application source"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "Elastic Beanstalk"
+        ],
+        "domains": {
+          "SOA-C02": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company deploys a Node.js application using CodeDeploy to a fleet of EC2 instances behind an Application Load Balancer. A recent deployment caused an outage because the new application version had a bug that caused it to crash on startup, but CodeDeploy marked the deployment as successful because the deployment scripts completed without errors. The company needs to ensure CodeDeploy properly validates that the application is actually working before marking deployments as successful.",
+      "requirements": [
+        "Validate application is actually running and responding after deployment",
+        "Prevent deployments with failing applications from being marked successful",
+        "Automatic rollback if application validation fails",
+        "Minimal changes to existing deployment process",
+        "Monitor multiple health indicators (process, HTTP responses, logs)"
+      ],
+      "solution": "Enhance the CodeDeploy AppSpec file with comprehensive ValidateService lifecycle hook scripts. Create a validation script (validate.sh) that performs multiple checks: 1) Verify the application process is running (ps aux | grep node | grep app.js), 2) Wait for application to be ready (sleep 30 for initialization), 3) Make HTTP health check requests to localhost (curl http://localhost:3000/health with retry logic), 4) Check application logs for startup errors (grep -i error /var/log/app.log), 5) Exit with non-zero status if any check fails. Configure CodeDeploy deployment group to enable automatic rollback on deployment failure. Additionally, configure ELB health checks on the Application Load Balancer with appropriate thresholds (HealthyThresholdCount=2, UnhealthyThresholdCount=2, Interval=30s). For Blue/Green deployments, configure Deployment settings to wait for ELB health checks before considering instances healthy. Create CloudWatch alarms on target group unhealthy host counts and configure CodeDeploy to rollback on these alarms.",
+      "key_points": [
+        "ValidateService hook executes after ApplicationStart, validating actual application health",
+        "Multi-layer validation (process, HTTP, logs) catches different failure modes",
+        "Non-zero exit codes from hook scripts cause CodeDeploy to mark deployment as failed",
+        "ELB health checks provide additional validation before traffic is routed",
+        "Automatic rollback configuration enables quick recovery from bad deployments",
+        "CloudWatch alarms integrated with CodeDeploy enable rollback on application metrics",
+        "Validation scripts are version-controlled with application code in AppSpec",
+        "This approach shifts validation from 'deployment succeeded' to 'application is healthy'"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "CodeDeploy",
+          "Application Load Balancer",
+          "CloudWatch"
+        ],
+        "domains": {
+          "SOA-C02": "domain_3"
+        }
+      }
+    }
+  ]
+}

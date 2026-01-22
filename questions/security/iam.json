@@ -1,0 +1,579 @@
+{
+  "topic": "IAM",
+  "exam": "security",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is the evaluation order when multiple IAM policies apply to a request?",
+      "options": [
+        "Deny \u2192 Allow \u2192 Default Deny",
+        "Allow \u2192 Deny \u2192 Default Deny",
+        "Default Deny \u2192 Explicit Deny \u2192 Allow",
+        "Explicit Deny \u2192 Allow \u2192 Implicit Deny (Default)"
+      ],
+      "answer": 3,
+      "explanation": "IAM uses Explicit Deny \u2192 Allow \u2192 Implicit Deny. First, if there's an explicit deny, request is denied. Then, if there's an allow, request is allowed. Otherwise, the implicit default deny applies. An explicit deny ALWAYS overrides any allows.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "IAM"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which IAM feature allows you to grant temporary credentials to users federated from an external identity provider?",
+      "options": [
+        "IAM Roles with AssumeRoleWithSAML or AssumeRoleWithWebIdentity",
+        "IAM Password Policy",
+        "IAM Access Keys",
+        "IAM Groups"
+      ],
+      "answer": 0,
+      "explanation": "IAM Roles support federation through AssumeRoleWithSAML (for SAML 2.0 IdPs like Active Directory) and AssumeRoleWithWebIdentity (for web identity providers like Cognito, Google, Facebook). This provides temporary credentials without creating IAM users.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "IAM"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the maximum session duration for an IAM role assumed via the AWS CLI?",
+      "options": [
+        "Unlimited",
+        "12 hours (default 1 hour, configurable)",
+        "24 hours",
+        "1 hour (fixed)"
+      ],
+      "answer": 1,
+      "explanation": "The default session duration is 1 hour, but can be configured up to 12 hours maximum when assuming a role. This is set in the role's configuration (MaxSessionDuration) and can be specified when calling AssumeRole (DurationSeconds parameter).",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "IAM"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the primary purpose of an IAM permissions boundary?",
+      "options": [
+        "Define the maximum permissions a principal can receive",
+        "Override explicit deny statements",
+        "Share permissions across accounts",
+        "Grant temporary credentials"
+      ],
+      "answer": 0,
+      "explanation": "Permissions boundaries set the upper limit for permissions. The effective permissions are the intersection of identity policies and the boundary. They never grant permissions by themselves.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "IAM"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which statement best describes ABAC (Attribute-Based Access Control) in IAM?",
+      "options": [
+        "It uses resource tags and principal tags in policy conditions",
+        "It is only available through AWS Organizations",
+        "It requires explicit denies on all resources",
+        "It automatically creates IAM roles per user"
+      ],
+      "answer": 0,
+      "explanation": "ABAC uses tags on principals and resources (e.g., aws:PrincipalTag, aws:ResourceTag) to make access decisions. It scales better than role-per-team designs in large environments.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "IAM"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What does the IAM policy simulator help you evaluate?",
+      "options": [
+        "STS token expiration limits",
+        "Effective permissions for a principal against specific actions/resources",
+        "CloudTrail event delivery time",
+        "MFA device drift"
+      ],
+      "answer": 1,
+      "explanation": "The policy simulator evaluates the net effect of identity policies, resource policies, permission boundaries, and SCPs for specific API actions and resources.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "IAM"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the maximum number of IAM users per AWS account by default?",
+      "options": [
+        "Unlimited",
+        "10,000",
+        "5,000",
+        "1,000"
+      ],
+      "answer": 2,
+      "explanation": "The default limit is 5,000 IAM users per account. This is a hard limit that can be increased via a service quota request.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "IAM"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which IAM entity CANNOT have permissions attached directly?",
+      "options": [
+        "All of the above can have permissions attached",
+        "IAM Group",
+        "IAM Role",
+        "IAM User"
+      ],
+      "answer": 1,
+      "explanation": "IAM Groups cannot have permissions attached directly in the sense that groups are containers for users. Policies are attached to groups, but groups themselves aren't principals and can't be referenced in resource policies.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "IAM"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of the 'Principal' element in an IAM policy?",
+      "options": [
+        "Specifies the resources affected",
+        "Specifies the actions allowed",
+        "Specifies who is allowed or denied access",
+        "Specifies conditions for access"
+      ],
+      "answer": 2,
+      "explanation": "The Principal element specifies the entity (user, role, account, service) that is allowed or denied access. It's required in resource-based policies but not in identity-based policies.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "IAM"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which condition key checks if MFA was used to authenticate?",
+      "options": [
+        "aws:SecureTransport",
+        "aws:MultiFactorAuthPresent",
+        "aws:MFARequired",
+        "aws:MFAEnabled"
+      ],
+      "answer": 1,
+      "explanation": "aws:MultiFactorAuthPresent is true if the request was authenticated with MFA. Use this in policy conditions to require MFA for sensitive operations.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "IAM"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a service-linked role?",
+      "options": [
+        "A role created manually for AWS services",
+        "A role that can only be assumed by IAM users",
+        "A predefined role that a service creates and manages in your account",
+        "A role that bypasses SCPs"
+      ],
+      "answer": 2,
+      "explanation": "Service-linked roles are predefined by AWS services and include all permissions the service requires. They're created automatically when you enable certain features and can't be modified.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "IAM"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of a session policy when assuming an IAM role?",
+      "options": [
+        "Make the session permanent",
+        "Grant more permissions than the role allows",
+        "Restrict the role's permissions for the session",
+        "Override service control policies (SCPs)"
+      ],
+      "answer": 2,
+      "explanation": "Session policies are an additional permissions boundary that can only reduce, not expand, the role's permissions for that session.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "IAM"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company is migrating to AWS and has 5,000 employees using Active Directory. They need these employees to access AWS Console and CLI without creating individual IAM users. Different departments need different levels of access.",
+      "requirements": [
+        "No IAM users for employees",
+        "Leverage existing Active Directory",
+        "Department-based access control",
+        "Support both Console and CLI access"
+      ],
+      "solution": "Implement **AWS IAM Identity Center (SSO)** with **Active Directory Connector** or **AWS Managed Microsoft AD**. Create permission sets that map to IAM roles with appropriate policies. Assign permission sets to AD groups. Users authenticate via AD and assume roles automatically.",
+      "key_points": [
+        "IAM Identity Center is the recommended approach for workforce identity",
+        "Permission sets define what federated users can do",
+        "AD groups can be mapped to permission sets for department-based access",
+        "CLI access supported via 'aws sso login' command"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "IAM"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A third-party vendor needs temporary access to a specific AWS account to troubleshoot issues. The vendor should not be able to access other customer accounts.",
+      "requirements": [
+        "Temporary access only",
+        "Vendor access restricted to one account",
+        "Prevent confused deputy risk"
+      ],
+      "solution": "Create a cross-account **IAM role** and require the vendor to use **External ID** in `AssumeRole`. Attach least-privilege policies and set a short session duration.",
+      "key_points": [
+        "External ID mitigates confused deputy risk",
+        "Use short session durations for vendor access",
+        "Use trust policies to restrict who can assume the role"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "IAM"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A platform team wants developers to create IAM roles, but must prevent privilege escalation beyond a defined set of permissions.",
+      "requirements": [
+        "Allow role creation",
+        "Prevent privilege escalation",
+        "Least-privilege guardrails"
+      ],
+      "solution": "Use **permissions boundaries** on developer roles and enforce boundary attachment using SCPs or IAM policies. The boundary limits the maximum permissions any new role can receive.",
+      "key_points": [
+        "Boundaries cap the permissions for created roles",
+        "SCPs or IAM policies can enforce boundary usage",
+        "Effective permissions are intersection of policies and boundary"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "IAM"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A security team wants to ensure federated users never receive permissions beyond a narrow set, even if a role policy is updated.",
+      "requirements": [
+        "Hard cap on permissions for sessions",
+        "Works with federation",
+        "Auditable controls"
+      ],
+      "solution": "Use **session policies** when calling `AssumeRole` (or via Identity Center) to further restrict permissions for the federated session. Combine with permission boundaries if needed.",
+      "key_points": [
+        "Session policies can only reduce permissions",
+        "Useful for temporary, federated sessions",
+        "Combine with boundaries for layered defense"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "IAM"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "lab",
+      "title": "IAM Policy Conditions and Variables",
+      "objective": "Create IAM policies using conditions and policy variables to implement dynamic, attribute-based access control (ABAC).",
+      "difficulty": "intermediate",
+      "estimated_time": "30-40 min",
+      "services": [
+        "IAM"
+      ],
+      "prerequisites": [
+        "Basic understanding of IAM policies (Actions, Resources, Effect)",
+        "AWS account with IAM permissions"
+      ],
+      "requirements": [
+        "Create an S3 bucket with folders: /team-alpha/ and /team-beta/",
+        "Upload test files to each folder",
+        "Create two IAM users: alice (team=alpha tag) and bob (team=beta tag)",
+        "Create a single IAM policy that uses ${aws:PrincipalTag/team} variable",
+        "Policy should allow s3:GetObject and s3:PutObject ONLY to the folder matching the user's team tag",
+        "Attach the policy to both users",
+        "Test: alice can access /team-alpha/ but NOT /team-beta/",
+        "Test: bob can access /team-beta/ but NOT /team-alpha/"
+      ],
+      "hints": [
+        "Use Resource: arn:aws:s3:::bucket-name/${aws:PrincipalTag/team}/*",
+        "Add a Condition to require the tag to exist: StringEquals: aws:PrincipalTag/team",
+        "Test with AWS CLI using --profile for each user",
+        "Policy variables are case-sensitive"
+      ],
+      "validation_criteria": [
+        "Single policy works for both users (no user-specific policies)",
+        "alice can: aws s3 cp test.txt s3://bucket/team-alpha/",
+        "alice cannot: aws s3 cp test.txt s3://bucket/team-beta/ (Access Denied)",
+        "bob can: aws s3 cp test.txt s3://bucket/team-beta/",
+        "bob cannot: aws s3 cp test.txt s3://bucket/team-alpha/ (Access Denied)"
+      ],
+      "solution_overview": "ABAC uses tags on principals and resources to make access decisions. The policy variable ${aws:PrincipalTag/team} is replaced at evaluation time with the calling user's 'team' tag value. This allows one policy to dynamically control access for any number of teams without modification.",
+      "cleanup": [
+        "Delete the IAM users (alice, bob)",
+        "Delete the IAM policy",
+        "Empty and delete the S3 bucket"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "IAM",
+          "S3"
+        ]
+      }
+    },
+    {
+      "type": "lab",
+      "title": "Cross-Account IAM Role Assumption",
+      "objective": "Set up a cross-account trust relationship allowing a role in Account B to be assumed by users in Account A.",
+      "difficulty": "intermediate",
+      "estimated_time": "35-45 min",
+      "services": [
+        "IAM",
+        "STS"
+      ],
+      "prerequisites": [
+        "Access to two AWS accounts (or use IAM user simulation in one account)",
+        "Understanding of IAM roles and trust policies"
+      ],
+      "requirements": [
+        "In Account B (target): Create an IAM role 'CrossAccountS3ReadOnly'",
+        "Attach a policy allowing s3:ListBucket and s3:GetObject on a test bucket",
+        "Configure the trust policy to allow Account A (or specific role/user) to assume it",
+        "In Account A (source): Create an IAM user or role with sts:AssumeRole permission",
+        "From Account A: Use AWS CLI to assume the role in Account B",
+        "Verify the assumed role can list the S3 bucket in Account B",
+        "Add an external ID condition for additional security"
+      ],
+      "hints": [
+        "Trust policy Principal: {'AWS': 'arn:aws:iam::ACCOUNT-A-ID:root'} (or specific user/role)",
+        "Use: aws sts assume-role --role-arn arn:aws:iam::ACCOUNT-B:role/CrossAccountS3ReadOnly --role-session-name test",
+        "Export the returned credentials to use the assumed role",
+        "External ID adds protection against confused deputy attacks"
+      ],
+      "validation_criteria": [
+        "Role in Account B has correct trust policy allowing Account A",
+        "sts:AssumeRole succeeds from Account A",
+        "Assumed role credentials can list S3 bucket in Account B",
+        "Direct access from Account A (without assuming role) is denied"
+      ],
+      "solution_overview": "Cross-account access uses IAM role assumption. Account B creates a role with permissions and a trust policy naming Account A as a trusted principal. Account A users call sts:AssumeRole to get temporary credentials for Account B. The external ID is a shared secret that prevents confused deputy attacks.",
+      "cleanup": [
+        "Delete the cross-account role in Account B",
+        "Delete the IAM user/policy in Account A",
+        "Delete test S3 bucket"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "IAM",
+          "STS"
+        ]
+      }
+    },
+    {
+      "type": "lab",
+      "title": "IAM Permissions Boundary",
+      "objective": "Implement permissions boundaries to delegate IAM administration while preventing privilege escalation.",
+      "difficulty": "advanced",
+      "estimated_time": "40-50 min",
+      "services": [
+        "IAM"
+      ],
+      "prerequisites": [
+        "Solid understanding of IAM policies",
+        "Understanding of effective permissions (intersection of identity + boundary)"
+      ],
+      "requirements": [
+        "Create a permissions boundary policy that allows only S3 and DynamoDB actions",
+        "Create an 'IAMAdmin' role that can create IAM users and roles",
+        "Require that any user/role created by IAMAdmin MUST have the permissions boundary attached",
+        "Use IAM conditions: iam:PermissionsBoundary must equal your boundary policy ARN",
+        "As IAMAdmin: Create a new user with the boundary - should succeed",
+        "As IAMAdmin: Try to create a user WITHOUT the boundary - should fail",
+        "As the new user: Verify they can only access S3/DynamoDB, not EC2"
+      ],
+      "hints": [
+        "IAMAdmin policy needs iam:CreateUser, iam:CreateRole with condition",
+        "Condition: StringEquals: iam:PermissionsBoundary: arn:aws:iam::ACCOUNT:policy/BoundaryPolicy",
+        "The boundary limits maximum permissions regardless of identity policy",
+        "Test by attaching AdministratorAccess to the bounded user - still limited!"
+      ],
+      "validation_criteria": [
+        "IAMAdmin can only create users/roles WITH the boundary attached",
+        "Creating users without boundary fails with Access Denied",
+        "Bounded user cannot perform EC2 actions even with AdministratorAccess",
+        "Bounded user CAN perform allowed S3/DynamoDB actions"
+      ],
+      "solution_overview": "Permissions boundaries set the maximum permissions a user/role can have. Even if the identity policy grants AdministratorAccess, effective permissions are the intersection with the boundary. By requiring IAM admins to attach a boundary when creating principals, you prevent privilege escalation.",
+      "cleanup": [
+        "Delete created test users",
+        "Delete the IAMAdmin role",
+        "Delete the permissions boundary policy"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "IAM"
+        ]
+      }
+    }
+  ],
+  "services": [
+    "IAM"
+  ]
+}

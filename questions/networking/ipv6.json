@@ -1,0 +1,242 @@
+{
+  "topic": "IPv6",
+  "exam": "networking",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "How is IPv6 addressing handled in a VPC?",
+      "options": [
+        "You must provide your own IPv6 range",
+        "IPv6 requires NAT Gateway",
+        "IPv6 is only supported for public subnets",
+        "AWS assigns a /56 IPv6 CIDR block to the VPC"
+      ],
+      "answer": 3,
+      "explanation": "AWS assigns a /56 IPv6 CIDR block to the VPC and /64s to subnets.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "IPv6"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which component allows outbound IPv6 traffic while blocking inbound IPv6?",
+      "options": [
+        "Interface Endpoint",
+        "NAT Gateway",
+        "Egress-Only Internet Gateway",
+        "Internet Gateway"
+      ],
+      "answer": 2,
+      "explanation": "Egress-only IGW provides outbound-only IPv6 internet access.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "IPv6"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which statement is true about IPv6 in VPCs?",
+      "options": [
+        "IPv6 does not support security groups",
+        "IPv6 addresses are NATed by default",
+        "IPv6 requires public IP assignment from EC2",
+        "IPv6 subnets use /64 blocks"
+      ],
+      "answer": 3,
+      "explanation": "Each subnet gets a /64 IPv6 block. IPv6 is globally routable and not NATed.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "IPv6"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Can a VPC be IPv6-only?",
+      "options": [
+        "No, IPv4 is always required",
+        "Only in certain regions",
+        "Yes, you can create IPv6-only subnets",
+        "Only with Direct Connect"
+      ],
+      "answer": 2,
+      "explanation": "AWS supports IPv6-only subnets where instances receive only IPv6 addresses. NAT64 and DNS64 enable communication with IPv4-only services.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "IPv6"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is NAT64 used for in IPv6-only environments?",
+      "options": [
+        "Encrypting IPv6 traffic",
+        "DNS resolution",
+        "Load balancing IPv6 addresses",
+        "Translating between IPv6 and IPv4 traffic"
+      ],
+      "answer": 3,
+      "explanation": "NAT64 translates IPv6 to IPv4, allowing IPv6-only instances to communicate with IPv4-only services on the internet.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "IPv6"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which load balancer types support IPv6?",
+      "options": [
+        "Only Classic Load Balancer",
+        "Only Network Load Balancer",
+        "None support IPv6",
+        "ALB and NLB with dualstack mode"
+      ],
+      "answer": 3,
+      "explanation": "Application Load Balancer and Network Load Balancer support IPv6 via dualstack mode, where they have both IPv4 and IPv6 addresses.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "IPv6"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A mobile gaming company operates a multiplayer backend that mobile carriers are increasingly accessing via IPv6 (especially in Asia and Europe where IPv4 exhaustion is acute). Their game servers run in public subnets behind a Network Load Balancer, while the player database and matchmaking services run in private subnets. The mobile team reports that 30% of connection attempts from IPv6-only carrier networks are failing. The security team insists the database tier must not be reachable via IPv6 - they want to limit the attack surface and their database monitoring tools don't support IPv6 yet. The architecture must support IPv6 clients without requiring any changes to the backend database infrastructure.",
+      "requirements": [
+        "Game servers must be reachable via both IPv4 and IPv6 (dual-stack)",
+        "Database and matchmaking subnets must remain IPv4-only (no IPv6 exposure)",
+        "No inbound IPv6 traffic should be possible to private subnets",
+        "Load balancer must handle both IPv4 and IPv6 client connections",
+        "Minimize changes to existing application code and database configuration"
+      ],
+      "solution": "Request an **IPv6 CIDR block** for the VPC (AWS assigns a /56). Associate **IPv6 /64 CIDRs** only with the public subnets where game servers reside - leave private subnets without IPv6 CIDRs. Configure the **Network Load Balancer** in **dualstack mode** so it receives both IPv4 and IPv6 client connections. Update **route tables** for public subnets to route ::/0 to the **Internet Gateway** (IGWs handle IPv6 natively). Update **security groups** on game servers to allow inbound traffic from ::/0 on game ports. The NLB terminates IPv6 connections and communicates with backend targets over IPv4, so the database tier requires no changes.",
+      "key_points": [
+        "IPv6 CIDR association is per-subnet - you control exactly which subnets get IPv6",
+        "Subnets without an IPv6 CIDR cannot send or receive IPv6 traffic, providing network-level isolation",
+        "NLB and ALB dualstack mode accepts IPv6 clients but can communicate with IPv4-only targets",
+        "Security groups must be updated separately for IPv6 - IPv4 rules don't automatically apply to IPv6",
+        "Internet Gateway handles both IPv4 and IPv6 - no separate gateway needed for IPv6 public access",
+        "AWS assigns a /56 to the VPC; you carve /64s for each subnet (18 quintillion addresses per subnet)"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "IPv6"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A European e-commerce platform must comply with a government mandate requiring all public services to support IPv6 by year-end. They run a three-tier application: web servers in public subnets, application servers in private subnets, and RDS databases. Their customer base includes both IPv4 and IPv6 users, and they cannot disrupt service during the transition - the site handles 50,000 orders per day. The operations team has 3 months to complete the migration and wants to roll out IPv6 gradually, starting with a subset of web servers to validate before full deployment. Their monitoring tools (Datadog) and WAF rules need to work with both IP versions.",
+      "requirements": [
+        "Zero downtime during IPv6 enablement",
+        "Support both IPv4 and IPv6 clients simultaneously (dual-stack)",
+        "Gradual rollout capability - ability to test with subset of traffic first",
+        "Existing WAF rules and monitoring must continue working",
+        "Application servers can remain IPv4-only (only web tier needs IPv6)"
+      ],
+      "solution": "Add an **IPv6 CIDR** to the VPC and associate /64 blocks with public subnets. Update **route tables** to add ::/0 → Internet Gateway for IPv6 traffic. Create new **security group rules** for IPv6 (e.g., allow ::/0 on ports 80/443) - existing IPv4 rules remain unchanged. Configure **Route 53** with both A records (IPv4) and AAAA records (IPv6) pointing to the **Application Load Balancer** in **dualstack mode**. For gradual rollout, use **weighted routing** in Route 53: initially send 10% of traffic to AAAA records, increasing as confidence grows. Update **AWS WAF** WebACL rules to include IPv6 addresses in any IP-based conditions. Configure CloudWatch and Datadog agents to bind to both IPv4 and IPv6 interfaces.",
+      "key_points": [
+        "Adding IPv6 to a VPC is non-disruptive - existing IPv4 connectivity is unaffected",
+        "Security groups require explicit IPv6 rules; IPv4 rules don't cover IPv6 traffic",
+        "Route 53 weighted routing between A and AAAA records enables gradual IPv6 rollout",
+        "ALB dualstack mode handles IPv6 clients while backends can remain IPv4-only",
+        "AWS WAF rules using IPSet conditions must be updated to include IPv6 ranges",
+        "NACLs also need IPv6 rules - they have separate rule numbers for IPv6",
+        "EC2 instances get IPv6 addresses automatically if the subnet has an IPv6 CIDR and auto-assign is enabled"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "IPv6"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A cloud-native startup is building a new microservices platform and wants to avoid IPv4 entirely for internal workloads to simplify networking and future-proof their architecture. However, several critical external dependencies are IPv4-only: a payment processor API (api.payments.example.com), a legacy partner SFTP server, and some AWS services that don't yet have IPv6 endpoints. The platform team wants containers running in IPv6-only subnets to reach these IPv4 destinations without assigning any IPv4 addresses to the workloads. They're using EKS with Fargate, and the security team likes the idea of IPv6-only subnets because it eliminates an entire class of IPv4-based attacks.",
+      "requirements": [
+        "Workloads run in IPv6-only subnets (no IPv4 addresses on containers)",
+        "Must reach IPv4-only external APIs and services (payment processor, partner SFTP)",
+        "Must reach AWS services that may not have IPv6 endpoints",
+        "Solution must work with EKS Fargate (no control over node networking)",
+        "Minimize operational complexity - prefer managed AWS services"
+      ],
+      "solution": "Create **IPv6-only subnets** (subnets with only an IPv6 CIDR, no IPv4 CIDR) for EKS Fargate tasks. Enable **DNS64** on the VPC by configuring the Amazon-provided DNS resolver - this synthesizes AAAA records for IPv4-only destinations by prepending the well-known NAT64 prefix (64:ff9b::/96) to IPv4 addresses. Deploy a **NAT Gateway** in a dual-stack subnet with both IPv4 and IPv6 - the NAT Gateway performs **NAT64 translation**, converting outbound IPv6 packets (destined for 64:ff9b::/96) to IPv4. Route 64:ff9b::/96 from IPv6-only subnets to the NAT Gateway. For AWS services without IPv6 endpoints, create **interface VPC endpoints** which support IPv6 and provide private connectivity without NAT64.",
+      "key_points": [
+        "DNS64 is enabled per-subnet by modifying the VPC DHCP options or using Route 53 Resolver",
+        "NAT64 uses the well-known prefix 64:ff9b::/96 - the last 32 bits contain the IPv4 address",
+        "NAT Gateway supports NAT64 natively when it has an IPv4 address (in a dual-stack or IPv4 subnet)",
+        "IPv6-only subnets need a route for 64:ff9b::/96 pointing to the NAT Gateway",
+        "Interface endpoints for AWS services (S3, DynamoDB, ECR, etc.) provide IPv6 connectivity without NAT64",
+        "DNS64 only synthesizes AAAA records when the target has no native AAAA record",
+        "IPv6-only subnets cannot use IPv4-only AWS services directly - always check service IPv6 support"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "IPv6"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "IPv6"
+  ]
+}

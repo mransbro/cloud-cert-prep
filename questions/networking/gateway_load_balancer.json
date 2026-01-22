@@ -1,0 +1,336 @@
+{
+  "topic": "Gateway Load Balancer",
+  "exam": "networking",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is the primary use case for Gateway Load Balancer?",
+      "options": [
+        "DNS load balancing",
+        "Database connection pooling",
+        "Web application load balancing",
+        "Deploying and scaling third-party virtual appliances (firewalls, IDS/IPS)"
+      ],
+      "answer": 3,
+      "explanation": "GWLB is designed to deploy, scale, and manage third-party network virtual appliances like firewalls, intrusion detection systems, and deep packet inspection systems.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Gateway Load Balancer"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "At which OSI layer does Gateway Load Balancer operate?",
+      "options": [
+        "Layer 7 (Application)",
+        "Layer 3 (IP) - all traffic",
+        "Layer 2 (Data Link)",
+        "Layer 4 (TCP/UDP)"
+      ],
+      "answer": 1,
+      "explanation": "GWLB operates at Layer 3, forwarding all IP traffic to appliances. This allows appliances to inspect any protocol, not just TCP/UDP.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Gateway Load Balancer"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What protocol does Gateway Load Balancer use to communicate with appliances?",
+      "options": [
+        "HTTP",
+        "GENEVE (Generic Network Virtualization Encapsulation)",
+        "GRE",
+        "VXLAN"
+      ],
+      "answer": 1,
+      "explanation": "GWLB uses GENEVE protocol on port 6081 to encapsulate traffic to appliances. Appliances must support GENEVE to work with GWLB.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Gateway Load Balancer"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a Gateway Load Balancer Endpoint (GWLBE)?",
+      "options": [
+        "A VPC endpoint that routes traffic to GWLB in another VPC",
+        "The appliance receiving traffic",
+        "A management console",
+        "A DNS endpoint"
+      ],
+      "answer": 0,
+      "explanation": "GWLBE is a VPC endpoint in your application VPC that routes traffic to the GWLB in the appliance VPC. It enables cross-VPC traffic inspection.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Gateway Load Balancer"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does traffic flow with Gateway Load Balancer?",
+      "options": [
+        "Traffic bypasses appliances after first inspection",
+        "Only metadata is sent to appliances",
+        "Traffic is bumped to appliance and returned for forwarding to destination",
+        "Traffic terminates at GWLB"
+      ],
+      "answer": 2,
+      "explanation": "GWLB sends traffic to appliances via GENEVE, appliances inspect/modify it, then return it to GWLB which forwards to the original destination (bump-in-the-wire).",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Gateway Load Balancer"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Why is GWLB useful compared to traditional appliance deployments?",
+      "options": [
+        "It's cheaper",
+        "It provides scaling, HA, and transparent insertion without changing application architecture",
+        "It provides encryption",
+        "It eliminates the need for appliances"
+      ],
+      "answer": 1,
+      "explanation": "GWLB handles load balancing, health checks, and scaling of appliances. Applications don't need modification\u2014traffic is transparently routed through appliances.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Gateway Load Balancer"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What health check capability does GWLB provide?",
+      "options": [
+        "No health checks",
+        "HTTP health checks only",
+        "TCP, HTTP, and HTTPS health checks on appliances",
+        "ICMP ping only"
+      ],
+      "answer": 2,
+      "explanation": "GWLB performs health checks on appliances and removes unhealthy targets from rotation, ensuring traffic only goes to functioning appliances.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Gateway Load Balancer"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the relationship between GWLB and GWLB Endpoints?",
+      "options": [
+        "GWLBE in service VPC connects to GWLB in appliance VPC via PrivateLink",
+        "GWLBE replaces GWLB",
+        "They must be in the same VPC",
+        "They are the same component"
+      ],
+      "answer": 0,
+      "explanation": "GWLB lives in the appliance VPC with the virtual appliances. GWLBEs are created in consumer VPCs and connect to the GWLB via AWS PrivateLink.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Gateway Load Balancer"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do you route traffic through GWLB for inspection?",
+      "options": [
+        "Traffic is automatically inspected",
+        "Update route tables to send traffic to the GWLB Endpoint",
+        "Enable flow logs",
+        "Use security groups"
+      ],
+      "answer": 1,
+      "explanation": "Configure VPC route tables (ingress and egress) to direct traffic to the GWLB Endpoint. Common patterns use IGW route tables and subnet route tables.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Gateway Load Balancer"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is cross-zone load balancing in GWLB context?",
+      "options": [
+        "Not supported",
+        "Only for failover scenarios",
+        "Distributes traffic across appliances in all AZs (disabled by default)",
+        "Required for GWLB to function"
+      ],
+      "answer": 2,
+      "explanation": "Cross-zone load balancing distributes traffic to appliances across all AZs. Disabled by default in GWLB to keep traffic within AZ for lower latency and cost.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Gateway Load Balancer"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company needs to inspect all inbound and outbound internet traffic through a third-party firewall appliance with automatic scaling and high availability.",
+      "requirements": [
+        "Inspect ingress and egress traffic",
+        "Third-party firewall appliances",
+        "Auto-scaling appliances",
+        "High availability across AZs"
+      ],
+      "solution": "Deploy **Gateway Load Balancer** in an inspection VPC with firewall appliances in a target group. Create **GWLB Endpoints** in the application VPC. Update IGW and subnet route tables to direct traffic through GWLBEs.",
+      "key_points": [
+        "GWLB handles scaling and health checks",
+        "Appliances must support GENEVE protocol",
+        "Use ingress routing for inbound traffic via IGW route table",
+        "Symmetric routing ensures return traffic goes through same appliance"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Gateway Load Balancer"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An organization wants centralized traffic inspection for multiple VPCs connected via Transit Gateway using third-party IDS/IPS appliances.",
+      "requirements": [
+        "Centralized inspection VPC",
+        "Scale inspection for multiple VPCs",
+        "Transit Gateway integration",
+        "Stateful inspection (same appliance for request/response)"
+      ],
+      "solution": "Create an inspection VPC with **GWLB** and IDS/IPS appliances. Attach to **Transit Gateway** and configure TGW routing to send inter-VPC traffic through the inspection VPC via **GWLB Endpoints**.",
+      "key_points": [
+        "Enable appliance mode on TGW attachment for symmetric routing",
+        "GWLB flow stickiness ensures stateful inspection",
+        "Deploy appliances across AZs for availability",
+        "Use TGW route tables to direct traffic to inspection VPC"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Gateway Load Balancer"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A security team needs to scale firewall appliances during high-traffic periods while maintaining inspection of all traffic.",
+      "requirements": [
+        "Auto-scale appliances based on traffic",
+        "No traffic bypass during scaling",
+        "Health monitoring",
+        "Consistent performance"
+      ],
+      "solution": "Deploy firewall appliances in an **Auto Scaling Group** registered with **GWLB target group**. Configure scaling policies based on CPU or network throughput. GWLB health checks automatically add/remove instances.",
+      "key_points": [
+        "New instances automatically registered with GWLB",
+        "GWLB drains connections before removing unhealthy instances",
+        "Scale based on appliance metrics (CPU, connections)",
+        "Deregistration delay allows graceful removal"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Gateway Load Balancer"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Gateway Load Balancer"
+  ]
+}

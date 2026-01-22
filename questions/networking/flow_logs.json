@@ -1,0 +1,449 @@
+{
+  "topic": "VPC Flow Logs",
+  "exam": "networking",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What does a VPC Flow Log capture?",
+      "options": [
+        "DNS queries only",
+        "Packet contents",
+        "Application-layer data",
+        "Metadata about IP traffic (source, dest, ports, action)"
+      ],
+      "answer": 3,
+      "explanation": "Flow logs capture metadata about network traffic: source/dest IPs, ports, protocol, bytes, packets, and whether traffic was accepted or rejected. Not packet contents.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "VPC Flow Logs"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "At what levels can you create VPC Flow Logs?",
+      "options": [
+        "VPC, subnet, or network interface level",
+        "Route table level",
+        "VPC level only",
+        "Security group level"
+      ],
+      "answer": 0,
+      "explanation": "Flow logs can be created at VPC level (all ENIs), subnet level (all ENIs in subnet), or individual network interface level for granular capture.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "VPC Flow Logs"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Where can VPC Flow Logs be published?",
+      "options": [
+        "CloudWatch Logs, S3, or Kinesis Data Firehose",
+        "CloudWatch Logs only",
+        "S3 only",
+        "Only to third-party tools"
+      ],
+      "answer": 0,
+      "explanation": "Flow logs can be published to CloudWatch Logs (real-time analysis), S3 (cost-effective storage), or Kinesis Data Firehose (streaming to other destinations).",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "VPC Flow Logs"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What does the 'action' field in a flow log record indicate?",
+      "options": [
+        "The API action performed",
+        "The routing action",
+        "Whether traffic was ACCEPT or REJECT by security groups/NACLs",
+        "The firewall rule applied"
+      ],
+      "answer": 2,
+      "explanation": "The action field shows ACCEPT (allowed by security groups and NACLs) or REJECT (blocked). This helps identify blocked traffic patterns.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "VPC Flow Logs"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What traffic is NOT captured by VPC Flow Logs?",
+      "options": [
+        "Cross-AZ traffic",
+        "Internet-bound traffic",
+        "Traffic to instance metadata (169.254.169.254)",
+        "Traffic to S3"
+      ],
+      "answer": 2,
+      "explanation": "Flow logs don't capture: traffic to 169.254.169.254 (metadata), Amazon DNS, DHCP, Windows license activation, or traffic to the reserved IP for the VPC router.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "VPC Flow Logs"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the default flow log format?",
+      "options": [
+        "A predefined set of fields (version 2)",
+        "XML",
+        "JSON",
+        "CSV with headers"
+      ],
+      "answer": 0,
+      "explanation": "The default format includes version, account-id, interface-id, srcaddr, dstaddr, srcport, dstport, protocol, packets, bytes, start, end, action, log-status.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "VPC Flow Logs"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What are custom flow log formats used for?",
+      "options": [
+        "Including additional fields like TCP flags, traffic path, and VPC ID",
+        "Changing the log destination",
+        "Reducing costs by logging fewer fields",
+        "Encrypting the logs"
+      ],
+      "answer": 0,
+      "explanation": "Custom formats let you include/exclude fields and add extended fields like tcp-flags, pkt-src-addr, pkt-dst-addr, vpc-id, subnet-id, and more.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "VPC Flow Logs"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which service is commonly used to query flow logs stored in S3?",
+      "options": [
+        "AWS Glue",
+        "Amazon Athena",
+        "AWS Lambda",
+        "Amazon RDS"
+      ],
+      "answer": 1,
+      "explanation": "Athena provides serverless SQL queries against flow logs in S3. Create a table with the flow log schema and query using standard SQL.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "VPC Flow Logs"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What does log-status 'NODATA' indicate?",
+      "options": [
+        "An error occurred",
+        "Permissions issue",
+        "The ENI was deleted",
+        "No traffic was recorded during the aggregation interval"
+      ],
+      "answer": 3,
+      "explanation": "NODATA means no traffic was recorded in that interval. OK means data was logged. SKIPDATA means some records were skipped due to capacity limits.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "VPC Flow Logs"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the maximum aggregation interval for flow logs?",
+      "options": [
+        "10 minutes",
+        "1 minute",
+        "1 hour",
+        "24 hours"
+      ],
+      "answer": 0,
+      "explanation": "Flow logs can aggregate over 1 minute (more detailed, higher volume) or 10 minutes (default, less data). Shorter intervals increase log volume.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "VPC Flow Logs"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A security team needs to investigate why certain EC2 instances cannot communicate with each other and wants to identify rejected traffic.",
+      "requirements": [
+        "Identify blocked traffic flows",
+        "Determine if security groups or NACLs are blocking",
+        "Minimal setup time",
+        "Historical analysis capability"
+      ],
+      "solution": "Create **VPC Flow Logs** at the VPC or subnet level, publishing to CloudWatch Logs or S3. Filter for records with action=REJECT to identify blocked traffic and correlate with security group/NACL rules.",
+      "key_points": [
+        "REJECT shows traffic blocked by SGs or NACLs",
+        "Check both source and destination ENI logs",
+        "Compare srcaddr/dstaddr/port with security group rules",
+        "Use CloudWatch Insights or Athena for analysis"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "VPC Flow Logs"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company needs to analyze network traffic patterns across their VPC for capacity planning and cost optimization.",
+      "requirements": [
+        "Long-term traffic analysis",
+        "Cost-effective storage",
+        "Ad-hoc SQL queries",
+        "Traffic volume trends"
+      ],
+      "solution": "Enable **VPC Flow Logs** to S3 with Parquet format. Use **Amazon Athena** to query logs for traffic patterns, top talkers, and data transfer volumes. Create dashboards with QuickSight.",
+      "key_points": [
+        "S3 + Athena is cost-effective for large volumes",
+        "Parquet format reduces storage and query costs",
+        "Partition by date for efficient queries",
+        "Aggregate bytes field for data transfer analysis"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "VPC Flow Logs"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A security operations team needs real-time alerting when traffic from specific IP ranges is detected in the VPC.",
+      "requirements": [
+        "Real-time detection",
+        "Alert on specific source IPs",
+        "Automated response",
+        "Integration with incident management"
+      ],
+      "solution": "Publish **Flow Logs to CloudWatch Logs**. Create **metric filters** matching suspicious source IPs. Set up **CloudWatch Alarms** to trigger SNS notifications or Lambda for automated response.",
+      "key_points": [
+        "CloudWatch Logs enables real-time processing",
+        "Metric filters extract specific patterns",
+        "Alarms trigger within minutes of detection",
+        "Lambda can automate NACL updates to block IPs"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "VPC Flow Logs"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "lab",
+      "title": "VPC Flow Logs for Network Troubleshooting",
+      "objective": "Enable VPC Flow Logs to CloudWatch and use them to diagnose why traffic is being blocked between instances.",
+      "difficulty": "beginner",
+      "estimated_time": "25-35 min",
+      "services": [
+        "VPC Flow Logs",
+        "CloudWatch Logs",
+        "Security Groups",
+        "NACLs"
+      ],
+      "prerequisites": [
+        "VPC with at least one subnet",
+        "Basic understanding of security groups and NACLs"
+      ],
+      "requirements": [
+        "Create an IAM role that allows VPC Flow Logs to publish to CloudWatch Logs",
+        "Enable VPC Flow Logs at the VPC level, publishing to a new CloudWatch Log Group",
+        "Launch two EC2 instances in the same subnet",
+        "Configure security groups to BLOCK ICMP (ping) between instances",
+        "Attempt to ping from Instance A to Instance B (should fail)",
+        "View Flow Logs in CloudWatch - find the REJECT records",
+        "Fix the security group to allow ICMP",
+        "Ping again and verify ACCEPT records appear in logs"
+      ],
+      "hints": [
+        "Flow logs have a delay of 1-5 minutes before appearing",
+        "Look for action=REJECT to find blocked traffic",
+        "The log shows srcaddr, dstaddr, srcport, dstport, protocol (1=ICMP)",
+        "Use CloudWatch Logs Insights for easier querying"
+      ],
+      "validation_criteria": [
+        "Flow Log shows 'Active' status in VPC console",
+        "CloudWatch Log Group contains flow log records",
+        "REJECT records visible when security group blocks ICMP",
+        "ACCEPT records visible after security group allows ICMP",
+        "Can identify source/destination IPs in the log records"
+      ],
+      "solution_overview": "VPC Flow Logs capture metadata about IP traffic: source/destination IPs, ports, protocol, action (ACCEPT/REJECT), and bytes. REJECT indicates traffic blocked by security groups or NACLs. By correlating the blocked traffic's protocol/port with your security group rules, you can identify and fix the misconfiguration.",
+      "cleanup": [
+        "Terminate EC2 instances",
+        "Delete the VPC Flow Log",
+        "Delete the CloudWatch Log Group",
+        "Delete the IAM role for Flow Logs"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "VPC Flow Logs",
+          "CloudWatch Logs"
+        ]
+      }
+    },
+    {
+      "type": "lab",
+      "title": "Flow Logs to S3 with Athena Queries",
+      "objective": "Send VPC Flow Logs to S3 in Parquet format and query them with Athena to analyze network traffic patterns.",
+      "difficulty": "intermediate",
+      "estimated_time": "40-50 min",
+      "services": [
+        "VPC Flow Logs",
+        "S3",
+        "Athena",
+        "Glue"
+      ],
+      "prerequisites": [
+        "VPC with running instances generating traffic",
+        "Basic SQL knowledge"
+      ],
+      "requirements": [
+        "Create an S3 bucket for flow logs",
+        "Enable VPC Flow Logs with S3 destination, Parquet format, and Hive-compatible partitioning",
+        "Wait 10-15 minutes for logs to appear in S3",
+        "Create a Glue database and table for the flow logs (use the AWS-provided schema)",
+        "Run Athena queries to find: top source IPs by traffic volume, rejected traffic, traffic by protocol",
+        "Identify the top 5 talkers (most bytes transferred)"
+      ],
+      "hints": [
+        "Use Parquet format for better query performance and lower costs",
+        "Enable Hive-compatible partitions for efficient date-based queries",
+        "The Athena table DDL is available in AWS documentation",
+        "Partition projection can auto-discover partitions without MSCK REPAIR"
+      ],
+      "validation_criteria": [
+        "S3 bucket contains Parquet files organized by date partitions",
+        "Athena query succeeds against the flow log table",
+        "Can identify top source IPs by SUM(bytes)",
+        "Can filter for REJECT action to see blocked traffic",
+        "Can filter by protocol (6=TCP, 17=UDP, 1=ICMP)"
+      ],
+      "solution_overview": "S3 + Athena is the cost-effective choice for long-term flow log analysis. Parquet format compresses well and enables columnar queries. Create a Glue table matching the flow log schema with partitions on year/month/day. Athena queries are serverless and you pay only for data scanned.",
+      "cleanup": [
+        "Delete the VPC Flow Log",
+        "Empty and delete the S3 bucket",
+        "Delete the Glue table and database",
+        "Delete the Athena workgroup query results (if any)"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "VPC Flow Logs",
+          "S3",
+          "Athena"
+        ]
+      }
+    }
+  ],
+  "services": [
+    "VPC Flow Logs"
+  ]
+}

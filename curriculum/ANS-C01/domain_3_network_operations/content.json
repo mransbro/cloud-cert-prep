@@ -1,0 +1,267 @@
+{
+  "domain": "Network Management and Operations",
+  "domain_id": "domain_3",
+  "weight": 20,
+  "exam": "ANS-C01",
+  "topics": [
+    "flow_logs",
+    "traffic_mirroring",
+    "network_troubleshooting",
+    "network_performance"
+  ],
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What information is NOT captured by VPC Flow Logs?",
+      "options": [
+        "Source and destination IP addresses",
+        "Source and destination ports",
+        "Packet payload content",
+        "Accept/Reject action"
+      ],
+      "answer": 2,
+      "explanation": "VPC Flow Logs capture metadata (IPs, ports, protocol, bytes, packets, action) but NOT packet payload content. Use Traffic Mirroring for packet inspection.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "VPC",
+          "VPC Flow Logs",
+          "Traffic Mirroring"
+        ],
+        "domains": {
+          "ANS-C01": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of Traffic Mirroring?",
+      "options": [
+        "To duplicate traffic for load balancing",
+        "To copy network traffic for deep packet inspection and analysis",
+        "To encrypt traffic between VPCs",
+        "To route traffic through a firewall"
+      ],
+      "answer": 1,
+      "explanation": "Traffic Mirroring copies network traffic from ENIs to targets like NLB or Gateway Load Balancer endpoints for deep packet inspection, threat analysis, or troubleshooting.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Traffic Mirroring",
+          "Elastic Load Balancing"
+        ],
+        "domains": {
+          "ANS-C01": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which tool provides deterministic path analysis without sending actual traffic?",
+      "options": [
+        "VPC Flow Logs",
+        "Traffic Mirroring",
+        "VPC Reachability Analyzer",
+        "CloudWatch Metrics"
+      ],
+      "answer": 2,
+      "explanation": "VPC Reachability Analyzer performs deterministic path analysis to identify connectivity issues without sending actual traffic. It analyzes configuration to find blocking components.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "VPC",
+          "Reachability Analyzer"
+        ],
+        "domains": {
+          "ANS-C01": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Where can VPC Flow Logs be published?",
+      "options": [
+        "CloudWatch Logs only",
+        "S3 only",
+        "CloudWatch Logs, S3, or Kinesis Data Firehose",
+        "Only to third-party SIEM tools"
+      ],
+      "answer": 2,
+      "explanation": "VPC Flow Logs can be published to CloudWatch Logs, S3, or Kinesis Data Firehose. Each destination has different use cases and cost profiles.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "VPC",
+          "VPC Flow Logs"
+        ],
+        "domains": {
+          "ANS-C01": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the default aggregation interval for VPC Flow Logs?",
+      "options": [
+        "1 minute",
+        "5 minutes",
+        "10 minutes",
+        "1 second"
+      ],
+      "answer": 2,
+      "explanation": "The default aggregation interval for VPC Flow Logs is 10 minutes. You can optionally set it to 1 minute for more granular data (at higher cost).",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "VPC",
+          "VPC Flow Logs"
+        ],
+        "domains": {
+          "ANS-C01": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which CloudWatch metric should you monitor for Network Load Balancer health?",
+      "options": [
+        "RequestCount",
+        "HealthyHostCount and UnHealthyHostCount",
+        "Latency",
+        "BytesProcessed"
+      ],
+      "answer": 1,
+      "explanation": "HealthyHostCount and UnHealthyHostCount are critical NLB metrics. They indicate target health and directly impact availability.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Elastic Load Balancing"
+        ],
+        "domains": {
+          "ANS-C01": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What does a high 'NetworkPacketsIn' CloudWatch metric indicate for an EC2 instance?",
+      "options": [
+        "The instance is receiving high network traffic",
+        "The instance has a memory leak",
+        "The instance CPU is overloaded",
+        "The instance storage is full"
+      ],
+      "answer": 0,
+      "explanation": "NetworkPacketsIn measures incoming packets. High values indicate the instance is receiving significant network traffic, which may require network optimization or instance sizing.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "VPC"
+        ],
+        "domains": {
+          "ANS-C01": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An application cannot reach a database in another subnet, and the team needs a deterministic way to validate the route and security path.",
+      "requirements": [
+        "Deterministic reachability validation",
+        "Identify blocking component",
+        "No packet capture required"
+      ],
+      "solution": "Use **VPC Reachability Analyzer** to test the path between the source and destination ENIs. It will identify blocking security groups, NACLs, or missing routes.",
+      "key_points": [
+        "Reachability Analyzer provides deterministic path analysis",
+        "Identifies the exact blocking component",
+        "Useful for complex routing and security troubleshooting"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "VPC",
+          "Security Groups",
+          "NACLs",
+          "Reachability Analyzer"
+        ],
+        "domains": {
+          "ANS-C01": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A security team needs to troubleshoot why traffic between two subnets is failing and wants visibility into allowed and denied traffic.",
+      "requirements": [
+        "Visibility into accepted and rejected traffic",
+        "Minimal performance impact",
+        "Actionable troubleshooting data"
+      ],
+      "solution": "Enable **VPC Flow Logs** for the relevant subnets or ENIs. Use **Traffic Mirroring** only if packet-level inspection is required. Analyze logs in CloudWatch Logs or S3.",
+      "key_points": [
+        "Flow Logs capture accepted and rejected traffic metadata",
+        "Traffic Mirroring is heavier and used for deep packet inspection",
+        "Log analysis helps identify NACL or SG issues"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "VPC",
+          "VPC Flow Logs",
+          "Traffic Mirroring"
+        ],
+        "domains": {
+          "ANS-C01": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company suspects malicious traffic is entering their VPC and needs to capture actual packet data for forensic analysis.",
+      "requirements": [
+        "Full packet capture",
+        "Centralized analysis",
+        "Minimal impact on production traffic"
+      ],
+      "solution": "Use **Traffic Mirroring** to copy traffic from suspected ENIs to a target (NLB with analysis tools or Gateway Load Balancer endpoint). Use filter rules to capture only relevant traffic and minimize overhead.",
+      "key_points": [
+        "Traffic Mirroring provides full packet capture",
+        "Use filters to reduce data volume",
+        "Target can be NLB, GWLB endpoint, or ENI",
+        "Mirror sessions have bandwidth implications"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "VPC",
+          "Traffic Mirroring",
+          "Elastic Load Balancing"
+        ],
+        "domains": {
+          "ANS-C01": "domain_3"
+        }
+      }
+    }
+  ]
+}

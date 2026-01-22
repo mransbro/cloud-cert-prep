@@ -1,0 +1,515 @@
+{
+  "topic": "Cost-Optimized Architectures",
+  "category": "associate",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "When are EC2 Spot Instances most appropriate?",
+      "options": [
+        "For fault-tolerant, flexible workloads that can handle interruptions",
+        "For mission-critical production databases",
+        "For applications requiring guaranteed availability",
+        "For stateful applications with no redundancy"
+      ],
+      "answer": 0,
+      "explanation": "Spot Instances offer up to 90% discount but can be interrupted with 2-minute notice when AWS needs capacity. They're ideal for batch processing, data analysis, CI/CD, containerized workloads, and any application designed to handle interruptions gracefully.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "EC2"
+        ],
+        "domains": {
+          "SAA-C03": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What happens when AWS needs to reclaim a Spot Instance?",
+      "options": [
+        "The instance is immediately terminated without warning",
+        "The instance is stopped and can be resumed later",
+        "AWS provides a 2-minute warning via instance metadata before interruption",
+        "AWS waits for your application to finish"
+      ],
+      "answer": 2,
+      "explanation": "When AWS reclaims a Spot Instance, it sends a 2-minute interruption notice via instance metadata. Your application can poll the metadata endpoint or use CloudWatch Events to detect interruptions and gracefully save state or drain connections.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "EC2"
+        ],
+        "domains": {
+          "SAA-C03": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between Standard and Convertible Reserved Instances?",
+      "options": [
+        "Convertible RIs are cheaper",
+        "Standard RIs are cheaper; Convertible RIs allow exchanging for different instance attributes",
+        "There is no difference",
+        "Standard RIs can be exchanged; Convertible cannot"
+      ],
+      "answer": 1,
+      "explanation": "Standard RIs offer higher discount (up to 72%) but can only be sold in the marketplace, not exchanged. Convertible RIs offer lower discount (up to 66%) but can be exchanged for different instance families, OS, tenancy, or payment options during the term.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "EC2"
+        ],
+        "domains": {
+          "SAA-C03": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What payment options are available for Reserved Instances?",
+      "options": [
+        "Pay-as-you-go only",
+        "All Upfront, Partial Upfront, and No Upfront",
+        "Annual payments only",
+        "Monthly payments only"
+      ],
+      "answer": 1,
+      "explanation": "RIs offer three payment options: All Upfront (highest discount, pay entire term upfront), Partial Upfront (medium discount, pay part upfront + monthly), and No Upfront (lowest discount, monthly payments only). All require 1 or 3-year commitment.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "EC2"
+        ],
+        "domains": {
+          "SAA-C03": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the key advantage of Compute Savings Plans over EC2 Instance Savings Plans?",
+      "options": [
+        "No upfront payment required",
+        "Flexibility to apply across EC2, Fargate, and Lambda regardless of instance family or region",
+        "Higher discount rate",
+        "Shorter commitment period"
+      ],
+      "answer": 1,
+      "explanation": "Compute Savings Plans offer flexibility across EC2 instance families, sizes, regions, OS, tenancy, and also apply to Fargate and Lambda. EC2 Instance Savings Plans offer higher discounts but are locked to a specific instance family and region.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "EC2",
+          "Lambda",
+          "Fargate"
+        ],
+        "domains": {
+          "SAA-C03": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do Savings Plans work?",
+      "options": [
+        "You get discounts only on reserved capacity",
+        "You commit to a consistent hourly spend, and AWS applies the discount automatically",
+        "You purchase specific instances in advance",
+        "You prepay for a fixed number of compute hours"
+      ],
+      "answer": 1,
+      "explanation": "With Savings Plans, you commit to a consistent hourly compute spend (e.g., $10/hour) for 1 or 3 years. AWS automatically applies the Savings Plan discount to eligible usage up to your commitment. Usage beyond commitment is billed at On-Demand rates.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "EC2"
+        ],
+        "domains": {
+          "SAA-C03": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the minimum storage duration for S3 Standard-IA before transition charges apply?",
+      "options": [
+        "180 days",
+        "30 days",
+        "90 days",
+        "No minimum"
+      ],
+      "answer": 1,
+      "explanation": "S3 Standard-IA has a minimum storage duration of 30 days. If you delete or transition objects before 30 days, you're charged for the full 30 days. This makes it unsuitable for data that might be deleted or accessed frequently within a month.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "S3"
+        ],
+        "domains": {
+          "SAA-C03": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of S3 Lifecycle rules?",
+      "options": [
+        "To compress objects",
+        "To encrypt objects automatically",
+        "To replicate objects across regions",
+        "To automatically transition objects between storage classes or expire them based on age"
+      ],
+      "answer": 3,
+      "explanation": "Lifecycle rules automate storage class transitions (e.g., Standard to Standard-IA after 30 days, to Glacier after 90 days) and object expiration. This optimizes costs by moving data to cheaper tiers as it ages and deleting data no longer needed.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "S3"
+        ],
+        "domains": {
+          "SAA-C03": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "When should you use S3 Intelligent-Tiering instead of manual lifecycle rules?",
+      "options": [
+        "When access patterns are unknown or unpredictable",
+        "When you need the lowest possible storage cost",
+        "When data is accessed less than once per year",
+        "When data is accessed constantly"
+      ],
+      "answer": 0,
+      "explanation": "Intelligent-Tiering automatically moves objects between frequent and infrequent tiers based on access. It's ideal when you can't predict access patterns. There's no retrieval fee, just a small monitoring fee. Use lifecycle rules when patterns are predictable.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "S3"
+        ],
+        "domains": {
+          "SAA-C03": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the retrieval time for S3 Glacier Flexible Retrieval standard retrievals?",
+      "options": [
+        "3-5 hours",
+        "Milliseconds",
+        "12 hours",
+        "1-5 minutes"
+      ],
+      "answer": 0,
+      "explanation": "Glacier Flexible Retrieval offers three retrieval options: Expedited (1-5 minutes), Standard (3-5 hours), and Bulk (5-12 hours). Faster retrievals cost more. For immediate access needs, consider Glacier Instant Retrieval which provides millisecond access.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "S3"
+        ],
+        "domains": {
+          "SAA-C03": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What does AWS Cost Explorer provide?",
+      "options": [
+        "Discount negotiations with AWS",
+        "Visualization and analysis of AWS costs and usage over time with forecasting",
+        "Automatic cost optimization",
+        "Real-time billing alerts only"
+      ],
+      "answer": 1,
+      "explanation": "Cost Explorer provides interactive charts to visualize costs by service, account, tag, or other dimensions. It includes 12-month historical data, 12-month forecasting, rightsizing recommendations for EC2, and RI/Savings Plan recommendations. It helps identify cost trends and optimization opportunities.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "Cost Explorer"
+        ],
+        "domains": {
+          "SAA-C03": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of AWS Budgets?",
+      "options": [
+        "To set custom cost and usage budgets with alerts when thresholds are exceeded",
+        "To negotiate lower AWS prices",
+        "To automatically reduce spending",
+        "To view historical spending only"
+      ],
+      "answer": 0,
+      "explanation": "AWS Budgets lets you set custom budgets for costs, usage, RI utilization, and Savings Plan coverage. Configure alerts at thresholds (e.g., 80%, 100% of budget) via email or SNS. Budget Actions can automatically apply SCPs or stop EC2/RDS instances when budgets exceed.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "AWS Budgets"
+        ],
+        "domains": {
+          "SAA-C03": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the minimum storage duration charge for S3 Glacier Deep Archive?",
+      "options": [
+        "365 days",
+        "30 days",
+        "90 days",
+        "180 days"
+      ],
+      "answer": 3,
+      "explanation": "Glacier Deep Archive has a 180-day minimum storage duration. It's the lowest-cost storage class, designed for data retained for 7-10 years that's rarely accessed. Deleting before 180 days incurs prorated charges for the remaining days.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "S3"
+        ],
+        "domains": {
+          "SAA-C03": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How can you reduce data transfer costs between EC2 instances?",
+      "options": [
+        "Place instances in the same Availability Zone and use private IP addresses",
+        "Use NAT Gateway for all traffic",
+        "Use VPN connections",
+        "Use public IP addresses"
+      ],
+      "answer": 0,
+      "explanation": "Data transfer between instances in the same AZ using private IPs is free. Cross-AZ transfer costs $0.01/GB each way. Using public IPs or NAT adds costs. Design for AZ locality when possible, but balance against availability requirements.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "EC2",
+          "VPC"
+        ],
+        "domains": {
+          "SAA-C03": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the benefit of using S3 One Zone-IA?",
+      "options": [
+        "No minimum storage duration",
+        "20% lower cost than Standard-IA by storing data in a single AZ",
+        "Faster access than Standard",
+        "Higher durability than Standard"
+      ],
+      "answer": 1,
+      "explanation": "S3 One Zone-IA costs 20% less than Standard-IA by storing data in a single AZ instead of three. It has the same durability (99.999999999%) within the AZ but data is lost if the AZ fails. Use for reproducible data like thumbnails or secondary backups.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "S3"
+        ],
+        "domains": {
+          "SAA-C03": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What does AWS Compute Optimizer recommend?",
+      "options": [
+        "Optimal EC2 instance types, EBS volumes, and Lambda configurations based on utilization",
+        "Network configurations",
+        "Security improvements only",
+        "Only pricing changes"
+      ],
+      "answer": 0,
+      "explanation": "Compute Optimizer analyzes CloudWatch metrics to recommend optimal EC2 instance types, Auto Scaling groups, EBS volumes, and Lambda function memory configurations. It identifies over-provisioned and under-provisioned resources to reduce costs or improve performance.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "Compute Optimizer"
+        ],
+        "domains": {
+          "SAA-C03": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How can you reduce NAT Gateway data processing costs?",
+      "options": [
+        "Use larger NAT Gateway instances",
+        "Use multiple NAT Gateways",
+        "NAT Gateway costs cannot be reduced",
+        "Use VPC endpoints for AWS services to avoid NAT Gateway for that traffic"
+      ],
+      "answer": 3,
+      "explanation": "NAT Gateway charges for data processing ($0.045/GB). VPC endpoints (Gateway endpoints for S3/DynamoDB are free, Interface endpoints have hourly + data charges) route traffic directly to AWS services without NAT Gateway. For high-volume S3 access, Gateway endpoints significantly reduce costs.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "VPC",
+          "NAT Gateway"
+        ],
+        "domains": {
+          "SAA-C03": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company runs batch processing jobs that process log files overnight. Jobs are fault-tolerant and can be restarted if interrupted. Current On-Demand costs are $5,000/month. Processing must complete within 8 hours.",
+      "requirements": [
+        "Reduce compute costs significantly",
+        "Jobs can handle interruptions",
+        "Processing window is flexible (overnight)",
+        "Some jobs are higher priority than others"
+      ],
+      "solution": "Use **EC2 Spot Instances** for batch processing workloads. Configure **Spot Fleet** with multiple instance types and Availability Zones to maximize availability and cost savings. Implement **checkpointing** to save progress and resume after interruptions. Use **Spot Instance interruption notices** (2-minute warning) to gracefully save state. For higher-priority jobs, use a mix of Spot (80%) and On-Demand (20%) to ensure completion.",
+      "key_points": [
+        "Spot Instances can provide up to 90% savings for interruptible workloads",
+        "Diversifying instance types increases Spot availability",
+        "Checkpointing prevents losing completed work on interruption",
+        "Mixed fleet (Spot + On-Demand) ensures baseline capacity"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "EC2"
+        ],
+        "domains": {
+          "SAA-C03": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company has steady-state production workloads running 24/7 on EC2. They've been using On-Demand instances and want to reduce costs. Usage has been consistent for 2 years and is expected to continue.",
+      "requirements": [
+        "Reduce costs for predictable workloads",
+        "Maintain flexibility for instance family changes",
+        "Workloads run continuously",
+        "Budget predictability"
+      ],
+      "solution": "Purchase **Compute Savings Plans** with a 3-year term for maximum discount. Savings Plans automatically apply to EC2, Fargate, and Lambda usage. For workloads locked to specific instance families, consider **EC2 Instance Savings Plans** for higher discounts. Choose **Partial Upfront** payment for balance of discount and cash flow. Use **Cost Explorer** Savings Plans recommendations to right-size the commitment.",
+      "key_points": [
+        "3-year Savings Plans offer higher discounts than 1-year",
+        "Compute Savings Plans provide flexibility across services and regions",
+        "Commitment should match expected minimum usage, not peak",
+        "Usage above commitment is billed at On-Demand rates"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "EC2",
+          "Cost Explorer"
+        ],
+        "domains": {
+          "SAA-C03": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A media company stores user-uploaded videos in S3 Standard. Analysis shows videos are frequently accessed in the first week, occasionally accessed for the next 2 months, and rarely accessed after that. Videos must be retained for 7 years for compliance.",
+      "requirements": [
+        "Minimize storage costs over 7 years",
+        "Maintain fast access for recent videos",
+        "Automated storage management",
+        "Compliance with 7-year retention"
+      ],
+      "solution": "Create an **S3 Lifecycle policy** with transitions: keep in **Standard** for 7 days, transition to **Standard-IA** after 7 days, transition to **Glacier Instant Retrieval** after 90 days for occasional access, and transition to **Glacier Deep Archive** after 1 year for long-term retention. Set expiration at 2,555 days (7 years). This automates the entire lifecycle without manual intervention.",
+      "key_points": [
+        "Lifecycle rules automate transitions based on object age",
+        "Each tier optimizes cost for its access pattern",
+        "Glacier Instant Retrieval provides millisecond access for occasional needs",
+        "Deep Archive is cheapest for rarely-accessed compliance data"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "S3"
+        ],
+        "domains": {
+          "SAA-C03": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A startup wants to avoid unexpected AWS bills while developing their application. They need to be alerted before costs exceed their monthly budget of $1,000 and automatically stop non-critical development resources if costs spike.",
+      "requirements": [
+        "Alert before exceeding $1,000 monthly budget",
+        "Multiple alert thresholds",
+        "Automatic cost control actions",
+        "Track spending by project"
+      ],
+      "solution": "Create an **AWS Budget** for $1,000/month. Configure **alert thresholds** at 50%, 80%, and 100% of budget via email and SNS. Enable **Budget Actions** to automatically stop EC2 instances tagged 'environment=development' when 90% threshold is reached. Use **cost allocation tags** (project, environment) to track spending by project in **Cost Explorer**. Set up a second budget per project for granular tracking.",
+      "key_points": [
+        "Multiple thresholds provide early warning before exceeding budget",
+        "Budget Actions automate responses to cost spikes",
+        "Cost allocation tags enable spending analysis by project/team",
+        "SNS integration enables custom automation beyond built-in actions"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "AWS Budgets",
+          "Cost Explorer"
+        ],
+        "domains": {
+          "SAA-C03": "domain_4"
+        }
+      }
+    }
+  ]
+}

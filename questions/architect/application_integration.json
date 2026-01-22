@@ -1,0 +1,585 @@
+{
+  "topic": "Application Integration",
+  "exam": "architect",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is the PRIMARY difference between SQS Standard and FIFO queues?",
+      "options": [
+        "FIFO is cheaper than Standard",
+        "Standard has higher throughput; FIFO guarantees order and exactly-once delivery",
+        "Standard supports larger messages",
+        "FIFO supports more consumers"
+      ],
+      "answer": 1,
+      "explanation": "SQS Standard offers nearly unlimited throughput with at-least-once delivery (possible duplicates). FIFO guarantees message order and exactly-once processing but is limited to 3,000 messages/second with batching.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Application Integration"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "When should you use SNS instead of SQS?",
+      "options": [
+        "When you need message persistence",
+        "When you need exactly-once delivery",
+        "When you need to delay message delivery",
+        "When you need to fan out messages to multiple subscribers"
+      ],
+      "answer": 3,
+      "explanation": "SNS is a pub/sub service that fans out messages to multiple subscribers (Lambda, SQS, HTTP, email). SQS is a queue where messages are processed by a single consumer.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Application Integration"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the SNS + SQS fan-out pattern used for?",
+      "options": [
+        "Encrypting messages",
+        "Routing based on content",
+        "Reducing message size",
+        "Delivering the same message to multiple queues for parallel processing"
+      ],
+      "answer": 3,
+      "explanation": "The fan-out pattern publishes a message to an SNS topic that has multiple SQS queues subscribed. Each queue receives a copy of the message, enabling parallel processing by different consumers.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Application Integration"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which service is best for routing events between AWS services, SaaS apps, and custom applications?",
+      "options": [
+        "Amazon SNS",
+        "Amazon SQS",
+        "Amazon EventBridge",
+        "AWS Step Functions"
+      ],
+      "answer": 2,
+      "explanation": "EventBridge is a serverless event bus that routes events based on rules. It integrates with 90+ AWS services, SaaS applications (like Zendesk, Datadog), and custom applications.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Application Integration"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the maximum message size in SQS?",
+      "options": [
+        "10 MB",
+        "256 KB",
+        "64 KB",
+        "1 MB"
+      ],
+      "answer": 1,
+      "explanation": "SQS supports messages up to 256 KB. For larger payloads, use the SQS Extended Client Library to store the payload in S3 and send a pointer in the SQS message.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Application Integration"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of a Dead Letter Queue (DLQ)?",
+      "options": [
+        "To encrypt messages",
+        "To prioritize messages",
+        "To delete old messages",
+        "To store messages that failed processing after multiple attempts"
+      ],
+      "answer": 3,
+      "explanation": "A DLQ captures messages that can't be processed successfully after a configured number of attempts (maxReceiveCount). This prevents poison messages from blocking the queue and enables debugging.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Application Integration"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which EventBridge feature allows you to filter events before they trigger a target?",
+      "options": [
+        "Event buses",
+        "Archives",
+        "Event patterns in rules",
+        "Schema registry"
+      ],
+      "answer": 2,
+      "explanation": "EventBridge rules use event patterns to filter which events trigger targets. Patterns can match on any JSON field in the event, including prefix matching and numeric comparisons.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Application Integration"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the maximum retention period for SQS messages?",
+      "options": [
+        "4 days",
+        "7 days",
+        "14 days",
+        "30 days"
+      ],
+      "answer": 2,
+      "explanation": "SQS messages can be retained for 1 minute to 14 days. The default is 4 days. Messages not processed within the retention period are automatically deleted.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Application Integration"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of SQS visibility timeout?",
+      "options": [
+        "To prevent other consumers from seeing a message while it's being processed",
+        "To delay message delivery",
+        "To hide the queue from unauthorized users",
+        "To set message expiration"
+      ],
+      "answer": 0,
+      "explanation": "Visibility timeout hides a message from other consumers after it's received. If not deleted within the timeout, the message becomes visible again for retry. Default is 30 seconds.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Application Integration"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which Step Functions workflow type is best for short-duration, high-volume workloads?",
+      "options": [
+        "Parallel Workflows",
+        "Express Workflows",
+        "Choice Workflows",
+        "Standard Workflows"
+      ],
+      "answer": 1,
+      "explanation": "Express Workflows are optimized for high-volume, short-duration workloads (up to 5 minutes). They're priced per execution and transition. Standard Workflows support longer durations (up to 1 year).",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Application Integration"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An e-commerce platform needs to process orders and simultaneously update inventory, send confirmation emails, and trigger shipping.",
+      "requirements": [
+        "Single order triggers multiple actions",
+        "Decoupled processing",
+        "Reliable delivery to each system"
+      ],
+      "solution": "Use **SNS + SQS fan-out** pattern. Publish order events to an **SNS topic** with separate **SQS queues** subscribed for inventory, email, and shipping. Each service processes from its own queue independently.",
+      "key_points": [
+        "SNS fans out to multiple SQS queues",
+        "Each service scales independently",
+        "Failed processing doesn't affect other services",
+        "DLQs capture failures for each queue"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Application Integration"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A financial application requires messages to be processed exactly once in the order they were sent, with no duplicates.",
+      "requirements": [
+        "Guaranteed message order",
+        "Exactly-once processing",
+        "No duplicate processing"
+      ],
+      "solution": "Use **SQS FIFO queue** with message group IDs for ordering and deduplication IDs to prevent duplicates. Enable content-based deduplication if messages have unique content.",
+      "key_points": [
+        "FIFO guarantees order within message groups",
+        "Deduplication ID prevents duplicate sends (5-minute window)",
+        "Throughput limited to 3,000 msg/sec with batching",
+        "Consumer must delete messages after successful processing"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Application Integration"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A microservices architecture needs to react to events from multiple AWS services (S3 uploads, EC2 state changes, custom app events) and route them to different handlers.",
+      "requirements": [
+        "Centralized event routing",
+        "Content-based filtering",
+        "Multiple event sources"
+      ],
+      "solution": "Use **Amazon EventBridge** as the central event bus. Create **rules** with event patterns to filter and route events to appropriate targets (Lambda, SQS, Step Functions). Enable **archive and replay** for debugging.",
+      "key_points": [
+        "EventBridge integrates with 90+ AWS services",
+        "Rules filter events using JSON patterns",
+        "Multiple rules can match the same event",
+        "Archive enables event replay for debugging"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Application Integration"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A batch processing system receives bursts of work that overwhelm the backend database. The system needs to smooth out traffic spikes.",
+      "requirements": [
+        "Buffer traffic spikes",
+        "Protect downstream systems",
+        "No lost messages"
+      ],
+      "solution": "Implement an **SQS queue** between the producer and consumer. Configure consumers to poll at a sustainable rate. Use **Lambda with reserved concurrency** or **EC2 Auto Scaling based on queue depth** to scale consumers.",
+      "key_points": [
+        "SQS buffers messages during spikes",
+        "Consumers control processing rate",
+        "Scale on ApproximateNumberOfMessagesVisible metric",
+        "Long polling reduces empty responses and cost"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Application Integration"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An order fulfillment system needs to orchestrate multiple steps: validate payment, reserve inventory, create shipment, and send notification. Some steps can run in parallel.",
+      "requirements": [
+        "Orchestrate multiple steps",
+        "Handle failures gracefully",
+        "Some parallel execution"
+      ],
+      "solution": "Use **AWS Step Functions** with a state machine that validates payment, then runs inventory and shipment preparation in **parallel**. Add **error handling** with retries and catch blocks. Use **Standard Workflow** for visibility and auditability.",
+      "key_points": [
+        "Step Functions provides visual workflow orchestration",
+        "Parallel state runs tasks concurrently",
+        "Built-in retry and error handling",
+        "Standard Workflows provide full execution history"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Application Integration"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "Messages occasionally fail processing due to data issues. The team needs to capture failed messages without blocking the queue and investigate later.",
+      "requirements": [
+        "Capture failed messages",
+        "Don't block queue processing",
+        "Enable investigation"
+      ],
+      "solution": "Configure a **Dead Letter Queue (DLQ)** on the source SQS queue. Set **maxReceiveCount** to the number of retries before moving to DLQ. Set up **CloudWatch alarms** on DLQ depth to alert on failures.",
+      "key_points": [
+        "DLQ isolates poison messages",
+        "maxReceiveCount controls retry attempts",
+        "Monitor DLQ for operational issues",
+        "Consider Lambda DLQ redrive for automatic retry"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Application Integration"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "lab",
+      "title": "SQS Queue with Dead Letter Queue",
+      "objective": "Implement a reliable message processing system using SQS with a Dead Letter Queue to capture failed messages for investigation.",
+      "difficulty": "beginner",
+      "estimated_time": "25-35 min",
+      "services": [
+        "SQS",
+        "Lambda"
+      ],
+      "prerequisites": [
+        "Basic understanding of message queues",
+        "Lambda basics"
+      ],
+      "requirements": [
+        "Create an SQS standard queue (main queue)",
+        "Create another SQS queue for DLQ",
+        "Configure the main queue's redrive policy: maxReceiveCount = 3, DLQ = your DLQ",
+        "Create a Lambda function as the queue consumer",
+        "Make Lambda fail intentionally for messages containing 'ERROR' in the body",
+        "Configure Lambda to trigger from the main SQS queue",
+        "Send test messages: some normal, some with 'ERROR'",
+        "Verify normal messages are processed and deleted",
+        "Verify 'ERROR' messages end up in the DLQ after 3 attempts"
+      ],
+      "hints": [
+        "Lambda automatically deletes messages on successful processing",
+        "Throwing an exception causes the message to return to queue",
+        "ReceiveCount increments each time a message is received",
+        "Check DLQ after ~1 minute for failed messages"
+      ],
+      "validation_criteria": [
+        "Main queue has redrive policy configured",
+        "Normal messages processed and removed from queue",
+        "Error messages appear in DLQ after 3 failed attempts",
+        "CloudWatch shows Lambda invocation failures",
+        "Can retrieve message from DLQ for investigation"
+      ],
+      "solution_overview": "DLQs isolate 'poison' messages that repeatedly fail processing. Instead of blocking the queue or losing messages, failed messages move to the DLQ for investigation. This ensures the main queue keeps processing while capturing failures for debugging.",
+      "cleanup": [
+        "Remove Lambda SQS trigger",
+        "Delete the Lambda function",
+        "Delete both SQS queues"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "SQS",
+          "Lambda"
+        ]
+      }
+    },
+    {
+      "type": "lab",
+      "title": "Fan-Out Pattern with SNS and SQS",
+      "objective": "Implement the fan-out pattern where a single event triggers multiple independent processing pipelines using SNS and SQS.",
+      "difficulty": "intermediate",
+      "estimated_time": "30-40 min",
+      "services": [
+        "SNS",
+        "SQS",
+        "Lambda"
+      ],
+      "prerequisites": [
+        "Basic SQS knowledge",
+        "Understanding of pub/sub messaging"
+      ],
+      "requirements": [
+        "Create an SNS topic for order events",
+        "Create 3 SQS queues: inventory-queue, shipping-queue, notification-queue",
+        "Subscribe all 3 queues to the SNS topic",
+        "Create Lambda functions to process each queue (simulate different operations)",
+        "Publish a test order message to SNS",
+        "Verify the message is delivered to ALL 3 queues",
+        "Verify each Lambda processes its queue independently",
+        "Add a filter policy on one subscription (e.g., only 'priority' orders to notification-queue)"
+      ],
+      "hints": [
+        "SNS message is wrapped when delivered to SQS - parse Message field",
+        "Enable raw message delivery if you don't want SNS envelope",
+        "Filter policies use message attributes, not body",
+        "Set message attributes when publishing to SNS"
+      ],
+      "validation_criteria": [
+        "Single SNS publish delivers to 3 queues",
+        "Each Lambda processes independently",
+        "Filter policy correctly filters messages",
+        "Failed processing in one queue doesn't affect others",
+        "Understand fan-out decouples publishers from subscribers"
+      ],
+      "solution_overview": "Fan-out enables one event to trigger multiple independent workflows. SNS handles the distribution. Each SQS queue provides independent buffering and retry. If one processor is slow or failing, others continue unaffected. Filter policies route specific messages to specific queues.",
+      "cleanup": [
+        "Delete SNS subscriptions",
+        "Delete the SNS topic",
+        "Delete all SQS queues",
+        "Delete Lambda functions"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "SNS",
+          "SQS",
+          "Lambda"
+        ]
+      }
+    },
+    {
+      "type": "lab",
+      "title": "EventBridge Rules and Targets",
+      "objective": "Build an event-driven architecture using EventBridge to route events from multiple sources to multiple targets based on content.",
+      "difficulty": "intermediate",
+      "estimated_time": "35-45 min",
+      "services": [
+        "EventBridge",
+        "Lambda",
+        "S3",
+        "CloudWatch"
+      ],
+      "prerequisites": [
+        "Understanding of event-driven architecture",
+        "Basic Lambda knowledge"
+      ],
+      "requirements": [
+        "Create a custom EventBridge event bus",
+        "Create Lambda functions for: order-processor, alert-handler, audit-logger",
+        "Create an EventBridge rule for orders: pattern matches 'source': 'orders', route to order-processor",
+        "Create a rule for high-priority events: pattern matches 'detail.priority': 'high', route to alert-handler",
+        "Create a catch-all rule for audit logging",
+        "Send test events using put-events API with different sources and details",
+        "Verify events route to correct targets based on patterns",
+        "Demonstrate that one event can match multiple rules"
+      ],
+      "hints": [
+        "Event pattern uses JSON structure matching",
+        "Multiple rules can match the same event",
+        "Use content-based filtering: 'detail': {'status': ['FAILED', 'ERROR']}",
+        "EventBridge can transform events before delivering"
+      ],
+      "validation_criteria": [
+        "Custom event bus receives events",
+        "Order events route to order-processor only",
+        "High-priority events route to alert-handler (regardless of source)",
+        "All events appear in audit-logger (catch-all)",
+        "Event patterns correctly filter based on content"
+      ],
+      "solution_overview": "EventBridge is the central nervous system for event-driven architectures. Rules use patterns to match events and route to targets. Unlike SNS, EventBridge supports sophisticated content-based filtering on any JSON field. Archive and replay enables debugging and recovery.",
+      "cleanup": [
+        "Delete EventBridge rules",
+        "Delete the custom event bus",
+        "Delete Lambda functions"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "EventBridge",
+          "Lambda"
+        ]
+      }
+    }
+  ],
+  "services": [
+    "Application Integration"
+  ]
+}

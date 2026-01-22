@@ -1,0 +1,295 @@
+{
+  "domain": "Network Implementation",
+  "domain_id": "domain_2",
+  "weight": 26,
+  "exam": "ANS-C01",
+  "topics": [
+    "directconnect",
+    "site_to_site_vpn",
+    "hybrid_connectivity",
+    "transitgateway",
+    "privatelink"
+  ],
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is a Virtual Interface (VIF) in Direct Connect?",
+      "options": [
+        "A physical network interface card",
+        "A logical interface that enables access to AWS services over Direct Connect",
+        "A VPN tunnel endpoint",
+        "A load balancer interface"
+      ],
+      "answer": 1,
+      "explanation": "A Virtual Interface (VIF) is a logical interface configured on a Direct Connect connection. Private VIFs access VPCs, Public VIFs access public AWS services, and Transit VIFs access Transit Gateway.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "VPC",
+          "Transit Gateway",
+          "Direct Connect"
+        ],
+        "domains": {
+          "ANS-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between a Private VIF and a Transit VIF?",
+      "options": [
+        "Private VIF connects to one VPC; Transit VIF connects to Transit Gateway",
+        "Private VIF is faster than Transit VIF",
+        "Transit VIF requires a VPN; Private VIF does not",
+        "There is no difference"
+      ],
+      "answer": 0,
+      "explanation": "A Private VIF connects to a single VPC via a Virtual Private Gateway. A Transit VIF connects to a Transit Gateway, enabling access to multiple VPCs and networks attached to the TGW.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "VPC",
+          "Transit Gateway"
+        ],
+        "domains": {
+          "ANS-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which BGP attribute does AWS recommend using to influence outbound traffic from on-premises to AWS?",
+      "options": [
+        "Local Preference",
+        "AS Path Prepending",
+        "MED (Multi-Exit Discriminator)",
+        "Weight"
+      ],
+      "answer": 1,
+      "explanation": "AWS recommends AS Path Prepending to influence routing from AWS to on-premises. By advertising longer AS paths on backup links, you make them less preferred.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "VPC"
+        ],
+        "domains": {
+          "ANS-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a Direct Connect Gateway?",
+      "options": [
+        "A physical device at a Direct Connect location",
+        "A globally available resource that connects Direct Connect to multiple VPCs across regions",
+        "A NAT device for Direct Connect",
+        "A firewall for Direct Connect traffic"
+      ],
+      "answer": 1,
+      "explanation": "A Direct Connect Gateway is a globally available resource that enables you to connect your Direct Connect connection to VPCs in any region (except China) using Private VIFs or Transit VIFs.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "VPC",
+          "Direct Connect"
+        ],
+        "domains": {
+          "ANS-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the maximum throughput for a single Site-to-Site VPN tunnel?",
+      "options": [
+        "500 Mbps",
+        "1.25 Gbps",
+        "5 Gbps",
+        "10 Gbps"
+      ],
+      "answer": 1,
+      "explanation": "A single Site-to-Site VPN tunnel has a maximum throughput of 1.25 Gbps. For higher throughput, use multiple tunnels with ECMP (equal-cost multi-path) routing.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Site-to-Site VPN"
+        ],
+        "domains": {
+          "ANS-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of enabling Accelerated Site-to-Site VPN?",
+      "options": [
+        "To encrypt traffic with a stronger algorithm",
+        "To use AWS Global Accelerator to improve VPN performance over the internet",
+        "To increase the maximum tunnel throughput to 10 Gbps",
+        "To enable IPv6 over VPN"
+      ],
+      "answer": 1,
+      "explanation": "Accelerated Site-to-Site VPN uses AWS Global Accelerator to route VPN traffic through the AWS global network, reducing latency and jitter for internet-based VPN connections.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Global Accelerator",
+          "Site-to-Site VPN"
+        ],
+        "domains": {
+          "ANS-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which service allows you to expose a service in your VPC to other VPCs without VPC peering?",
+      "options": [
+        "VPC Endpoints",
+        "AWS PrivateLink",
+        "Transit Gateway",
+        "Direct Connect"
+      ],
+      "answer": 1,
+      "explanation": "AWS PrivateLink allows you to expose services in your VPC to other VPCs (or on-premises) via Interface Endpoints, without requiring VPC peering, internet gateway, or NAT.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "VPC",
+          "VPC Peering",
+          "Internet Gateway",
+          "VPC Endpoints"
+        ],
+        "domains": {
+          "ANS-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is required to create a PrivateLink endpoint service?",
+      "options": [
+        "An Internet Gateway",
+        "A Network Load Balancer or Gateway Load Balancer",
+        "A NAT Gateway",
+        "An Application Load Balancer"
+      ],
+      "answer": 1,
+      "explanation": "PrivateLink endpoint services require a Network Load Balancer (NLB) or Gateway Load Balancer (GWLB) as the frontend for the service you're exposing.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "VPC Endpoints",
+          "Elastic Load Balancing"
+        ],
+        "domains": {
+          "ANS-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company needs dedicated, consistent connectivity from their data center to AWS with 10 Gbps throughput. They have applications in VPCs across 4 regions.",
+      "requirements": [
+        "10 Gbps dedicated bandwidth",
+        "Consistent latency",
+        "Connect to multiple regions from single connection"
+      ],
+      "solution": "Use **AWS Direct Connect** with a 10 Gbps dedicated connection. Create a **Direct Connect Gateway** and attach **Transit VIFs** to connect to Transit Gateways in each region. This provides a single physical connection with logical connectivity to all regions.",
+      "key_points": [
+        "Direct Connect Gateway enables multi-region connectivity",
+        "Transit VIF connects to Transit Gateway for multi-VPC access",
+        "10 Gbps dedicated connection provides consistent bandwidth",
+        "LAG (Link Aggregation Group) can combine connections for higher throughput"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "VPC",
+          "Transit Gateway",
+          "Direct Connect"
+        ],
+        "domains": {
+          "ANS-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company wants backup connectivity for their Direct Connect. They need automatic failover with minimal data loss if Direct Connect fails.",
+      "requirements": [
+        "Backup for Direct Connect",
+        "Automatic failover",
+        "Minimal downtime"
+      ],
+      "solution": "Configure a **Site-to-Site VPN** as backup with the same Virtual Private Gateway or Transit Gateway. Use BGP routing with AS Path Prepending on the VPN to make it less preferred. When Direct Connect fails, BGP converges and traffic automatically routes over VPN.",
+      "key_points": [
+        "VPN over internet provides geographic diversity from DX",
+        "BGP handles automatic failover",
+        "AS Path Prepending ensures DX is preferred when healthy",
+        "Consider Accelerated VPN for better backup performance"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Transit Gateway",
+          "Direct Connect",
+          "Site-to-Site VPN"
+        ],
+        "domains": {
+          "ANS-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A SaaS provider needs to expose their application API to customers in other AWS accounts without exposing it to the public internet.",
+      "requirements": [
+        "Private connectivity for customers",
+        "No public internet exposure",
+        "Customer accounts should not need VPC peering"
+      ],
+      "solution": "Create a **PrivateLink endpoint service** backed by a Network Load Balancer. Customers create **Interface Endpoints** in their VPCs to access the service. Traffic stays on AWS network without traversing the internet.",
+      "key_points": [
+        "PrivateLink provides private connectivity without VPC peering",
+        "NLB required as frontend for endpoint service",
+        "Customers need to create Interface Endpoints in their VPCs",
+        "You can require acceptance of endpoint connections for control"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "VPC",
+          "VPC Endpoints",
+          "Elastic Load Balancing"
+        ],
+        "domains": {
+          "ANS-C01": "domain_2"
+        }
+      }
+    }
+  ]
+}

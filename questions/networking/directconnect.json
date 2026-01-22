@@ -1,0 +1,307 @@
+{
+  "topic": "Direct Connect",
+  "exam": "networking",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What document is required to provision a dedicated AWS Direct Connect connection?",
+      "options": [
+        "LoA-CFA (Letter of Authorization and Connecting Facility Assignment)",
+        "SRV-Record Authorization",
+        "AWS Well-Architected Review",
+        "VPC Peering Request Form"
+      ],
+      "answer": 0,
+      "explanation": "A dedicated Direct Connect connection requires a LoA-CFA so your colocation provider can complete the physical cross-connect.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Direct Connect"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which statement best describes a hosted Direct Connect connection?",
+      "options": [
+        "It cannot use private virtual interfaces",
+        "You own the physical port in the AWS location",
+        "It is only available at 1 Gbps or less",
+        "It is provisioned by a Direct Connect partner and shared on their port"
+      ],
+      "answer": 3,
+      "explanation": "Hosted connections are provided by partners and run on the partner's port. You don't own the physical port, but you can still create private virtual interfaces.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Direct Connect"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which Direct Connect component enables connectivity to multiple VPCs across regions?",
+      "options": [
+        "Direct Connect Gateway",
+        "VPC Endpoint Service",
+        "Internet Gateway",
+        "NAT Gateway"
+      ],
+      "answer": 0,
+      "explanation": "A Direct Connect Gateway allows you to connect a single Direct Connect connection to multiple VPCs, including across regions, via VGWs or Transit Gateways.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Direct Connect"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What are the three types of virtual interfaces (VIFs) in Direct Connect?",
+      "options": [
+        "IPv4, IPv6, and Dual-stack",
+        "Internal, External, and Hybrid",
+        "Public, Private, and Transit",
+        "Standard, Premium, and Enterprise"
+      ],
+      "answer": 2,
+      "explanation": "Direct Connect has three VIF types: Private VIF (connect to VPCs), Public VIF (access AWS public services), and Transit VIF (connect to Transit Gateway).",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Direct Connect"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the minimum bandwidth for a dedicated Direct Connect connection?",
+      "options": [
+        "10 Gbps",
+        "1 Gbps",
+        "50 Mbps",
+        "100 Mbps"
+      ],
+      "answer": 1,
+      "explanation": "Dedicated Direct Connect connections are available at 1 Gbps, 10 Gbps, or 100 Gbps. For lower speeds, use a hosted connection from a partner.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Direct Connect"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What protocol is used for routing over Direct Connect?",
+      "options": [
+        "Static routes only",
+        "OSPF",
+        "BGP",
+        "RIP"
+      ],
+      "answer": 2,
+      "explanation": "BGP (Border Gateway Protocol) is used for dynamic routing over Direct Connect. You configure BGP peering with Amazon's routers.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Direct Connect"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a MACsec connection in Direct Connect?",
+      "options": [
+        "A redundancy protocol",
+        "A Layer 2 encryption feature for dedicated connections",
+        "A type of virtual interface",
+        "A billing feature"
+      ],
+      "answer": 1,
+      "explanation": "MACsec provides Layer 2 encryption for dedicated Direct Connect connections at 10 Gbps and 100 Gbps, encrypting data in transit over the physical connection.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Direct Connect"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How can you achieve resiliency for Direct Connect?",
+      "options": [
+        "Enable auto-scaling on the connection",
+        "Use connections at multiple Direct Connect locations",
+        "Use larger bandwidth connections",
+        "Use a single connection with two VIFs"
+      ],
+      "answer": 1,
+      "explanation": "For maximum resiliency, use multiple connections at different Direct Connect locations. AWS recommends at least two connections at separate locations for production workloads.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Direct Connect"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What does a Link Aggregation Group (LAG) provide for Direct Connect?",
+      "options": [
+        "Direct Internet access without an IGW",
+        "Packet inspection at the edge",
+        "Automatic VPN failover",
+        "Redundant, aggregated bandwidth across multiple physical connections"
+      ],
+      "answer": 3,
+      "explanation": "A LAG combines multiple physical connections into a single logical connection, providing higher throughput and redundancy.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Direct Connect"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company needs private connectivity from on-premises to multiple VPCs in two AWS regions. They want to use a single Direct Connect connection and simplify routing.",
+      "requirements": [
+        "Private connectivity",
+        "Multiple VPCs across regions",
+        "Single Direct Connect connection",
+        "Simplified routing"
+      ],
+      "solution": "Use **Direct Connect** with a **private VIF** to a **Direct Connect Gateway**. Attach the VPCs via **VGWs** or **Transit Gateways** in each region. This allows one connection to serve multiple VPCs across regions.",
+      "key_points": [
+        "Direct Connect Gateway enables multi-region VPC connectivity",
+        "Private VIF keeps traffic on the AWS backbone",
+        "Transit Gateway simplifies hub-and-spoke routing"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Direct Connect"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A trading firm requires resilient connectivity with minimal downtime. They want redundant paths from on-premises to AWS with automatic failover.",
+      "requirements": [
+        "Redundant connectivity",
+        "Automatic failover",
+        "High availability"
+      ],
+      "solution": "Provision **two Direct Connect connections** in separate locations or devices and use a **LAG** where appropriate. Configure **BGP** for routing and use a **Site-to-Site VPN** as a backup path for additional resilience.",
+      "key_points": [
+        "Diverse physical connections reduce single points of failure",
+        "BGP enables dynamic routing and failover",
+        "VPN can serve as a backup if DX is unavailable"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Direct Connect"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company wants private connectivity to AWS public services like S3 and DynamoDB with predictable performance.",
+      "requirements": [
+        "Access to public AWS services",
+        "Private connectivity",
+        "Predictable performance"
+      ],
+      "solution": "Use a **public VIF** on Direct Connect for access to public AWS services. Apply routing filters and use BGP to manage prefixes.",
+      "key_points": [
+        "Public VIF provides access to AWS public endpoints over DX",
+        "Use route filters to control advertised prefixes",
+        "Public VIF does not require a Direct Connect Gateway"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Direct Connect"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Direct Connect"
+  ]
+}

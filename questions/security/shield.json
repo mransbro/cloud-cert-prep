@@ -1,0 +1,288 @@
+{
+  "topic": "AWS Shield",
+  "exam": "security",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is the difference between Shield Standard and Shield Advanced?",
+      "options": [
+        "Standard is for EC2 only",
+        "No difference",
+        "Advanced is free",
+        "Standard is free and automatic; Advanced provides enhanced protection, DRT access, and cost protection"
+      ],
+      "answer": 3,
+      "explanation": "Shield Standard is free and protects against common L3/L4 DDoS attacks. Shield Advanced adds enhanced detection, AWS DDoS Response Team access, cost protection, and advanced metrics.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "ANS-C01"
+        ],
+        "services": [
+          "Shield"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which resources can Shield Advanced protect?",
+      "options": [
+        "Only S3 buckets",
+        "Only VPCs",
+        "Only EC2 instances",
+        "CloudFront, Route 53, ALB, NLB, Elastic IP, Global Accelerator"
+      ],
+      "answer": 3,
+      "explanation": "Shield Advanced protects CloudFront distributions, Route 53 hosted zones, ALBs, NLBs, Elastic IPs (including those attached to EC2/NLB), and Global Accelerator.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "ANS-C01"
+        ],
+        "services": [
+          "Shield"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the AWS DDoS Response Team (DRT)?",
+      "options": [
+        "An automated response system",
+        "A self-service tool",
+        "AWS experts who can help during and after DDoS attacks (Shield Advanced only)",
+        "A third-party service"
+      ],
+      "answer": 2,
+      "explanation": "The DRT is a team of AWS experts available to Shield Advanced customers who can help with attack analysis, mitigation, and post-incident reports.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "ANS-C01"
+        ],
+        "services": [
+          "Shield"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is Shield Advanced cost protection?",
+      "options": [
+        "Automatic cost caps",
+        "Reduced AWS pricing",
+        "Credit for scaling costs incurred during a DDoS attack",
+        "Free Shield Advanced subscription"
+      ],
+      "answer": 2,
+      "explanation": "Cost protection provides credits for scaling charges (EC2, ELB, CloudFront, Route 53) that result from a DDoS attack, protecting against unexpected bills.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "ANS-C01"
+        ],
+        "services": [
+          "Shield"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is proactive engagement in Shield Advanced?",
+      "options": [
+        "Automatic attack blocking",
+        "AWS DRT contacts you when an attack is detected",
+        "Automatic resource scaling",
+        "Pre-deployment security review"
+      ],
+      "answer": 1,
+      "explanation": "With proactive engagement enabled, the DRT proactively contacts you during detected events using your configured contacts, rather than waiting for you to reach out.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "ANS-C01"
+        ],
+        "services": [
+          "Shield"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does Shield Advanced integrate with WAF?",
+      "options": [
+        "They are separate with no integration",
+        "WAF replaces Shield",
+        "Shield Advanced includes WAF at no extra cost for protected resources",
+        "Shield only works without WAF"
+      ],
+      "answer": 2,
+      "explanation": "Shield Advanced includes AWS WAF at no additional cost for protected resources, allowing you to create custom rules to mitigate application-layer attacks.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "ANS-C01"
+        ],
+        "services": [
+          "Shield"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What visibility does Shield Advanced provide during an attack?",
+      "options": [
+        "No additional visibility",
+        "Only email notifications",
+        "Real-time metrics, attack diagnostics, and historical attack data",
+        "Only CloudWatch alarms"
+      ],
+      "answer": 2,
+      "explanation": "Shield Advanced provides real-time attack metrics, detailed diagnostics, attack summaries, and historical data through the Shield console and CloudWatch.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "ANS-C01"
+        ],
+        "services": [
+          "Shield"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the Shield Advanced subscription model?",
+      "options": [
+        "Hourly billing",
+        "Pay per attack",
+        "Free for all customers",
+        "Monthly subscription plus per-resource fees with 1-year commitment"
+      ],
+      "answer": 3,
+      "explanation": "Shield Advanced requires a monthly subscription fee plus data transfer fees, with a 1-year commitment. The subscription covers protection for multiple resources.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "ANS-C01"
+        ],
+        "services": [
+          "Shield"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company running a high-profile e-commerce site wants protection against sophisticated DDoS attacks with expert support and cost protection.",
+      "requirements": [
+        "Advanced DDoS protection",
+        "Expert assistance during attacks",
+        "Protection from scaling costs",
+        "Real-time visibility"
+      ],
+      "solution": "Subscribe to **Shield Advanced** and add protection to CloudFront, ALB, and Route 53 resources. Enable **proactive engagement** with contact details. Configure **health checks** for protected resources. Use included **WAF** for L7 protection.",
+      "key_points": [
+        "Shield Advanced provides DRT access",
+        "Proactive engagement enables AWS-initiated contact",
+        "Cost protection covers scaling charges",
+        "Health checks improve DRT response"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "ANS-C01"
+        ],
+        "services": [
+          "Shield"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company with Shield Advanced needs to centrally manage DDoS protection across 30 AWS accounts.",
+      "requirements": [
+        "Organization-wide protection",
+        "Centralized management",
+        "Consistent policies",
+        "Unified visibility"
+      ],
+      "solution": "Use **AWS Firewall Manager** to create a **Shield Advanced policy** that automatically protects resources across all accounts. Configure protection for CloudFront, ALB, and Elastic IPs. Use the centralized Firewall Manager dashboard for compliance visibility.",
+      "key_points": [
+        "Firewall Manager automates Shield Advanced deployment",
+        "New resources are automatically protected",
+        "Centralized compliance dashboard",
+        "Requires Shield Advanced subscription and Organizations"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "ANS-C01"
+        ],
+        "services": [
+          "Shield"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "During a DDoS attack, a company's ALB is experiencing increased traffic and they need to engage the AWS DDoS Response Team.",
+      "requirements": [
+        "Immediate expert assistance",
+        "Attack mitigation",
+        "Post-incident analysis",
+        "Minimize business impact"
+      ],
+      "solution": "Open a support case with **AWS DRT** via Shield Advanced console or AWS Support. Provide DRT with read access to WAF and Shield configurations via the **DRT access role**. Work with DRT to implement custom WAF rules for mitigation.",
+      "key_points": [
+        "DRT requires IAM role access to help",
+        "Engage via support case or proactive engagement",
+        "DRT can create custom mitigations",
+        "Post-incident report documents attack details"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "ANS-C01"
+        ],
+        "services": [
+          "Shield"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Shield"
+  ]
+}

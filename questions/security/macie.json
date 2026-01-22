@@ -1,0 +1,288 @@
+{
+  "topic": "Amazon Macie",
+  "exam": "security",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is Amazon Macie?",
+      "options": [
+        "A compute optimization service",
+        "An IAM policy analyzer",
+        "A service that discovers and protects sensitive data in S3 using ML and pattern matching",
+        "A network monitoring service"
+      ],
+      "answer": 2,
+      "explanation": "Macie uses machine learning and pattern matching to discover, classify, and protect sensitive data (PII, PHI, financial data) stored in Amazon S3.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "Macie"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What types of sensitive data can Macie detect?",
+      "options": [
+        "Only credit card numbers",
+        "Only email addresses",
+        "Only passwords",
+        "PII (SSN, names, addresses), PHI, financial data, credentials, and custom data types"
+      ],
+      "answer": 3,
+      "explanation": "Macie detects a wide range of sensitive data including PII, PHI (HIPAA), financial data (PCI), AWS credentials, API keys, and allows custom data identifiers.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "Macie"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a sensitive data discovery job in Macie?",
+      "options": [
+        "A backup job",
+        "A scheduled or one-time scan of S3 buckets to identify sensitive data",
+        "A one-time data deletion job",
+        "A data migration job"
+      ],
+      "answer": 1,
+      "explanation": "Discovery jobs scan specified S3 buckets to identify and report sensitive data. Jobs can run once or on a schedule.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "Macie"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a custom data identifier in Macie?",
+      "options": [
+        "A bucket policy",
+        "A regex pattern you define to detect organization-specific sensitive data",
+        "A default AWS pattern",
+        "An IAM policy"
+      ],
+      "answer": 1,
+      "explanation": "Custom data identifiers let you define regex patterns and keywords to detect sensitive data specific to your organization (e.g., employee IDs, internal codes).",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "Macie"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does Macie integrate with AWS Organizations?",
+      "options": [
+        "It doesn't support Organizations",
+        "Only the management account can use Macie",
+        "Each account must be configured separately",
+        "A delegated administrator can manage Macie across all member accounts"
+      ],
+      "answer": 3,
+      "explanation": "Macie supports AWS Organizations with a delegated administrator account that can enable Macie and manage discovery jobs across all member accounts.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "Macie"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What are Macie findings?",
+      "options": [
+        "Billing reports",
+        "IAM recommendations",
+        "Alerts about sensitive data discovered or S3 bucket security/privacy issues",
+        "Network issues"
+      ],
+      "answer": 2,
+      "explanation": "Macie generates findings for sensitive data discovered (sensitive data findings) and for bucket-level security issues like public access or missing encryption (policy findings).",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "Macie"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is automated sensitive data discovery in Macie?",
+      "options": [
+        "Continuous, automatic sampling of S3 objects to build a sensitive data profile",
+        "Deletion of sensitive data",
+        "One-time scanning only",
+        "Manual data scanning"
+      ],
+      "answer": 0,
+      "explanation": "Automated sensitive data discovery continuously samples objects across your S3 buckets to build and maintain a profile of where sensitive data exists.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "Macie"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Where can Macie findings be sent?",
+      "options": [
+        "Only to CloudWatch",
+        "Security Hub, EventBridge, and S3 (for detailed results)",
+        "Only to email",
+        "Only to the Macie console"
+      ],
+      "answer": 1,
+      "explanation": "Macie findings integrate with Security Hub for centralized visibility, EventBridge for automation, and can export detailed results to S3.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "Macie"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A healthcare company needs to identify all S3 buckets containing PHI to ensure HIPAA compliance.",
+      "requirements": [
+        "Identify PHI in S3",
+        "Organization-wide scanning",
+        "Ongoing monitoring",
+        "Compliance reporting"
+      ],
+      "solution": "Enable **Amazon Macie** with a delegated administrator. Enable **automated sensitive data discovery** for continuous profiling. Create **discovery jobs** targeting all S3 buckets with managed data identifiers for PHI. Aggregate findings in **Security Hub**.",
+      "key_points": [
+        "Macie detects HIPAA-relevant data types",
+        "Automated discovery provides ongoing coverage",
+        "Findings show sensitive data locations",
+        "Supports HIPAA compliance evidence"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "Macie"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company wants to detect if employee IDs (format: EMP-######) are accidentally stored in S3.",
+      "requirements": [
+        "Detect custom data format",
+        "Scan all S3 buckets",
+        "Alert on detection",
+        "Low false positives"
+      ],
+      "solution": "Create a **custom data identifier** with regex pattern `EMP-\\d{6}` and optional keywords like 'employee'. Include the custom identifier in **discovery jobs**. Configure **EventBridge rules** to alert on findings.",
+      "key_points": [
+        "Custom identifiers use regex patterns",
+        "Keywords reduce false positives",
+        "Custom identifiers work alongside managed ones",
+        "EventBridge enables automated response"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "Macie"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A security team wants real-time alerts when Macie detects exposed AWS credentials in S3.",
+      "requirements": [
+        "Detect AWS credentials in S3",
+        "Real-time alerting",
+        "Automated response",
+        "Security team notification"
+      ],
+      "solution": "Enable Macie with managed data identifiers for AWS credentials. Create an **EventBridge rule** matching Macie findings for credential exposure. Trigger **SNS** for security team alerts and **Lambda** to quarantine the affected bucket.",
+      "key_points": [
+        "Macie detects AWS access keys and secrets",
+        "EventBridge enables real-time automation",
+        "Lambda can implement containment actions",
+        "Integrate with incident response workflows"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "Macie"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Macie"
+  ]
+}

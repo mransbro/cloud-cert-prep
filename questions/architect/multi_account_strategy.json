@@ -1,0 +1,350 @@
+{
+  "topic": "Multi-Account Strategy",
+  "exam": "architect",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is the PRIMARY purpose of Service Control Policies (SCPs) in AWS Organizations?",
+      "options": [
+        "Set maximum permissions boundaries for accounts",
+        "Create IAM roles automatically",
+        "Grant permissions to IAM users",
+        "Encrypt data across accounts"
+      ],
+      "answer": 0,
+      "explanation": "SCPs set the maximum available permissions for accounts in an organization. They don't grant permissions but act as guardrails that limit what IAM policies can allow. Even if an IAM policy grants access, an SCP can deny it.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SCS-C02"
+        ],
+        "services": [
+          "Multi Account Strategy"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which AWS service provides automated, compliant multi-account setup with guardrails?",
+      "options": [
+        "AWS Service Catalog",
+        "AWS Control Tower",
+        "AWS Organizations",
+        "AWS CloudFormation StackSets"
+      ],
+      "answer": 1,
+      "explanation": "AWS Control Tower automates the setup of a secure, compliant multi-account environment (landing zone) with pre-configured guardrails. Organizations provides the structure; Control Tower adds automation and best practices.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SCS-C02"
+        ],
+        "services": [
+          "Multi Account Strategy"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which feature allows sharing AWS resources across accounts without creating duplicate resources?",
+      "options": [
+        "AWS Organizations",
+        "VPC Peering",
+        "AWS Resource Access Manager (RAM)",
+        "IAM Cross-Account Roles"
+      ],
+      "answer": 2,
+      "explanation": "AWS RAM enables sharing resources like Transit Gateways, Subnets, and License Manager configurations across accounts without duplication. Cross-account roles provide access but don't share the underlying resource.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SCS-C02"
+        ],
+        "services": [
+          "Multi Account Strategy"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "In a multi-account architecture, which account should NEVER be used for production workloads?",
+      "options": [
+        "Shared Services account",
+        "Log Archive account",
+        "Production account",
+        "Management (payer) account"
+      ],
+      "answer": 3,
+      "explanation": "The Management account (formerly Master account) has elevated privileges and should be used only for organization management, not workloads. Best practice is to keep it minimal and use member accounts for all workloads.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SCS-C02"
+        ],
+        "services": [
+          "Multi Account Strategy"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a 'delegated administrator' account in AWS Organizations?",
+      "options": [
+        "An account that manages billing",
+        "An account granted permission to manage specific services on behalf of the organization",
+        "An account with root access to all members",
+        "The primary account in an OU"
+      ],
+      "answer": 1,
+      "explanation": "A delegated administrator account can manage organization-wide services (like Security Hub, GuardDuty, Config) without using the Management account. This follows least-privilege principles.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SCS-C02"
+        ],
+        "services": [
+          "Multi Account Strategy"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A growing company wants to standardize account creation, enforce guardrails, and centralize logging while allowing teams autonomy.",
+      "requirements": [
+        "Standardized account provisioning",
+        "Guardrails and compliance controls",
+        "Centralized logging and security"
+      ],
+      "solution": "Adopt **AWS Control Tower** with a landing zone. Use **SCPs** for guardrails, a centralized logging account for CloudTrail and Config, and a dedicated security account for monitoring.",
+      "key_points": [
+        "Control Tower standardizes account setup",
+        "SCPs enforce organization-wide guardrails",
+        "Centralized logging improves auditability"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SCS-C02"
+        ],
+        "services": [
+          "Multi Account Strategy"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A platform team needs to share networking resources across many accounts without granting broad admin privileges.",
+      "requirements": [
+        "Shared networking",
+        "Least-privilege access",
+        "Centralized ownership"
+      ],
+      "solution": "Use a **shared services account** for network resources (TGW, Direct Connect, shared VPCs) and share via **AWS RAM**. Control access using IAM and SCPs.",
+      "key_points": [
+        "RAM allows sharing without handing over ownership",
+        "Centralized network account reduces sprawl",
+        "SCPs limit privileged actions"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SCS-C02"
+        ],
+        "services": [
+          "Multi Account Strategy"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "Security requires centralized audit logs and security tooling across all accounts with minimal manual setup.",
+      "requirements": [
+        "Centralized logging",
+        "Automated onboarding",
+        "Organization-wide visibility"
+      ],
+      "solution": "Use **Control Tower** with a **Log Archive** account and enable **organization trails**. Deploy security services (GuardDuty, Security Hub) via delegated administrator accounts.",
+      "key_points": [
+        "Log Archive centralizes CloudTrail and Config logs",
+        "Delegated admin reduces reliance on the management account",
+        "Automation reduces onboarding toil"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SCS-C02"
+        ],
+        "services": [
+          "Multi Account Strategy"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company wants to separate environments by OU and enforce stricter controls for production without slowing down development teams.",
+      "requirements": [
+        "Environment isolation",
+        "Stronger controls in production",
+        "Developer autonomy"
+      ],
+      "solution": "Create **OUs per environment** (dev/test/prod) and apply stricter **SCPs** to production. Use permission sets and CI/CD guardrails for developers.",
+      "key_points": [
+        "OUs allow policy segmentation by environment",
+        "SCPs enforce stronger controls in prod",
+        "Automation keeps guardrails consistent"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SCS-C02"
+        ],
+        "services": [
+          "Multi Account Strategy"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "lab",
+      "title": "Service Control Policies (SCPs)",
+      "objective": "Create and test Service Control Policies in AWS Organizations to enforce guardrails that prevent specific actions across accounts.",
+      "difficulty": "intermediate",
+      "estimated_time": "30-40 min",
+      "services": [
+        "Organizations",
+        "IAM",
+        "EC2"
+      ],
+      "prerequisites": [
+        "AWS Organizations with at least one OU",
+        "Member account to test with (or use management account carefully)"
+      ],
+      "requirements": [
+        "Verify SCPs are enabled in your organization",
+        "Create an SCP that denies launching large EC2 instances (e.g., deny *.xlarge and larger)",
+        "Attach the SCP to a test OU (NOT the root - you could lock yourself out)",
+        "Move a test account into that OU",
+        "In the test account: verify you can launch t3.micro",
+        "In the test account: try to launch m5.xlarge - should be denied",
+        "Create another SCP requiring specific tags on EC2 instances",
+        "Test that untagged instances are denied"
+      ],
+      "hints": [
+        "SCPs don't grant permissions, they only restrict",
+        "Management account is NEVER affected by SCPs",
+        "Use conditions for instance type: ec2:InstanceType",
+        "Test in a non-production account first!",
+        "Use Deny with NotAction to allow only specific services"
+      ],
+      "validation_criteria": [
+        "SCP correctly denies large instance types",
+        "Small instances still launch successfully",
+        "Tag enforcement SCP blocks untagged resources",
+        "SCPs apply to all users/roles in the account (including admin)",
+        "Understand SCPs are guardrails, not permissions"
+      ],
+      "solution_overview": "SCPs are preventive guardrails that restrict what member accounts can do. They apply to ALL principals in the account, even administrators. Use them to enforce compliance: region restrictions, service restrictions, instance type limits, required tags. Always test in non-production first.",
+      "cleanup": [
+        "Detach SCPs from the OU",
+        "Move test account back to original OU",
+        "Delete the test SCPs",
+        "Terminate any test instances"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SCS-C02"
+        ],
+        "services": [
+          "Organizations",
+          "Multi Account Strategy"
+        ]
+      }
+    },
+    {
+      "type": "lab",
+      "title": "Cross-Account Resource Sharing with RAM",
+      "objective": "Use AWS Resource Access Manager (RAM) to share resources across accounts without complex cross-account IAM policies.",
+      "difficulty": "intermediate",
+      "estimated_time": "35-45 min",
+      "services": [
+        "RAM",
+        "VPC",
+        "Transit Gateway"
+      ],
+      "prerequisites": [
+        "Two AWS accounts (preferably in same Organization)",
+        "Understanding of VPC subnets"
+      ],
+      "requirements": [
+        "In Account A: Create a VPC with subnets",
+        "In Account A: Create a RAM resource share for the subnet",
+        "Share with Account B (by account ID or organization)",
+        "In Account B: Accept the resource share (if not auto-accepted via Org)",
+        "In Account B: Launch an EC2 instance IN Account A's shared subnet",
+        "Verify the instance is in Account B but uses Account A's networking",
+        "Explore the shared subnet's properties from Account B's perspective",
+        "Try another shareable resource: Transit Gateway or Route 53 Resolver Rule"
+      ],
+      "hints": [
+        "Org sharing enables auto-accept (no manual acceptance)",
+        "EC2 instance ownership stays with launching account",
+        "Network traffic uses the shared VPC's routes and security",
+        "Not all resources are shareable - check RAM documentation"
+      ],
+      "validation_criteria": [
+        "Resource share shows as 'Active' in both accounts",
+        "Account B can see and use Account A's subnet",
+        "EC2 launched in shared subnet gets IP from that subnet",
+        "Account A still owns the subnet, Account B uses it",
+        "Understand RAM vs cross-account IAM roles use cases"
+      ],
+      "solution_overview": "RAM simplifies sharing without duplicating resources or complex policies. Share VPC subnets for centralized networking, Transit Gateways for hub connectivity, Route 53 Resolver rules for DNS. Resources stay in the owner account; consumers use them. Within Organizations, sharing can be automatic.",
+      "cleanup": [
+        "Terminate EC2 instances in shared subnets",
+        "Delete the RAM resource share",
+        "Delete VPCs and subnets"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "RAM",
+          "Organizations",
+          "Multi Account Strategy"
+        ]
+      }
+    }
+  ],
+  "services": [
+    "Multi Account Strategy"
+  ]
+}

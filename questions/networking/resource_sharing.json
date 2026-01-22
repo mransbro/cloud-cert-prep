@@ -1,0 +1,217 @@
+{
+  "topic": "Resource Sharing",
+  "category": "networking",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is AWS Resource Access Manager (RAM) used for?",
+      "options": [
+        "Managing EC2 memory allocation",
+        "Monitoring resource utilization",
+        "Backing up resources",
+        "Sharing AWS resources across accounts within or outside your organization"
+      ],
+      "answer": 3,
+      "explanation": "AWS RAM enables sharing of resources like Transit Gateways, subnets, Route 53 Resolver rules, and License Manager configurations across AWS accounts. Resources can be shared within an Organization or with specific external accounts.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "RAM"
+        ],
+        "domains": {
+          "ANS-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which networking resources can be shared using AWS RAM?",
+      "options": [
+        "Elastic IPs only",
+        "Security groups and NACLs only",
+        "Transit Gateways, subnets, Route 53 Resolver rules, prefix lists, and more",
+        "VPCs only"
+      ],
+      "answer": 2,
+      "explanation": "RAM supports sharing many networking resources: Transit Gateways, subnets (for launching resources in shared VPCs), Route 53 Resolver rules, customer-managed prefix lists, Network Firewall policies, and AWS PrivateLink services.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "RAM",
+          "Transit Gateway",
+          "Route 53 Resolver"
+        ],
+        "domains": {
+          "ANS-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the benefit of sharing a Transit Gateway across accounts using RAM?",
+      "options": [
+        "It reduces Transit Gateway costs",
+        "It enables centralized network connectivity without creating TGW in each account",
+        "It encrypts traffic automatically",
+        "It improves Transit Gateway performance"
+      ],
+      "answer": 1,
+      "explanation": "Sharing a Transit Gateway via RAM allows multiple accounts to attach their VPCs to a central TGW owned by a networking account. This enables hub-and-spoke architecture without each account needing its own TGW, simplifying management and reducing costs.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "RAM",
+          "Transit Gateway"
+        ],
+        "domains": {
+          "ANS-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do you share Route 53 Resolver rules across accounts for hybrid DNS?",
+      "options": [
+        "Share Resolver rules using AWS RAM to enable consistent DNS forwarding",
+        "Export rules to S3 and import in other accounts",
+        "Use VPC peering for DNS",
+        "Manually recreate rules in each account"
+      ],
+      "answer": 0,
+      "explanation": "Route 53 Resolver rules can be shared via RAM. This enables consistent DNS forwarding across accounts - for example, sharing a rule that forwards corp.example.com queries to on-premises DNS servers. Associated VPCs in other accounts use the shared rules.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "RAM",
+          "Route 53 Resolver"
+        ],
+        "domains": {
+          "ANS-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What are Route 53 Resolver inbound and outbound endpoints used for?",
+      "options": [
+        "Inbound is for IPv4; outbound is for IPv6",
+        "Inbound is for public DNS; outbound is for private DNS",
+        "They are interchangeable",
+        "Inbound receives queries from on-premises; outbound forwards queries to on-premises"
+      ],
+      "answer": 3,
+      "explanation": "Inbound endpoints receive DNS queries from on-premises networks (resolving AWS private hosted zones). Outbound endpoints forward queries from VPCs to on-premises DNS servers. Together they enable bidirectional hybrid DNS resolution.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Route 53 Resolver"
+        ],
+        "domains": {
+          "ANS-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "When sharing resources with AWS Organizations, what happens to resource share invitations?",
+      "options": [
+        "Sharing within the organization is automatic; no invitation acceptance required",
+        "All accounts must accept invitations",
+        "Invitations expire after 24 hours",
+        "Only the management account needs to accept"
+      ],
+      "answer": 0,
+      "explanation": "When sharing with accounts in your Organization (with RAM sharing enabled in Organizations), resources are shared automatically without invitation acceptance. External account sharing requires the recipient to accept the invitation.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "RAM",
+          "Organizations"
+        ],
+        "domains": {
+          "ANS-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company has 50 AWS accounts in an Organization. They need centralized network connectivity through a single Transit Gateway and consistent DNS resolution for on-premises domains across all accounts.",
+      "requirements": [
+        "Single Transit Gateway for all accounts",
+        "Consistent DNS forwarding to on-premises",
+        "Minimal configuration in spoke accounts",
+        "Automatic sharing without manual acceptance"
+      ],
+      "solution": "In the networking account, create a **Transit Gateway** and **Route 53 Resolver outbound endpoint** with forwarding rules for on-premises domains. Enable **RAM sharing in AWS Organizations**. Create **RAM resource shares** for the TGW and Resolver rules, sharing with the entire Organization. Spoke accounts can attach VPCs to the shared TGW and associate VPCs with shared Resolver rules without invitation acceptance.",
+      "key_points": [
+        "Enable RAM sharing in Organizations settings first",
+        "Share with Organization or specific OUs for automatic acceptance",
+        "Spoke accounts see shared resources but cannot modify them",
+        "Centralized management reduces configuration drift"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "RAM",
+          "Transit Gateway",
+          "Route 53 Resolver",
+          "Organizations"
+        ],
+        "domains": {
+          "ANS-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An enterprise needs bidirectional DNS resolution between AWS and on-premises. On-premises servers must resolve AWS private hosted zones, and AWS workloads must resolve on-premises Active Directory domains.",
+      "requirements": [
+        "On-premises resolves AWS private zones",
+        "AWS resolves on-premises AD domains",
+        "Centralized DNS architecture",
+        "Share configuration across accounts"
+      ],
+      "solution": "Create **Route 53 Resolver inbound endpoints** for on-premises to query AWS (configure on-prem DNS to forward AWS zones to inbound endpoint IPs). Create **outbound endpoints** with **forwarding rules** for on-premises domains (e.g., corp.local \u2192 on-prem DNS IPs). Use **RAM to share the forwarding rules** across all accounts. Associate VPCs with shared rules for consistent resolution.",
+      "key_points": [
+        "Inbound endpoints need security groups allowing DNS from on-prem",
+        "Outbound endpoints forward based on domain name matching",
+        "On-premises DNS must be configured to forward AWS zones",
+        "Shared rules ensure all accounts resolve on-prem consistently"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Route 53 Resolver",
+          "RAM"
+        ],
+        "domains": {
+          "ANS-C01": "domain_2"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,284 @@
+{
+  "topic": "Client VPN",
+  "category": "networking",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is the primary difference between AWS Client VPN and Site-to-Site VPN?",
+      "options": [
+        "Client VPN only works with Windows clients",
+        "Site-to-Site VPN requires a NAT gateway",
+        "Client VPN is for individual users connecting remotely; Site-to-Site VPN connects entire networks",
+        "Site-to-Site VPN supports more bandwidth"
+      ],
+      "answer": 2,
+      "explanation": "Client VPN provides secure remote access for individual users (laptops, mobile devices) using OpenVPN-based clients. Site-to-Site VPN creates encrypted tunnels between your on-premises network and AWS VPC for network-to-network connectivity.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Client VPN",
+          "Site-to-Site VPN"
+        ],
+        "domains": {
+          "ANS-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which authentication methods does AWS Client VPN support?",
+      "options": [
+        "Username/password only",
+        "IAM users and roles",
+        "Mutual authentication (certificates), Active Directory, and SAML-based federated authentication",
+        "Active Directory only"
+      ],
+      "answer": 2,
+      "explanation": "Client VPN supports three authentication types: mutual authentication using certificates (PKI), user-based authentication via Active Directory (AWS Managed AD or on-premises via AD Connector), and SAML 2.0 federated authentication with identity providers like Okta or Azure AD.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Client VPN",
+          "Directory Service"
+        ],
+        "domains": {
+          "ANS-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between split-tunnel and full-tunnel in AWS Client VPN?",
+      "options": [
+        "Split-tunnel routes only VPC-destined traffic through VPN; full-tunnel routes ALL traffic through VPN",
+        "Full-tunnel supports more users",
+        "Split-tunnel requires Active Directory",
+        "Split-tunnel encrypts traffic; full-tunnel does not"
+      ],
+      "answer": 0,
+      "explanation": "Split-tunnel routes only traffic destined for the VPC through the VPN tunnel; internet traffic goes directly out. Full-tunnel routes ALL client traffic through the VPN, enabling inspection/filtering of all traffic but increasing bandwidth usage and latency.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Client VPN"
+        ],
+        "domains": {
+          "ANS-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What are Client VPN authorization rules used for?",
+      "options": [
+        "Encrypting traffic",
+        "Configuring DNS resolution",
+        "Controlling which networks authenticated users can access based on AD groups or all users",
+        "Setting bandwidth limits"
+      ],
+      "answer": 2,
+      "explanation": "Authorization rules control network access for authenticated users. Rules specify destination CIDR blocks and which users can access them (all users or specific AD groups). Without matching rules, users cannot access any networks even after authentication.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Client VPN"
+        ],
+        "domains": {
+          "ANS-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is required to enable mutual authentication for AWS Client VPN?",
+      "options": [
+        "SAML identity provider",
+        "Active Directory integration",
+        "Server certificate in ACM and client certificates generated from the same CA",
+        "IAM roles"
+      ],
+      "answer": 2,
+      "explanation": "Mutual authentication requires a server certificate uploaded to ACM (used by the Client VPN endpoint) and client certificates issued by the same Certificate Authority. Clients must present valid certificates to connect. AWS does not manage client certificates.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Client VPN",
+          "ACM"
+        ],
+        "domains": {
+          "ANS-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does AWS Client VPN handle high availability?",
+      "options": [
+        "You must configure multiple endpoints manually",
+        "Only single-AZ deployment is supported",
+        "High availability requires Route 53 health checks",
+        "Client VPN automatically creates ENIs in specified subnets across AZs"
+      ],
+      "answer": 3,
+      "explanation": "When you associate a Client VPN endpoint with subnets in multiple AZs, AWS creates elastic network interfaces in each subnet. If one AZ fails, clients are routed to available AZs. Associate with at least two subnets in different AZs for HA.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Client VPN"
+        ],
+        "domains": {
+          "ANS-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is connection logging in AWS Client VPN?",
+      "options": [
+        "DNS query logging",
+        "Recording connection attempts, durations, source IPs, and bytes transferred to CloudWatch Logs",
+        "Logging of authorization rule changes",
+        "Logging of VPN tunnel configuration changes"
+      ],
+      "answer": 1,
+      "explanation": "Connection logging captures connection details including client IP, connection start/end times, bytes transferred, and connection status. Logs go to CloudWatch Logs for analysis, security auditing, and troubleshooting failed connections.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Client VPN",
+          "CloudWatch Logs"
+        ],
+        "domains": {
+          "ANS-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What CIDR block must you specify when creating a Client VPN endpoint?",
+      "options": [
+        "A public IP range",
+        "A client CIDR block for IP assignment that doesn't overlap with VPC or on-premises networks",
+        "The VPC CIDR block",
+        "The on-premises network CIDR"
+      ],
+      "answer": 1,
+      "explanation": "The client CIDR block is the IP range assigned to connected clients. It must be /12 to /22 and cannot overlap with VPC CIDR, associated subnets, or routes in the VPC route table. Each connection uses one IP from this range.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Client VPN"
+        ],
+        "domains": {
+          "ANS-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How can Client VPN users access the internet through the VPN tunnel?",
+      "options": [
+        "Internet access is not supported through Client VPN",
+        "Configure an internet gateway on the Client VPN endpoint",
+        "Associate with a public subnet and enable full-tunnel mode with a route to 0.0.0.0/0",
+        "Use AWS Global Accelerator"
+      ],
+      "answer": 2,
+      "explanation": "For internet access through the tunnel: associate with a subnet that has internet access (NAT gateway or public), enable full-tunnel mode, and add a 0.0.0.0/0 route to the Client VPN route table. Traffic flows through the VPC's internet gateway or NAT.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Client VPN",
+          "NAT Gateway"
+        ],
+        "domains": {
+          "ANS-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company needs to provide secure remote access for 500 employees to access internal applications in a VPC. They use Okta for identity management and want to enforce access based on department (Engineering accesses dev resources, Finance accesses financial systems). Security requires all traffic to be inspected.",
+      "requirements": [
+        "Integrate with existing Okta identity",
+        "Department-based access control",
+        "All traffic through VPN for inspection",
+        "High availability"
+      ],
+      "solution": "Create a **Client VPN endpoint** with **SAML authentication** configured for Okta. Enable **full-tunnel mode** to route all traffic through VPN. Create **authorization rules** that map Okta groups (Engineering, Finance) to specific CIDR blocks. Associate the endpoint with **subnets in multiple AZs** for HA. Enable **connection logging** for audit.",
+      "key_points": [
+        "SAML authentication integrates with Okta without managing certificates",
+        "Authorization rules use SAML groups for fine-grained access",
+        "Full-tunnel enables traffic inspection via Network Firewall",
+        "Multi-AZ association provides automatic failover"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Client VPN",
+          "Network Firewall"
+        ],
+        "domains": {
+          "ANS-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A security-conscious organization requires strong authentication for VPN access using both certificates AND user credentials. They manage their own PKI and want to ensure only company-issued laptops with valid certificates can connect, combined with Active Directory authentication.",
+      "requirements": [
+        "Two-factor authentication (certificate + user credentials)",
+        "Company-managed certificates",
+        "Active Directory user validation",
+        "Revocation capability"
+      ],
+      "solution": "Configure Client VPN with **mutual authentication** AND **Active Directory authentication** simultaneously. Import the server certificate to **ACM**. Distribute client certificates to company laptops. Integrate with **AWS Managed Microsoft AD** or use **AD Connector** for on-premises AD. Use the **certificate revocation list (CRL)** in S3 to revoke compromised certificates.",
+      "key_points": [
+        "Combining mutual + AD authentication provides true two-factor auth",
+        "Client must have valid certificate AND valid AD credentials",
+        "CRL enables immediate certificate revocation",
+        "Server certificate must be issued by same CA as client certificates"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Client VPN",
+          "ACM",
+          "Directory Service",
+          "S3"
+        ],
+        "domains": {
+          "ANS-C01": "domain_2"
+        }
+      }
+    }
+  ]
+}

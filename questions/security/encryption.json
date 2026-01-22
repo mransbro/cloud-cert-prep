@@ -1,0 +1,310 @@
+{
+  "topic": "Data Protection & Encryption",
+  "category": "security",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is the key difference between AWS Systems Manager Parameter Store and AWS Secrets Manager?",
+      "options": [
+        "Secrets Manager doesn't integrate with KMS",
+        "Parameter Store doesn't support encryption",
+        "Secrets Manager provides automatic rotation; Parameter Store requires custom Lambda for rotation",
+        "Parameter Store can only store passwords"
+      ],
+      "answer": 2,
+      "explanation": "Secrets Manager has built-in automatic rotation for supported services (RDS, Redshift, DocumentDB) and custom secrets. Parameter Store requires you to implement rotation using Lambda and CloudWatch Events. Secrets Manager also charges per secret and API call, while Parameter Store standard tier is free.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Systems Manager Parameter Store",
+          "Secrets Manager"
+        ],
+        "domains": {
+          "SCS-C02": "domain_5"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What are the two Parameter Store tiers and their key differences?",
+      "options": [
+        "Standard (free, 10KB limit, 4000 params) and Advanced (paid, 8KB limit, 100000 params, policies)",
+        "Free and Premium - Premium has better encryption",
+        "Single and Multi-region tiers",
+        "Basic and Enterprise - Enterprise supports cross-region"
+      ],
+      "answer": 0,
+      "explanation": "Standard tier is free with 4KB max value size and 10,000 parameter limit. Advanced tier costs per parameter/month, supports 8KB values, 100,000 parameters, and parameter policies (expiration, notification). Advanced tier also supports higher throughput.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Systems Manager Parameter Store"
+        ],
+        "domains": {
+          "SCS-C02": "domain_5"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What are Parameter Store parameter policies used for?",
+      "options": [
+        "Replicating parameters across regions",
+        "Encrypting parameter values",
+        "Setting expiration dates and triggering notifications before expiry",
+        "Defining IAM access to parameters"
+      ],
+      "answer": 2,
+      "explanation": "Parameter policies (Advanced tier only) enable lifecycle management: Expiration policy deletes parameters at a specified date/age, ExpirationNotification sends events to EventBridge before expiry, and NoChangeNotification alerts if a parameter hasn't been updated. These help manage credential rotation compliance.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Systems Manager Parameter Store"
+        ],
+        "domains": {
+          "SCS-C02": "domain_5"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do you enable EBS encryption by default for all new volumes in an AWS account?",
+      "options": [
+        "Enable 'EBS encryption by default' in EC2 settings for the region",
+        "Use AWS Config rules",
+        "Create an SCP to enforce encryption",
+        "EBS encryption cannot be set as default"
+      ],
+      "answer": 0,
+      "explanation": "Enable 'EBS encryption by default' in EC2 Account Settings for each region. All new EBS volumes and snapshots will be encrypted automatically using the default KMS key (aws/ebs) or a specified CMK. This setting is per-region and doesn't affect existing unencrypted volumes.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "EBS",
+          "KMS"
+        ],
+        "domains": {
+          "SCS-C02": "domain_5"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do you share an encrypted AMI with another AWS account?",
+      "options": [
+        "Just share the AMI; encryption keys are automatically shared",
+        "Copy the AMI to S3 and share the bucket",
+        "Encrypted AMIs cannot be shared across accounts",
+        "Share both the AMI and grant the target account permission to use the KMS key"
+      ],
+      "answer": 3,
+      "explanation": "To share an encrypted AMI: (1) Add the target account to the AMI's launch permissions, and (2) Grant the target account permission to use the KMS key (via key policy). Without KMS key access, the target account can see the AMI but cannot launch instances from it.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "EC2",
+          "KMS"
+        ],
+        "domains": {
+          "SCS-C02": "domain_5"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is required to copy an encrypted EBS snapshot to another AWS account?",
+      "options": [
+        "Only the KMS key needs to be shared",
+        "Share the snapshot and KMS key; target account copies it re-encrypting with their own key",
+        "Share the snapshot; it's automatically re-encrypted with the target's key",
+        "Encrypted snapshots cannot be shared"
+      ],
+      "answer": 1,
+      "explanation": "To share an encrypted snapshot: (1) Share the snapshot with the target account, (2) Grant the target account access to the source KMS key. The target account then copies the snapshot, specifying their own KMS key for re-encryption. The target account owns the new copy encrypted with their key.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "EBS",
+          "KMS"
+        ],
+        "domains": {
+          "SCS-C02": "domain_5"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Can you change the KMS key used to encrypt an existing EBS volume?",
+      "options": [
+        "Yes, modify the volume's encryption settings",
+        "Yes, using the AWS CLI only",
+        "No, but you can create an encrypted snapshot and restore with a different key",
+        "No, the key cannot be changed"
+      ],
+      "answer": 2,
+      "explanation": "You cannot change the KMS key on an existing EBS volume directly. To change keys: create a snapshot, copy the snapshot specifying the new KMS key, then create a new volume from the copied snapshot. The new volume will be encrypted with the new key.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "EBS",
+          "KMS"
+        ],
+        "domains": {
+          "SCS-C02": "domain_5"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What parameter type should you use for storing database passwords in Parameter Store?",
+      "options": [
+        "SecureString",
+        "EncryptedString",
+        "StringList",
+        "String"
+      ],
+      "answer": 0,
+      "explanation": "SecureString parameters are encrypted using KMS. The value is encrypted at rest and in transit, and decrypted only when retrieved by authorized users/applications. String and StringList are stored as plaintext. There is no 'EncryptedString' type.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Systems Manager Parameter Store",
+          "KMS"
+        ],
+        "domains": {
+          "SCS-C02": "domain_5"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What happens when you copy an unencrypted snapshot with encryption enabled?",
+      "options": [
+        "Both source and copy become encrypted",
+        "Encryption is ignored for snapshot copies",
+        "The copy fails because the source must be encrypted",
+        "The copied snapshot is encrypted with the specified KMS key"
+      ],
+      "answer": 3,
+      "explanation": "When copying a snapshot, you can enable encryption even if the source is unencrypted. The resulting copy will be encrypted with the specified KMS key (or default aws/ebs key). This is the standard method to encrypt existing unencrypted snapshots and volumes.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "EBS",
+          "KMS"
+        ],
+        "domains": {
+          "SCS-C02": "domain_5"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which service should you use for secrets that require automatic rotation for an RDS database?",
+      "options": [
+        "IAM with temporary credentials",
+        "Secrets Manager with RDS rotation enabled",
+        "Parameter Store with SecureString",
+        "KMS with automatic key rotation"
+      ],
+      "answer": 1,
+      "explanation": "Secrets Manager has built-in rotation templates for RDS, Redshift, and DocumentDB. It automatically rotates credentials on a schedule without application changes if you use the Secrets Manager API to retrieve credentials. Parameter Store requires custom Lambda functions for rotation.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Secrets Manager",
+          "RDS"
+        ],
+        "domains": {
+          "SCS-C02": "domain_5"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company has multiple AWS accounts and needs to share an encrypted AMI containing proprietary software from a central account to development accounts. The AMI is encrypted with a customer managed KMS key.",
+      "requirements": [
+        "Share AMI across accounts",
+        "Maintain encryption in transit and at rest",
+        "Development accounts should use their own KMS keys",
+        "Audit access to the shared AMI"
+      ],
+      "solution": "In the source account: (1) Add development account IDs to the AMI's **launch permissions**. (2) Update the **KMS key policy** to grant development accounts `kms:DescribeKey`, `kms:ReEncrypt*`, `kms:CreateGrant`, and `kms:Decrypt` permissions. In each development account: (3) **Copy the AMI** specifying a local KMS key for re-encryption. (4) Use the local AMI copy for launches. Enable **CloudTrail** in all accounts to audit AMI usage and KMS key access.",
+      "key_points": [
+        "Both AMI sharing and KMS key permissions are required",
+        "Target accounts should copy and re-encrypt with their own key for independence",
+        "Original account retains control via KMS key policy",
+        "CloudTrail logs AMI launches and KMS API calls for auditing"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "EC2",
+          "KMS",
+          "CloudTrail"
+        ],
+        "domains": {
+          "SCS-C02": "domain_5"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A security team needs to ensure all EBS volumes in their AWS accounts are encrypted. Existing unencrypted volumes must be identified and encrypted, and all future volumes must be encrypted automatically.",
+      "requirements": [
+        "Identify existing unencrypted volumes",
+        "Encrypt existing unencrypted volumes",
+        "Enforce encryption for new volumes",
+        "Use organization's KMS key"
+      ],
+      "solution": "Enable **EBS encryption by default** in EC2 settings for each region, specifying the organization's CMK as the default key. Use **AWS Config** with the `encrypted-volumes` managed rule to identify non-compliant unencrypted volumes. For each unencrypted volume: create a snapshot, **copy the snapshot with encryption** using the CMK, create a new encrypted volume, stop the instance, detach old volume, attach new volume. Implement an **SCP** to deny `ec2:CreateVolume` without encryption for additional enforcement.",
+      "key_points": [
+        "EBS encryption by default applies only to new volumes",
+        "Existing volumes require snapshot copy to encrypt",
+        "AWS Config provides continuous compliance monitoring",
+        "SCP provides preventive control across the organization"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "EBS",
+          "KMS",
+          "AWS Config",
+          "Organizations"
+        ],
+        "domains": {
+          "SCS-C02": "domain_5"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "topic": "Data Lake Architecture",
+  "exam": "architect",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "Which AWS service provides fine-grained access control and governance for data lakes?",
+      "options": [
+        "AWS Glue",
+        "Amazon Athena",
+        "Amazon S3 Access Points",
+        "AWS Lake Formation"
+      ],
+      "answer": 3,
+      "explanation": "AWS Lake Formation simplifies data lake setup and provides fine-grained access control at the column and row level. Glue handles ETL and cataloging; Athena is for querying.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "Data Lake Architecture"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the recommended storage layer for an AWS data lake?",
+      "options": [
+        "Amazon RDS",
+        "Amazon EBS",
+        "Amazon S3",
+        "Amazon EFS"
+      ],
+      "answer": 2,
+      "explanation": "Amazon S3 is the recommended foundation for data lakes due to its durability, scalability, low cost, and integration with analytics services like Athena, Redshift Spectrum, and EMR.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "Data Lake Architecture"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which service maintains a centralized metadata catalog for data lake assets?",
+      "options": [
+        "AWS Lake Formation",
+        "AWS Systems Manager Parameter Store",
+        "Amazon DynamoDB",
+        "AWS Glue Data Catalog"
+      ],
+      "answer": 3,
+      "explanation": "AWS Glue Data Catalog is a persistent metadata store for data lake assets. It stores table definitions, schemas, and partition information used by Athena, Redshift Spectrum, and EMR.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "Data Lake Architecture"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "In a typical data lake architecture, what are the three common zones?",
+      "options": [
+        "Public, Private, Internal",
+        "Hot, Warm, Cold",
+        "Archive, Active, Staging",
+        "Raw (Bronze), Curated (Silver), Consumption (Gold)"
+      ],
+      "answer": 3,
+      "explanation": "Data lakes typically have Raw (Bronze) for unprocessed data, Curated (Silver) for cleaned/transformed data, and Consumption (Gold) for business-ready datasets. This medallion architecture ensures data quality progression.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "Data Lake Architecture"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which open table format enables ACID transactions on S3 data lakes?",
+      "options": [
+        "JSON",
+        "Parquet",
+        "Apache Iceberg",
+        "Avro"
+      ],
+      "answer": 2,
+      "explanation": "Apache Iceberg (also Delta Lake and Apache Hudi) provides ACID transactions, schema evolution, and time travel on S3. Parquet is a columnar file format but doesn't provide transaction support alone.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "Data Lake Architecture"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company wants to build a centralized data lake for analytics with raw, curated, and consumer-ready zones.",
+      "requirements": [
+        "Centralized storage",
+        "Data lake zones (raw/curated/consumption)",
+        "Governed access"
+      ],
+      "solution": "Use **S3** as the data lake with separate prefixes/buckets for zones. Use **Glue Data Catalog** for metadata and **Lake Formation** for fine-grained access control.",
+      "key_points": [
+        "S3 provides durable storage for all zones",
+        "Glue catalog enables discovery and schema management",
+        "Lake Formation enforces governance"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "Data Lake Architecture"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A team needs near real-time ingestion from streams and batch loads for analytics.",
+      "requirements": [
+        "Real-time ingestion",
+        "Batch ingestion",
+        "Queryable data lake"
+      ],
+      "solution": "Use **Kinesis** or **MSK** for streaming ingestion into S3, and **AWS Glue** jobs for batch ingestion. Query with **Athena** or **Redshift Spectrum**.",
+      "key_points": [
+        "Streaming and batch can coexist in S3",
+        "Glue jobs transform and catalog data",
+        "Athena enables serverless querying"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "Data Lake Architecture"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Data Lake Architecture"
+  ]
+}

@@ -1,0 +1,258 @@
+{
+  "topic": "Config Rules & Remediation",
+  "exam": "security",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What does AWS Config track by default?",
+      "options": [
+        "Network packet captures",
+        "Resource configuration changes",
+        "Application logs",
+        "IAM access keys usage"
+      ],
+      "answer": 1,
+      "explanation": "AWS Config records and evaluates resource configurations and changes over time.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "AWS Config"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How can you automatically fix non-compliant resources?",
+      "options": [
+        "IAM Access Advisor",
+        "S3 Inventory",
+        "Config remediation with SSM Automation",
+        "CloudTrail Insights"
+      ],
+      "answer": 2,
+      "explanation": "Config remediation actions can trigger SSM Automation documents to fix drift.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "AWS Config"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a managed Config rule?",
+      "options": [
+        "A rule for VPC flow logs",
+        "A rule you define in Lambda only",
+        "A pre-built AWS Config rule provided by AWS",
+        "A rule for CloudTrail Insights"
+      ],
+      "answer": 2,
+      "explanation": "Managed rules are pre-built rules provided by AWS to evaluate compliance.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "AWS Config"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a custom Config rule?",
+      "options": [
+        "A rule you create using Lambda functions or Guard policy language",
+        "A rule that overrides managed rules",
+        "A rule that only applies to custom resources",
+        "A rule for third-party services"
+      ],
+      "answer": 0,
+      "explanation": "Custom rules are defined using Lambda functions (for complex logic) or Guard policy language (for simpler rules) to evaluate compliance.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "AWS Config"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a Config conformance pack?",
+      "options": [
+        "An IAM policy bundle",
+        "A collection of Config rules and remediation actions as a single unit",
+        "A billing package",
+        "A network configuration"
+      ],
+      "answer": 1,
+      "explanation": "Conformance packs are collections of Config rules and remediation actions that can be deployed together as a framework for compliance.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "AWS Config"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How can Config rules be deployed across an AWS Organization?",
+      "options": [
+        "Config rules cannot span accounts",
+        "Using organization Config rules from a delegated admin account",
+        "Only via CloudFormation in each account",
+        "Only manually per account"
+      ],
+      "answer": 1,
+      "explanation": "Organization Config rules can be deployed from a delegated administrator account and automatically apply to all member accounts.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "AWS Config"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What triggers a Config rule evaluation?",
+      "options": [
+        "Configuration changes, periodic schedules, or both",
+        "Only when manually requested",
+        "Only on resource deletion",
+        "Only manual triggers"
+      ],
+      "answer": 0,
+      "explanation": "Config rules can be triggered by configuration changes to monitored resources, on a periodic schedule, or both.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "AWS Config"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A security team needs to ensure all S3 buckets are encrypted and to auto-remediate non-compliant buckets.",
+      "requirements": [
+        "Continuous compliance",
+        "Automatic remediation",
+        "Auditability"
+      ],
+      "solution": "Use **AWS Config** with a managed rule (e.g., `s3-bucket-server-side-encryption-enabled`) and attach a **remediation action** using SSM Automation to enable encryption.",
+      "key_points": [
+        "Config provides continuous evaluation",
+        "Remediation can auto-fix drift",
+        "Use audit trails for compliance reporting"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "AWS Config"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An organization wants a centralized compliance view across all accounts and regions.",
+      "requirements": [
+        "Cross-account visibility",
+        "Multi-region coverage",
+        "Centralized reporting"
+      ],
+      "solution": "Set up a **Config aggregator** in the security account and collect configuration data from all accounts and regions.",
+      "key_points": [
+        "Aggregators provide org-wide visibility",
+        "Use AWS Organizations for account onboarding",
+        "Centralized data simplifies reporting"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "AWS Config"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A compliance team wants a standardized set of controls applied across all accounts.",
+      "requirements": [
+        "Standardized controls",
+        "Organization-wide rollout",
+        "Auditable compliance"
+      ],
+      "solution": "Deploy **Conformance Packs** with managed Config rules across accounts using a **Config aggregator** and Organizations.",
+      "key_points": [
+        "Conformance packs bundle rules and remediation",
+        "Automate rollout across accounts",
+        "Provides consistent compliance reporting"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "AWS Config"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "AWS Config"
+  ]
+}

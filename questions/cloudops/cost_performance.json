@@ -1,0 +1,424 @@
+{
+  "topic": "Cost and Performance Optimization",
+  "category": "cloudops",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What time range of data does Cost Explorer provide for analysis?",
+      "options": [
+        "Unlimited historical data",
+        "Last 7 days only",
+        "Last 30 days only",
+        "Up to 12 months of historical data and 12 months of forecasted data"
+      ],
+      "answer": 3,
+      "explanation": "Cost Explorer provides up to 12 months of historical cost and usage data plus 12 months of forecasted spending. Data is available at daily or monthly granularity. It takes 24 hours for new usage to appear in Cost Explorer.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "Cost Explorer"
+        ],
+        "domains": {
+          "SOA-C02": "domain_6"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What filtering dimensions are available in Cost Explorer?",
+      "options": [
+        "Only cost allocation tags",
+        "Only AWS service",
+        "Only service and region",
+        "Service, linked account, tag, instance type, region, AZ, usage type, and more"
+      ],
+      "answer": 3,
+      "explanation": "Cost Explorer supports multiple dimensions: Service, Linked Account, Region, Availability Zone, Instance Type, Usage Type, Tag, Purchase Option, API Operation, and more. Combining filters enables detailed cost analysis by team, project, environment, or any tagged dimension.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "Cost Explorer"
+        ],
+        "domains": {
+          "SOA-C02": "domain_6"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do Cost Explorer rightsizing recommendations identify over-provisioned instances?",
+      "options": [
+        "By checking instance age",
+        "By checking instance cost only",
+        "By analyzing 14 days of CPU utilization and memory (with CloudWatch agent)",
+        "By comparing to industry benchmarks"
+      ],
+      "answer": 2,
+      "explanation": "Rightsizing recommendations analyze 14 days of CloudWatch metrics (CPU, network, disk). Memory requires the CloudWatch agent. It identifies instances consistently under-utilized and recommends smaller types or termination, showing estimated savings.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "Cost Explorer",
+          "CloudWatch"
+        ],
+        "domains": {
+          "SOA-C02": "domain_6"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What types of budgets can you create in AWS Budgets?",
+      "options": [
+        "Only monthly budgets",
+        "Only service-level budgets",
+        "Cost budgets only",
+        "Cost, usage, reservation utilization, reservation coverage, and Savings Plans budgets"
+      ],
+      "answer": 3,
+      "explanation": "AWS Budgets supports: Cost budgets (spending), Usage budgets (service usage units), RI utilization (% of reserved capacity used), RI coverage (% of usage covered by RIs), and Savings Plans utilization/coverage. Each type helps optimize different aspects of spending.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "AWS Budgets"
+        ],
+        "domains": {
+          "SOA-C02": "domain_6"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What actions can AWS Budgets automatically perform when thresholds are exceeded?",
+      "options": [
+        "Delete resources automatically",
+        "Apply IAM policies, apply SCPs, or stop EC2/RDS instances",
+        "Purchase Reserved Instances",
+        "Only send email notifications"
+      ],
+      "answer": 1,
+      "explanation": "Budget Actions can: apply custom IAM policies to restrict users/roles, attach SCPs to accounts (via Organizations), or stop EC2/RDS instances. Actions require IAM roles with appropriate permissions. This enables automated cost control guardrails.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "AWS Budgets"
+        ],
+        "domains": {
+          "SOA-C02": "domain_6"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do you increase EBS volume IOPS without increasing volume size for gp3?",
+      "options": [
+        "Change to io2 volume type",
+        "Modify the volume and specify the desired IOPS (up to 16,000 for gp3)",
+        "Create a new volume",
+        "IOPS is tied to volume size and cannot be changed independently"
+      ],
+      "answer": 1,
+      "explanation": "gp3 volumes allow independent IOPS provisioning (3,000-16,000 IOPS) regardless of volume size. Use ModifyVolume API or console to change IOPS without stopping the instance. Changes take effect immediately but full optimization may take time.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "EBS"
+        ],
+        "domains": {
+          "SOA-C02": "domain_6"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the maximum IOPS for io2 Block Express volumes?",
+      "options": [
+        "1,000,000 IOPS",
+        "16,000 IOPS",
+        "256,000 IOPS",
+        "64,000 IOPS"
+      ],
+      "answer": 2,
+      "explanation": "io2 Block Express supports up to 256,000 IOPS and 4,000 MB/s throughput per volume. It provides sub-millisecond latency. Standard io2 supports up to 64,000 IOPS. Choose Block Express for I/O-intensive databases requiring extreme performance.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "EBS"
+        ],
+        "domains": {
+          "SOA-C02": "domain_6"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do you identify EBS volumes that are under-provisioned for IOPS?",
+      "options": [
+        "EBS volumes auto-scale IOPS",
+        "Check the volume size",
+        "Monitor VolumeQueueLength and check if volume is hitting IOPS/throughput limits",
+        "Check S3 metrics"
+      ],
+      "answer": 2,
+      "explanation": "VolumeQueueLength indicates pending I/O operations. High queue length suggests the volume can't keep up with demand. Also check VolumeReadOps/VolumeWriteOps against provisioned IOPS, and VolumeThroughputPercentage. CloudWatch alarms can alert on these metrics.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "EBS",
+          "CloudWatch"
+        ],
+        "domains": {
+          "SOA-C02": "domain_6"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the EC2 rightsizing process for a SysOps administrator?",
+      "options": [
+        "Immediately change all instances to smaller sizes",
+        "Only use Trusted Advisor",
+        "Change instances during peak hours",
+        "Analyze CloudWatch metrics, review recommendations, test changes in non-production, then apply"
+      ],
+      "answer": 3,
+      "explanation": "Rightsizing process: 1) Analyze CloudWatch CPU/memory/network metrics over time, 2) Review Cost Explorer or Compute Optimizer recommendations, 3) Test recommended instance types in non-production, 4) Schedule changes during maintenance windows, 5) Monitor after changes for performance impact.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "EC2",
+          "CloudWatch",
+          "Cost Explorer"
+        ],
+        "domains": {
+          "SOA-C02": "domain_6"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do you manage Spot Instance interruptions as a SysOps administrator?",
+      "options": [
+        "Disable Spot Instances",
+        "Monitor interruption notices, enable instance rebalancing, and use diverse instance types",
+        "Only use one instance type",
+        "Spot Instances cannot be managed"
+      ],
+      "answer": 1,
+      "explanation": "SysOps management: monitor interruption notices via EventBridge or instance metadata, enable capacity rebalancing to proactively replace at-risk instances, diversify across instance types and AZs, implement checkpointing for stateful workloads, and use mixed On-Demand/Spot for critical capacity.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "EC2"
+        ],
+        "domains": {
+          "SOA-C02": "domain_6"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is EC2 Spot Instance rebalance recommendation?",
+      "options": [
+        "A signal that a Spot Instance is at elevated risk of interruption, sent before the 2-minute warning",
+        "A load balancing feature",
+        "A pricing recommendation",
+        "A recommendation to use different instance types"
+      ],
+      "answer": 0,
+      "explanation": "Rebalance recommendations signal elevated interruption risk before the 2-minute warning. Auto Scaling can proactively launch replacement capacity when received (capacity rebalancing). This provides more time to gracefully migrate workloads compared to waiting for interruption notice.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "EC2",
+          "Auto Scaling"
+        ],
+        "domains": {
+          "SOA-C02": "domain_6"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do you save Cost Explorer reports for regular review?",
+      "options": [
+        "Export to PDF only",
+        "Take screenshots",
+        "Save reports with filters and view settings, accessible from the saved reports menu",
+        "Reports cannot be saved"
+      ],
+      "answer": 2,
+      "explanation": "Cost Explorer allows saving reports with all filters, groupings, time periods, and visualization settings. Saved reports appear in the left menu for quick access. You can also export data to CSV for further analysis or share report URLs with team members.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "Cost Explorer"
+        ],
+        "domains": {
+          "SOA-C02": "domain_6"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of the EBS burst balance metric?",
+      "options": [
+        "Measures volume size",
+        "Shows available burst credits for gp2 volumes; depletion causes performance degradation",
+        "Measures encryption status",
+        "Shows volume age"
+      ],
+      "answer": 1,
+      "explanation": "BurstBalance shows remaining I/O credits for gp2 volumes (not gp3). When depleted, performance drops to baseline. Monitor this metric and set alarms. If frequently depleted, consider larger gp2 volume (higher baseline) or migrate to gp3 with provisioned IOPS.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "EBS",
+          "CloudWatch"
+        ],
+        "domains": {
+          "SOA-C02": "domain_6"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do you set up budget alerts for forecasted overspend?",
+      "options": [
+        "Enable forecasted alerts in budget configuration to warn before actual spend exceeds budget",
+        "Budgets only alert on actual spend",
+        "Forecasting is not available",
+        "Use CloudWatch alarms only"
+      ],
+      "answer": 0,
+      "explanation": "AWS Budgets supports both actual and forecasted alerts. Forecasted alerts trigger when projected end-of-period spend will exceed the threshold, providing early warning to take action before actually exceeding the budget. Both can be configured on the same budget.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "AWS Budgets"
+        ],
+        "domains": {
+          "SOA-C02": "domain_6"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company's EC2 costs have increased 30% but workload hasn't changed. The SysOps team needs to identify the cause and implement cost controls without impacting performance.",
+      "requirements": [
+        "Identify cost increase drivers",
+        "Find rightsizing opportunities",
+        "Implement ongoing monitoring",
+        "Maintain application performance"
+      ],
+      "solution": "Use **Cost Explorer** to analyze cost trends by instance type, purchase option, and tag. Enable **Cost Explorer rightsizing recommendations** with CloudWatch agent for memory metrics. Review **Compute Optimizer** for ML-based recommendations with risk levels. Create **AWS Budgets** with alerts at 80% and 100% of target spend. Test recommended instance types in staging before production changes. Implement **cost allocation tags** for ongoing tracking by application/team.",
+      "key_points": [
+        "Cost Explorer identifies which instance types or accounts drove increases",
+        "Rightsizing recommendations show specific changes with savings estimates",
+        "Compute Optimizer provides performance risk ratings for each recommendation",
+        "Testing in staging prevents performance degradation in production"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "Cost Explorer",
+          "Compute Optimizer",
+          "AWS Budgets"
+        ],
+        "domains": {
+          "SOA-C02": "domain_6"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A database application experiences intermittent slowdowns. Investigation shows the EBS gp2 volume's burst balance depletes during peak hours, causing I/O performance degradation.",
+      "requirements": [
+        "Eliminate burst balance depletion",
+        "Consistent I/O performance",
+        "Cost-effective solution",
+        "Minimal downtime"
+      ],
+      "solution": "Migrate from **gp2 to gp3** volume type which provides consistent baseline performance without burst credits. Use **ModifyVolume** to change type online (no downtime for most operations). Provision appropriate **IOPS** (up to 16,000) and **throughput** (up to 1,000 MB/s) based on CloudWatch metrics analysis. Set up **CloudWatch alarms** on VolumeQueueLength to monitor I/O pressure. gp3 is often cheaper than equivalent gp2 while providing consistent performance.",
+      "key_points": [
+        "gp3 eliminates burst credit dependency with consistent baseline IOPS",
+        "ModifyVolume changes type without detaching or stopping instance",
+        "Analyze VolumeReadOps/WriteOps history to size IOPS appropriately",
+        "gp3 baseline (3,000 IOPS) often exceeds gp2 burst-depleted performance"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "EBS",
+          "CloudWatch"
+        ],
+        "domains": {
+          "SOA-C02": "domain_6"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A development team runs CI/CD build servers that are only used during business hours (8am-6pm weekdays). They currently run On-Demand instances 24/7, wasting significant budget overnight and weekends.",
+      "requirements": [
+        "Run instances only during business hours",
+        "Automate start/stop schedule",
+        "Handle timezone considerations",
+        "Track cost savings achieved"
+      ],
+      "solution": "Implement **AWS Instance Scheduler** solution (CloudFormation-based) or use **EventBridge Scheduler** with Lambda to stop instances at 6pm and start at 8am weekdays. Tag instances with schedule identifier for the scheduler to manage. For timezone handling, EventBridge Scheduler supports timezone-aware cron expressions. Create a **Cost Explorer saved report** filtered by the build server tags to track monthly costs and verify savings (expect ~70% reduction from 24/7 to business hours only).",
+      "key_points": [
+        "Scheduled instances reduce costs by ~70% for business-hours-only workloads",
+        "Instance Scheduler or EventBridge + Lambda both work for automation",
+        "Tags identify which instances the scheduler should manage",
+        "EBS volumes persist during stopped state at lower cost than running"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "EC2",
+          "EventBridge",
+          "Lambda",
+          "Cost Explorer"
+        ],
+        "domains": {
+          "SOA-C02": "domain_6"
+        }
+      }
+    }
+  ]
+}

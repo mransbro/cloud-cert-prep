@@ -1,0 +1,266 @@
+{
+  "topic": "Network Performance",
+  "exam": "networking",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "Which feature improves EC2 network performance with lower latency and higher throughput?",
+      "options": [
+        "NAT Gateway",
+        "Placement groups only",
+        "Elastic IPs",
+        "Enhanced networking (ENA)"
+      ],
+      "answer": 3,
+      "explanation": "ENA provides enhanced networking with higher bandwidth and lower latency for supported instances.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Network Performance"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which placement group strategy is best for low-latency, high-throughput workloads within a single AZ?",
+      "options": [
+        "Partition",
+        "Cluster",
+        "None",
+        "Spread"
+      ],
+      "answer": 1,
+      "explanation": "Cluster placement groups provide low-latency, high-throughput networking in a single AZ.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Network Performance"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which service is designed for high-performance computing with low-latency inter-node communication?",
+      "options": [
+        "Elastic Fabric Adapter (EFA)",
+        "NLB",
+        "VPC Peering",
+        "AWS Global Accelerator"
+      ],
+      "answer": 0,
+      "explanation": "EFA provides low-latency, high-bandwidth network interfaces for tightly coupled HPC workloads.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Network Performance"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is AWS Global Accelerator used for?",
+      "options": [
+        "Managing DNS records",
+        "Caching content at edge locations",
+        "Improving application availability and performance using static IPs and the AWS global network",
+        "Encrypting data in transit"
+      ],
+      "answer": 2,
+      "explanation": "Global Accelerator provides static anycast IPs that route traffic over the AWS global network to endpoints, improving performance and availability.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Network Performance"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the maximum network bandwidth available for a single EC2 instance?",
+      "options": [
+        "10 Gbps",
+        "200 Gbps",
+        "100 Gbps",
+        "25 Gbps"
+      ],
+      "answer": 2,
+      "explanation": "The largest EC2 instances (like p4d.24xlarge) support up to 400 Gbps with EFA, while general-purpose instances can reach 100 Gbps.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Network Performance"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is jumbo frames and when should you use them?",
+      "options": [
+        "Larger video frames for streaming",
+        "A billing optimization",
+        "Larger MTU (9001 bytes) for higher throughput within VPC",
+        "A security feature"
+      ],
+      "answer": 2,
+      "explanation": "Jumbo frames (MTU 9001) reduce overhead for large data transfers within VPC. They're useful for high-throughput workloads but must be enabled end-to-end.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Network Performance"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between a spread and partition placement group?",
+      "options": [
+        "Spread places each instance on separate hardware; partition groups instances into isolated partitions",
+        "Partition only works with containers",
+        "Spread is faster",
+        "They are the same"
+      ],
+      "answer": 0,
+      "explanation": "Spread placement ensures each instance runs on distinct underlying hardware. Partition placement divides instances into logical partitions with separate hardware per partition\u2014useful for distributed systems like HDFS.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Network Performance"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A pharmaceutical company runs molecular dynamics simulations for drug discovery. Their simulation software (GROMACS) distributes work across hundreds of CPU cores using MPI for inter-process communication. On their on-premises HPC cluster, simulations complete in 4 hours with sub-10 microsecond latency between nodes. When they first tried running on AWS using standard EC2 instances, the same simulation took 12 hours due to network latency killing MPI performance. The HPC team needs AWS performance matching or exceeding their on-premises cluster. They're willing to accept single-AZ deployment risk for performance-critical batch jobs, and they typically run 64-128 instances per simulation job.",
+      "requirements": [
+        "Inter-instance latency under 10 microseconds for MPI traffic",
+        "Network throughput of at least 100 Gbps per instance",
+        "Support for MPI collective operations (allreduce, broadcast) with minimal overhead",
+        "64-128 instances in a single job must all have low-latency connectivity",
+        "OS-bypass capability for lowest possible latency"
+      ],
+      "solution": "Launch instances in a **cluster placement group** to ensure they're placed on physically proximate hardware within the same AZ. Use **HPC-optimized instance types** (hpc6a, hpc7g, or c5n/c6in for Intel) with **Elastic Fabric Adapter (EFA)** enabled - EFA provides OS-bypass networking that skips the kernel network stack for sub-10μs latency. Configure the MPI library (OpenMPI, Intel MPI) to use the **libfabric** provider for EFA. Enable **ENA Express** for enhanced bandwidth between instances. For 64-128 instance jobs, use a single cluster placement group - AWS attempts to place all instances on the same spine to minimize network hops. Launch all instances in a single API call to maximize placement success.",
+      "key_points": [
+        "Cluster placement groups pack instances physically close - single spine/rack for lowest latency",
+        "EFA provides OS-bypass (kernel bypass) networking, essential for MPI latency under 10μs",
+        "EFA uses libfabric API - applications must use MPI libraries compiled with libfabric support",
+        "Cluster placement groups only work within a single AZ - no cross-AZ cluster placement",
+        "Launch all instances at once for best placement; adding instances later may fail if capacity is fragmented",
+        "hpc6a/hpc7g instances are optimized for HPC with 100+ Gbps EFA bandwidth",
+        "ENA Express provides up to 25 Gbps bandwidth per flow (vs 5 Gbps default) for non-EFA traffic"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Network Performance"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A streaming media company runs Apache Cassandra for their recommendation engine, serving 50 million users. The cluster has 60 nodes across 3 AZs (20 nodes per AZ) with replication factor 3. Last month, a hardware rack failure in us-east-1a took down 8 nodes simultaneously - all happened to be on the same physical rack. Because Cassandra was configured with SimpleStrategy, all 8 nodes held replicas of the same token ranges, causing a 15-minute partial outage. The database team wants to ensure that no single hardware failure (rack, power unit, network switch) can take down multiple replicas of the same data. They need rack-awareness without managing explicit rack assignments.",
+      "requirements": [
+        "60 instances across 3 AZs with automatic fault domain isolation",
+        "No single rack failure should affect more than one replica of any data partition",
+        "Cassandra's rack-aware replication should align with physical hardware isolation",
+        "Support for future cluster growth beyond 60 nodes",
+        "Visibility into which instances share physical infrastructure"
+      ],
+      "solution": "Create a **partition placement group** spanning all 3 AZs. Configure the placement group with 7 partitions per AZ (maximum allowed), giving 21 total partitions. Launch Cassandra nodes distributed across partitions - with 60 nodes, each partition gets ~3 nodes. AWS guarantees instances in different partitions don't share underlying hardware (racks, power, network). Configure Cassandra with **NetworkTopologyStrategy** and map Lattice partitions to Cassandra racks: partition 1 = rack1, partition 2 = rack2, etc. Use the **EC2 instance metadata** or **DescribeInstances API** to discover each instance's partition number and configure Cassandra's rack assignment accordingly. With RF=3, Cassandra will place replicas in different racks (partitions), ensuring a rack failure affects at most one replica.",
+      "key_points": [
+        "Partition placement groups guarantee hardware isolation between partitions (different racks, power, network)",
+        "Maximum 7 partitions per AZ - plan cluster size accordingly",
+        "Instance partition number is available via instance metadata: /meta-data/placement/partition-number",
+        "Partition placement groups work across AZs - unlike cluster placement groups",
+        "Map partitions to Cassandra racks, HDFS racks, or Kafka broker.rack for rack-aware replication",
+        "Instances in the same partition may share hardware - only DIFFERENT partitions are isolated",
+        "Unlike spread placement groups, partitions can have multiple instances (spread is 1 instance per rack)"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Network Performance"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A genomics research company processes DNA sequencing data, with each analysis job reading 500GB of FASTQ files from S3, processing on EC2, and writing 200GB of results back to S3. They run 50 concurrent jobs, meaning 25TB of S3 reads happening simultaneously. Currently, they're using NAT Gateway for S3 access, and their monthly bill shows $15,000 in NAT Gateway data processing charges alone. Jobs are also slower than expected - individual instances only achieve 2 Gbps to S3 despite having 25 Gbps network capacity. The team wants to maximize S3 throughput while eliminating the NAT Gateway costs for S3 traffic.",
+      "requirements": [
+        "Maximize per-instance throughput to S3 (target: 10+ Gbps)",
+        "Eliminate NAT Gateway data processing costs for S3 traffic",
+        "Support 50 concurrent jobs reading/writing large files",
+        "Private connectivity to S3 (no public internet path)",
+        "Cost-effective solution for 25TB+ daily S3 transfers"
+      ],
+      "solution": "Deploy an **S3 Gateway Endpoint** in the VPC - this is free (no hourly charge, no data processing charge) and routes S3 traffic directly to S3 without traversing NAT Gateway. Update route tables for compute subnets to use the gateway endpoint for S3 prefixes. For maximum throughput, use **S3 multi-part upload/download** with parallel threads - single-threaded transfers are limited by TCP window size. Use the **AWS CLI** with `--expected-size` for uploads and configure `max_concurrent_requests` in ~/.aws/config (default is 10, increase to 50-100 for large files). Use instances with high network bandwidth (c5n.18xlarge provides 100 Gbps). Enable **S3 request parallelization** by using different key prefixes or byte-range GETs to parallelize across S3's distributed backend. For upload-heavy workloads, consider **S3 Express One Zone** for single-digit millisecond latency.",
+      "key_points": [
+        "Gateway endpoints for S3 are completely free - no hourly or data charges (unlike interface endpoints)",
+        "Gateway endpoints only work for S3 and DynamoDB; route table entries direct traffic",
+        "Single TCP connection to S3 typically maxes out at 2-3 Gbps due to TCP window limits",
+        "Multi-part upload/download with 50+ concurrent connections can achieve 10+ Gbps per instance",
+        "S3 Transfer Acceleration uses CloudFront edges - only helps for cross-region or internet uploads, not same-region",
+        "Byte-range GETs allow parallel downloads of different parts of the same object",
+        "Interface endpoints for S3 cost $0.01/GB processed - use gateway endpoints when possible"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Network Performance"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Network Performance"
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "domain": "Network Security, Compliance, and Governance",
+  "domain_id": "domain_4",
+  "labs": [
+    {
+      "id": "lab_network_firewall",
+      "title": "AWS Network Firewall for Egress Filtering",
+      "difficulty": "advanced",
+      "duration_minutes": 75,
+      "cost_estimate": "$5-10",
+      "description": "Deploy AWS Network Firewall to inspect and filter egress traffic from a VPC, including domain-based filtering.",
+      "objectives": [
+        "Deploy Network Firewall in inspection architecture",
+        "Configure stateless and stateful rules",
+        "Implement domain allowlist/denylist",
+        "Test traffic filtering"
+      ],
+      "services": ["Network Firewall", "VPC", "EC2"],
+      "checklist": [
+        "Create VPC with 3 subnet types: public, private, firewall",
+        "Create Internet Gateway and NAT Gateway in public subnet",
+        "Create Network Firewall in firewall subnet",
+        "Create stateless rule group (allow established, drop invalid)",
+        "Create stateful rule group with domain rules",
+        "Add allowed domains: .amazonaws.com, .ubuntu.com",
+        "Create firewall policy combining rule groups",
+        "Associate policy with firewall",
+        "Configure route tables:",
+        "  - Private subnet: 0.0.0.0/0 → firewall endpoint",
+        "  - Firewall subnet: 0.0.0.0/0 → NAT Gateway",
+        "  - Public subnet: return traffic → firewall endpoint",
+        "Launch EC2 in private subnet",
+        "Test: curl allowed domain (should work)",
+        "Test: curl blocked domain (should fail)",
+        "Check firewall logs in CloudWatch"
+      ],
+      "watch_out_for": [
+        "Routing is complex - draw it out first",
+        "Firewall endpoint is per-AZ",
+        "Stateless rules process before stateful",
+        "Domain rules use SNI for HTTPS (no decryption needed)",
+        "Firewall can take 10+ minutes to provision"
+      ],
+      "cleanup": [
+        "Delete Network Firewall (wait for deletion)",
+        "Delete firewall policy and rule groups",
+        "Terminate EC2 instance",
+        "Delete NAT Gateway",
+        "Delete VPC"
+      ],
+      "iac_prompt": "Create Terraform/CloudFormation for AWS Network Firewall with egress filtering architecture. Include VPC with public/private/firewall subnets, stateful domain filtering rules (allow .amazonaws.com), and proper route table configuration."
+    },
+    {
+      "id": "lab_gateway_load_balancer",
+      "title": "Gateway Load Balancer with Virtual Appliance",
+      "difficulty": "advanced",
+      "duration_minutes": 90,
+      "cost_estimate": "$5-10",
+      "description": "Deploy Gateway Load Balancer with a simple virtual appliance to transparently inspect traffic.",
+      "objectives": [
+        "Create GWLB and appliance instances",
+        "Configure GENEVE handling on appliances",
+        "Create GWLB endpoints for traffic insertion",
+        "Test transparent traffic inspection"
+      ],
+      "services": ["Gateway Load Balancer", "VPC", "EC2"],
+      "checklist": [
+        "Create Provider VPC (appliance VPC) with subnets",
+        "Create Consumer VPC (application VPC) with subnets",
+        "Launch appliance EC2 instances in Provider VPC",
+        "Install simple GENEVE handler (or use AWS sample)",
+        "Create Gateway Load Balancer in Provider VPC",
+        "Create target group (GENEVE protocol, port 6081)",
+        "Register appliance instances",
+        "Create GWLB Endpoint Service",
+        "In Consumer VPC: Create GWLB Endpoint",
+        "Configure route tables to send traffic through GWLB endpoint",
+        "Launch test EC2 in Consumer VPC",
+        "Generate traffic from test EC2",
+        "Verify traffic passes through appliances (check logs)",
+        "Test appliance failover (stop one appliance)"
+      ],
+      "watch_out_for": [
+        "Appliances MUST support GENEVE encapsulation",
+        "AWS provides sample GENEVE handlers for testing",
+        "GWLB preserves source IP in GENEVE header",
+        "Health checks determine appliance availability",
+        "Route table changes affect return traffic too"
+      ],
+      "cleanup": [
+        "Delete GWLB Endpoint in Consumer VPC",
+        "Delete Endpoint Service",
+        "Delete Gateway Load Balancer",
+        "Delete target group",
+        "Terminate EC2 instances",
+        "Delete VPCs"
+      ],
+      "iac_prompt": "Create Terraform/CloudFormation for Gateway Load Balancer architecture with a provider VPC (GWLB + appliance EC2s) and consumer VPC (GWLB endpoint). Include user data for basic GENEVE traffic handling on appliances."
+    },
+    {
+      "id": "lab_security_group_analysis",
+      "title": "Security Group and NACL Audit",
+      "difficulty": "beginner",
+      "duration_minutes": 30,
+      "cost_estimate": "$0-1",
+      "description": "Analyze security groups and NACLs to identify overly permissive rules and security gaps.",
+      "objectives": [
+        "Identify overly permissive security group rules",
+        "Understand NACL evaluation order",
+        "Use VPC Network Access Analyzer"
+      ],
+      "services": ["VPC", "EC2", "Network Access Analyzer"],
+      "checklist": [
+        "Create VPC with public and private subnets",
+        "Create intentionally poor security groups:",
+        "  - SG with 0.0.0.0/0 on all ports",
+        "  - SG referencing itself (circular)",
+        "Create NACL with rule ordering issues",
+        "Launch EC2 instances with these configurations",
+        "Use AWS Console to review security groups",
+        "Identify rules that are too permissive",
+        "Use Network Access Analyzer to find internet-accessible resources",
+        "Create access scope for public internet access",
+        "Analyze findings",
+        "Fix: Restrict security group rules to specific ports/sources",
+        "Re-run Network Access Analyzer",
+        "Verify findings are resolved"
+      ],
+      "watch_out_for": [
+        "Security groups are stateful - outbound is implicit",
+        "NACLs evaluate rules in number order (lowest first)",
+        "NACL deny rules must come before allow rules",
+        "Network Access Analyzer charges per analysis"
+      ],
+      "cleanup": [
+        "Delete Network Access Analyzer scopes",
+        "Terminate EC2 instances",
+        "Delete security groups",
+        "Delete VPC"
+      ],
+      "iac_prompt": "Create Terraform/CloudFormation demonstrating security group and NACL configurations with intentional misconfigurations for audit practice. Include examples of overly permissive rules and incorrect NACL ordering."
+    },
+    {
+      "id": "lab_vpc_endpoints_security",
+      "title": "VPC Endpoints with Endpoint Policies",
+      "difficulty": "intermediate",
+      "duration_minutes": 45,
+      "cost_estimate": "$1-2",
+      "description": "Configure VPC endpoints with restrictive endpoint policies to control access to AWS services.",
+      "objectives": [
+        "Create Gateway and Interface endpoints",
+        "Configure endpoint policies",
+        "Test policy restrictions"
+      ],
+      "services": ["VPC", "S3", "EC2", "PrivateLink"],
+      "checklist": [
+        "Create VPC with private subnet (no internet access)",
+        "Create S3 bucket with test objects",
+        "Create S3 Gateway Endpoint",
+        "Create endpoint policy restricting to specific bucket",
+        "Launch EC2 in private subnet (with SSM role)",
+        "Create SSM Interface Endpoint (for Session Manager access)",
+        "Connect to EC2 via Session Manager",
+        "Test: aws s3 ls s3://allowed-bucket (should work)",
+        "Test: aws s3 ls s3://other-bucket (should fail)",
+        "Modify endpoint policy to restrict by VPC source",
+        "Test S3 access again",
+        "Add bucket policy requiring VPC endpoint",
+        "Test S3 access from outside VPC (should fail)"
+      ],
+      "watch_out_for": [
+        "Endpoint policies AND bucket policies both apply",
+        "Gateway endpoints modify route tables automatically",
+        "Interface endpoints create ENIs in your subnets",
+        "SSM endpoints needed for Session Manager access"
+      ],
+      "cleanup": [
+        "Delete VPC endpoints",
+        "Empty and delete S3 bucket",
+        "Terminate EC2 instance",
+        "Delete VPC"
+      ],
+      "iac_prompt": "Create Terraform/CloudFormation for VPC endpoints with restrictive endpoint policies. Include S3 Gateway Endpoint restricted to specific bucket and SSM Interface Endpoints for private instance access."
+    }
+  ]
+}

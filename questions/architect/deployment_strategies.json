@@ -1,0 +1,557 @@
+{
+  "topic": "Deployment Strategies",
+  "exam": "architect",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "Which deployment strategy runs two identical production environments and switches traffic all at once?",
+      "options": [
+        "Canary deployment",
+        "In-place deployment",
+        "Rolling deployment",
+        "Blue/green deployment"
+      ],
+      "answer": 3,
+      "explanation": "Blue/green deployment maintains two identical environments. Traffic is switched from blue (current) to green (new) all at once, enabling instant rollback by switching back to blue if issues occur.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Deployment Strategies"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the PRIMARY advantage of canary deployments over blue/green?",
+      "options": [
+        "Faster deployment time",
+        "Lower infrastructure cost",
+        "Gradual traffic shift to detect issues with minimal user impact",
+        "Simpler rollback process"
+      ],
+      "answer": 2,
+      "explanation": "Canary deployments route a small percentage of traffic to the new version first, allowing you to detect issues before full rollout. This minimizes blast radius compared to blue/green's all-at-once switch.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Deployment Strategies"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which AWS service provides managed blue/green and canary deployments for EC2, ECS, and Lambda?",
+      "options": [
+        "AWS CodeDeploy",
+        "AWS Systems Manager",
+        "AWS CodePipeline",
+        "AWS CloudFormation"
+      ],
+      "answer": 0,
+      "explanation": "AWS CodeDeploy automates deployments to EC2, ECS, Lambda, and on-premises servers. It supports in-place, blue/green, and canary deployment strategies with automatic rollback.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Deployment Strategies"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a rolling deployment?",
+      "options": [
+        "Deploying to a separate environment first",
+        "Deploying only during maintenance windows",
+        "Deploying to all instances simultaneously",
+        "Deploying to instances in batches while maintaining availability"
+      ],
+      "answer": 3,
+      "explanation": "Rolling deployments update instances in batches (e.g., 25% at a time) while the rest continue serving traffic. This reduces risk but means both versions run simultaneously during deployment.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Deployment Strategies"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which CloudFormation feature deploys stacks across multiple accounts and regions?",
+      "options": [
+        "Change Sets",
+        "Drift Detection",
+        "Nested Stacks",
+        "StackSets"
+      ],
+      "answer": 3,
+      "explanation": "CloudFormation StackSets extend stack functionality to deploy across multiple accounts and regions from a single template. They integrate with AWS Organizations for automatic deployment to new accounts.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Deployment Strategies"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of a CloudFormation Change Set?",
+      "options": [
+        "To preview changes before executing a stack update",
+        "To roll back failed deployments",
+        "To encrypt stack parameters",
+        "To deploy to multiple regions"
+      ],
+      "answer": 0,
+      "explanation": "Change Sets show you how proposed changes will affect running resources before execution. This prevents accidental replacements or deletions of critical resources.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Deployment Strategies"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which deployment strategy does Elastic Beanstalk use by default?",
+      "options": [
+        "All at once",
+        "Blue/green",
+        "Immutable",
+        "Canary"
+      ],
+      "answer": 0,
+      "explanation": "Elastic Beanstalk defaults to 'All at once' deployment, which is fastest but causes downtime. Other options include Rolling, Rolling with additional batch, Immutable, and Traffic splitting (canary).",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Deployment Strategies"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is an immutable deployment in Elastic Beanstalk?",
+      "options": [
+        "Preventing any future deployments",
+        "Updating existing instances in place",
+        "Deploying to a clone environment",
+        "Launching new instances in a new Auto Scaling group, then swapping"
+      ],
+      "answer": 3,
+      "explanation": "Immutable deployments launch a full set of new instances in a new ASG, run health checks, then swap to the new ASG and terminate the old one. This ensures a clean deployment with quick rollback.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Deployment Strategies"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which service orchestrates the full CI/CD pipeline from source to deployment?",
+      "options": [
+        "AWS CodePipeline",
+        "AWS CodeDeploy",
+        "AWS CodeBuild",
+        "AWS CodeCommit"
+      ],
+      "answer": 0,
+      "explanation": "CodePipeline orchestrates the entire CI/CD workflow, integrating CodeCommit (source), CodeBuild (build/test), and CodeDeploy (deploy). It can also integrate with third-party tools like GitHub and Jenkins.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Deployment Strategies"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of deployment configuration 'CodeDeployDefault.OneAtATime'?",
+      "options": [
+        "Deploy only during scheduled windows",
+        "Deploy to all instances simultaneously",
+        "Deploy to 50% of instances at once",
+        "Deploy to one instance at a time for maximum safety"
+      ],
+      "answer": 3,
+      "explanation": "OneAtATime deploys to one instance at a time, waiting for each to pass health checks before proceeding. It's the slowest but safest option, minimizing impact if issues occur.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Deployment Strategies"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company needs to deploy updates to a critical e-commerce application with zero downtime and instant rollback capability.",
+      "requirements": [
+        "Zero downtime during deployment",
+        "Instant rollback if issues detected",
+        "Minimal complexity"
+      ],
+      "solution": "Use **blue/green deployment** with **CodeDeploy** and **Application Load Balancer**. Deploy the new version to a green environment, run health checks, then switch ALB target groups. Keep blue environment for instant rollback.",
+      "key_points": [
+        "ALB enables instant traffic switching between target groups",
+        "Blue environment provides immediate rollback path",
+        "Health checks validate green before switching",
+        "Consider cost of running duplicate environments"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Deployment Strategies"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A SaaS platform wants to test new features with a small percentage of users before full rollout, with automatic rollback if error rates spike.",
+      "requirements": [
+        "Gradual traffic shift",
+        "Automatic rollback on errors",
+        "Minimal user impact during testing"
+      ],
+      "solution": "Use **canary deployment** with **CodeDeploy** and **CloudWatch alarms**. Configure traffic shifting (e.g., 10% for 10 minutes) with automatic rollback triggers based on error rate or latency metrics.",
+      "key_points": [
+        "Canary limits blast radius of bad deployments",
+        "CloudWatch alarms trigger automatic rollback",
+        "Linear or canary traffic shifting options available",
+        "Works with ALB, ECS, and Lambda"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Deployment Strategies"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An organization needs to deploy infrastructure changes across 50 AWS accounts in their organization consistently.",
+      "requirements": [
+        "Multi-account deployment",
+        "Consistent infrastructure",
+        "Automatic deployment to new accounts"
+      ],
+      "solution": "Use **CloudFormation StackSets** with **AWS Organizations** integration. Enable automatic deployment to new accounts via organizational units. Use service-managed permissions for simplified access.",
+      "key_points": [
+        "StackSets deploy across accounts and regions",
+        "Organizations integration enables automatic deployment",
+        "Service-managed permissions simplify cross-account access",
+        "Use Change Sets to preview multi-account changes"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Deployment Strategies"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A team wants to implement GitOps for Kubernetes workloads on EKS with automated deployments triggered by Git commits.",
+      "requirements": [
+        "Git as source of truth",
+        "Automated deployments on commit",
+        "Kubernetes-native approach"
+      ],
+      "solution": "Use **AWS CodePipeline** with **CodeCommit** (or GitHub) as source, **CodeBuild** for container builds and push to **ECR**, and deploy to **EKS** using kubectl or Helm in CodeBuild. Alternatively, use **Flux** or **ArgoCD** for pure GitOps.",
+      "key_points": [
+        "CodePipeline orchestrates the full workflow",
+        "ECR stores container images with vulnerability scanning",
+        "Consider Flux/ArgoCD for declarative GitOps",
+        "Use IAM Roles for Service Accounts (IRSA) for EKS access"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Deployment Strategies"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A legacy application requires deployment during maintenance windows with the ability to verify the deployment before traffic is routed.",
+      "requirements": [
+        "Manual approval before traffic shift",
+        "Verification period",
+        "Controlled rollout"
+      ],
+      "solution": "Use **CodePipeline** with a **manual approval action** between deployment and traffic shift stages. Deploy to a staging target group, allow manual verification, then approve to shift production traffic.",
+      "key_points": [
+        "Manual approval gates enable human verification",
+        "SNS notifications alert approvers",
+        "Approval can have timeout and comments",
+        "Combine with automated tests before manual gate"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Deployment Strategies"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "lab",
+      "title": "Blue-Green Deployment with ALB",
+      "objective": "Implement blue-green deployment using ALB target groups to achieve zero-downtime deployments with instant rollback capability.",
+      "difficulty": "intermediate",
+      "estimated_time": "40-50 min",
+      "services": [
+        "ALB",
+        "EC2",
+        "Auto Scaling"
+      ],
+      "prerequisites": [
+        "Basic ALB knowledge",
+        "Understanding of deployment strategies"
+      ],
+      "requirements": [
+        "Create two Auto Scaling groups: blue (current version) and green (new version)",
+        "Deploy simple web apps with different version text (v1 vs v2)",
+        "Create an ALB with a target group pointing to blue ASG",
+        "Verify traffic goes to blue (v1)",
+        "Create second target group pointing to green ASG",
+        "Update ALB listener to point to green target group (instant switch)",
+        "Verify traffic now goes to green (v2)",
+        "Simulate rollback: switch listener back to blue",
+        "Verify rollback is instant"
+      ],
+      "hints": [
+        "Listener rules can be updated without downtime",
+        "Both environments run simultaneously during deployment",
+        "Health checks should pass before switching",
+        "Keep blue running until green is verified"
+      ],
+      "validation_criteria": [
+        "Both ASGs running healthy instances",
+        "ALB listener switch is instant (< 1 second)",
+        "No dropped requests during switch",
+        "Rollback to blue is equally instant",
+        "Understand trade-off: cost of running two environments"
+      ],
+      "solution_overview": "Blue-green maintains two identical environments. Deployment means launching green with new version, then switching ALB to green. Rollback is instant - just switch back to blue. Cost trade-off: you run double capacity during deployment. Terminate old environment after verification.",
+      "cleanup": [
+        "Delete both Auto Scaling groups",
+        "Delete both target groups",
+        "Delete the ALB",
+        "Delete launch templates"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "ALB",
+          "EC2",
+          "Deployment Strategies"
+        ]
+      }
+    },
+    {
+      "type": "lab",
+      "title": "CloudFormation Stack with Change Sets",
+      "objective": "Use CloudFormation Change Sets to preview infrastructure changes before deployment, implementing safe infrastructure-as-code practices.",
+      "difficulty": "beginner",
+      "estimated_time": "25-35 min",
+      "services": [
+        "CloudFormation",
+        "EC2",
+        "S3"
+      ],
+      "prerequisites": [
+        "Basic YAML/JSON knowledge",
+        "Understanding of infrastructure as code"
+      ],
+      "requirements": [
+        "Create a CloudFormation template with: S3 bucket and EC2 instance",
+        "Deploy the stack and verify resources are created",
+        "Modify the template: change EC2 instance type",
+        "Create a Change Set (don't execute yet)",
+        "Review the Change Set to see what will be modified vs replaced",
+        "Execute the Change Set and watch the stack update",
+        "Create another Change Set that would REPLACE a resource (e.g., change S3 bucket name)",
+        "Review and understand the difference between Modify and Replace"
+      ],
+      "hints": [
+        "Change Sets show: Add, Modify, Remove, and importantly Replacement",
+        "Replacement = resource deleted and recreated (data loss risk!)",
+        "Some property changes cause replacement, others don't",
+        "Use --no-execute-changeset to create without running"
+      ],
+      "validation_criteria": [
+        "Stack deploys successfully",
+        "Change Set shows accurate preview of changes",
+        "Can identify Modify vs Replace operations",
+        "Change Set execution updates stack as previewed",
+        "Understand importance of reviewing before executing"
+      ],
+      "solution_overview": "Change Sets are CloudFormation's way of showing exactly what will change before you commit. This prevents surprises like accidental resource replacement. In production, always create and review Change Sets before executing. This is critical for resources with data (databases, S3 buckets).",
+      "cleanup": [
+        "Delete the CloudFormation stack (deletes all resources)"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "CloudFormation",
+          "Deployment Strategies"
+        ]
+      }
+    },
+    {
+      "type": "lab",
+      "title": "Rolling Deployment with Auto Scaling",
+      "objective": "Configure Auto Scaling to perform rolling deployments using instance refresh, replacing instances gradually to maintain availability.",
+      "difficulty": "intermediate",
+      "estimated_time": "35-45 min",
+      "services": [
+        "Auto Scaling",
+        "EC2",
+        "Launch Templates"
+      ],
+      "prerequisites": [
+        "Basic Auto Scaling knowledge",
+        "Understanding of launch templates"
+      ],
+      "requirements": [
+        "Create a launch template with a simple web server (version 1)",
+        "Create an Auto Scaling group with 4 instances using the launch template",
+        "Verify all 4 instances serve version 1",
+        "Create a new version of the launch template (version 2 - different response)",
+        "Update the ASG to use the new launch template version",
+        "Start an Instance Refresh with: MinHealthyPercentage=75 (replace 1 at a time)",
+        "Watch the rolling replacement in the console",
+        "Verify instances gradually switch from v1 to v2"
+      ],
+      "hints": [
+        "Instance Refresh respects MinHealthyPercentage",
+        "WarmPoolSettings can speed up replacement",
+        "Health check grace period affects refresh timing",
+        "You can cancel an in-progress refresh"
+      ],
+      "validation_criteria": [
+        "Instance Refresh starts and shows progress percentage",
+        "Instances replaced one at a time (75% minimum healthy)",
+        "Service remains available throughout refresh",
+        "All instances eventually run new version",
+        "Understand trade-off: slower but safer than blue-green"
+      ],
+      "solution_overview": "Rolling deployment replaces instances gradually, maintaining availability throughout. Instance Refresh automates this for ASGs. MinHealthyPercentage controls how many can be down simultaneously. This uses less capacity than blue-green but takes longer and has no instant rollback.",
+      "cleanup": [
+        "Delete the Auto Scaling group",
+        "Delete both launch template versions"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Auto Scaling",
+          "EC2",
+          "Deployment Strategies"
+        ]
+      }
+    }
+  ],
+  "services": [
+    "Deployment Strategies"
+  ]
+}

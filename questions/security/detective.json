@@ -1,0 +1,277 @@
+{
+  "topic": "Amazon Detective",
+  "exam": "security",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is Amazon Detective?",
+      "options": [
+        "A firewall service",
+        "A service that analyzes and visualizes security data to investigate potential security issues",
+        "An encryption service",
+        "A threat detection service"
+      ],
+      "answer": 1,
+      "explanation": "Detective automatically collects and analyzes data from AWS resources to help you investigate security findings and identify root causes.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Detective"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What data sources does Detective analyze?",
+      "options": [
+        "Only CloudTrail logs",
+        "CloudTrail logs, VPC Flow Logs, GuardDuty findings, and EKS audit logs",
+        "Only VPC Flow Logs",
+        "Only GuardDuty findings"
+      ],
+      "answer": 1,
+      "explanation": "Detective automatically ingests and correlates data from CloudTrail, VPC Flow Logs, GuardDuty findings, and EKS audit logs without manual setup.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Detective"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does Detective help with security investigations?",
+      "options": [
+        "By creating IAM policies",
+        "By building a behavior graph that shows relationships between entities and activity patterns",
+        "By blocking threats automatically",
+        "By encrypting sensitive data"
+      ],
+      "answer": 1,
+      "explanation": "Detective creates a behavior graph that shows relationships between IP addresses, EC2 instances, users, and roles, with visualizations of activity over time.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Detective"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a behavior graph in Detective?",
+      "options": [
+        "A data structure that models entity relationships and tracks activity baselines",
+        "A user interface element",
+        "A static network diagram",
+        "A billing graph"
+      ],
+      "answer": 0,
+      "explanation": "The behavior graph is Detective's core data structure that links entities, tracks their normal behavior patterns, and highlights anomalies for investigation.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Detective"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do you start an investigation in Detective?",
+      "options": [
+        "Only via API",
+        "Only from the Detective console",
+        "From GuardDuty findings, Security Hub findings, or directly in Detective",
+        "Only via CloudWatch alarms"
+      ],
+      "answer": 2,
+      "explanation": "You can pivot to Detective directly from GuardDuty or Security Hub findings, or start an investigation directly in Detective by searching for an entity.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Detective"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the data retention period for Detective?",
+      "options": [
+        "Up to 12 months of aggregated data",
+        "Unlimited",
+        "30 days",
+        "7 days"
+      ],
+      "answer": 0,
+      "explanation": "Detective retains up to 12 months of aggregated data in the behavior graph, allowing investigation of historical activity patterns.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Detective"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How can Detective be enabled across an AWS Organization?",
+      "options": [
+        "Using a delegated administrator to manage member accounts",
+        "Manual enablement only",
+        "Only in the management account",
+        "It cannot span accounts"
+      ],
+      "answer": 0,
+      "explanation": "Detective supports AWS Organizations with a delegated administrator that can invite and manage member accounts in the behavior graph.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Detective"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What entity types can be investigated in Detective?",
+      "options": [
+        "IAM users, IAM roles, EC2 instances, IP addresses, S3 buckets, EKS clusters, and more",
+        "Only IP addresses",
+        "Only EC2 instances",
+        "Only IAM users"
+      ],
+      "answer": 0,
+      "explanation": "Detective tracks many entity types including users, roles, EC2 instances, IP addresses, S3 buckets, Lambda functions, EKS resources, and their relationships.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Detective"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A GuardDuty finding shows an IAM user making unusual API calls. The security team needs to investigate the scope and impact.",
+      "requirements": [
+        "Understand the user's activity",
+        "Identify affected resources",
+        "Determine if credentials are compromised",
+        "Establish timeline"
+      ],
+      "solution": "From the GuardDuty finding, pivot to **Amazon Detective**. Examine the user's profile showing API call patterns, geolocations, and related entities. Review the timeline of activities and compare to baseline behavior. Identify all resources accessed by the user.",
+      "key_points": [
+        "Detective shows API call volume over time",
+        "Geolocation analysis reveals unusual access locations",
+        "Entity relationships show affected resources",
+        "Baseline comparison highlights anomalies"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Detective"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A security team suspects an EC2 instance is compromised and needs to investigate its network communications.",
+      "requirements": [
+        "Identify network connections",
+        "Find unusual destinations",
+        "Correlate with other activity",
+        "Determine blast radius"
+      ],
+      "solution": "Search for the EC2 instance in **Detective**. Review the **VPC flow activity** showing inbound/outbound connections. Examine connected IP addresses and their reputations. Check for unusual ports or high data volumes. Identify other instances with similar connections.",
+      "key_points": [
+        "Detective visualizes network flow patterns",
+        "IP address profiles show connection history",
+        "Data volume analysis reveals exfiltration",
+        "Related findings surface connected issues"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Detective"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "Multiple GuardDuty findings have occurred across different accounts and the team needs to determine if they're related.",
+      "requirements": [
+        "Cross-account investigation",
+        "Correlate related findings",
+        "Identify common attacker",
+        "Organization-wide view"
+      ],
+      "solution": "Use **Detective** with organization-level behavior graph. Search for common entities (IP addresses, users) across findings. Use the **finding groups** feature to see automatically correlated findings. Examine shared infrastructure or credentials used across accounts.",
+      "key_points": [
+        "Organization behavior graph spans all accounts",
+        "Finding groups correlate related incidents",
+        "Common IP/user analysis reveals attack patterns",
+        "Timeline view shows attack progression"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Detective"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Detective"
+  ]
+}

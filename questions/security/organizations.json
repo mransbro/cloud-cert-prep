@@ -1,0 +1,282 @@
+{
+  "topic": "Organizations",
+  "exam": "security",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is the primary purpose of an SCP (Service Control Policy)?",
+      "options": [
+        "Define the maximum permissions for accounts in an OU",
+        "Encrypt data across accounts",
+        "Grant permissions to IAM users",
+        "Create cross-account roles automatically"
+      ],
+      "answer": 0,
+      "explanation": "SCPs are guardrails that set the maximum permissions for accounts in an organization. They do not grant permissions by themselves.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Organizations"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which statement is true about SCPs?",
+      "options": [
+        "They cannot be attached to OUs",
+        "They affect the management account by default",
+        "They are evaluated after IAM policies",
+        "They apply to root users in member accounts"
+      ],
+      "answer": 3,
+      "explanation": "SCPs apply to all principals in member accounts, including the root user. The management account is not affected by SCPs.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Organizations"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How are multiple SCPs evaluated when attached at different OU levels?",
+      "options": [
+        "They are merged with a least-privilege intersection",
+        "Explicit allow always overrides deny",
+        "The newest policy takes precedence",
+        "Only the closest OU policy is applied"
+      ],
+      "answer": 0,
+      "explanation": "SCPs are combined so that the effective permissions are the intersection of all applicable SCPs. If any SCP denies an action, it is denied.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Organizations"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is an Organizational Unit (OU)?",
+      "options": [
+        "A container for accounts within an organization",
+        "A billing group",
+        "A type of IAM policy",
+        "A VPC configuration"
+      ],
+      "answer": 0,
+      "explanation": "OUs are containers for accounts that allow you to group accounts and apply policies (like SCPs) to the group. OUs can be nested up to 5 levels deep.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Organizations"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What happens when you enable all features in AWS Organizations?",
+      "options": [
+        "All accounts are automatically compliant",
+        "The organization cannot be modified",
+        "SCPs, tag policies, and other governance features become available",
+        "Only consolidated billing is enabled"
+      ],
+      "answer": 2,
+      "explanation": "Enabling all features unlocks SCPs, tag policies, AI services opt-out policies, backup policies, and delegated administrator capabilities.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Organizations"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which account cannot have SCPs applied to it?",
+      "options": [
+        "Member accounts",
+        "The management (payer) account",
+        "Suspended accounts",
+        "Accounts in child OUs"
+      ],
+      "answer": 1,
+      "explanation": "The management account is never affected by SCPs. This is a safety measure to ensure the organization can always be managed.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Organizations"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is AWS Organizations consolidated billing?",
+      "options": [
+        "Combining bills from multiple organizations",
+        "Real-time billing alerts",
+        "Aggregating charges from all member accounts into one bill",
+        "Automatic cost allocation"
+      ],
+      "answer": 2,
+      "explanation": "Consolidated billing aggregates charges from all member accounts into a single bill for the management account. It also enables volume pricing discounts across accounts.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Organizations"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a delegated administrator in AWS Organizations used for?",
+      "options": [
+        "Disabling SCPs for a specific OU",
+        "Allowing a member account to administer a service organization-wide",
+        "Granting permanent access to the management account",
+        "Enabling resource sharing without RAM"
+      ],
+      "answer": 1,
+      "explanation": "A delegated administrator allows a member account to manage specific AWS services (e.g., GuardDuty, Security Hub) across the organization.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Organizations"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company wants to prevent any account in their production OU from disabling CloudTrail or deleting audit logs.",
+      "requirements": [
+        "Protect CloudTrail across all production accounts",
+        "Prevent deletion of audit logs in S3",
+        "Apply to all principals, including root"
+      ],
+      "solution": "Attach an **SCP** to the production OU that denies `cloudtrail:StopLogging`, `cloudtrail:DeleteTrail`, and S3 delete actions on the audit log bucket. Ensure production accounts are in that OU.",
+      "key_points": [
+        "SCPs apply to all principals in member accounts, including root",
+        "Use explicit denies for destructive audit actions",
+        "SCPs do not grant permissions; IAM policies still required"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Organizations"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "Security wants centralized audit logging for all accounts with minimal operational overhead and organization-wide visibility.",
+      "requirements": [
+        "Organization-wide CloudTrail coverage",
+        "Centralized log storage",
+        "Audit visibility across accounts"
+      ],
+      "solution": "Create an **Organization Trail** in the management account that delivers logs to a centralized S3 bucket. Use **CloudWatch Logs** integration if needed for real-time monitoring.",
+      "key_points": [
+        "Organization trails cover all member accounts automatically",
+        "Centralized S3 bucket simplifies retention and access control",
+        "Use bucket policies to allow CloudTrail writes from all accounts"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Organizations"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A team applied an SCP to block data exfiltration, but now a critical service stopped working in production.",
+      "requirements": [
+        "Restore service quickly",
+        "Maintain guardrails",
+        "Identify the blocked actions"
+      ],
+      "solution": "Use **CloudTrail** and **IAM Access Analyzer** (or Access Advisor) to identify the denied actions, then create a narrowly-scoped SCP exception. Validate in a staging OU before rollout.",
+      "key_points": [
+        "SCPs can block required service actions",
+        "Audit logs reveal denied API calls",
+        "Test SCP changes in a non-production OU"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Organizations"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Organizations"
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "topic": "Security Hub",
+  "exam": "security",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is the primary purpose of Security Hub?",
+      "options": [
+        "Replace GuardDuty",
+        "Encrypt all data at rest",
+        "Provide IAM role recommendations",
+        "Centralize security findings across accounts and services"
+      ],
+      "answer": 3,
+      "explanation": "Security Hub aggregates findings from multiple services and provides a centralized security view.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Security Hub"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which standards can Security Hub evaluate against?",
+      "options": [
+        "None",
+        "CIS, PCI DSS, and AWS Foundational Security Best Practices",
+        "Only CIS AWS Foundations",
+        "Only PCI DSS"
+      ],
+      "answer": 1,
+      "explanation": "Security Hub supports multiple standards including CIS, PCI DSS, and AWS Foundational Security Best Practices.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Security Hub"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How can Security Hub be enabled across multiple accounts?",
+      "options": [
+        "Using AWS Organizations with delegated admin",
+        "By creating IAM users in each account",
+        "Only via AWS Control Tower",
+        "Manually per account only"
+      ],
+      "answer": 0,
+      "explanation": "Security Hub can be managed using AWS Organizations with a delegated admin account.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Security Hub"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the AWS Security Finding Format (ASFF)?",
+      "options": [
+        "An encryption standard",
+        "A network protocol",
+        "A log file format",
+        "A standardized JSON format for security findings"
+      ],
+      "answer": 3,
+      "explanation": "ASFF is the standardized JSON format Security Hub uses to normalize findings from different sources, making them comparable and actionable.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Security Hub"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which services automatically send findings to Security Hub?",
+      "options": [
+        "Only third-party tools",
+        "Only GuardDuty",
+        "Only CloudTrail",
+        "GuardDuty, Inspector, Macie, Firewall Manager, and more"
+      ],
+      "answer": 3,
+      "explanation": "Multiple AWS security services integrate with Security Hub including GuardDuty, Inspector, Macie, IAM Access Analyzer, Firewall Manager, and third-party tools.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Security Hub"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a Security Hub insight?",
+      "options": [
+        "A saved filter for grouping and analyzing findings",
+        "An encryption key",
+        "A billing report",
+        "A compliance certificate"
+      ],
+      "answer": 0,
+      "explanation": "Insights are saved filters that help you group and analyze findings by specific criteria, such as identifying resources with the most critical findings.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Security Hub"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A retail company with 120 AWS accounts has security tools deployed inconsistently: GuardDuty is in 80 accounts, Inspector in 45, and Macie in 20. Each team manages their own findings, leading to duplicated effort and missed correlations - last quarter, a compromised EC2 instance had GuardDuty findings in one account dashboard while related IAM anomalies appeared in another account's Access Analyzer, and no one connected them for 5 days. The new CISO wants a 'single pane of glass' showing all security findings across all accounts, with compliance scoring against CIS benchmarks and PCI DSS (they process credit cards). The 2-person security team cannot manually enable and configure tools in each account.",
+      "requirements": [
+        "All security findings (GuardDuty, Inspector, Macie, Access Analyzer, Firewall Manager) visible in one place",
+        "Automatic enablement across all 120 accounts including future accounts",
+        "Compliance scoring against CIS AWS Foundations Benchmark and PCI DSS",
+        "Ability to correlate findings across accounts (e.g., same IAM principal in multiple findings)",
+        "Prioritized view showing most critical issues first"
+      ],
+      "solution": "Designate a security account as the **Security Hub delegated administrator** in AWS Organizations. Enable **auto-enable** for Security Hub and integrated services so all current and future member accounts are automatically enrolled. Enable the **CIS AWS Foundations Benchmark** and **PCI DSS** security standards - Security Hub runs automated checks and generates compliance scores. Security Hub normalizes all findings into **AWS Security Finding Format (ASFF)**, enabling correlation. Create **insights** (saved queries) to group related findings - for example, findings by IAM principal across accounts. Use the **critical/high severity filter** in the console for prioritized triage. Configure **finding aggregation** to pull findings from all regions into a single aggregation region.",
+      "key_points": [
+        "Security Hub normalizes findings from 50+ sources into ASFF - enables apples-to-apples comparison",
+        "Delegated admin + auto-enable means zero per-account configuration for the security team",
+        "Compliance standards run automated Config rules behind the scenes - no separate Config setup required",
+        "Insights are saved filters that group findings (e.g., 'all critical findings in production accounts')",
+        "Finding aggregation Region consolidates cross-region findings - essential for global compliance view",
+        "Security Hub has a 30-day retention; export to S3 via EventBridge for long-term storage",
+        "Cost is per finding ingested and per security check - estimate before enabling all standards"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Security Hub"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A security operations team manages findings from Security Hub but struggles with their manual process: analysts copy finding details into Jira tickets, assign them to the appropriate team based on the affected account, and track remediation. This takes 15-20 minutes per finding, and with 50+ high-severity findings weekly, they're falling behind. Critical findings sometimes wait 3 days for a ticket. The team wants two workflows: (1) automatically create Jira tickets for all CRITICAL severity findings with no human intervention, and (2) allow analysts to manually send selected findings to Jira with one click after investigation. Both workflows should include finding details, affected resources, and remediation guidance in the ticket.",
+      "requirements": [
+        "Automatic Jira ticket creation for CRITICAL findings (severity >= 90)",
+        "One-click manual ticket creation for findings analysts select after review",
+        "Tickets must include: finding title, severity, affected resource ARN, account ID, remediation steps",
+        "Assign tickets to the correct team based on the AWS account (map account to Jira project)",
+        "Prevent duplicate tickets for the same finding"
+      ],
+      "solution": "For automatic ticketing: Create an **EventBridge rule** matching Security Hub findings with severity.normalized >= 90. Target a **Lambda function** that extracts finding details from the ASFF payload, maps the AWS account ID to a Jira project using a DynamoDB lookup table, checks if a ticket already exists (using finding ID as idempotency key), and creates the Jira ticket via API. For manual one-click ticketing: Create a **Security Hub custom action** named 'Create Jira Ticket'. When analysts select findings and invoke the custom action, it sends an event to EventBridge with action ARN. Create a second EventBridge rule matching this custom action, targeting the same Lambda function. Store finding ID → Jira ticket mapping in DynamoDB to prevent duplicates and enable bidirectional linking.",
+      "key_points": [
+        "EventBridge receives ALL Security Hub findings automatically - filter with event patterns, not in Lambda",
+        "Custom actions require manual trigger but appear as a button in the Security Hub console",
+        "ASFF severity is normalized 0-100; CRITICAL is typically 90+, HIGH is 70-89",
+        "Store idempotency state in DynamoDB - same finding can fire multiple events as it's updated",
+        "Include the Security Hub finding URL in tickets: https://console.aws.amazon.com/securityhub/home?region=REGION#/findings?search=Id%3D%5BFINDING_ID%5D",
+        "Custom actions work on multiple selected findings - Lambda receives an array",
+        "Consider Step Functions for complex workflows with approval steps before ticket creation"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Security Hub"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A global SaaS company runs workloads in 6 AWS regions (us-east-1, us-west-2, eu-west-1, eu-central-1, ap-southeast-1, ap-northeast-1) across 50 accounts. Their security team is based in the US and uses us-east-1 as their primary region for security tooling. Currently, they must check Security Hub in each region separately - that's 300 region-account combinations to review. Critical findings in ap-northeast-1 were missed for a week because no one checked that region's dashboard. The team needs all findings from all regions to appear in their us-east-1 Security Hub console, with clear indication of which region each finding originated from. They also need compliance scores aggregated globally, not per-region.",
+      "requirements": [
+        "All findings from 6 regions visible in us-east-1 Security Hub console",
+        "Findings must retain original region information for investigation",
+        "Aggregated compliance scores across all regions",
+        "Works with their existing delegated administrator setup",
+        "New regions added in the future should automatically aggregate"
+      ],
+      "solution": "In the delegated administrator account (security account), configure **finding aggregation** with us-east-1 as the **aggregation Region**. Link all 6 regions to the aggregation Region - findings flow automatically from linked regions. When viewing Security Hub in us-east-1, use the **Region filter** to see findings by origin region, or view all regions combined. Compliance scores aggregate automatically - the dashboard shows organization-wide compliance percentages. For future regions, add them to the linked regions list when workloads expand. Note: You must still enable Security Hub in each source region; aggregation doesn't auto-enable the service. Use **auto-enable** at the Organizations level to ensure new accounts get Security Hub in all linked regions.",
+      "key_points": [
+        "Finding aggregation is one-way: linked regions → aggregation Region (not bidirectional)",
+        "The aggregation Region contains a COPY of findings - originals remain in source regions",
+        "Finding details include AwsRegion field showing where the finding originated",
+        "Compliance standards must be enabled in each source region - aggregation combines the scores",
+        "Cross-region aggregation is free - no additional charges beyond normal Security Hub pricing",
+        "You can have only ONE aggregation Region per delegated admin account",
+        "EventBridge rules in the aggregation Region see findings from all linked regions",
+        "Findings appear in the aggregation Region within a few minutes of generation"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Security Hub"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Security Hub"
+  ]
+}

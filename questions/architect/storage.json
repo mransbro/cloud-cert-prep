@@ -1,0 +1,312 @@
+{
+  "topic": "Storage",
+  "exam": "architect",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "Which S3 storage class is best for data accessed less than once per month with retrieval time requirements of minutes?",
+      "options": [
+        "S3 Glacier Instant Retrieval",
+        "S3 Glacier Flexible Retrieval",
+        "S3 One Zone-IA",
+        "S3 Standard-IA"
+      ],
+      "answer": 0,
+      "explanation": "S3 Glacier Instant Retrieval is designed for rarely accessed data (once per quarter) that needs millisecond retrieval. It's cheaper than Standard-IA but with same retrieval speed. For truly archive data accessed 1-2 times per year, Glacier Flexible or Deep Archive are more cost effective.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Storage"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the maximum size of a single object in S3?",
+      "options": [
+        "Unlimited",
+        "5 TB",
+        "5 GB",
+        "50 TB"
+      ],
+      "answer": 1,
+      "explanation": "The maximum object size in S3 is 5 TB. Objects larger than 5 GB must use multipart upload. For very large objects, use S3 Transfer Acceleration or AWS Snow Family for physical transfer.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Storage"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which EBS volume type provides the highest IOPS performance?",
+      "options": [
+        "io2 Block Express",
+        "gp3 (General Purpose SSD)",
+        "st1 (Throughput Optimized HDD)",
+        "sc1 (Cold HDD)"
+      ],
+      "answer": 0,
+      "explanation": "io2 Block Express volumes can deliver up to 256,000 IOPS with sub-millisecond latency. They're designed for the most demanding I/O-intensive workloads like large databases. gp3 maxes out at 16,000 IOPS.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Storage"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between EFS and FSx for Lustre?",
+      "options": [
+        "FSx for Lustre is object storage",
+        "They are the same service",
+        "EFS is general-purpose NFS; FSx for Lustre is high-performance for HPC",
+        "EFS is for Windows; FSx for Lustre is for Linux"
+      ],
+      "answer": 2,
+      "explanation": "EFS provides general-purpose NFS storage. FSx for Lustre provides high-performance parallel file system optimized for HPC, machine learning, and media processing workloads.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Storage"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which service would you use to migrate large amounts of data (petabytes) to AWS when network transfer is too slow?",
+      "options": [
+        "Direct Connect",
+        "AWS DataSync",
+        "AWS Snowball Edge",
+        "S3 Transfer Acceleration"
+      ],
+      "answer": 2,
+      "explanation": "AWS Snowball Edge is a physical device for transferring petabytes of data when network transfer is impractical. For even larger amounts, use Snowmobile.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Storage"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is EBS Multi-Attach?",
+      "options": [
+        "Replicating EBS across regions",
+        "Attaching multiple EBS volumes to one instance",
+        "Automatic EBS scaling",
+        "Attaching one io1/io2 volume to multiple instances in the same AZ"
+      ],
+      "answer": 3,
+      "explanation": "EBS Multi-Attach allows a single io1/io2 volume to be attached to multiple EC2 instances in the same AZ. Useful for clustered applications that need shared storage.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Storage"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between EBS snapshots and AMIs?",
+      "options": [
+        "AMIs are faster to create",
+        "Snapshots backup data; AMIs include the OS and can launch instances",
+        "Snapshots are regional; AMIs are global",
+        "They are the same thing"
+      ],
+      "answer": 1,
+      "explanation": "EBS snapshots are point-in-time backups of volumes. AMIs (Amazon Machine Images) include OS, application, and configuration, and can be used to launch new EC2 instances.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Storage"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is AWS Storage Gateway?",
+      "options": [
+        "A service to create S3 buckets",
+        "A CDN for storage",
+        "A hybrid storage service connecting on-premises to cloud storage",
+        "An EBS encryption service"
+      ],
+      "answer": 2,
+      "explanation": "Storage Gateway provides hybrid storage integration between on-premises environments and AWS storage (S3, Glacier). Types include File, Volume, and Tape Gateway.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Storage"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which EBS feature allows you to increase volume size without downtime?",
+      "options": [
+        "EBS Multi-Attach",
+        "EBS encryption",
+        "Elastic Volumes",
+        "EBS snapshots"
+      ],
+      "answer": 2,
+      "explanation": "Elastic Volumes allows you to dynamically modify volume size, type, and IOPS without detaching the volume or stopping the instance.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Storage"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A genomics research company stores petabytes of sequencing data. Data is written once and accessed frequently for 30 days during analysis, then rarely accessed but must be retained for 7 years for compliance. Retrieval within 12 hours is acceptable for archived data.",
+      "requirements": [
+        "Petabyte scale storage",
+        "Frequent access for first 30 days",
+        "Rare access after 30 days",
+        "7 year retention requirement",
+        "12 hour retrieval acceptable for archive"
+      ],
+      "solution": "Store data in **S3 Standard** initially. Create an **S3 Lifecycle policy** to transition to **S3 Glacier Flexible Retrieval** after 30 days. Set object expiration at 7 years. Use **S3 Intelligent-Tiering** if access patterns vary. Enable **S3 Object Lock** in Governance mode for compliance.",
+      "key_points": [
+        "Lifecycle policies automate transitions - no application changes",
+        "Glacier Flexible Retrieval: Standard retrieval is 3-5 hours, Bulk is 5-12 hours",
+        "Consider Glacier Deep Archive for 180+ day archive (cheapest)",
+        "Object Lock prevents deletion for compliance requirements"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Storage"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company needs shared file storage for Linux instances across multiple AZs with POSIX compatibility.",
+      "requirements": [
+        "Shared file system",
+        "Multi-AZ access",
+        "POSIX compatible",
+        "Elastic capacity"
+      ],
+      "solution": "Use **Amazon EFS** with mount targets in each AZ. Choose **Standard** storage class for frequently accessed data or **Infrequent Access** for cost savings on rarely accessed files. Enable **lifecycle management** to auto-tier files.",
+      "key_points": [
+        "EFS is fully managed NFS",
+        "Scales automatically with no provisioning",
+        "Lifecycle management reduces costs",
+        "Consider EFS One Zone for single-AZ workloads (cheaper)"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Storage"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A Windows-based application requires shared file storage with SMB protocol and Active Directory integration.",
+      "requirements": [
+        "SMB/CIFS protocol",
+        "AD integration",
+        "High performance for Windows workloads"
+      ],
+      "solution": "Use **Amazon FSx for Windows File Server** with **AWS Managed Microsoft AD** or self-managed AD. Deploy Multi-AZ for high availability. Configure storage capacity and throughput based on workload requirements.",
+      "key_points": [
+        "FSx for Windows supports native Windows features",
+        "Multi-AZ provides automatic failover",
+        "Integrates with existing AD infrastructure",
+        "Supports Windows features like DFS, shadow copies"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Storage"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Storage"
+  ]
+}

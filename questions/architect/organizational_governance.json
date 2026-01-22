@@ -1,0 +1,1018 @@
+{
+  "topic": "Organizational Governance",
+  "category": "architect",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "A company uses AWS Organizations with multiple OUs. An SCP at the root level denies EC2 instance termination, while an SCP at the OU level explicitly allows it. What is the effective permission for accounts in that OU?",
+      "options": [
+        "Deny - Root policies have precedence over OU policies",
+        "Allow - OU-level policies override root-level policies",
+        "Deny - SCPs use explicit deny which always wins",
+        "Allow - The most specific policy takes precedence"
+      ],
+      "answer": 2,
+      "explanation": "SCPs follow a deny-by-default model where explicit denies always take precedence, regardless of where they appear in the hierarchy. An explicit deny at any level (root, OU, or account) cannot be overridden by an allow at another level. Even if the OU policy explicitly allows EC2 termination, the deny at the root level blocks it for all child OUs and accounts.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "AWS Organizations",
+          "Service Control Policies"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "An organization wants to prevent member accounts from leaving AWS Organizations. Which SCP statement accomplishes this?",
+      "options": [
+        "SCPs cannot prevent accounts from leaving - this requires root account restrictions",
+        "Deny organizations:RemoveAccountFromOrganization with Resource: *",
+        "Deny organizations:LeaveOrganization with Principal: *",
+        "Deny organizations:DetachAccount with Condition on account ID"
+      ],
+      "answer": 0,
+      "explanation": "SCPs cannot prevent an account from leaving an organization because the LeaveOrganization API call is made by the root user of the member account, not the management account. Root user actions in member accounts are not affected by SCPs. To prevent accounts from leaving, you must use other controls like mandatory MFA on root accounts or physically restricting access to root credentials. Organizations does provide organizations:RemoveAccountFromOrganization (called from management account), but this doesn't prevent self-initiated departure via LeaveOrganization.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "AWS Organizations",
+          "Service Control Policies"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "A company has 50 AWS accounts and wants to centrally share a Transit Gateway across all accounts. What is the most scalable approach?",
+      "options": [
+        "Use VPN connections from each VPC to the Transit Gateway",
+        "Create VPC peering connections from each account to the Transit Gateway VPC",
+        "Use AWS Resource Access Manager to share the Transit Gateway with the organization",
+        "Create duplicate Transit Gateways in each account and connect them via peering"
+      ],
+      "answer": 2,
+      "explanation": "AWS RAM (Resource Access Manager) is specifically designed for sharing resources like Transit Gateways across multiple accounts in an organization. When you share a TGW via RAM with your organization, all member accounts can attach their VPCs to the same Transit Gateway without needing to create duplicate resources. VPC peering doesn't work with Transit Gateways (you attach VPCs, not peer them). Creating duplicate TGWs defeats the purpose of centralized routing. VPN connections are for on-premises connectivity, not account-to-account VPC connections.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "AWS RAM",
+          "Transit Gateway"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "When sharing a subnet using AWS RAM, which statement is true about the shared subnet?",
+      "options": [
+        "Participant accounts can only view resources, not launch them",
+        "Participant accounts can modify the subnet's CIDR block",
+        "Participant accounts have full control including security group management",
+        "Participant accounts can launch resources but cannot modify route tables or NACLs"
+      ],
+      "answer": 3,
+      "explanation": "When you share a subnet via AWS RAM, participant accounts can launch EC2 instances and other resources into the shared subnet, but they cannot modify the subnet's infrastructure (route tables, NACLs, CIDR blocks). The owner account retains control over the subnet configuration. Participant accounts can manage their own security groups for instances they launch, but cannot modify the shared networking infrastructure. This allows centralized network control while enabling distributed resource deployment.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "AWS RAM",
+          "VPC"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "A company uses AWS Service Catalog to provision standardized infrastructure. They want to ensure users can only launch products into specific VPCs. What Service Catalog feature should they use?",
+      "options": [
+        "Tag-based access control on the Service Catalog products",
+        "Portfolio sharing to restrict which accounts see which products",
+        "Launch constraints to specify an IAM role that limits VPC access",
+        "Template constraints to hardcode VPC IDs in CloudFormation"
+      ],
+      "answer": 2,
+      "explanation": "Launch constraints in Service Catalog allow you to specify an IAM role that CloudFormation will use when launching the product. By creating a role with permissions limited to specific VPCs (via resource-based conditions), you can enforce which VPCs users can deploy into, even if the users themselves have broader permissions. Template constraints can restrict parameter values but are less flexible than IAM-based controls. Portfolio sharing controls who can see products but not where they can deploy them. Tag-based access control on products controls who can launch them, not where.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Service Catalog",
+          "IAM"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the primary difference between AWS Control Tower Account Factory and standard AWS Organizations account creation?",
+      "options": [
+        "Account Factory automatically applies guardrails and configures baseline security services",
+        "Account Factory is required for accounts that will use Service Catalog",
+        "Account Factory accounts are billed separately from the management account",
+        "Account Factory accounts can be created faster than Organizations accounts"
+      ],
+      "answer": 0,
+      "explanation": "AWS Control Tower Account Factory automates the provisioning of new accounts with pre-configured guardrails (preventive and detective), baseline configurations, and security services like CloudTrail, Config, and centralized logging. Standard Organizations account creation just creates empty accounts without this automated governance setup. Both methods result in accounts under the same billing structure. Creation speed is similar. Service Catalog doesn't require Account Factory, though Account Factory itself uses Service Catalog behind the scenes to provision accounts.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Control Tower",
+          "AWS Organizations"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "A multi-account organization needs to ensure all EC2 instances are tagged with CostCenter and Environment tags at launch. Which approach provides the strongest enforcement?",
+      "options": [
+        "Configure AWS Organizations tag policies for required tags",
+        "Create an SCP that denies ec2:RunInstances unless both tags are present",
+        "Use AWS Config rules to detect untagged instances and send alerts",
+        "Use CloudWatch Events to trigger a Lambda function that adds tags"
+      ],
+      "answer": 1,
+      "explanation": "An SCP with a condition requiring specific tags on ec2:RunInstances provides preventive enforcement - it blocks instance creation if tags are missing. Config rules are detective controls (alert after the fact). CloudWatch Events + Lambda is reactive and leaves a window where instances exist without tags. Organizations tag policies help standardize tag keys and values across accounts but don't enforce tag presence at resource creation - they're primarily for tag governance and compliance reporting, not prevention.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Service Control Policies",
+          "Tagging"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "An organization has a Development OU and Production OU. They want developers to experiment freely in dev accounts but prevent any resource creation in production accounts except through approved CI/CD pipelines. What's the best architectural approach?",
+      "options": [
+        "Apply an SCP to the Production OU denying all actions, then grant specific permissions via IAM",
+        "Configure VPC peering deny rules to prevent dev accounts from accessing production",
+        "Apply an SCP to Production OU allowing only AssumeRole, then control access via cross-account roles",
+        "Use separate AWS Organizations for development and production environments"
+      ],
+      "answer": 2,
+      "explanation": "The best approach is to use an SCP that only allows AssumeRole in production accounts, then provide tightly controlled cross-account roles that CI/CD pipelines can assume. This prevents direct human access while enabling automated deployments. Option A is too restrictive (denying ALL actions would break even basic AWS functionality). Separate Organizations adds complexity and breaks centralized billing/management. VPC rules don't control API access, only network traffic. The AssumeRole pattern allows you to maintain least-privilege automation access while blocking ad-hoc changes.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "AWS Organizations",
+          "Service Control Policies",
+          "IAM"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "A company wants to share an AWS License Manager configuration across all accounts in their organization. Which resource sharing method should they use?",
+      "options": [
+        "AWS RAM can share License Manager configurations",
+        "License Manager configurations cannot be shared - they must be created per account",
+        "Export the configuration as JSON and reimport in each account",
+        "Use AWS Systems Manager Parameter Store to centralize the configuration"
+      ],
+      "answer": 0,
+      "explanation": "AWS RAM supports sharing License Manager configurations across accounts in an organization. This allows centralized license tracking and enforcement. Manually exporting/importing configurations doesn't maintain centralized tracking. Parameter Store can store configuration data but won't integrate with License Manager's enforcement capabilities. License Manager is designed for centralized license management and supports cross-account sharing through RAM.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "AWS RAM",
+          "License Manager"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "An organization uses AWS SSO (IAM Identity Center) with multiple AWS accounts. A user needs temporary elevated access to production accounts for an incident. What's the most appropriate approach?",
+      "options": [
+        "Generate temporary access keys and send them to the user",
+        "Create a separate permission set with elevated access and time-limited group membership",
+        "Add the user to a production admin group permanently",
+        "Have the user assume a cross-account IAM role directly"
+      ],
+      "answer": 1,
+      "explanation": "The best practice is to create a dedicated permission set for elevated access and grant time-limited membership to the group that has this permission set assigned. AWS SSO (IAM Identity Center) supports temporary group memberships for just-in-time access. Permanent admin access violates least privilege. Access keys should be avoided when SSO is available. While assuming roles directly is possible, it bypasses the centralized access control and audit trail that SSO provides. Time-limited group membership provides proper audit trail and automatic revocation.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "IAM Identity Center",
+          "IAM"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "A company has 100 AWS accounts. They want to enforce that all accounts use approved AMIs from a central account. What combination provides the most robust solution?",
+      "options": [
+        "Use AWS Config rules to detect and terminate instances using unapproved AMIs",
+        "Implement AWS Systems Manager automation to copy approved AMIs to all accounts",
+        "Share AMIs via AWS RAM and use an SCP to deny ec2:RunInstances with unapproved AMIs",
+        "Create a Service Catalog product with pre-approved AMIs in each account"
+      ],
+      "answer": 2,
+      "explanation": "Sharing AMIs via AWS RAM makes them available across accounts without duplication, and an SCP can enforce that only these approved AMI IDs can be used in RunInstances calls (preventive control). Service Catalog is useful but doesn't prevent users from launching instances directly via console/CLI with unapproved AMIs. Config rules are detective, not preventive. Copying AMIs to all accounts creates management overhead and version control issues. The RAM + SCP combination provides both distribution and enforcement.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "AWS RAM",
+          "Service Control Policies",
+          "EC2"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "When designing an OU structure for AWS Organizations, which principle should guide the design?",
+      "options": [
+        "Organize alphabetically by account name for easy management",
+        "Organize by technical resource type (EC2 OU, S3 OU, RDS OU)",
+        "Create a flat structure with all accounts at the root level",
+        "Organize by environment (dev, test, prod) and workload characteristics"
+      ],
+      "answer": 3,
+      "explanation": "OUs should be organized by environment and workload characteristics because this aligns with how you apply different security controls and policies. For example, dev accounts need different SCPs than production accounts, and PCI workloads need different controls than general workloads. Organizing by resource type doesn't align with policy boundaries (an account typically uses multiple resource types). Flat structures limit your ability to apply hierarchical policies. Alphabetical organization is for convenience but doesn't support governance needs. The OU structure should reflect your control boundaries.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "AWS Organizations"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "A company wants to enable central logging of all API calls across 50 accounts. Which approach minimizes operational overhead?",
+      "options": [
+        "Create an organization trail in the management account",
+        "Use CloudWatch Logs subscription filters to aggregate logs centrally",
+        "Deploy AWS Config in all accounts with aggregation in the management account",
+        "Enable CloudTrail in each account with logs sent to a central S3 bucket"
+      ],
+      "answer": 0,
+      "explanation": "An organization trail automatically applies to all accounts in the organization (current and future) and sends all logs to a central S3 bucket, requiring only a single CloudTrail configuration. Enabling CloudTrail individually in each account creates management overhead. CloudWatch Logs requires CloudTrail to first send to CloudWatch, adding complexity. AWS Config tracks configuration changes but is not primarily for API call logging (that's CloudTrail's purpose). Organization trails are specifically designed for this use case and minimize operational overhead.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "CloudTrail",
+          "AWS Organizations"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "An organization uses tag-based cost allocation. A developer accidentally creates resources without required tags. What mechanism can prevent this before resources are created?",
+      "options": [
+        "AWS Cost Anomaly Detection alerts",
+        "AWS Organizations tag policies",
+        "Service Control Policies with tag-based conditions",
+        "AWS Config rules with automatic remediation"
+      ],
+      "answer": 2,
+      "explanation": "SCPs with tag-based conditions can preventively deny resource creation API calls (like ec2:RunInstances, rds:CreateDBInstance) unless required tags are present. Config rules are detective - they alert after resources exist. Cost Anomaly Detection identifies unusual spending patterns but doesn't prevent resource creation. Organizations tag policies help standardize tag keys/values and generate compliance reports but don't prevent resource creation - they're governance tools, not enforcement tools. For prevention, SCPs with conditional logic are required.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Service Control Policies",
+          "Tagging"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "A company has a centralized security account that needs read-only access to all other accounts for security auditing. What's the most maintainable approach?",
+      "options": [
+        "Share VPCs from each account to the security account using AWS RAM",
+        "Use AWS Organizations to automatically grant SecurityAudit managed policy to security account",
+        "Create IAM users in the security account with access keys for each account",
+        "Create a cross-account IAM role in each account with a trust policy to the security account"
+      ],
+      "answer": 3,
+      "explanation": "Creating a cross-account IAM role with consistent naming (e.g., SecurityAuditRole) in each member account that trusts the security account's principal is the standard pattern. The security account can then assume these roles for auditing. IAM users with access keys create security risks and don't scale. While Organizations can help deploy roles via CloudFormation StackSets, it doesn't 'automatically grant' policies - you still need to create the roles. RAM sharing is for resource access, not API-level auditing permissions. Cross-account roles provide secure, scalable, auditable access.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "IAM",
+          "AWS Organizations"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the maximum number of AWS accounts that can be part of an AWS Organization?",
+      "options": [
+        "10 accounts (soft limit, can be increased)",
+        "1000 accounts (hard limit)",
+        "Unlimited",
+        "100 accounts (soft limit, can be increased)"
+      ],
+      "answer": 3,
+      "explanation": "The default quota for AWS Organizations is 10 accounts, but this is a soft limit that can be increased by requesting a service quota increase through AWS Support. Many large organizations have thousands of accounts. There is no hard limit of 1000 or 100. AWS doesn't advertise an absolute hard maximum. The practical limit depends on your use case and AWS approval, making it effectively very high but not 'unlimited' in the literal sense. The key point is that 10 is just the default starting quota.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "AWS Organizations"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "A company wants to use AWS Service Catalog to allow teams to self-provision infrastructure, but they're concerned about cost overruns. Which Service Catalog feature helps address this?",
+      "options": [
+        "All of the above",
+        "Template constraints that limit parameter values like instance sizes",
+        "Launch constraints that specify IAM roles with cost control policies",
+        "Tag options that enable cost tracking per product"
+      ],
+      "answer": 0,
+      "explanation": "All three features help with cost control: Launch constraints can specify IAM roles that have permissions limited by AWS Budgets or restricted to smaller instance types. Template constraints can enforce parameter limits (e.g., only t3.small or t3.medium instances allowed, not t3.2xlarge). Tag options ensure every provisioned product is tagged appropriately for cost allocation and tracking. Using these features together provides comprehensive cost governance for self-service infrastructure.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Service Catalog",
+          "Cost Management"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "An enterprise wants to prevent any account from disabling AWS Config. Which approach is most effective?",
+      "options": [
+        "Use AWS Control Tower detective guardrails to alert on Config changes",
+        "Enable AWS Security Hub to monitor Config status",
+        "Use an SCP to deny config:DeleteConfigurationRecorder and config:StopConfigurationRecorder",
+        "Use AWS Config rules to detect when Config is disabled"
+      ],
+      "answer": 2,
+      "explanation": "An SCP that explicitly denies the Config API calls to stop or delete configuration recorders provides preventive control - it blocks the action before it happens. Control Tower detective guardrails, Security Hub monitoring, and Config rules (ironic since Config would be disabled) are all detective controls that alert after Config is disabled but don't prevent it. For mandatory security services like Config, CloudTrail, and GuardDuty, SCPs with explicit denies are the strongest protection.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Service Control Policies",
+          "AWS Config"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "A company has separate AWS Organizations for development and production for security isolation. They want to share a central DNS solution. What's the best approach?",
+      "options": [
+        "Use Route 53 Resolver rules with AWS RAM to share across organizations",
+        "Merge the organizations and use OUs for separation",
+        "Create VPN connections between the organizations",
+        "Duplicate the DNS infrastructure in both organizations"
+      ],
+      "answer": 1,
+      "explanation": "AWS RAM only shares resources within a single organization, not across separate organizations. For scenarios requiring resource sharing, the recommended approach is to use a single organization with OUs for separation, applying different SCPs to enforce boundaries. This provides the governance benefits of centralized management while maintaining security boundaries via OUs and SCPs. VPN connections don't enable resource sharing. Duplicating DNS infrastructure creates management overhead and consistency issues. Multiple organizations should only be used when absolutely required by compliance or business separation needs.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "AWS Organizations",
+          "AWS RAM"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "When using AWS Control Tower, what happens if you modify a resource that was created by a baseline guardrail?",
+      "options": [
+        "Control Tower immediately reverts the change automatically",
+        "Control Tower detects the drift but requires manual remediation",
+        "Control Tower locks all baseline resources preventing modification",
+        "The change persists and Control Tower updates its baseline"
+      ],
+      "answer": 1,
+      "explanation": "AWS Control Tower detects drift when AWS resources managed by guardrails are modified outside of Control Tower (e.g., manually deleting a Config rule). Control Tower alerts you to the drift through the console and dashboard, but it does not automatically remediate. You must manually re-run the guardrail setup or repair the drift through the Control Tower console. Control Tower doesn't have real-time automatic remediation (unlike SCPs which prevent actions). It focuses on detection and requires operator action for correction.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Control Tower"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "A multi-account organization wants to enforce that all S3 buckets must have encryption enabled. What's the most comprehensive approach?",
+      "options": [
+        "Use bucket policies in each account to require encryption",
+        "Enable S3 default encryption in each account via AWS Config auto-remediation",
+        "Use an SCP to deny s3:CreateBucket and require Service Catalog for bucket creation",
+        "Use an SCP to deny s3:PutObject without encryption headers"
+      ],
+      "answer": 1,
+      "explanation": "S3 default encryption ensures all objects are encrypted at rest regardless of client-side encryption headers. Using AWS Config to detect unencrypted buckets with auto-remediation to enable default encryption provides comprehensive coverage. While an SCP denying PutObject without encryption headers helps, it doesn't prevent unencrypted buckets from existing and can break applications. Denying CreateBucket is too restrictive. Bucket policies must be configured per bucket and can be modified by bucket owners. Config auto-remediation centrally enforces the encryption requirement while maintaining usability.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "AWS Config",
+          "S3",
+          "Service Control Policies"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "An organization needs to track compliance with tagging standards across all accounts. Which tool provides the most comprehensive tagging governance?",
+      "options": [
+        "AWS Systems Manager Inventory to track resource tags",
+        "Service Control Policies to enforce tags at resource creation",
+        "AWS Config rules to detect non-compliant resources",
+        "AWS Organizations tag policies to define and track tag standards"
+      ],
+      "answer": 3,
+      "explanation": "AWS Organizations tag policies are specifically designed for tagging governance. They allow you to define acceptable tag keys and values, enforce case sensitivity and value patterns, and generate compliance reports across all accounts. Config rules can detect compliance but don't define standards centrally. SCPs can enforce tags at creation but don't help with reporting or standardization of existing resources. Systems Manager Inventory tracks tags but doesn't define standards or enforce compliance. Tag policies provide the most complete governance framework.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "AWS Organizations",
+          "Tag Policies"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "A company uses AWS Organizations and wants to give a third-party security firm temporary access to audit all accounts. What's the most secure approach?",
+      "options": [
+        "Add the security firm's AWS account to your organization temporarily",
+        "Share the management account root credentials temporarily",
+        "Create IAM users with access keys in each account for the security firm",
+        "Create a role in the management account that can assume audit roles in member accounts"
+      ],
+      "answer": 3,
+      "explanation": "Create a cross-account role in the management account (or a dedicated security account) that the security firm can assume from their AWS account, which then has permission to assume read-only audit roles in all member accounts. This provides auditable, time-limited access without sharing credentials. Never share root credentials. IAM users with access keys create security risks (key management, rotation, revocation). Adding external accounts to your organization gives them too much access and complicates billing. Cross-account role assumption with temporary credentials is the secure pattern.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "IAM",
+          "AWS Organizations"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "An organization has a central networking account with a Transit Gateway. A new application team needs to attach their VPC but should not be able to modify the Transit Gateway configuration. What's the correct approach?",
+      "options": [
+        "Share the Transit Gateway via AWS RAM and restrict recipient permissions",
+        "Use VPC peering instead of Transit Gateway",
+        "Grant the application team full Transit Gateway access and monitor via CloudTrail",
+        "Create a VPN connection from their VPC to the Transit Gateway VPC"
+      ],
+      "answer": 0,
+      "explanation": "When you share a Transit Gateway via AWS RAM, recipient accounts can create attachments to connect their VPCs but cannot modify the Transit Gateway itself (route tables, policies, etc.). The resource owner retains full control. This is exactly the security model needed. Granting full access violates least privilege. VPN connections are for on-premises connectivity, not VPC-to-Transit Gateway connections. VPC peering doesn't support the centralized routing model that Transit Gateway provides. RAM's sharing model provides the right balance of usability and control.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "AWS RAM",
+          "Transit Gateway"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "A company wants to prevent data exfiltration by blocking all S3 bucket access from outside their organization. Which solution provides the strongest control?",
+      "options": [
+        "Create an SCP requiring aws:PrincipalOrgID condition on s3:* actions",
+        "Use VPC endpoints with restrictive endpoint policies for all S3 access",
+        "Enable S3 Block Public Access at the organization level",
+        "Enable AWS GuardDuty to detect unusual S3 access patterns"
+      ],
+      "answer": 0,
+      "explanation": "An SCP with a condition requiring aws:PrincipalOrgID on S3 actions ensures all S3 operations must come from identities within your organization, preventing external access even if bucket policies are misconfigured. S3 Block Public Access prevents anonymous/public access but doesn't prevent sharing with specific external AWS accounts. VPC endpoints control access path but don't prevent access from outside your organization if credentials are compromised. GuardDuty is detective, not preventive. The SCP with PrincipalOrgID is the most comprehensive preventive control.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Service Control Policies",
+          "S3"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "A company uses Control Tower and needs to add a new custom guardrail requiring all RDS instances to be encrypted. What's the recommended approach?",
+      "options": [
+        "Create an SCP and attach it manually to all OUs",
+        "Create a custom Config rule and deploy via Control Tower's customization framework",
+        "Modify the Control Tower baseline CloudFormation templates directly",
+        "Wait for AWS to add encryption as a mandatory guardrail"
+      ],
+      "answer": 1,
+      "explanation": "Control Tower supports customization through CloudFormation StackSets deployed to all accounts in registered OUs. You create a custom AWS Config rule (either managed or custom Lambda-based) and deploy it through the Control Tower Customizations (CfCT) framework. This ensures the guardrail is consistently applied across all accounts and automatically applies to new accounts. Modifying baseline templates directly is not supported and breaks Control Tower updates. Manual SCPs work but don't integrate with Control Tower's dashboard and aren't automatically applied to new accounts. Waiting for AWS is not proactive problem-solving.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Control Tower",
+          "AWS Config"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "An organization has 20 accounts and wants to consolidate billing while keeping separate root email addresses for each account. Which approach should they use?",
+      "options": [
+        "Use AWS Billing and Cost Management to merge accounts",
+        "Use AWS Organizations consolidated billing - this is the standard use case",
+        "Organizations requires the same root email for consolidated billing",
+        "Create all accounts under a single root email with aliases"
+      ],
+      "answer": 1,
+      "explanation": "AWS Organizations consolidated billing is specifically designed for this scenario - multiple accounts with different root email addresses sharing a single payer account for billing. Each account maintains its own root email and credentials but billing is consolidated to the management account. You don't need the same root email across accounts. There's no 'merge accounts' feature in Billing and Cost Management. Using a single root email defeats the purpose of account separation. This is the standard Organizations use case.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "AWS Organizations",
+          "Billing"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "A company needs to share an Amazon Aurora cluster across multiple accounts for a multi-tenant application. What's the correct approach?",
+      "options": [
+        "Configure cross-account IAM roles for database access",
+        "Create Aurora read replicas in each account",
+        "Aurora clusters cannot be shared - use separate clusters or use application-level multi-tenancy",
+        "Use AWS RAM to share the Aurora cluster"
+      ],
+      "answer": 2,
+      "explanation": "Aurora clusters cannot be shared across accounts using AWS RAM (RAM doesn't support Aurora sharing). For multi-account multi-tenancy, you either: 1) Create separate Aurora clusters per account, 2) Keep the Aurora cluster in one account and use application-level routing, or 3) Use cross-account VPC peering/Transit Gateway with IAM database authentication. Read replicas are within the same account's resources. Cross-account IAM roles help with API access but don't directly enable cross-account database connections. The key point is Aurora clusters themselves aren't shareable via RAM.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Aurora",
+          "AWS RAM"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "When using Service Catalog, what is the purpose of a portfolio?",
+      "options": [
+        "A collection of products that can be shared with users or groups",
+        "A set of IAM policies for Service Catalog access",
+        "A template for creating CloudFormation stacks",
+        "A cost allocation bucket for tracking product usage"
+      ],
+      "answer": 0,
+      "explanation": "A Service Catalog portfolio is a collection of products (CloudFormation templates) along with configuration information such as who can access it and how it can be used. Portfolios are the mechanism for granting access - you share portfolios with IAM users, groups, or roles. Products are the actual CloudFormation templates. IAM policies can grant Service Catalog permissions but aren't defined within portfolios. While portfolios can have tag options for cost tracking, that's not their primary purpose. Think of portfolios as 'catalogs' that contain products and access controls.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Service Catalog"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "An organization wants to automatically apply mandatory tags (Environment, CostCenter) to all resources created in member accounts. What's the most effective combination?",
+      "options": [
+        "AWS Config rules with auto-remediation to add tags",
+        "Lambda functions triggered by CloudTrail to tag resources",
+        "CloudFormation hooks to inject tags",
+        "Tag policies for standardization + SCP with conditions to enforce at creation"
+      ],
+      "answer": 3,
+      "explanation": "Tag policies define and standardize tag keys/values, while SCPs with conditional logic (e.g., deny ec2:RunInstances unless Environment and CostCenter tags are present) preventively enforce tagging at resource creation. This combination provides both governance and enforcement. Config rules are reactive. CloudFormation hooks only affect CloudFormation resources, not Console/CLI/SDK created resources. Lambda functions responding to CloudTrail events are reactive and leave a window where resources exist untagged. The tag policy + SCP combination provides comprehensive preventive control.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "AWS Organizations",
+          "Service Control Policies",
+          "Tag Policies"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A large financial services company is migrating to AWS and needs to establish a multi-account strategy. They have the following requirements: isolated environments for dev, test, and prod; centralized security monitoring; shared services like Active Directory and DNS; strong preventive controls against data exfiltration; and ability to provision new application accounts quickly with baseline security. They anticipate growing to 200+ accounts across multiple business units.",
+      "requirements": [
+        "Isolated environments with different security controls per environment type",
+        "Centralized logging and security monitoring across all accounts",
+        "Shared services (Active Directory, DNS, network) accessible to all accounts",
+        "Prevent data exfiltration and unauthorized account access",
+        "Rapid provisioning of new accounts with consistent baseline security",
+        "Business unit isolation while maintaining centralized governance"
+      ],
+      "solution": "Implement AWS Control Tower for automated multi-account governance, establishing a landing zone with distinct OUs for environments (Dev, Test, Prod) and business units. Use Control Tower Account Factory to provision new accounts with guardrails automatically applied. Deploy a central network account with Transit Gateway shared via AWS RAM for connectivity. Use IAM Identity Center (AWS SSO) for federated access to Active Directory. Create organization trails for centralized logging to a dedicated security account. Implement SCPs at the OU level with preventive controls including required tagging, denying region-specific actions, and enforcing aws:PrincipalOrgID conditions on S3 access to prevent exfiltration. Use AWS Config with aggregation in the security account for compliance monitoring. Establish a shared services account with Route 53 private hosted zones and AWS Managed Microsoft AD, sharing resources via AWS RAM.",
+      "key_points": [
+        "Control Tower provides automated guardrails and account provisioning at scale",
+        "OU structure should reflect control boundaries: Prod OU gets stricter SCPs than Dev OU",
+        "AWS RAM enables sharing (Transit Gateway, Route 53 Resolver rules, License Manager) without resource duplication",
+        "Organization trails automatically apply to all current and future accounts with single configuration",
+        "SCPs with aws:PrincipalOrgID condition prevent external access even if bucket policies are misconfigured",
+        "IAM Identity Center eliminates need for IAM users and provides centralized access management",
+        "Dedicated security account pattern separates security tooling from workload accounts"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Control Tower",
+          "AWS Organizations",
+          "Service Control Policies",
+          "AWS RAM",
+          "IAM Identity Center",
+          "Transit Gateway"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A healthcare company has 50 AWS accounts across development, test, and production environments. They recently failed an audit because developers in dev accounts could access production databases via VPC peering, and some production EC2 instances were deployed without required HIPAA compliance tags. The audit also found that CloudTrail was disabled in 5 accounts, and some S3 buckets had public access enabled.",
+      "requirements": [
+        "Prevent developers from accessing production account resources",
+        "Enforce HIPAA compliance tags on all EC2 instances at creation time",
+        "Prevent CloudTrail from being disabled in any account",
+        "Block public access to S3 buckets organization-wide",
+        "Maintain auditability of all changes"
+      ],
+      "solution": "Implement a defense-in-depth strategy using AWS Organizations: 1) Create an SCP for the Production OU that only allows AssumeRole action, forcing all access through cross-account roles with MFA and session logging. 2) Create an SCP for all OUs that requires HIPAA-required tags (PatientDataClassification, EncryptionStatus) on ec2:RunInstances, using a deny statement with StringNotEquals condition. 3) Apply an SCP to all accounts denying cloudtrail:StopLoggingTrail, cloudtrail:DeleteTrail, and config:StopConfigurationRecorder. 4) Enable S3 Block Public Access at the organization level. 5) Create an organization trail in the management account logging to an immutable S3 bucket with MFA delete enabled. 6) Deploy AWS Config rules via CloudFormation StackSets to all accounts to monitor HIPAA compliance with AWS Config aggregation in a central security account.",
+      "key_points": [
+        "SCPs provide preventive controls that cannot be overridden by account administrators",
+        "Deny statement with tag conditions prevents resource creation without required tags",
+        "AssumeRole-only pattern in production accounts prevents direct access while enabling audited automation",
+        "Organization-level S3 Block Public Access applies to all current and future accounts",
+        "Organization trails cannot be disabled by member accounts, ensuring continuous audit logging",
+        "Config aggregation provides centralized compliance view across all accounts",
+        "Layered security (SCPs + Config + Block Public Access) provides defense in depth"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Service Control Policies",
+          "CloudTrail",
+          "AWS Config",
+          "S3",
+          "AWS Organizations"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A global enterprise has a centralized networking account with a Transit Gateway connecting 80 VPCs across development, staging, and production environments. The security team needs to enforce that only specific CIDR ranges can route through the Transit Gateway, production VPCs should never route to development VPCs, and all VPC attachments must be tagged with Environment and Owner tags for cost allocation and access auditing.",
+      "requirements": [
+        "Share Transit Gateway with all accounts while maintaining central control",
+        "Enforce network isolation between production and development environments",
+        "Require tags on all Transit Gateway VPC attachments",
+        "Enable granular route control without allowing member accounts to modify routing",
+        "Track attachment creation and changes for audit purposes"
+      ],
+      "solution": "Share the Transit Gateway from the networking account to all accounts in the organization using AWS RAM with a resource share that includes all OUs. Configure separate Transit Gateway route tables for Dev, Staging, and Prod environments with associations based on attachment tags. In the networking account, create route table associations that isolate production traffic (Prod route table only has routes to Prod VPCs and shared services). Use an SCP that requires tags on ec2:CreateTransitGatewayVpcAttachment action with StringEquals conditions for Environment and Owner tags. Configure Transit Gateway to reject routes outside approved CIDR ranges using prefix lists. Enable VPC Flow Logs for all VPCs with Transit Gateway attachments, sent to a central S3 bucket. Use EventBridge rules to trigger Lambda functions that validate attachments meet compliance requirements and auto-update route table associations based on Environment tag. Create AWS Config rules to monitor for non-compliant attachments.",
+      "key_points": [
+        "AWS RAM sharing allows member accounts to create attachments but not modify Transit Gateway configuration or route tables",
+        "Transit Gateway route tables with tag-based associations provide network segmentation enforcement",
+        "SCPs with tag conditions prevent creation of attachments without proper tagging",
+        "Prefix lists on Transit Gateway provide additional CIDR-level controls",
+        "EventBridge + Lambda enables automated compliance enforcement and route management",
+        "Resource owner (networking account) maintains full control of routing decisions",
+        "VPC Flow Logs provide traffic audit trail for compliance and forensics"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Transit Gateway",
+          "AWS RAM",
+          "Service Control Policies",
+          "EventBridge",
+          "VPC Flow Logs"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A SaaS company uses AWS Service Catalog to enable developers to self-provision infrastructure. Recently, a developer launched a misconfigured product that created a NAT Gateway in every AZ, resulting in unexpected $15,000/month charges. The company needs to maintain developer agility while preventing costly misconfigurations and ensuring all provisioned resources align with approved architecture patterns.",
+      "requirements": [
+        "Enable self-service infrastructure provisioning for developers",
+        "Prevent costly misconfigurations like excessive NAT Gateways",
+        "Ensure all provisioned resources follow architecture standards",
+        "Track costs per team and product",
+        "Automatically apply mandatory security and compliance settings"
+      ],
+      "solution": "Redesign Service Catalog implementation with guardrails: 1) Use template constraints to limit CloudFormation parameter values (e.g., NAT Gateway to only one AZ, instance types limited to approved sizes). 2) Implement launch constraints that specify IAM roles with explicit permissions and cost-based conditions using AWS Budgets actions (deny resource creation if budget threshold exceeded). 3) Create TagOptions attached to portfolios ensuring all provisioned resources automatically receive TeamName, CostCenter, and Environment tags. 4) Use CloudFormation hooks to validate templates before deployment, checking for anti-patterns like 'AvailabilityZone: !GetAZs' without limiting logic. 5) Enable AWS Cost Anomaly Detection per team with SNS notifications. 6) Require all products to have mandatory tags and outputs for cost tracking. 7) Implement approval workflows using Service Catalog's notification constraints triggering Lambda functions that evaluate cost estimates via CloudFormation ChangeSet before allowing provisioning.",
+      "key_points": [
+        "Template constraints prevent parameter values that lead to expensive configurations",
+        "Launch constraints enforce least-privilege and cost-control IAM policies",
+        "TagOptions ensure automatic cost allocation tagging without developer action",
+        "CloudFormation hooks provide pre-deployment validation for cost and security patterns",
+        "Budgets integration with IAM policies provides proactive cost controls",
+        "ChangeSet evaluation before provisioning enables cost-aware approval workflows",
+        "Service Catalog maintains developer self-service while embedding governance"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Service Catalog",
+          "CloudFormation",
+          "AWS Budgets",
+          "Cost Management"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A financial services firm needs to provide third-party security auditors temporary read-only access to all 60 AWS accounts in their organization for a quarterly compliance audit lasting 2 weeks. The auditors need to review IAM policies, security group configurations, S3 bucket policies, KMS key policies, and CloudTrail logs. The firm has strict requirements that auditors cannot have write access, cannot access data in S3 buckets or databases, and all auditor actions must be logged and reviewed.",
+      "requirements": [
+        "Provide read-only access to security-relevant configurations across all accounts",
+        "Prevent access to data stored in S3, RDS, DynamoDB, etc.",
+        "Time-limited access (2 weeks)",
+        "Comprehensive logging of all auditor actions",
+        "No sharing of credentials or access keys"
+      ],
+      "solution": "Implement cross-account role-based access: 1) Create an 'ExternalAuditor' IAM role in the management account that the auditor's AWS account can assume, with a trust policy specifying the auditor's account ID and requiring MFA. Add a time-based condition to the trust policy using aws:CurrentTime that expires after 2 weeks. 2) In all 60 member accounts, deploy (via CloudFormation StackSets) a 'SecurityAuditRole' with the AWS-managed SecurityAudit policy attached, which provides read-only access to security-relevant APIs but no data access. 3) Grant the ExternalAuditor role in the management account permission to sts:AssumeRole into all 60 SecurityAuditRole roles. 4) Create a CloudWatch Log group in each account and configure CloudTrail to log all API calls from the SecurityAuditRole ARN with a filter. 5) Use CloudWatch Insights queries across all log groups to aggregate auditor activity. 6) In the management account, create EventBridge rules that trigger SNS notifications if the SecurityAuditRole attempts any write actions (which should be denied but alerts on attempts). 7) After 2 weeks, the time condition automatically denies access, but also manually delete the trust policy to ensure access is revoked.",
+      "key_points": [
+        "Cross-account role assumption eliminates need to share credentials",
+        "SecurityAudit managed policy provides security-relevant read access without data access",
+        "Time-based conditions in trust policies enable automatic expiration",
+        "CloudFormation StackSets deploy roles consistently across all accounts",
+        "Auditor assumes role in management account which chains to member account roles, creating clear audit trail",
+        "MFA requirement in trust policy adds additional security layer",
+        "EventBridge + SNS provides real-time monitoring of unexpected access attempts",
+        "CloudWatch Insights enables centralized analysis of auditor activity across accounts"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "IAM",
+          "STS",
+          "CloudFormation StackSets",
+          "CloudTrail",
+          "EventBridge"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A media company has 30 AWS accounts. They use AWS Organizations but have no SCPs applied beyond the default FullAWSAccess policy. Recently, an account administrator accidentally deleted a production DynamoDB table, and another administrator disabled CloudTrail in their account to 'reduce costs,' causing a compliance violation. The company needs to implement preventive controls while still allowing account administrators to manage their accounts effectively.",
+      "requirements": [
+        "Prevent deletion of critical resources (databases, CloudTrail)",
+        "Prevent disabling of security services (Config, GuardDuty, Security Hub)",
+        "Allow account administrators to manage EC2, Lambda, and other standard services",
+        "Enforce encryption at rest for all new RDS instances",
+        "Require MFA for destructive actions in production accounts"
+      ],
+      "solution": "Implement a layered SCP strategy: 1) Create a baseline SCP applied to all accounts that denies deletion of CloudTrail trails, Config recorders, GuardDuty detectors, and Security Hub resources. 2) For production accounts' OU, create an additional SCP that requires MFA for all delete operations using aws:MultiFactorAuthPresent condition (e.g., deny rds:DeleteDBInstance, dynamodb:DeleteTable, s3:DeleteBucket if MFA is not present). 3) Create an SCP that denies rds:CreateDBInstance unless encryption is enabled using rds:StorageEncrypted condition. 4) Use AWS Config rules with auto-remediation to enable default encryption on resources. 5) Enable CloudTrail organization trail in the management account with log file validation and S3 bucket MFA delete. 6) Tag critical resources with 'CriticalResource: True' and create an SCP that denies delete actions on resources with this tag without a break-glass exception role. 7) Document and train administrators on the new controls, providing a break-glass procedure for emergency access.",
+      "key_points": [
+        "SCPs with explicit denies provide preventive controls that account admins cannot bypass",
+        "MFA conditions on destructive actions add human verification for critical operations",
+        "Organization trails cannot be disabled by member accounts",
+        "Resource-based conditions (like rds:StorageEncrypted) enforce security requirements at creation",
+        "Tag-based access control enables flexible protection of critical resources",
+        "Layering SCPs (baseline for all + additional for production) provides tiered security",
+        "Break-glass procedures with documented exception roles balance security with operational needs",
+        "Config auto-remediation provides defense-in-depth if resources are created non-compliant"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Service Control Policies",
+          "CloudTrail",
+          "AWS Config",
+          "AWS Organizations"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A technology company is rapidly growing and adding new AWS accounts for each product team (currently 40 accounts, expecting 150 within a year). They need a centralized way to deploy security baselines, monitoring tools, and network configurations to all accounts automatically. The security team wants to ensure new accounts are compliant from day one, with Config rules, CloudWatch alarms for security events, VPC configurations with security groups, and IAM password policies all pre-configured.",
+      "requirements": [
+        "Automatically deploy security baseline to all new accounts",
+        "Ensure consistent VPC architecture across all accounts",
+        "Deploy AWS Config rules and CloudWatch alarms for security monitoring",
+        "Configure IAM password policies and MFA requirements",
+        "Scale solution to 150+ accounts",
+        "Allow account teams to customize within approved boundaries"
+      ],
+      "solution": "Implement AWS Control Tower with customizations: 1) Enable Control Tower and use Account Factory to provision all new accounts, automatically deploying mandatory guardrails (CloudTrail, Config, and logging). 2) Use Customizations for Control Tower (CfCT) to deploy CloudFormation StackSets across all accounts with: baseline VPC configuration (3 AZs, public/private subnets, NAT Gateways), IAM password policies, security groups, Config rules for compliance (encrypted volumes, approved AMIs, MFA enforcement), and CloudWatch alarms for unauthorized API calls. 3) Create a Service Catalog portfolio in each account (via StackSets) with approved architecture patterns that teams can use for customization. 4) Use AWS Config conformance packs to deploy standardized compliance rules across all accounts. 5) Set up centralized logging with Organization CloudTrail sending logs to a dedicated logging account with S3 bucket policies preventing deletion. 6) Use Security Hub with multi-account aggregation for centralized security findings. 7) Implement SCPs at the OU level to prevent modification of baseline resources (tagged with 'Baseline: Security').",
+      "key_points": [
+        "Control Tower Account Factory automates baseline deployment at account creation",
+        "CfCT enables custom CloudFormation StackSets deployed to all accounts automatically",
+        "Conformance packs provide packaged compliance rules that deploy consistently",
+        "Service Catalog provides 'golden path' architectures while allowing team customization",
+        "Organization CloudTrail and Security Hub provide centralized security visibility at scale",
+        "SCPs can protect baseline resources from modification using tag-based conditions",
+        "StackSets automatically apply to new accounts as they join registered OUs",
+        "Separation of baseline (controlled by security team) and customization (by product teams) balances governance and agility"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Control Tower",
+          "CloudFormation StackSets",
+          "AWS Config",
+          "Service Catalog",
+          "Security Hub"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A manufacturing company has accounts in AWS Organizations with consolidated billing. They want to implement cost controls to prevent budget overruns. Development accounts frequently exceed budgets with accidental resource deployment (like leaving GPU instances running). They need to enforce cost controls while maintaining operational flexibility for legitimate use cases.",
+      "requirements": [
+        "Prevent dev accounts from exceeding monthly budgets",
+        "Allow emergency override for legitimate high-cost use cases",
+        "Track costs by team and project within each account",
+        "Prevent deployment of expensive instance types unless approved",
+        "Alert teams before budget limits are reached"
+      ],
+      "solution": "Implement comprehensive cost governance: 1) Create AWS Budgets for each account with alerts at 50%, 75%, 90% of budget, triggering SNS notifications to team leads. At 100%, trigger a Budget Action that attaches an SCP to that account's OU node denying ec2:RunInstances (or use AWS Budgets actions to remove IAM permissions). 2) Implement an SCP for development accounts that restricts instance types to cost-effective families (t3, t4g, m5) using ec2:InstanceType condition, denying expensive instances like p4d, unless the request includes a specific approval tag. 3) Require all resources to be tagged with TeamName and ProjectID using an SCP with conditional denies, enabling cost allocation reports. 4) Deploy Cost Anomaly Detection in the management account with ML-based detection, alerting on unusual spending patterns. 5) Create an approval workflow using Step Functions and Service Catalog where requests for expensive instances require manager approval (Step Function posts to Slack, waits for approval, then grants temporary exception via session policy). 6) Use CloudWatch dashboards showing real-time costs per team with Lambda functions querying Cost Explorer API. 7) Implement a 'break-glass' IAM role with MFA that can override cost controls for genuine emergencies.",
+      "key_points": [
+        "Budget Actions enable automated enforcement when spending thresholds are reached",
+        "SCPs with instance type conditions prevent expensive instance deployment proactively",
+        "Tag-based cost allocation enables granular tracking and accountability",
+        "Cost Anomaly Detection provides ML-based alerting for unusual patterns",
+        "Approval workflows balance cost control with operational flexibility",
+        "Multi-threshold budgets (50%, 75%, 90%) provide early warnings before enforcement",
+        "Break-glass procedures with MFA ensure emergency access when needed",
+        "Automation (Lambda, Step Functions) enables scalable cost governance without manual processes"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "AWS Budgets",
+          "Service Control Policies",
+          "Cost Explorer",
+          "Step Functions"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    }
+  ]
+}

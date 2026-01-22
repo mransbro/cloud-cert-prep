@@ -1,0 +1,361 @@
+{
+  "topic": "Scalable and Loosely Coupled Architectures",
+  "exam": "associate",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is the PRIMARY benefit of loose coupling in architecture?",
+      "options": [
+        "Components can scale and fail independently",
+        "Reduced development time",
+        "Lower AWS costs",
+        "Simpler deployment"
+      ],
+      "answer": 0,
+      "explanation": "Loose coupling means components have minimal dependencies on each other. This allows each component to scale independently and prevents failures from cascading through the system.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "Scalable Architectures"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which AWS service is best for decoupling components with asynchronous messaging?",
+      "options": [
+        "Amazon EC2",
+        "Amazon VPC",
+        "Amazon RDS",
+        "Amazon SQS"
+      ],
+      "answer": 3,
+      "explanation": "Amazon SQS (Simple Queue Service) decouples components by allowing producers to send messages to a queue that consumers process asynchronously. This prevents tight coupling and handles traffic spikes.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "Scalable Architectures"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is horizontal scaling?",
+      "options": [
+        "Adding more resources (CPU/memory) to existing instances",
+        "Adding more storage",
+        "Adding more instances to handle increased load",
+        "Adding more regions"
+      ],
+      "answer": 2,
+      "explanation": "Horizontal scaling (scaling out) adds more instances to distribute load. Vertical scaling (scaling up) increases resources on existing instances. Horizontal scaling provides better fault tolerance.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "Scalable Architectures"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which service distributes incoming traffic across multiple EC2 instances?",
+      "options": [
+        "Application Load Balancer",
+        "AWS Direct Connect",
+        "Amazon Route 53",
+        "Amazon CloudFront"
+      ],
+      "answer": 0,
+      "explanation": "Application Load Balancer (ALB) distributes incoming HTTP/HTTPS traffic across multiple targets (EC2, containers, Lambda) based on content. It operates at Layer 7.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "Scalable Architectures"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a microservices architecture?",
+      "options": [
+        "A very small application",
+        "A single large application",
+        "An application composed of small, independent services",
+        "An architecture for microprocessors"
+      ],
+      "answer": 2,
+      "explanation": "Microservices architecture breaks an application into small, loosely coupled services that can be developed, deployed, and scaled independently. Each service handles a specific business function.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "Scalable Architectures"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which service provides serverless compute that scales automatically?",
+      "options": [
+        "Amazon EBS",
+        "Amazon EC2",
+        "AWS Lambda",
+        "Amazon RDS"
+      ],
+      "answer": 2,
+      "explanation": "AWS Lambda runs code without provisioning servers. It automatically scales from zero to thousands of concurrent executions based on incoming requests.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "Scalable Architectures"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is Amazon API Gateway used for?",
+      "options": [
+        "Storing APIs",
+        "Database access",
+        "Creating, publishing, and managing APIs at any scale",
+        "Monitoring network traffic"
+      ],
+      "answer": 2,
+      "explanation": "API Gateway is a fully managed service for creating REST, HTTP, and WebSocket APIs. It handles traffic management, authorization, monitoring, and API versioning.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "Scalable Architectures"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which load balancer type should you use for extreme performance with TCP/UDP traffic?",
+      "options": [
+        "Network Load Balancer",
+        "Application Load Balancer",
+        "Classic Load Balancer",
+        "Gateway Load Balancer"
+      ],
+      "answer": 0,
+      "explanation": "Network Load Balancer operates at Layer 4, handling millions of requests per second with ultra-low latency. It's ideal for TCP/UDP traffic requiring extreme performance.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "Scalable Architectures"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is AWS Fargate?",
+      "options": [
+        "A storage service",
+        "A serverless compute engine for containers",
+        "A serverless database",
+        "A networking service"
+      ],
+      "answer": 1,
+      "explanation": "AWS Fargate is a serverless compute engine for containers (ECS and EKS). You don't manage servers - just define CPU/memory requirements and Fargate handles the infrastructure.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "Scalable Architectures"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What design principle helps ensure an application can handle component failures?",
+      "options": [
+        "Design for maximum cost",
+        "Design for single points of failure",
+        "Design for failure - assume everything fails",
+        "Design for minimum instances"
+      ],
+      "answer": 2,
+      "explanation": "Design for failure assumes components will fail and builds resilience through redundancy, health checks, and automatic recovery. This is a core AWS Well-Architected principle.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "Scalable Architectures"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An e-commerce website experiences traffic spikes during sales events. The application tier often becomes overwhelmed while the web tier handles load fine.",
+      "requirements": [
+        "Handle traffic spikes",
+        "Prevent application tier overload",
+        "No lost orders"
+      ],
+      "solution": "Place an **SQS queue** between the web tier and application tier. Web servers send order messages to the queue. Application tier **Auto Scaling group** processes messages from the queue, scaling based on queue depth.",
+      "key_points": [
+        "SQS buffers traffic spikes",
+        "Messages persist until processed",
+        "Scale consumers on queue depth",
+        "Decouples web and app tiers"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "Scalable Architectures"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company wants to build a new application using microservices with minimal infrastructure management.",
+      "requirements": [
+        "Microservices architecture",
+        "Minimal operations",
+        "Auto-scaling"
+      ],
+      "solution": "Use **API Gateway** as the front door, routing to **Lambda functions** for each microservice. Store data in **DynamoDB** (serverless). Use **SQS** or **EventBridge** for async communication between services.",
+      "key_points": [
+        "Fully serverless architecture",
+        "No servers to manage",
+        "Pay per request pricing",
+        "Auto-scales to zero when idle"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "Scalable Architectures"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A web application needs to handle varying traffic loads throughout the day with consistent response times.",
+      "requirements": [
+        "Handle varying load",
+        "Consistent performance",
+        "Cost-efficient"
+      ],
+      "solution": "Deploy the application on **EC2** in an **Auto Scaling group** behind an **Application Load Balancer**. Configure **target tracking** scaling policy to maintain 70% average CPU. Use **multiple AZs** for high availability.",
+      "key_points": [
+        "ALB distributes traffic evenly",
+        "Auto Scaling adjusts capacity",
+        "Target tracking is easiest to configure",
+        "Multi-AZ provides fault tolerance"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "Scalable Architectures"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A team needs to run containerized applications but doesn't want to manage Kubernetes or EC2 instances.",
+      "requirements": [
+        "Run containers",
+        "No server management",
+        "Simple operations"
+      ],
+      "solution": "Use **Amazon ECS with Fargate**. Define tasks with CPU/memory requirements. Create a service with desired count and **Application Load Balancer**. Fargate handles all infrastructure.",
+      "key_points": [
+        "Fargate is serverless for containers",
+        "No EC2 instances to manage",
+        "ECS simpler than EKS for AWS-native",
+        "Pay per vCPU/memory per second"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "Scalable Architectures"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Scalable Architectures"
+  ]
+}

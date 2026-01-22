@@ -1,0 +1,178 @@
+{
+  "topic": "Hybrid Connectivity Patterns",
+  "exam": "networking",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "Which combination provides encrypted connectivity with predictable bandwidth and redundancy?",
+      "options": [
+        "Site-to-Site VPN only",
+        "Direct Connect with VPN backup",
+        "Direct Connect only",
+        "VPC peering across regions"
+      ],
+      "answer": 1,
+      "explanation": "Direct Connect provides predictable bandwidth, and a VPN can encrypt traffic and serve as a backup path.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Hybrid Connectivity"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a common pattern for connecting multiple VPCs and on-premises networks at scale?",
+      "options": [
+        "One NAT Gateway per VPC",
+        "Multiple Internet Gateways",
+        "Full mesh VPC peering",
+        "Transit Gateway hub-and-spoke"
+      ],
+      "answer": 3,
+      "explanation": "Transit Gateway provides scalable hub-and-spoke connectivity for many VPCs and on-premises networks.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Hybrid Connectivity"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which protocol is used to exchange routes dynamically over Direct Connect or VPN?",
+      "options": [
+        "BGP",
+        "EIGRP",
+        "OSPF",
+        "RIP"
+      ],
+      "answer": 0,
+      "explanation": "BGP is used for dynamic routing with Direct Connect and Site-to-Site VPN.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Hybrid Connectivity"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A manufacturing company with headquarters in Chicago and a data center in the same building is expanding to AWS. They currently run SAP workloads on-premises and are deploying new analytics workloads in us-east-1 and eu-west-1 to serve their US and European factories. The SAP system must communicate with both AWS regions for real-time inventory data. After experiencing a 4-hour outage last year when their ISP had routing issues, leadership mandates that AWS connectivity must survive any single point of failure. The network team wants to manage routing centrally rather than configuring each VPC individually, and security requires all traffic between on-premises and AWS to be encrypted.",
+      "requirements": [
+        "Connectivity from on-premises to workloads in us-east-1 and eu-west-1",
+        "No single point of failure - survive Direct Connect, VPN, or regional issues",
+        "All traffic encrypted in transit (compliance requirement)",
+        "Centralized route management - avoid per-VPC routing configuration",
+        "Predictable latency for SAP-to-AWS communication (sub-50ms to us-east-1)"
+      ],
+      "solution": "Provision **Direct Connect** from the Chicago data center to a nearby DX location, creating a **Direct Connect Gateway** to reach both regions. In each region, attach the DX Gateway to a **Transit Gateway** and use **Transit Gateway inter-region peering** to enable cross-region routing over the AWS backbone. Deploy **Site-to-Site VPN** connections to each Transit Gateway as encrypted backup paths. Configure **BGP** with AS path prepending so Direct Connect is preferred, with automatic failover to VPN. For encryption over Direct Connect, use **MACsec** at the physical layer (if supported at the DX location) or run VPN tunnels over the Direct Connect private VIF for application-layer encryption.",
+      "key_points": [
+        "Direct Connect Gateway can connect to Transit Gateways in multiple regions from a single DX connection",
+        "Transit Gateway inter-region peering routes traffic over AWS backbone, not the public internet",
+        "BGP AS path length determines route preference - shorter AS path wins",
+        "MACsec provides line-rate encryption on Direct Connect but requires compatible hardware at both ends",
+        "VPN over Direct Connect (private VIF) provides encryption when MACsec isn't available",
+        "Each Transit Gateway attachment (DX, VPN, VPC) can have its own route table for segmentation"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Hybrid Connectivity"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A healthcare startup just closed Series B funding and needs to migrate their patient scheduling application from a colocation facility to AWS within 6 weeks to meet investor milestones. Their compliance officer requires encrypted connectivity for HIPAA - no patient data can traverse the public internet unencrypted. The CTO looked into Direct Connect but the 4-8 week provisioning timeline doesn't fit their schedule. They have a Cisco ASA firewall at the colo that supports IPsec. Initial bandwidth needs are modest (under 500 Mbps) but they expect growth. The network engineer is the only infrastructure person and needs a solution they can set up in days, not weeks.",
+      "requirements": [
+        "Operational within 2 weeks (Direct Connect timeline won't work)",
+        "All traffic encrypted end-to-end for HIPAA compliance",
+        "Support for dynamic routing as VPCs are added",
+        "Bandwidth capacity of at least 500 Mbps with room to grow",
+        "Manageable by a single network engineer"
+      ],
+      "solution": "Deploy **AWS Site-to-Site VPN** with a **Virtual Private Gateway** attached to the VPC (or **Transit Gateway** if multiple VPCs are planned). Configure two VPN tunnels terminating on the Cisco ASA for redundancy - each tunnel can handle up to 1.25 Gbps. Enable **BGP** (dynamic routing) so new VPC CIDR ranges are automatically advertised without manual route updates. Use **IKEv2** with AES-256 encryption for HIPAA compliance. Later, when time permits, provision **Direct Connect** and keep the VPN as an encrypted backup path, using BGP AS path prepending to prefer the Direct Connect path.",
+      "key_points": [
+        "Site-to-Site VPN can be operational in minutes once the customer gateway device is configured",
+        "Each VPN tunnel supports up to 1.25 Gbps; use multiple VPN connections or ECMP for higher throughput",
+        "BGP is strongly preferred over static routing - it handles failover automatically and learns new routes",
+        "Two tunnels terminate in different AZs, providing redundancy if one AZ has issues",
+        "VPN is commonly kept as a backup even after Direct Connect is provisioned",
+        "Accelerated Site-to-Site VPN (uses Global Accelerator) can improve performance for distant locations"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Hybrid Connectivity"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A consulting firm with 200 employees shifted to remote-first work. Consultants need to access internal tools running in a private VPC: a time-tracking application, a document management system, and client project databases. The IT team currently uses an on-premises VPN concentrator that's at capacity and requires expensive licensing to scale. They use Okta for SSO across all corporate applications and want VPN access to follow the same authentication flow. Security policy requires that contractors (who also use Okta but in a different group) can only access the time-tracking app, not client databases. The CFO wants to eliminate the on-premises VPN hardware and its maintenance costs.",
+      "requirements": [
+        "Support 200+ concurrent VPN connections with room for growth",
+        "Integrate with Okta for authentication (no separate VPN credentials)",
+        "Different access levels: employees access all resources, contractors only time-tracking subnet",
+        "Eliminate on-premises VPN hardware and licensing costs",
+        "Split-tunnel option so internet traffic doesn't route through AWS"
+      ],
+      "solution": "Deploy **AWS Client VPN** endpoints in the VPC with **SAML authentication** configured to use Okta as the identity provider. Create **authorization rules** that grant employees (based on Okta group membership) access to the entire VPC CIDR (10.0.0.0/16), while contractors are limited to the time-tracking subnet (10.0.5.0/24). Enable **split-tunnel** mode so only traffic destined for VPC CIDRs routes through the VPN - internet traffic goes directly from the user's device. Associate the Client VPN endpoint with subnets in multiple AZs for high availability. Use **connection logging** to CloudWatch for audit trails of who connected and when.",
+      "key_points": [
+        "Client VPN scales automatically - no capacity planning for concurrent connections",
+        "SAML integration means users authenticate with existing Okta credentials, including MFA",
+        "Authorization rules can reference Active Directory groups (via SAML attributes) for role-based access",
+        "Split-tunnel reduces bandwidth costs and improves user experience for internet-bound traffic",
+        "Client VPN is billed hourly per subnet association plus per-connection hour - model costs before deployment",
+        "Connection logging to CloudWatch Logs enables security audit and troubleshooting",
+        "The Client VPN endpoint must be associated with at least one subnet; multiple subnets provide HA"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Hybrid Connectivity"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Hybrid Connectivity"
+  ]
+}

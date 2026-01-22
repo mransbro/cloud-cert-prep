@@ -1,0 +1,248 @@
+{
+  "topic": "ACM & Private CA",
+  "exam": "security",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "Which service issues and manages public TLS certificates for AWS services?",
+      "options": [
+        "AWS Private CA only",
+        "AWS Certificate Manager (ACM)",
+        "AWS KMS",
+        "IAM"
+      ],
+      "answer": 1,
+      "explanation": "ACM issues and manages public TLS certificates for AWS services like ALB, CloudFront, and API Gateway.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "ACM Private CA"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "When should you use AWS Private CA?",
+      "options": [
+        "For public websites only",
+        "For internal/private certificates and PKI",
+        "To manage S3 encryption",
+        "To replace KMS key policies"
+      ],
+      "answer": 1,
+      "explanation": "Private CA is used for internal/private certificates and enterprise PKI needs.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "ACM Private CA"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which statement is true about ACM certificates?",
+      "options": [
+        "ACM certificates can be exported for use anywhere",
+        "ACM public certificates are free for use with AWS services",
+        "ACM certificates are only for EC2",
+        "ACM requires manual renewal"
+      ],
+      "answer": 1,
+      "explanation": "ACM public certificates are free when used with supported AWS services and are automatically renewed.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "ACM Private CA"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do you validate domain ownership for an ACM public certificate?",
+      "options": [
+        "Via DNS validation or email validation",
+        "By uploading a file to the website",
+        "Only via email validation",
+        "No validation is required"
+      ],
+      "answer": 0,
+      "explanation": "ACM supports DNS validation (recommended for automation) and email validation to prove domain ownership.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "ACM Private CA"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Can you export private keys from ACM public certificates?",
+      "options": [
+        "Yes, always",
+        "No, ACM public certificates cannot be exported",
+        "Only after 30 days",
+        "Only with IAM admin permissions"
+      ],
+      "answer": 1,
+      "explanation": "ACM public certificates cannot be exported. For certificates you need outside AWS, use ACM Private CA or import your own.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "ACM Private CA"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the pricing model for AWS Private CA?",
+      "options": [
+        "Monthly fee per CA plus per-certificate fee",
+        "Included with ACM",
+        "Free for all certificates",
+        "Pay only for certificates issued"
+      ],
+      "answer": 0,
+      "explanation": "AWS Private CA charges a monthly fee per active CA plus a per-certificate fee. There's a short-lived certificate mode for lower costs.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "ACM Private CA"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which services can use ACM certificates directly?",
+      "options": [
+        "S3 buckets",
+        "EC2 instances directly",
+        "Lambda functions only",
+        "ALB, NLB, CloudFront, API Gateway, Elastic Beanstalk"
+      ],
+      "answer": 3,
+      "explanation": "ACM certificates can be used with integrated services like ALB, NLB, CloudFront, API Gateway, and Elastic Beanstalk. EC2 requires certificate export which isn't supported for ACM public certs.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "ACM Private CA"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company needs TLS for internal services across multiple VPCs and wants centralized certificate management.",
+      "requirements": [
+        "Internal TLS",
+        "Centralized certificate management",
+        "Automated issuance and rotation"
+      ],
+      "solution": "Use **AWS Private CA** with **ACM** to issue private certificates. Distribute certificates to internal load balancers and endpoints.",
+      "key_points": [
+        "Private CA provides internal PKI",
+        "ACM automates issuance and renewal",
+        "Centralized management reduces manual work"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "ACM Private CA"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An organization needs to issue short-lived certificates for IoT devices and wants programmatic certificate issuance.",
+      "requirements": [
+        "Automated certificate issuance",
+        "Short validity periods",
+        "API-driven workflow"
+      ],
+      "solution": "Use **AWS Private CA** with the **IssueCertificate API** to programmatically issue certificates. Configure short validity periods and integrate with device provisioning workflows.",
+      "key_points": [
+        "Private CA supports API-driven issuance",
+        "Short-lived certificates reduce risk",
+        "Integrates with IoT Core for device authentication"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "ACM Private CA"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company wants to secure an API Gateway custom domain with a wildcard certificate.",
+      "requirements": [
+        "Wildcard certificate",
+        "API Gateway custom domain",
+        "Automatic renewal"
+      ],
+      "solution": "Request a wildcard certificate (*.example.com) from **ACM** using DNS validation. Attach it to the **API Gateway custom domain**. ACM handles automatic renewal.",
+      "key_points": [
+        "ACM supports wildcard certificates",
+        "DNS validation enables automatic renewal",
+        "Works with API Gateway regional and edge endpoints"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "ACM Private CA"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "ACM Private CA"
+  ]
+}

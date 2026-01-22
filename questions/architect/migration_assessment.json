@@ -1,0 +1,374 @@
+{
+  "topic": "Migration Assessment & Planning",
+  "exam": "architect",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "Which AWS service provides a central hub to track migration progress across multiple AWS and partner tools?",
+      "options": [
+        "AWS Application Migration Service",
+        "AWS Control Tower",
+        "AWS Migration Hub",
+        "AWS Database Migration Service"
+      ],
+      "answer": 2,
+      "explanation": "AWS Migration Hub provides a single location to track migration progress from multiple tools like Application Migration Service, Database Migration Service, and partner tools.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Migration Assessment"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of AWS Application Discovery Service?",
+      "options": [
+        "To discover and collect data about on-premises servers for migration planning",
+        "To migrate applications automatically",
+        "To discover AWS resources",
+        "To find security vulnerabilities"
+      ],
+      "answer": 0,
+      "explanation": "Application Discovery Service collects configuration, usage, and behavior data from on-premises servers to help plan migrations. It offers agentless (VMware) and agent-based discovery methods.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Migration Assessment"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is 'wave planning' in migration context?",
+      "options": [
+        "Disaster recovery planning",
+        "Planning for network bandwidth waves",
+        "Grouping applications into migration batches based on dependencies and priorities",
+        "Planning for traffic patterns"
+      ],
+      "answer": 2,
+      "explanation": "Wave planning organizes applications into groups (waves) that can be migrated together based on dependencies, complexity, and business priority. Each wave is planned, executed, and validated before the next.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Migration Assessment"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which discovery method should you use if you cannot install agents on servers but have VMware vCenter?",
+      "options": [
+        "Manual discovery",
+        "Agent-based discovery",
+        "Agentless discovery",
+        "CloudFormation discovery"
+      ],
+      "answer": 2,
+      "explanation": "Agentless discovery connects to VMware vCenter to collect VM inventory and configuration data without installing agents. It's less detailed than agent-based but requires no server access.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Migration Assessment"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What does TCO (Total Cost of Ownership) analysis help determine during migration planning?",
+      "options": [
+        "The number of servers to migrate",
+        "The time required for migration",
+        "The financial comparison between on-premises and cloud costs",
+        "The security requirements"
+      ],
+      "answer": 2,
+      "explanation": "TCO analysis compares the full cost of running workloads on-premises (hardware, software, facilities, staff) versus AWS. AWS provides the Migration Evaluator (formerly TSO Logic) and Pricing Calculator for this.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Migration Assessment"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which AWS service provides free business case assessment and TCO analysis with data-driven insights?",
+      "options": [
+        "AWS Migration Evaluator",
+        "AWS Pricing Calculator",
+        "AWS Cost Explorer",
+        "AWS Trusted Advisor"
+      ],
+      "answer": 0,
+      "explanation": "AWS Migration Evaluator (formerly TSO Logic) provides a complimentary assessment that analyzes on-premises data to build a business case with projected AWS costs and savings.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Migration Assessment"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the 7th 'R' that was added to the original 6 Rs of migration?",
+      "options": [
+        "Rebuild",
+        "Remediate",
+        "Relocate",
+        "Rehost"
+      ],
+      "answer": 2,
+      "explanation": "Relocate (hypervisor-level migration) was added as the 7th R. It involves moving infrastructure to the cloud without purchasing new hardware, such as VMware Cloud on AWS.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Migration Assessment"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a Migration Readiness Assessment (MRA)?",
+      "options": [
+        "A security assessment",
+        "A technical test of server compatibility",
+        "An evaluation of organizational readiness across multiple dimensions",
+        "A cost analysis"
+      ],
+      "answer": 2,
+      "explanation": "MRA evaluates organizational readiness across dimensions like business case, people, governance, platform, security, and operations. It identifies gaps that need to be addressed before migration.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Migration Assessment"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which tool helps map server dependencies to understand application relationships?",
+      "options": [
+        "VPC Flow Logs",
+        "AWS Config",
+        "CloudTrail",
+        "Application Discovery Service with agent"
+      ],
+      "answer": 3,
+      "explanation": "Application Discovery Service with the Discovery Agent collects network connections and process data, enabling dependency mapping. This helps identify which servers communicate with each other.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Migration Assessment"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of a migration factory approach?",
+      "options": [
+        "Training migration staff",
+        "Creating a repeatable, scalable process for migrating large numbers of workloads",
+        "Manufacturing cloud hardware",
+        "Building physical servers"
+      ],
+      "answer": 1,
+      "explanation": "A migration factory uses standardized processes, tools, and teams to migrate workloads at scale efficiently. It includes intake, planning, execution, and validation phases with clear handoffs.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Migration Assessment"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company with 500 servers wants to understand their current environment before planning a migration to AWS.",
+      "requirements": [
+        "Inventory all servers",
+        "Understand resource utilization",
+        "Map application dependencies"
+      ],
+      "solution": "Deploy **Application Discovery Service** with **Discovery Agents** on servers for detailed data including dependencies. Use **agentless discovery** for VMware VMs. Visualize data in **Migration Hub** and export to analyze dependencies.",
+      "key_points": [
+        "Agent-based provides detailed utilization and dependencies",
+        "Agentless works for VMware without server access",
+        "Data feeds into Migration Hub for planning",
+        "Export data for spreadsheet analysis or use Athena"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Migration Assessment"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "Leadership wants to understand the cost savings and build a business case before committing to cloud migration.",
+      "requirements": [
+        "Compare on-premises vs AWS costs",
+        "Include hidden costs (facilities, staff)",
+        "Data-driven projections"
+      ],
+      "solution": "Engage **AWS Migration Evaluator** for a complimentary assessment. Install the collector to gather utilization data. Receive a directional business case with projected costs, savings, and recommended instance types.",
+      "key_points": [
+        "Migration Evaluator provides data-driven business case",
+        "Includes 3-year TCO comparison",
+        "Recommends right-sized instances",
+        "Can include AWS pricing discounts in analysis"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Migration Assessment"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company needs to migrate 200 applications with complex interdependencies over 18 months without disrupting business operations.",
+      "requirements": [
+        "Manage dependencies",
+        "Minimize business disruption",
+        "Scalable migration process"
+      ],
+      "solution": "Implement **wave planning** with dependency analysis from **Application Discovery Service**. Group applications into waves based on dependencies and risk. Use a **migration factory** model with dedicated sprint teams for each wave.",
+      "key_points": [
+        "Wave 1: Low-risk, simple apps to build confidence",
+        "Group dependent apps in same wave",
+        "Validate each wave before starting next",
+        "Factory model scales migration capacity"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Migration Assessment"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An organization is unsure if they're ready to start migrating and wants to identify gaps in their preparation.",
+      "requirements": [
+        "Assess organizational readiness",
+        "Identify gaps",
+        "Create remediation plan"
+      ],
+      "solution": "Conduct a **Migration Readiness Assessment (MRA)** covering business, people, governance, platform, security, and operations. Identify gaps and create a **Migration Readiness Plan (MRP)** to address them before starting migrations.",
+      "key_points": [
+        "MRA covers 6 dimensions of readiness",
+        "Identifies blockers before they impact migration",
+        "MRP provides remediation roadmap",
+        "Consider AWS Professional Services or partner support"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Migration Assessment"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company has existing VMware infrastructure and wants to migrate to AWS quickly without re-architecting applications.",
+      "requirements": [
+        "Minimize changes",
+        "Leverage existing VMware skills",
+        "Fast migration"
+      ],
+      "solution": "Use the **Relocate** strategy with **VMware Cloud on AWS**. This allows lifting entire VMware environments to AWS-hosted VMware infrastructure. Alternatively, use **Application Migration Service** for VM-to-EC2 conversion.",
+      "key_points": [
+        "Relocate is the 7th R for hypervisor-level migration",
+        "VMware Cloud on AWS maintains VMware tooling",
+        "Enables gradual modernization post-migration",
+        "Consider MGN for direct EC2 conversion"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Migration Assessment"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Migration Assessment"
+  ]
+}

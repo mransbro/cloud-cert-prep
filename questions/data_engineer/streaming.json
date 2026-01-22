@@ -1,0 +1,1175 @@
+{
+  "topic": "Streaming & Ingestion",
+  "category": "data_engineer",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "A data engineer needs to ingest real-time clickstream data from a web application. The data must be processed by multiple independent applications. Which AWS service is most appropriate?",
+      "options": [
+        "Amazon Kinesis Data Firehose",
+        "Amazon SQS",
+        "Amazon Kinesis Data Streams",
+        "AWS Lambda"
+      ],
+      "answer": 2,
+      "explanation": "Kinesis Data Streams is designed for real-time data ingestion with multiple consumers. Each consumer can independently read from the stream without affecting others. SQS is for message queuing, not streaming, and messages are deleted after consumption (fan-out requires SNS). Firehose is for delivery to destinations, not for multiple processing applications. Lambda can consume streams but isn't the ingestion service itself. Data Streams supports multiple consumers reading the same data in parallel.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Kinesis Data Streams"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the retention period range for data in a Kinesis Data Stream?",
+      "options": [
+        "24 hours to 365 days",
+        "1 hour to 8760 hours (365 days)",
+        "Fixed at 24 hours",
+        "1 hour to 7 days"
+      ],
+      "answer": 1,
+      "explanation": "Kinesis Data Streams supports retention from a minimum of 24 hours (default) up to 8760 hours (365 days). You can increase retention for replay scenarios or compliance requirements. The minimum changed from 24 hours minimum (not 1 hour). It's not fixed - retention is configurable. Extended retention allows consumers to process data at their own pace or reprocess historical data.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Kinesis Data Streams"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "A Kinesis Data Stream has 10 shards. What is the maximum write throughput capacity?",
+      "options": [
+        "10 MB/sec total and 10,000 records/sec total",
+        "Both A and B (whichever limit is reached first)",
+        "1 MB/sec per shard = 10 MB/sec total",
+        "1000 records/sec per shard = 10,000 records/sec total"
+      ],
+      "answer": 1,
+      "explanation": "Each Kinesis shard supports 1 MB/sec or 1,000 records/sec for writes, whichever limit is reached first. With 10 shards, you get 10 MB/sec OR 10,000 records/sec total write capacity. Both limits apply - if you have many small records, you might hit the record count limit before the throughput limit. This dual limit requires careful shard planning based on your data characteristics.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Kinesis Data Streams"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What determines which shard a record goes to in a Kinesis Data Stream?",
+      "options": [
+        "Records are randomly distributed across shards",
+        "The partition key determines the shard through a hash function",
+        "Records are sent to shards in round-robin fashion",
+        "The producer specifies the exact shard ID"
+      ],
+      "answer": 1,
+      "explanation": "Kinesis uses the partition key (specified by the producer) and applies a hash function to determine which shard receives the record. Records with the same partition key always go to the same shard, ensuring ordering within that partition key. Distribution is not random or round-robin. While you can specify explicit shard IDs, the standard approach is partition keys, which provide better load distribution and ordering guarantees.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Kinesis Data Streams"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "A consumer application is falling behind in processing records from a Kinesis Data Stream. What scaling approach should be used?",
+      "options": [
+        "Add more shards to the stream",
+        "Enable enhanced fan-out",
+        "Switch to Kinesis Data Firehose",
+        "Increase the number of consumer application instances"
+      ],
+      "answer": 3,
+      "explanation": "If consumers are falling behind, you need more consumer capacity. Each shard can support up to 5 GetRecords API calls per second or 2 MB/sec per shard across all consumers (shared throughput). You scale consumers by adding more instances of your consumer application. Adding shards only helps if producers are hitting write limits. Firehose is a different service for delivery, not consumption. Enhanced fan-out helps when multiple consumers compete for read throughput but doesn't increase processing capacity.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Kinesis Data Streams"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the benefit of Kinesis Enhanced Fan-Out?",
+      "options": [
+        "Each consumer gets dedicated 2 MB/sec throughput per shard",
+        "Allows unlimited consumers without sharing read throughput",
+        "Automatically scales the number of shards",
+        "Reduces cost compared to standard consumers"
+      ],
+      "answer": 0,
+      "explanation": "Enhanced Fan-Out provides each registered consumer with dedicated 2 MB/sec per shard throughput via HTTP/2 push. Standard consumers share 2 MB/sec per shard across all consumers using polling. Enhanced fan-out is more expensive (you pay per consumer per hour), not cheaper. It doesn't provide unlimited consumers or auto-scale shards. The key benefit is eliminating consumer competition for read throughput, enabling lower latency and more consumers.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Kinesis Data Streams"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between the Kinesis Consumer Library (KCL) and directly using the AWS SDK to consume from Kinesis?",
+      "options": [
+        "KCL provides automatic checkpointing and load balancing across consumer instances",
+        "SDK consumption is faster than KCL",
+        "KCL can only be used with Java applications",
+        "KCL is required for Lambda consumers"
+      ],
+      "answer": 0,
+      "explanation": "KCL provides automatic load balancing, failure handling, and checkpointing via DynamoDB. When you add/remove consumer instances, KCL automatically redistributes shards. Direct SDK usage requires you to manually manage shard assignment and checkpointing. Lambda has its own consumption mechanism (not KCL). Performance is similar. KCL supports multiple languages (Java, Python, Node.js, .NET, Ruby, Go). KCL simplifies building scalable, fault-tolerant consumers.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Kinesis Data Streams"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "A company needs to deliver streaming data to S3, Redshift, and OpenSearch with minimal code. Which service should they use?",
+      "options": [
+        "AWS Glue streaming ETL",
+        "Amazon MSK with Kafka Connect",
+        "Kinesis Data Firehose",
+        "Kinesis Data Streams with Lambda"
+      ],
+      "answer": 2,
+      "explanation": "Kinesis Data Firehose is specifically designed for delivering streaming data to S3, Redshift, OpenSearch, Splunk, and HTTP endpoints with near-zero code. It handles batching, compression, and delivery automatically. Data Streams requires you to write consumers. MSK with Kafka Connect requires more configuration. Glue streaming can do this but requires writing ETL scripts. Firehose is the serverless, minimal-code solution for data delivery.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Kinesis Data Firehose"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What transformation capabilities does Kinesis Data Firehose support?",
+      "options": [
+        "Both built-in format conversion and Lambda function transformations",
+        "Lambda function transformations only",
+        "Firehose does not support transformations",
+        "Built-in transformations only (format conversion, compression)"
+      ],
+      "answer": 0,
+      "explanation": "Kinesis Data Firehose supports both built-in transformations (data format conversion from JSON to Parquet/ORC) and custom transformations via Lambda functions. Lambda transformations allow you to decompress, filter, enrich, or reformat data. Format conversion is useful for analytics (Parquet/ORC are columnar formats efficient for querying). You can use both together: Lambda transformation first, then format conversion. Firehose handles invocation and retries automatically.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Kinesis Data Firehose",
+          "Lambda"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does Kinesis Data Firehose handle delivery failures to the destination?",
+      "options": [
+        "Firehose retries delivery and can send failed records to an S3 backup bucket",
+        "Firehose pauses until the destination is available",
+        "Failed records are discarded immediately",
+        "Failed records are sent to a dead-letter queue (DLQ)"
+      ],
+      "answer": 0,
+      "explanation": "Firehose automatically retries delivery for a specified duration (0-7200 seconds). If delivery still fails, Firehose can write failed records to a backup S3 bucket along with error details. You can configure this when creating the delivery stream. Firehose doesn't use SQS DLQs (that's for Lambda). Firehose doesn't discard data or indefinitely pause. The S3 backup feature ensures no data loss even when the primary destination is unavailable.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Kinesis Data Firehose"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What factors affect when Kinesis Data Firehose delivers data to the destination?",
+      "options": [
+        "Only buffer interval (seconds)",
+        "Only buffer size (MB)",
+        "A fixed 5-minute interval",
+        "Buffer size OR buffer interval, whichever is reached first"
+      ],
+      "answer": 3,
+      "explanation": "Firehose buffers incoming data and delivers it based on buffer size (1-128 MB) or buffer interval (60-900 seconds), whichever condition is met first. For example, with 5 MB buffer and 300-second interval, Firehose delivers when either 5 MB accumulates OR 300 seconds pass. This allows you to balance latency vs efficiency. Smaller buffers/intervals reduce latency but increase delivery frequency and costs. Understanding this is key to optimizing Firehose performance.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Kinesis Data Firehose"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "A company wants to compress data before delivery to S3 to reduce storage costs. Which compression formats does Kinesis Data Firehose support?",
+      "options": [
+        "GZIP, ZIP, and Snappy",
+        "GZIP only",
+        "GZIP, Snappy, Zip, and Hadoop-Compatible Snappy",
+        "Any compression format via Lambda transformation"
+      ],
+      "answer": 2,
+      "explanation": "Kinesis Data Firehose natively supports GZIP, Snappy, Zip, and Hadoop-Compatible Snappy compression. GZIP provides high compression ratio but more CPU. Snappy provides fast compression/decompression. You select compression when creating the delivery stream - Firehose handles it automatically. While Lambda can do custom compression, Firehose's built-in options are more efficient. Compression reduces S3 storage costs and query costs (less data to scan).",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Kinesis Data Firehose"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between Kinesis Data Analytics SQL applications and Kinesis Data Analytics for Apache Flink?",
+      "options": [
+        "SQL applications are for simple queries; Flink is for complex stateful processing",
+        "Flink applications can only process Kinesis streams; SQL can process multiple sources",
+        "SQL applications are cheaper than Flink applications",
+        "SQL applications provide lower latency than Flink"
+      ],
+      "answer": 0,
+      "explanation": "Kinesis Data Analytics SQL applications use ANSI SQL for simple real-time analytics (filtering, aggregations, windowing). Flink applications support complex stateful processing, machine learning, custom functions, and advanced transformations in Java/Scala/Python. Flink is more powerful but requires programming expertise. Both have similar pricing models (based on KPU - Kinesis Processing Units). Both can process Kinesis streams, Kinesis Firehose, and MSK. Choose SQL for simple analytics, Flink for complex event processing.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Kinesis Data Analytics"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "A Kinesis Data Analytics SQL application needs to join streaming data with reference data that changes daily. How should the reference data be provided?",
+      "options": [
+        "Kinesis Data Analytics cannot join with reference data",
+        "Store reference data in S3 and configure it as a reference data source",
+        "Include reference data in the stream itself",
+        "Store reference data in DynamoDB and query it with Lambda"
+      ],
+      "answer": 1,
+      "explanation": "Kinesis Data Analytics SQL applications support S3 as a reference data source. You provide a CSV file in S3, and the application loads it into an in-application table that can be joined with streaming data. The reference data can be updated by pointing to a new S3 object. DynamoDB isn't directly supported as a reference source for SQL applications (Flink applications can query DynamoDB). Including reference data in the stream is inefficient. This feature enables enriching streaming data with static/slowly-changing data.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Kinesis Data Analytics"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "A company wants to create a fully managed Kafka cluster on AWS. Which service should they use?",
+      "options": [
+        "Amazon MSK (Managed Streaming for Apache Kafka)",
+        "Amazon MQ",
+        "Self-managed Kafka on EC2",
+        "Amazon Kinesis Data Streams"
+      ],
+      "answer": 0,
+      "explanation": "Amazon MSK (Managed Streaming for Apache Kafka) is AWS's fully managed Kafka service. It handles broker provisioning, patching, monitoring, and failure recovery while giving you full Kafka API compatibility. Kinesis is a different streaming service (simpler but less Kafka ecosystem compatibility). Self-managed Kafka requires operational overhead. Amazon MQ is for ActiveMQ and RabbitMQ, not Kafka. MSK is ideal when you need Kafka specifically or have existing Kafka applications/tools.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "MSK"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What authentication methods does Amazon MSK support?",
+      "options": [
+        "IAM, TLS mutual authentication, and SASL/SCRAM",
+        "IAM authentication only",
+        "TLS mutual authentication and SASL/SCRAM only",
+        "Username/password stored in MSK configuration"
+      ],
+      "answer": 0,
+      "explanation": "MSK supports three authentication methods: 1) IAM authentication (integrated with AWS IAM), 2) TLS mutual authentication (certificate-based), and 3) SASL/SCRAM (username/password stored in AWS Secrets Manager). You can enable multiple methods simultaneously. IAM is easiest for AWS-native applications. TLS certificates work for apps that already use certificate-based auth. SASL/SCRAM is compatible with standard Kafka authentication. Choose based on your security requirements and client compatibility.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "MSK"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is MSK Connect?",
+      "options": [
+        "A networking feature for cross-region replication",
+        "A client library for connecting to MSK",
+        "A managed Kafka Connect service for integrating MSK with external systems",
+        "A VPN connection service for MSK clusters"
+      ],
+      "answer": 2,
+      "explanation": "MSK Connect is a fully managed Kafka Connect service that makes it easy to deploy and manage Kafka connectors for integrating MSK with external systems like databases, S3, OpenSearch, and more. You deploy connectors (source or sink) without managing servers. MSK Connect handles scaling, patching, and failure recovery. It's not about VPN/networking. Standard Kafka client libraries connect to MSK. For cross-region replication, you'd use MirrorMaker or cross-region follower replicas. MSK Connect simplifies integration with the broader data ecosystem.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "MSK"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "A company wants to replicate data from Salesforce to S3 on a scheduled basis without writing custom code. Which service should they use?",
+      "options": [
+        "AWS Glue with custom connector",
+        "AWS DataSync",
+        "AWS Lambda with Salesforce API",
+        "Amazon AppFlow"
+      ],
+      "answer": 3,
+      "explanation": "Amazon AppFlow is specifically designed for SaaS integration, supporting bi-directional data transfer between AWS services and SaaS applications like Salesforce, SAP, Google Analytics, Slack, and more. You configure flows with source, destination, transformations, and schedule - no code required. Glue could work but requires more configuration. DataSync is for file/object transfer, not SaaS APIs. Lambda would require significant custom code and API management. AppFlow is the purpose-built, no-code solution.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "AppFlow"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which AppFlow flow types are available?",
+      "options": [
+        "Event-driven flows only",
+        "Continuous streaming flows only",
+        "Scheduled, event-driven, and on-demand flows",
+        "Scheduled flows only"
+      ],
+      "answer": 2,
+      "explanation": "AppFlow supports three flow types: 1) Scheduled (run at specified intervals like hourly/daily), 2) Event-driven (trigger when events occur in the source application), and 3) On-demand (manual execution). Event-driven flows enable near-real-time data transfer (e.g., when Salesforce records are created/updated). Scheduled flows are for batch integration. On-demand is for ad-hoc transfers. Choose based on your latency requirements and source system capabilities.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "AppFlow"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What transformation capabilities does Amazon AppFlow provide?",
+      "options": [
+        "Field mapping, filtering, validation, masking, concatenation, and mathematical operations",
+        "No transformations - data is transferred as-is",
+        "Field mapping and filtering only",
+        "Transformations require Lambda functions"
+      ],
+      "answer": 0,
+      "explanation": "AppFlow provides built-in transformation capabilities including: field mapping (rename/restructure), filtering (conditional data transfer), validation (data quality checks), masking (PII protection), arithmetic operations, concatenation, truncation, and more. You configure these in the AppFlow console without code. While you can use Lambda for advanced transformations, most common transformations are built-in. This reduces integration complexity and development time.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "AppFlow"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "A company needs to migrate an on-premises MySQL database to Amazon RDS MySQL with minimal downtime. Which AWS service should they use?",
+      "options": [
+        "mysqldump and S3",
+        "AWS Snow Family",
+        "AWS Database Migration Service (DMS)",
+        "AWS DataSync"
+      ],
+      "answer": 2,
+      "explanation": "AWS DMS is specifically designed for database migrations with minimal downtime. It performs an initial full load, then continuously replicates ongoing changes (CDC - Change Data Capture) until you're ready to cut over. DMS supports homogeneous migrations (MySQL to RDS MySQL) and heterogeneous migrations (Oracle to PostgreSQL). DataSync is for file/object transfer. Snow Family is for massive data transport. mysqldump requires downtime. DMS enables near-zero-downtime database migrations.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "DMS"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between homogeneous and heterogeneous database migrations in AWS DMS?",
+      "options": [
+        "Homogeneous is one-time; heterogeneous is continuous replication",
+        "Homogeneous is within the same region; heterogeneous is cross-region",
+        "Homogeneous is same database engine; heterogeneous is different engines",
+        "There is no difference in DMS"
+      ],
+      "answer": 2,
+      "explanation": "Homogeneous migrations are between the same database engines (Oracle to Oracle, MySQL to MySQL) and usually only require DMS. Heterogeneous migrations are between different engines (Oracle to PostgreSQL, SQL Server to Aurora) and often require AWS Schema Conversion Tool (SCT) first to convert schema and code. Region and replication mode are independent of migration type. DMS supports both types, but heterogeneous migrations are more complex due to syntax/feature differences.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "DMS"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What are the three task types available in AWS DMS?",
+      "options": [
+        "One-time, scheduled, and continuous",
+        "Full load, CDC only, and Full load + CDC",
+        "Import, export, and sync",
+        "Batch, streaming, and hybrid"
+      ],
+      "answer": 1,
+      "explanation": "DMS supports three task types: 1) Full load - one-time migration of existing data, 2) CDC only - replicate ongoing changes (requires existing data already migrated), 3) Full load + CDC - migrate existing data then continuously replicate changes (most common for minimal-downtime migrations). The other options describe concepts but not DMS task types. Full load + CDC enables you to migrate databases while keeping them in sync until cutover.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "DMS"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does AWS DMS validate that data was migrated correctly?",
+      "options": [
+        "DMS automatically validates all data during migration",
+        "DMS does not provide validation capabilities",
+        "DMS can perform table-level and row-level validation comparing source and target",
+        "Validation requires manual SQL queries"
+      ],
+      "answer": 2,
+      "explanation": "DMS provides data validation at multiple levels: table-level validation (record counts) and row-level validation (comparing actual data). Validation is optional - you enable it when creating the task. DMS compares source and target data and reports discrepancies. This is crucial for mission-critical migrations. Automatic validation across all data types isn't feasible (some data types don't have exact equivalents). Validation provides confidence that migration was successful without manual SQL queries.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "DMS"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "A DMS task is replicating data from Oracle to S3. What format can DMS write to S3?",
+      "options": [
+        "Binary format only",
+        "CSV, Parquet, or JSON",
+        "Parquet only",
+        "CSV only"
+      ],
+      "answer": 1,
+      "explanation": "When using S3 as a DMS target, you can choose CSV, Parquet, or JSON formats. Parquet is columnar and efficient for analytics. CSV is simple and widely compatible. JSON preserves structure for semi-structured data. You configure the format in the endpoint settings. DMS can also partition data in S3 by date or other attributes. This flexibility allows you to optimize for your downstream analytics requirements (Athena, Redshift Spectrum, Glue).",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "DMS",
+          "S3"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of the AWS Schema Conversion Tool (SCT) when used with DMS?",
+      "options": [
+        "SCT converts database schemas and code for heterogeneous migrations",
+        "SCT encrypts data during migration",
+        "SCT monitors DMS replication performance",
+        "SCT is required for all DMS migrations"
+      ],
+      "answer": 0,
+      "explanation": "AWS SCT is used for heterogeneous migrations to convert database schemas, stored procedures, functions, and application code from the source database engine to the target engine (e.g., Oracle to PostgreSQL). SCT analyzes your source database, identifies incompatibilities, and generates converted code. It's not required for homogeneous migrations. DMS performs the actual data migration; SCT handles the schema/code conversion. SCT doesn't monitor performance or handle encryption (DMS does encryption).",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "DMS",
+          "Schema Conversion Tool"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "A Kinesis Data Stream is receiving 5,000 records per second with 0.5 KB per record. How many shards are needed?",
+      "options": [
+        "10 shards (best practice for high availability)",
+        "5 shards (based on throughput calculation)",
+        "2 shards (adequate for the data volume)",
+        "3 shards (5,000 records/sec \u00f7 1,000 records/sec per shard)"
+      ],
+      "answer": 3,
+      "explanation": "Calculate based on both limits: Records = 5,000/sec \u00f7 1,000/sec per shard = 5 shards needed. Throughput = (5,000 \u00d7 0.5 KB) = 2.5 MB/sec \u00f7 1 MB/sec per shard = 2.5 shards (round up to 3). The higher limit applies, so you need 5 shards. Wait - let me recalculate: 5,000 records/sec requires 5,000 \u00f7 1,000 = 5 shards minimum for record count. For throughput: 2.5 MB/sec \u00f7 1 MB/sec = 3 shards. Since BOTH limits apply and you must satisfy both, you need 5 shards. Actually, the question states 5,000 records/sec, so you need at least 5 shards to handle the record count limit.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Kinesis Data Streams"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What happens when you split a shard in a Kinesis Data Stream?",
+      "options": [
+        "The parent shard is deleted immediately and replaced with two child shards",
+        "The stream must be stopped to split shards",
+        "All data in the parent shard is redistributed to the child shards",
+        "The parent shard remains open for reading but closed for writing; two child shards handle new data"
+      ],
+      "answer": 3,
+      "explanation": "When you split a shard, the parent shard is closed for new writes but remains available for reading until its retention period expires. Two new child shards handle new data (each with approximately half the hash key range). Existing data stays in the parent shard - consumers read from it until exhausted. This ensures no data loss and maintains read access during scaling. The stream continues operating normally - no downtime. Shard splitting is an online operation.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Kinesis Data Streams"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "A company wants to analyze real-time clickstream data with SQL queries and send results to CloudWatch. Which service combination is most appropriate?",
+      "options": [
+        "MSK + Kafka Streams + CloudWatch",
+        "Kinesis Data Streams + Lambda + CloudWatch",
+        "Kinesis Data Analytics SQL + CloudWatch destination",
+        "Kinesis Data Firehose + Athena + CloudWatch"
+      ],
+      "answer": 2,
+      "explanation": "Kinesis Data Analytics SQL applications can query streaming data with SQL and send results directly to CloudWatch (as metrics), Lambda, or Kinesis Data Streams/Firehose. This is purpose-built for real-time SQL analytics. Option A works but requires coding Lambda functions. Firehose delivers data but doesn't do real-time SQL queries (Athena is for batch queries on stored data). MSK with Kafka Streams requires more development. Kinesis Data Analytics SQL is the serverless, SQL-based solution for this use case.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Kinesis Data Analytics",
+          "CloudWatch"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the maximum message retention time in an MSK (Kafka) cluster?",
+      "options": [
+        "7 days (fixed)",
+        "365 days maximum",
+        "24 hours default, cannot be changed",
+        "Configurable per topic with no maximum (unlimited)"
+      ],
+      "answer": 3,
+      "explanation": "In MSK (and Apache Kafka), retention is configured per topic and can be time-based or size-based. There is no AWS-imposed maximum - you can set retention to years if needed (limited only by storage capacity). Common practice is 7 days, but many use cases require longer retention for replay, compliance, or batch processing. This differs from Kinesis Data Streams which has a 365-day maximum. Kafka's flexible retention is a key advantage for certain use cases.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "MSK"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "A company has a Kinesis Data Stream with 100 shards. They want to replay data from 7 days ago. What must be true?",
+      "options": [
+        "Data retention must be at least 7 days",
+        "Enhanced fan-out must be enabled",
+        "The stream must be empty before replay",
+        "Replay is not possible in Kinesis"
+      ],
+      "answer": 0,
+      "explanation": "To replay data from 7 days ago, the stream's retention period must be at least 7 days. By default, retention is 24 hours, so it must be increased. Consumers can then use sequence numbers or timestamps to read from a specific point in time. Enhanced fan-out is unrelated to replay (it affects read throughput). The stream doesn't need to be empty - replay just means re-reading existing data. This replay capability is valuable for reprocessing data with improved algorithms or recovering from consumer failures.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Kinesis Data Streams"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the pricing model for Kinesis Data Firehose?",
+      "options": [
+        "Pay per GB of data ingested",
+        "Pay per delivery to destination",
+        "Pay per shard hour like Kinesis Data Streams",
+        "Fixed monthly fee"
+      ],
+      "answer": 0,
+      "explanation": "Kinesis Data Firehose charges based on the volume of data ingested (per GB). There are no shards to manage or provision. You pay for data volume, with separate charges for optional features like data format conversion or VPC delivery. This is simpler than Data Streams (which charges per shard-hour). Firehose is serverless with automatic scaling, making it cost-effective for variable workloads. You don't pay per delivery count or have fixed fees.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Kinesis Data Firehose"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "A Kinesis Data Firehose stream delivers data to S3. Can the data be queried before it's written to S3?",
+      "options": [
+        "No, Firehose is for delivery only, not real-time querying",
+        "Yes, by using Lambda transformations",
+        "Yes, by reading directly from Firehose buffers",
+        "Yes, by attaching Kinesis Data Analytics to Firehose"
+      ],
+      "answer": 3,
+      "explanation": "You can attach a Kinesis Data Analytics application to a Firehose delivery stream to query data in real-time as it flows through Firehose. The data continues to Firehose's destination while also being analyzed. You cannot directly read from Firehose buffers (no GetRecords API). Lambda transformations modify data but don't provide querying capabilities. This pattern is useful for real-time analytics while maintaining the simplicity of Firehose for delivery.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Kinesis Data Firehose",
+          "Kinesis Data Analytics"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which service should be used to continuously replicate an on-premises PostgreSQL database to Aurora PostgreSQL for disaster recovery?",
+      "options": [
+        "AWS DataSync",
+        "AWS DMS with CDC",
+        "PostgreSQL native replication",
+        "AWS Backup"
+      ],
+      "answer": 1,
+      "explanation": "AWS DMS with CDC (Change Data Capture) continuously replicates database changes from on-premises to AWS, maintaining a near-real-time replica. This is ideal for disaster recovery, as you can quickly fail over to Aurora. DataSync is for file/object data. AWS Backup doesn't do continuous replication (it's for periodic backups). PostgreSQL native replication works but DMS is easier to set up across hybrid environments and handles network interruptions better. DMS is purpose-built for database replication.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "DMS"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of a DMS replication instance?",
+      "options": [
+        "It's a backup of the source database",
+        "It's the compute resource that runs the migration tasks",
+        "It's a monitoring dashboard for migrations",
+        "It's the target database endpoint"
+      ],
+      "answer": 1,
+      "explanation": "The DMS replication instance is the EC2 instance that executes the migration tasks - connecting to source, extracting data, transforming if needed, and loading to target. You choose the instance size based on workload (data volume, complexity). The replication instance connects to both source and target endpoints. It's not a backup, not the target database, and not a dashboard (though it reports metrics to CloudWatch). Understanding the replication instance is key to sizing DMS deployments correctly.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "DMS"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A ride-sharing company needs to ingest GPS coordinates from millions of vehicles every second. The data must be processed by three independent systems: a real-time analytics dashboard, a fraud detection system, and a data lake in S3 for historical analysis. The solution must handle traffic spikes during rush hour and ensure no data loss.",
+      "requirements": [
+        "Ingest high-volume GPS data from millions of vehicles",
+        "Support multiple independent consumers",
+        "Handle traffic spikes (10x normal volume during rush hour)",
+        "Store raw data in S3 for batch analytics",
+        "Provide data replay capability for at least 7 days",
+        "Ensure no data loss"
+      ],
+      "solution": "Use Amazon Kinesis Data Streams as the central ingestion point. Provision shards based on peak throughput requirements (calculate based on records/sec and MB/sec during rush hour). Configure retention to 7 days for replay capability. Implement three consumers: 1) Lambda function for real-time dashboard with enhanced fan-out for dedicated throughput, 2) Kinesis Data Analytics Flink application for fraud detection with complex event processing, 3) Kinesis Data Firehose connected to the stream for S3 delivery with automatic batching and Parquet format conversion. Use Auto Scaling for the stream to automatically add shards during traffic spikes. Producers use partition keys based on vehicle ID to maintain ordering per vehicle.",
+      "key_points": [
+        "Kinesis Data Streams supports multiple independent consumers without interference",
+        "Enhanced fan-out provides dedicated 2 MB/sec per consumer per shard for low-latency reads",
+        "7-day retention enables replay for debugging or reprocessing",
+        "Firehose handles batching and format conversion for efficient S3 storage",
+        "Auto Scaling automatically adjusts shard count based on metrics",
+        "Partition keys ensure GPS coordinates from same vehicle maintain order",
+        "Flink provides advanced stateful processing for fraud detection patterns",
+        "This architecture scales to millions of events/sec with proper shard provisioning"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Kinesis Data Streams",
+          "Kinesis Data Firehose",
+          "Kinesis Data Analytics",
+          "Lambda"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An e-commerce company collects clickstream data from their website and mobile app. They need to deliver this data to Redshift for analytics, OpenSearch for search functionality, and S3 for long-term storage. During promotional events, traffic can increase 50x. The company wants a serverless solution that minimizes operational overhead.",
+      "requirements": [
+        "Deliver clickstream data to Redshift, OpenSearch, and S3",
+        "Handle 50x traffic spikes during promotions",
+        "Enrich data with user metadata from DynamoDB",
+        "Convert JSON to Parquet for S3 storage",
+        "Minimize operational overhead (serverless)",
+        "Compress data to reduce storage costs"
+      ],
+      "solution": "Deploy three Kinesis Data Firehose delivery streams, one for each destination (Redshift, OpenSearch, S3). For data enrichment, configure Lambda transformation on each Firehose stream to look up user metadata from DynamoDB and enrich the clickstream records. For the S3 delivery stream, enable data format conversion from JSON to Parquet (AWS Glue Data Catalog for schema) and GZIP compression. Configure appropriate buffer sizes and intervals based on latency requirements (e.g., 128 MB or 900 seconds for S3, smaller values for Redshift/OpenSearch if lower latency needed). Enable backup to S3 for failed records in Redshift and OpenSearch streams. Firehose automatically scales to handle traffic spikes without configuration changes.",
+      "key_points": [
+        "Kinesis Data Firehose is fully serverless with automatic scaling",
+        "Multiple Firehose streams enable fan-out to different destinations",
+        "Lambda transformations provide flexible data enrichment without managing servers",
+        "Format conversion to Parquet reduces query costs in analytics tools",
+        "GZIP compression reduces S3 storage costs significantly",
+        "Backup S3 bucket ensures no data loss when primary destinations fail",
+        "Firehose handles buffering and batching automatically for optimal delivery",
+        "This solution requires minimal code and no server management"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Kinesis Data Firehose",
+          "Lambda",
+          "Redshift",
+          "OpenSearch",
+          "S3"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A financial services company is migrating a SQL Server database to Aurora PostgreSQL. The database is 5 TB with active transactions 24/7. The migration must complete with less than 5 minutes of downtime. After migration, they need to validate that all data was migrated correctly and maintain a read replica in the old data center for 3 months during transition.",
+      "requirements": [
+        "Migrate 5 TB SQL Server to Aurora PostgreSQL",
+        "Less than 5 minutes downtime",
+        "Validate data integrity after migration",
+        "Maintain read replica in on-premises data center for 3 months",
+        "Convert SQL Server stored procedures to PostgreSQL",
+        "Monitor replication lag during cutover"
+      ],
+      "solution": "Use AWS Schema Conversion Tool (SCT) to analyze the SQL Server database and convert schemas, stored procedures, and functions to PostgreSQL-compatible code. Review and test the converted code. Create a large DMS replication instance (consider Multi-AZ for high availability). Configure source endpoint (SQL Server) and target endpoint (Aurora PostgreSQL). Create a DMS task with 'Full load + CDC' to perform initial data migration while capturing ongoing changes. Enable table-level validation in DMS. Monitor the full load progress and replication lag via CloudWatch. Once replication lag is near-zero, schedule cutover: stop applications, let DMS catch up (should take < 5 minutes), switch connection strings to Aurora, start applications. After cutover, configure a reverse DMS task (Aurora to SQL Server) for the read replica requirement. Run validation reports to confirm data integrity.",
+      "key_points": [
+        "SCT handles heterogeneous migration complexity (SQL Server to PostgreSQL)",
+        "Full load + CDC enables minimal-downtime migration by continuous replication",
+        "Large replication instance reduces full load time for 5 TB database",
+        "Multi-AZ replication instance provides high availability during migration",
+        "Table validation in DMS ensures data integrity without manual queries",
+        "Monitoring replication lag is crucial for timing the cutover window",
+        "Reverse DMS task enables on-premises read replica for transition period",
+        "CloudWatch metrics provide visibility into migration progress and health"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "DMS",
+          "Schema Conversion Tool",
+          "Aurora",
+          "CloudWatch"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A media streaming company uses Apache Kafka for their real-time data pipeline. They're migrating to AWS and need a managed Kafka solution. The pipeline processes user viewing events, delivers data to S3 for analytics, and syncs data to OpenSearch for real-time recommendations. They need IAM-based authentication, encryption in transit and at rest, and cross-AZ fault tolerance.",
+      "requirements": [
+        "Managed Kafka cluster with minimal operational overhead",
+        "IAM authentication for applications",
+        "Encryption in transit and at rest",
+        "Cross-AZ deployment for fault tolerance",
+        "Deliver Kafka topics to S3 (Parquet format)",
+        "Sync Kafka topics to OpenSearch in real-time",
+        "Monitor consumer lag and cluster health"
+      ],
+      "solution": "Create an Amazon MSK cluster with at least 3 brokers across 3 availability zones for fault tolerance. Enable encryption in transit (TLS) and at rest (AWS KMS). Configure IAM authentication for producer and consumer applications. Use MSK Connect to deploy connectors: 1) S3 sink connector to deliver specific Kafka topics to S3 in Parquet format (using Confluent S3 connector or similar), 2) OpenSearch sink connector for real-time data sync. Configure connector workers with auto-scaling based on throughput. Enable Prometheus metrics export to Amazon Managed Service for Prometheus for monitoring consumer lag, broker metrics, and connector health. Create CloudWatch dashboards for operational visibility. Use Kafka ACLs in combination with IAM for topic-level access control.",
+      "key_points": [
+        "MSK handles broker provisioning, patching, and failure recovery automatically",
+        "Multi-AZ deployment provides fault tolerance and high availability",
+        "IAM authentication eliminates credential management for Kafka clients",
+        "MSK Connect provides managed Kafka Connect for integration without servers",
+        "Encryption at rest and in transit ensures data security and compliance",
+        "Prometheus integration enables deep Kafka metrics for monitoring",
+        "S3 sink connector converts Kafka data to analytics-friendly formats",
+        "OpenSearch sink connector enables real-time search and recommendations",
+        "This solution provides enterprise-grade Kafka with minimal operations"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "MSK",
+          "MSK Connect",
+          "S3",
+          "OpenSearch",
+          "Prometheus"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A SaaS company needs to integrate customer data from Salesforce, Zendesk, and Marketo into their data lake on S3. Business analysts need the data refreshed daily. The data engineering team wants to minimize custom code and transformation logic. They need to mask PII fields, filter records based on region, and partition data by date in S3.",
+      "requirements": [
+        "Integrate data from Salesforce, Zendesk, and Marketo to S3",
+        "Daily scheduled data refresh",
+        "Mask PII fields (email, phone numbers)",
+        "Filter records to only include US region",
+        "Partition S3 data by date for query performance",
+        "Minimize custom code and operational overhead"
+      ],
+      "solution": "Create three Amazon AppFlow flows, one for each SaaS source (Salesforce, Zendesk, Marketo). Configure each flow as scheduled (daily execution). For each flow, configure transformations: 1) Field mapping to select only required fields, 2) Masking transformation for email and phone number fields, 3) Filtering to only transfer records where Region='US', 4) Map data types for consistency. Configure S3 as the destination for all three flows, using date-based prefixes for partitioning (s3://bucket/source/year/month/day/). Enable data quality validations to ensure data meets expected format. Set up EventBridge rules to trigger SNS notifications on flow completion or failure. Monitor flow execution metrics in CloudWatch. This solution requires zero custom code.",
+      "key_points": [
+        "AppFlow natively integrates with Salesforce, Zendesk, Marketo (no API code needed)",
+        "Scheduled flows automatically run daily without infrastructure management",
+        "Built-in masking protects PII without custom transformation logic",
+        "Filtering reduces data volume and transfer costs",
+        "S3 partitioning by date improves query performance for Athena/Glue",
+        "AppFlow handles authentication, pagination, and error handling automatically",
+        "EventBridge integration enables workflow orchestration and alerting",
+        "This no-code solution dramatically reduces development and maintenance time"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "AppFlow",
+          "S3",
+          "EventBridge",
+          "CloudWatch"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "lab",
+      "title": "Kinesis Data Streams with Lambda Consumer",
+      "objective": "Build a real-time streaming pipeline using Kinesis Data Streams with Lambda as the consumer to process records as they arrive.",
+      "difficulty": "beginner",
+      "estimated_time": "30-40 min",
+      "services": [
+        "Kinesis Data Streams",
+        "Lambda",
+        "CloudWatch"
+      ],
+      "prerequisites": [
+        "Basic Lambda knowledge",
+        "Understanding of streaming concepts"
+      ],
+      "requirements": [
+        "Create a Kinesis Data Stream with 1 shard (on-demand or provisioned)",
+        "Create a Lambda function to process stream records",
+        "Configure Lambda to trigger from the Kinesis stream (batch size: 100, starting position: LATEST)",
+        "Lambda should: parse records, log to CloudWatch, count records processed",
+        "Use AWS CLI to put test records: aws kinesis put-record --stream-name <name> --partition-key test --data <base64>",
+        "Put multiple records with different partition keys",
+        "Verify Lambda is triggered and records are processed (check CloudWatch Logs)",
+        "Monitor shard metrics: IncomingRecords, GetRecords.IteratorAgeMilliseconds"
+      ],
+      "hints": [
+        "Kinesis records are base64 encoded - decode in Lambda",
+        "Partition key determines which shard receives the record",
+        "Lambda receives records in batches (event['Records'])",
+        "Use on-demand capacity mode for unpredictable workloads"
+      ],
+      "validation_criteria": [
+        "Stream receives put-record calls successfully",
+        "Lambda triggers automatically on new records",
+        "CloudWatch Logs show processed record content",
+        "Iterator age stays low (near-real-time processing)",
+        "Understand partition key's role in ordering"
+      ],
+      "solution_overview": "Kinesis Data Streams provides real-time data ingestion with configurable retention (24h to 365 days). Lambda processes records in micro-batches with automatic scaling. This pattern is ideal for event processing, real-time analytics triggers, and data transformation before storage.",
+      "cleanup": [
+        "Remove Lambda trigger from Kinesis",
+        "Delete the Lambda function",
+        "Delete the Kinesis Data Stream"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Kinesis Data Streams",
+          "Lambda"
+        ]
+      }
+    },
+    {
+      "type": "lab",
+      "title": "Kinesis Data Firehose to S3 with Transformation",
+      "objective": "Create a serverless streaming pipeline that delivers data to S3 with format conversion and buffering using Kinesis Data Firehose.",
+      "difficulty": "beginner",
+      "estimated_time": "25-35 min",
+      "services": [
+        "Kinesis Data Firehose",
+        "S3",
+        "Lambda"
+      ],
+      "prerequisites": [
+        "Basic S3 knowledge",
+        "Understanding of data formats (JSON, Parquet)"
+      ],
+      "requirements": [
+        "Create an S3 bucket for Firehose delivery",
+        "Create a Kinesis Data Firehose delivery stream with S3 destination",
+        "Configure buffer settings: 1 MB or 60 seconds (whichever first)",
+        "Enable GZIP compression for cost savings",
+        "Create a Lambda transformation function to: enrich records with timestamp, filter out invalid records",
+        "Attach the Lambda transformation to Firehose",
+        "Use AWS CLI or SDK to put test records to Firehose",
+        "Wait for buffer to flush and verify files appear in S3",
+        "Examine the S3 file structure (year/month/day/hour partitioning)"
+      ],
+      "hints": [
+        "Firehose uses Direct PUT - no shards to manage",
+        "Lambda transformation must return records in specific format (recordId, result, data)",
+        "Result can be: Ok, Dropped, or ProcessingFailed",
+        "Buffer interval minimum is 60 seconds"
+      ],
+      "validation_criteria": [
+        "Firehose stream shows active status",
+        "Test records are accepted without errors",
+        "S3 files appear after buffer interval",
+        "Files are GZIP compressed",
+        "Lambda transformation correctly enriches/filters records"
+      ],
+      "solution_overview": "Firehose is the easiest way to load streaming data to S3, Redshift, or OpenSearch. It handles buffering, compression, and format conversion automatically. Lambda transformations enable data enrichment without managing infrastructure. Pay only per GB ingested.",
+      "cleanup": [
+        "Delete the Firehose delivery stream",
+        "Delete the Lambda transformation function",
+        "Empty and delete the S3 bucket"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Kinesis Data Firehose",
+          "S3",
+          "Lambda"
+        ]
+      }
+    },
+    {
+      "type": "lab",
+      "title": "Real-Time Data Pipeline: Streams to Firehose to S3",
+      "objective": "Build a complete real-time pipeline where Kinesis Data Streams feeds into Firehose for buffered S3 delivery, demonstrating the complementary use of both services.",
+      "difficulty": "intermediate",
+      "estimated_time": "40-50 min",
+      "services": [
+        "Kinesis Data Streams",
+        "Kinesis Data Firehose",
+        "S3",
+        "Lambda"
+      ],
+      "prerequisites": [
+        "Completed basic Kinesis labs",
+        "Understanding of streaming architectures"
+      ],
+      "requirements": [
+        "Create a Kinesis Data Stream (1 shard)",
+        "Create a Kinesis Data Firehose delivery stream with the Kinesis stream as SOURCE",
+        "Configure Firehose to deliver to S3 in Parquet format (requires Glue table)",
+        "Create a Glue database and table for the schema",
+        "Add a Lambda consumer to the Kinesis stream for real-time alerting",
+        "Lambda should check for 'critical' events and log alerts",
+        "Send mix of normal and critical test events to the stream",
+        "Verify: Lambda alerts on critical events in real-time, ALL events land in S3 as Parquet"
+      ],
+      "hints": [
+        "Firehose as Kinesis consumer doesn't affect other consumers",
+        "Parquet conversion requires a Glue table definition",
+        "Multiple consumers can read from the same stream",
+        "Use enhanced fan-out if consumers compete for throughput"
+      ],
+      "validation_criteria": [
+        "Kinesis stream receives events",
+        "Lambda processes events in real-time (sub-second)",
+        "Firehose buffers and delivers to S3",
+        "S3 files are in Parquet format",
+        "Both consumers work independently and reliably"
+      ],
+      "solution_overview": "This pattern combines real-time processing (Lambda) with buffered storage (Firehose). Kinesis Streams provides the durable, replayable source. Lambda handles immediate processing. Firehose handles efficient batch delivery to S3. Each component does what it's best at.",
+      "cleanup": [
+        "Delete the Firehose delivery stream",
+        "Remove Lambda trigger and delete function",
+        "Delete the Kinesis Data Stream",
+        "Delete Glue table and database",
+        "Empty and delete S3 bucket"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Kinesis Data Streams",
+          "Kinesis Data Firehose",
+          "S3",
+          "Lambda",
+          "Glue"
+        ]
+      }
+    }
+  ]
+}

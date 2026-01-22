@@ -1,0 +1,736 @@
+{
+  "topic": "Database Architecture",
+  "category": "architect",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is the primary use case for Aurora Global Database?",
+      "options": [
+        "Multi-master writes across regions",
+        "Cross-region disaster recovery with sub-second replication and fast failover",
+        "Automatic database sharding",
+        "Automatic schema migrations"
+      ],
+      "answer": 1,
+      "explanation": "Aurora Global Database enables cross-region disaster recovery with typically sub-second replication lag. Secondary regions can be promoted to primary in under a minute. It uses dedicated infrastructure for replication, separate from the database processing. Note: It's not multi-master - writes go to one primary region.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Aurora"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is Aurora Serverless v2 and when should you use it?",
+      "options": [
+        "Aurora without storage costs",
+        "A serverless data warehouse",
+        "Auto-scaling Aurora that scales capacity in fine-grained increments based on demand",
+        "A version of Aurora that runs on Lambda"
+      ],
+      "answer": 2,
+      "explanation": "Aurora Serverless v2 automatically scales database capacity in fine-grained increments (0.5 ACU) based on application demand. It scales in seconds without disruption. Use it for variable/unpredictable workloads, dev/test environments, or applications with infrequent usage. It supports all Aurora features including Global Database and read replicas.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Aurora"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is Aurora cloning and what is its primary benefit?",
+      "options": [
+        "Creating a copy of data by copying all storage blocks",
+        "Creating a copy that initially shares storage with the source using copy-on-write, making it fast and space-efficient",
+        "Replicating data to another region",
+        "Creating a read replica"
+      ],
+      "answer": 1,
+      "explanation": "Aurora cloning uses copy-on-write protocol - the clone initially shares the same data pages as the source. New pages are only created when data is modified. This makes cloning fast (minutes regardless of size) and space-efficient (you only pay for changed data). Ideal for testing against production data.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Aurora"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How many read replicas can an Aurora cluster have, and where can they be located?",
+      "options": [
+        "5 replicas, same AZ only",
+        "Unlimited replicas",
+        "15 replicas, same region or cross-region",
+        "15 replicas, same region only"
+      ],
+      "answer": 2,
+      "explanation": "Aurora supports up to 15 read replicas in the same region sharing the same cluster storage. You can also create cross-region read replicas for disaster recovery or global reads. Cross-region replicas use Aurora's replication (not MySQL/PostgreSQL native replication) with typically less than 1 second lag.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Aurora"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between Aurora cluster endpoint, reader endpoint, and instance endpoint?",
+      "options": [
+        "Cluster endpoint connects to primary for writes; reader endpoint load-balances reads across replicas; instance endpoint connects to a specific instance",
+        "Instance endpoints are only for monitoring",
+        "They are all the same",
+        "Reader endpoint is for the primary instance"
+      ],
+      "answer": 0,
+      "explanation": "Cluster endpoint always points to the current primary instance for write operations. Reader endpoint load-balances connections across available read replicas. Instance endpoints connect to specific instances (useful for workload isolation). Custom endpoints can group specific instances for different workload types.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Aurora"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What happens during an Aurora failover?",
+      "options": [
+        "Traffic is redirected to another region",
+        "An existing read replica is promoted to primary, typically completing in under 30 seconds",
+        "A new instance is provisioned from the last backup",
+        "The database is unavailable until manual intervention"
+      ],
+      "answer": 1,
+      "explanation": "Aurora failover promotes an existing read replica to primary, typically completing in under 30 seconds. If no replica exists, Aurora creates a new primary (takes longer). Failover priority can be configured per instance. The cluster endpoint automatically updates to point to the new primary.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Aurora"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a DynamoDB Global Secondary Index (GSI)?",
+      "options": [
+        "An index with a different partition key and optional sort key, stored separately from the base table",
+        "An index that must have the same partition key as the base table",
+        "An index for cross-region queries",
+        "An index that can only be created at table creation time"
+      ],
+      "answer": 0,
+      "explanation": "A GSI has its own partition key and optional sort key, different from the base table. It's stored as a separate table and has its own provisioned throughput. GSIs can be created anytime. They support eventual consistency only. You can have up to 20 GSIs per table.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "DynamoDB"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a DynamoDB Local Secondary Index (LSI)?",
+      "options": [
+        "An index for local development only",
+        "An index with the same partition key as the base table but a different sort key, sharing the table's throughput",
+        "An index stored in a different region",
+        "An index that can be added after table creation"
+      ],
+      "answer": 1,
+      "explanation": "An LSI shares the same partition key as the base table but has a different sort key. LSIs share the table's provisioned throughput and storage (10 GB limit per partition key). LSIs must be created at table creation time and cannot be added later. You can have up to 5 LSIs per table.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "DynamoDB"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between DynamoDB provisioned and on-demand capacity modes?",
+      "options": [
+        "Provisioned requires specifying RCU/WCU upfront; on-demand automatically scales and charges per request",
+        "Provisioned is serverless; on-demand requires capacity planning",
+        "Provisioned mode doesn't support auto-scaling",
+        "On-demand has lower latency"
+      ],
+      "answer": 0,
+      "explanation": "Provisioned mode requires you to specify read/write capacity units (RCU/WCU). You can enable auto-scaling to adjust capacity based on utilization. On-demand mode automatically handles any traffic level and charges per request. On-demand is good for unpredictable workloads; provisioned is more cost-effective for steady traffic.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "DynamoDB"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is DynamoDB Accelerator (DAX)?",
+      "options": [
+        "A feature to accelerate DynamoDB writes",
+        "A data compression feature",
+        "A global table replication feature",
+        "An in-memory caching layer for DynamoDB with microsecond latency for reads"
+      ],
+      "answer": 3,
+      "explanation": "DAX is a fully managed, in-memory cache for DynamoDB that provides microsecond response times for read-heavy workloads. It's API-compatible with DynamoDB (minimal code changes). DAX handles cache invalidation automatically. It runs in your VPC and supports encryption. Best for read-heavy, latency-sensitive applications.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "DynamoDB",
+          "DAX"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What are DynamoDB Streams used for?",
+      "options": [
+        "Streaming video content",
+        "Capturing time-ordered changes to items in a table for triggers, replication, or analytics",
+        "Improving read performance",
+        "Compressing data"
+      ],
+      "answer": 1,
+      "explanation": "DynamoDB Streams capture item-level changes (insert, update, delete) in time-ordered sequence. Streams retain data for 24 hours. Common use cases: triggering Lambda functions, replicating data, maintaining materialized views, and audit logging. Streams are the foundation for Global Tables replication.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "DynamoDB"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is DynamoDB Global Tables?",
+      "options": [
+        "Tables with global secondary indexes",
+        "Tables stored in Amazon S3",
+        "Multi-region, multi-active tables with automatic replication and conflict resolution",
+        "Tables that can be accessed from any region via a global endpoint"
+      ],
+      "answer": 2,
+      "explanation": "Global Tables provide multi-region, fully replicated tables with active-active configuration. Writes can occur in any region and are propagated to all other regions (typically sub-second). Conflicts are resolved using last-writer-wins. Useful for globally distributed applications requiring low-latency access worldwide.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "DynamoDB"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "When should you use ElastiCache Redis over ElastiCache Memcached?",
+      "options": [
+        "When you need multi-threaded performance",
+        "When using PHP applications",
+        "When you need simple string caching only",
+        "When you need persistence, replication, complex data types, or pub/sub messaging"
+      ],
+      "answer": 3,
+      "explanation": "Choose Redis when you need: data persistence (snapshots, AOF), replication and Multi-AZ, complex data types (lists, sets, sorted sets, hashes), pub/sub, Lua scripting, or transactions. Choose Memcached for simple caching with multi-threaded performance and horizontal scaling via sharding.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "ElastiCache"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is ElastiCache Redis cluster mode?",
+      "options": [
+        "A mode that partitions data across multiple shards for horizontal scaling",
+        "A mode that enables encryption",
+        "A mode that enables Multi-AZ deployment",
+        "A mode for running Redis in a VPC"
+      ],
+      "answer": 0,
+      "explanation": "Cluster mode enables data partitioning (sharding) across multiple node groups (shards). Each shard has a primary and optional replicas. This allows horizontal scaling beyond a single node's memory/throughput limits. Without cluster mode, all data must fit on a single node (though you can have replicas for reads).",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "ElastiCache"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What replication options does ElastiCache Redis provide for high availability?",
+      "options": [
+        "Cross-region replication only",
+        "No replication options available",
+        "Read replicas within the same AZ only",
+        "Read replicas across AZs with automatic failover (Multi-AZ)"
+      ],
+      "answer": 3,
+      "explanation": "ElastiCache Redis supports read replicas across multiple AZs with automatic failover. In cluster mode disabled, you have one primary with up to 5 replicas. In cluster mode enabled, each shard can have up to 5 replicas. Multi-AZ with automatic failover promotes a replica when the primary fails.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "ElastiCache"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the maximum storage size for an Aurora cluster?",
+      "options": [
+        "64 TB",
+        "256 TB",
+        "128 TB",
+        "Unlimited"
+      ],
+      "answer": 2,
+      "explanation": "Aurora storage automatically grows in 10 GB increments up to a maximum of 128 TB. Storage is distributed across multiple SSDs and automatically striped across hundreds of storage nodes. You don't need to provision storage in advance - it scales automatically based on data volume.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Aurora"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is Aurora Backtrack?",
+      "options": [
+        "A feature to rewind the database to a specific point in time without restoring from backup",
+        "A feature to restore from automated backups",
+        "A log shipping mechanism",
+        "A feature to track database schema changes"
+      ],
+      "answer": 0,
+      "explanation": "Aurora Backtrack allows you to rewind a database cluster to a specific point in time without restoring from backup. It's much faster than traditional point-in-time recovery because it uses change records stored in the cluster. Configure a backtrack window (up to 72 hours). Only available for MySQL-compatible Aurora.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Aurora"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a DynamoDB partition and how does the partition key affect performance?",
+      "options": [
+        "A partition is a region; partition key determines the region",
+        "A partition is a storage unit; the partition key determines which partition stores the item and affects throughput distribution",
+        "Partitions are only used for backups",
+        "A partition is a table; partition key is the table name"
+      ],
+      "answer": 1,
+      "explanation": "A partition is an allocation of storage backed by SSDs. DynamoDB uses the partition key's hash value to determine which partition stores an item. Throughput is divided among partitions, so a poorly chosen partition key (hot partition) can cause throttling even when overall capacity is sufficient. Design keys for even distribution.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "DynamoDB"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the item size limit in DynamoDB?",
+      "options": [
+        "1 MB",
+        "400 KB",
+        "64 KB",
+        "256 KB"
+      ],
+      "answer": 1,
+      "explanation": "The maximum item size in DynamoDB is 400 KB, including attribute names and values. For larger objects, store the data in S3 and keep a reference (S3 URL) in DynamoDB. This is a common pattern for documents, images, or large JSON objects.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "DynamoDB"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is ElastiCache Global Datastore for Redis?",
+      "options": [
+        "A global cache shared across all AWS services",
+        "A feature to store data in S3",
+        "Cross-region replication with a primary cluster and up to two secondary clusters in different regions",
+        "A feature for caching DNS records"
+      ],
+      "answer": 2,
+      "explanation": "Global Datastore enables cross-region replication for ElastiCache Redis. You have a primary cluster in one region and up to two read-only secondary clusters in other regions. Replication lag is typically under 1 second. Useful for disaster recovery and serving reads from geographically closer regions.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "ElastiCache"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A global e-commerce company needs a database for their product catalog. Users are distributed worldwide and need low-latency reads. The catalog is updated from a central content management system, and eventual consistency for reads is acceptable.",
+      "requirements": [
+        "Low-latency reads globally",
+        "Centralized write location",
+        "Eventual consistency acceptable",
+        "Highly available"
+      ],
+      "solution": "Use **DynamoDB Global Tables** with the primary writes happening in the region closest to the content management system. Reads are served from the local region's replica. Alternatively, use **Aurora Global Database** with the primary cluster for writes and read replicas in other regions connected via Aurora's replication.",
+      "key_points": [
+        "DynamoDB Global Tables provide active-active, but you can designate one region for writes",
+        "Aurora Global Database provides dedicated replication infrastructure with sub-second lag",
+        "Consider DAX in each region for even faster reads if needed",
+        "Global Tables use last-writer-wins conflict resolution",
+        "Aurora Global Database read replicas can be promoted for disaster recovery"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "DynamoDB",
+          "Aurora"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A SaaS company needs to provide each customer with isolated database environments for compliance. They have hundreds of small customers with varying usage patterns. Cost efficiency is critical.",
+      "requirements": [
+        "Isolated database per customer",
+        "Variable and unpredictable usage per customer",
+        "Cost-efficient for many small databases",
+        "Minimal operational overhead"
+      ],
+      "solution": "Use **Aurora Serverless v2** for each customer's database. Aurora Serverless automatically scales capacity based on actual usage, so idle databases cost very little. Each customer gets their own isolated cluster. Use **AWS Organizations** and **AWS RAM** to manage multi-tenant deployment if customers are in separate accounts.",
+      "key_points": [
+        "Aurora Serverless v2 scales to zero ACUs when idle (storage costs only)",
+        "Scales in fine-grained 0.5 ACU increments based on demand",
+        "Each cluster is isolated - no noisy neighbor issues",
+        "Consider Aurora I/O-Optimized for predictable I/O pricing if I/O costs are significant",
+        "Alternative: DynamoDB with separate tables per tenant (but requires application changes)"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Aurora"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A gaming company needs to store player session data with microsecond read latency. Sessions are written once and read frequently during gameplay. Data can be lost if a player disconnects (eventual consistency is fine).",
+      "requirements": [
+        "Microsecond read latency",
+        "High read throughput",
+        "Session data (key-value)",
+        "Data loss acceptable on failure"
+      ],
+      "solution": "Use **ElastiCache Redis** for session storage. Redis provides microsecond latency and supports complex data structures if needed. For even higher availability, enable **Multi-AZ with automatic failover**. If the session data is simple key-value and you need massive horizontal scaling, **ElastiCache Memcached** is an alternative with multi-threaded performance.",
+      "key_points": [
+        "Redis provides sub-millisecond latency",
+        "Redis supports complex data types (useful for session attributes)",
+        "Memcached is simpler but doesn't persist data or support replication",
+        "Consider Redis cluster mode for scaling beyond single node limits",
+        "DynamoDB with DAX is an alternative if you need persistence"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "ElastiCache"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A financial services company needs to test a database migration. They want to create a copy of their 10 TB production Aurora database for testing without impacting production performance and without waiting hours for the copy.",
+      "requirements": [
+        "Copy 10 TB production database",
+        "Fast copy creation (not hours)",
+        "No impact on production performance",
+        "Full read/write capability on the copy"
+      ],
+      "solution": "Use **Aurora cloning** to create a copy of the production database. Cloning uses copy-on-write, so the clone is created in minutes regardless of database size. The clone initially shares storage with the source (no duplication). Storage is only consumed for data that changes in either the source or clone after cloning.",
+      "key_points": [
+        "Aurora cloning takes minutes, not hours",
+        "Clone shares storage with source initially (copy-on-write)",
+        "No performance impact on source database",
+        "Clone is fully independent - writes don't affect source",
+        "Cost-efficient: only pay for storage that differs from source",
+        "Clone can be promoted to a standalone cluster"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Aurora"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An IoT platform ingests millions of sensor readings per second. Each reading has a device ID, timestamp, and sensor values. Queries are typically for a specific device's readings over a time range. Data older than 30 days can be deleted.",
+      "requirements": [
+        "Millions of writes per second",
+        "Query by device ID and time range",
+        "Automatic data expiration after 30 days",
+        "Cost-efficient for high write throughput"
+      ],
+      "solution": "Use **DynamoDB** with device ID as partition key and timestamp as sort key. This enables efficient range queries for a device's readings over time. Enable **DynamoDB TTL** (Time to Live) on a timestamp attribute to automatically delete readings older than 30 days. Use **on-demand capacity** initially, then switch to provisioned with auto-scaling once patterns are established.",
+      "key_points": [
+        "Partition key (device ID) + sort key (timestamp) enables efficient time-range queries",
+        "TTL automatically deletes expired items at no cost (no write capacity consumed)",
+        "Consider adding a random suffix to device ID if some devices have much higher throughput (hot partition)",
+        "Use DynamoDB Streams to archive to S3 before TTL deletion if needed",
+        "Write sharding pattern can help if single device exceeds partition throughput"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "DynamoDB"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company runs a read-heavy application where the same database queries are repeated frequently. They're using Aurora PostgreSQL and want to reduce database load and improve response times without changing application code significantly.",
+      "requirements": [
+        "Reduce load on Aurora from repeated queries",
+        "Improve response times for repeated queries",
+        "Minimal application code changes",
+        "Works with PostgreSQL"
+      ],
+      "solution": "Add **ElastiCache Redis** as a caching layer in front of Aurora. Implement a cache-aside (lazy loading) pattern: check cache first, query database on cache miss, store result in cache. For even simpler implementation, use **Amazon ElastiCache for Redis with read-through caching** or consider **RDS Proxy** which provides connection pooling (reduces connection overhead but doesn't cache query results).",
+      "key_points": [
+        "Cache-aside pattern: Read from cache, on miss query DB and populate cache",
+        "Set appropriate TTL based on data freshness requirements",
+        "Use Redis for complex cache invalidation patterns",
+        "Consider write-through for data that's written and immediately read",
+        "RDS Proxy helps with connection management but doesn't cache data",
+        "Aurora read replicas can also help distribute read load"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Aurora",
+          "ElastiCache"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A developer accidentally ran a DELETE statement without a WHERE clause, deleting all records from a critical Aurora MySQL table. They need to recover the data as quickly as possible with minimal data loss.",
+      "requirements": [
+        "Recover accidentally deleted data",
+        "Minimize recovery time",
+        "Minimize data loss",
+        "Aurora MySQL database"
+      ],
+      "solution": "If **Aurora Backtrack** is enabled, use it to rewind the database to a point just before the DELETE statement - this takes seconds to minutes and is the fastest option. If Backtrack isn't enabled, use **point-in-time recovery (PITR)** to restore to a new cluster from automated backups. PITR creates a new cluster, so you'll need to redirect the application or import the recovered data.",
+      "key_points": [
+        "Backtrack is fastest but must be enabled beforehand (up to 72-hour window)",
+        "Backtrack rewinds the existing cluster - no new cluster needed",
+        "PITR restores to a new cluster with 5-minute granularity",
+        "PITR uses automated backups + transaction logs",
+        "Consider enabling Backtrack for production MySQL databases",
+        "For PostgreSQL, only PITR is available (no Backtrack support)"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Aurora"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between strongly consistent and eventually consistent reads in DynamoDB?",
+      "options": [
+        "Strongly consistent reads are faster",
+        "Eventually consistent reads return the most recent data; strongly consistent may return stale data",
+        "Strongly consistent reads always return the most recent data; eventually consistent reads might return stale data but cost half the RCUs",
+        "There is no difference in cost"
+      ],
+      "answer": 2,
+      "explanation": "Strongly consistent reads return the most recent data, reflecting all successful writes. Eventually consistent reads might return slightly stale data (typically consistent within a second). Eventually consistent reads consume half the read capacity units (RCUs) of strongly consistent reads, making them more cost-effective when immediate consistency isn't required.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "DynamoDB"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is Aurora I/O-Optimized?",
+      "options": [
+        "A read replica optimization",
+        "A configuration that includes I/O costs in the instance price, eliminating per-I/O charges",
+        "A feature that compresses I/O operations",
+        "A storage type optimized for sequential I/O"
+      ],
+      "answer": 1,
+      "explanation": "Aurora I/O-Optimized is a configuration where I/O costs are included in the instance and storage pricing (no separate per-I/O charges). It's cost-effective for I/O-intensive workloads where I/O costs exceed 25% of total Aurora costs. The instance price is higher, but you get predictable pricing without I/O surprises.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Aurora"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    }
+  ]
+}

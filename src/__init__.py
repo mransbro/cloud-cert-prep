@@ -1,0 +1,1 @@
+"""AWS Certification Study CLI."""

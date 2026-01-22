@@ -1,0 +1,719 @@
+{
+  "topic": "Messaging and Integration",
+  "category": "architect",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is the key difference between API Gateway REST APIs and HTTP APIs?",
+      "options": [
+        "HTTP APIs are lower cost with lower latency but fewer features; REST APIs offer full feature set",
+        "REST APIs support Lambda integration; HTTP APIs do not",
+        "HTTP APIs do not support JWT authorization",
+        "REST APIs only support synchronous invocation"
+      ],
+      "answer": 0,
+      "explanation": "HTTP APIs are up to 71% cheaper and have lower latency than REST APIs. They support core features (Lambda, HTTP backends, JWT auth, CORS) but lack REST API features like usage plans, API keys, request validation, WAF integration, and caching.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "API Gateway"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "When should you use API Gateway WebSocket APIs?",
+      "options": [
+        "For static content delivery",
+        "For asynchronous job processing",
+        "For high-throughput batch processing",
+        "For real-time two-way communication between clients and backend"
+      ],
+      "answer": 3,
+      "explanation": "WebSocket APIs enable persistent, bidirectional connections for real-time applications like chat, gaming, financial tickers, and IoT dashboards. The backend can push messages to connected clients without polling.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "API Gateway"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does API Gateway handle request throttling?",
+      "options": [
+        "Requests are queued indefinitely",
+        "Throttled requests are automatically retried",
+        "Throttling is not supported",
+        "Excess requests return 429 Too Many Requests; can configure usage plans with API keys"
+      ],
+      "answer": 3,
+      "explanation": "API Gateway returns 429 status for throttled requests. REST APIs support usage plans with API keys to set rate limits per consumer. Default account limit is 10,000 requests/second across all APIs with 5,000 burst.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "API Gateway"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is AWS AppSync primarily used for?",
+      "options": [
+        "Building REST APIs",
+        "Building GraphQL APIs with real-time subscriptions and offline sync",
+        "Container orchestration",
+        "Message queuing"
+      ],
+      "answer": 1,
+      "explanation": "AppSync is a managed GraphQL service that provides real-time data subscriptions via WebSockets and offline data synchronization for mobile/web apps. It connects to DynamoDB, Lambda, Aurora, OpenSearch, and HTTP endpoints.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "AppSync"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What are AppSync resolvers?",
+      "options": [
+        "Authentication providers",
+        "Load balancers for GraphQL traffic",
+        "DNS resolution for API endpoints",
+        "Functions that map GraphQL operations to data sources"
+      ],
+      "answer": 3,
+      "explanation": "Resolvers connect GraphQL fields to data sources. They consist of request mapping templates (transform GraphQL to data source format) and response mapping templates (transform response back to GraphQL). Can use VTL or JavaScript runtime.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "AppSync"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which AppSync feature enables real-time data updates to connected clients?",
+      "options": [
+        "Queries",
+        "Mutations",
+        "Subscriptions",
+        "Resolvers"
+      ],
+      "answer": 2,
+      "explanation": "GraphQL subscriptions in AppSync enable real-time updates via WebSockets. Clients subscribe to specific events, and AppSync pushes data when mutations trigger those subscriptions. No polling required.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "AppSync"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is SNS message filtering used for?",
+      "options": [
+        "Allowing subscribers to receive only messages matching filter policies",
+        "Rate limiting publishers",
+        "Compressing message payloads",
+        "Encrypting messages"
+      ],
+      "answer": 0,
+      "explanation": "SNS filter policies are JSON objects attached to subscriptions. They filter messages based on attributes, so subscribers only receive relevant messages. This reduces processing and cost by avoiding unnecessary deliveries.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "SNS"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between SQS short polling and long polling?",
+      "options": [
+        "Short polling returns immediately (possibly empty); long polling waits up to 20 seconds for messages",
+        "Short polling supports larger messages",
+        "Long polling is more expensive",
+        "Short polling checks all servers; long polling checks one server"
+      ],
+      "answer": 0,
+      "explanation": "Short polling queries a subset of servers and returns immediately (may miss messages). Long polling (WaitTimeSeconds > 0) queries all servers and waits until messages arrive or timeout. Long polling reduces costs and empty responses.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "SQS"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of SQS delay queues?",
+      "options": [
+        "To prioritize certain messages",
+        "To compress messages before delivery",
+        "To throttle message delivery rate",
+        "To postpone delivery of new messages for a specified time (0-15 minutes)"
+      ],
+      "answer": 3,
+      "explanation": "Delay queues postpone delivery of all new messages by 0-900 seconds (15 minutes). Useful when consumers need time to prepare before processing. Per-message delays can also be set using message timers.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "SQS"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do you share EventBridge events across AWS accounts?",
+      "options": [
+        "Use cross-account event bus rules to send events to another account's event bus",
+        "Copy events to S3 and share the bucket",
+        "Events cannot be shared across accounts",
+        "Use VPC peering"
+      ],
+      "answer": 0,
+      "explanation": "EventBridge supports cross-account event delivery. Create a rule that targets another account's event bus, and configure the target bus's resource policy to accept events from the source account. This enables centralized event processing.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "EventBridge"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is Amazon EventBridge Scheduler used for?",
+      "options": [
+        "Managing cron jobs on EC2",
+        "Creating one-time or recurring schedules to invoke AWS services and APIs",
+        "Scheduling EC2 instance starts/stops only",
+        "Scheduling database backups only"
+      ],
+      "answer": 1,
+      "explanation": "EventBridge Scheduler invokes over 270 AWS services on a schedule (one-time or recurring with cron/rate expressions). It replaces CloudWatch Events scheduled rules with features like flexible time windows, retries, and dead-letter queues.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "EventBridge"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the maximum execution duration for Step Functions Standard Workflows?",
+      "options": [
+        "24 hours",
+        "1 year",
+        "15 minutes",
+        "5 minutes"
+      ],
+      "answer": 1,
+      "explanation": "Standard Workflows can run up to 1 year, making them suitable for long-running processes like order fulfillment, ETL jobs, and human approval workflows. Express Workflows are limited to 5 minutes.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Step Functions"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which Step Functions state type enables processing large datasets at scale with parallel iterations?",
+      "options": [
+        "Choice state",
+        "Parallel state",
+        "Map state",
+        "Wait state"
+      ],
+      "answer": 2,
+      "explanation": "Map state iterates over items in an array, executing steps for each item. Distributed Map mode enables massive parallelism (up to 10,000 concurrent executions) for processing large datasets like S3 objects or DynamoDB items.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Step Functions"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the Step Functions callback pattern used for?",
+      "options": [
+        "Retrying failed tasks",
+        "Pausing execution until an external system sends a task token back",
+        "Parallel processing",
+        "Error handling"
+      ],
+      "answer": 1,
+      "explanation": "The callback pattern (waitForTaskToken) pauses workflow execution until an external system calls SendTaskSuccess/SendTaskFailure with the task token. Used for human approvals, external processing, or async integrations.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Step Functions"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of API Gateway caching?",
+      "options": [
+        "Caching request logs",
+        "Caching authentication tokens",
+        "Caching API responses to reduce backend calls and improve latency",
+        "Caching SSL certificates"
+      ],
+      "answer": 2,
+      "explanation": "REST API caching stores responses for a configurable TTL (0-3600 seconds). This reduces backend load and improves response time for repeated requests. Cache capacity ranges from 0.5 GB to 237 GB.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "API Gateway"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does SQS FIFO queue message group ID affect ordering?",
+      "options": [
+        "Messages with the same group ID are processed in order; different groups can process in parallel",
+        "It sets the delivery delay",
+        "It determines message priority",
+        "It has no effect on ordering"
+      ],
+      "answer": 0,
+      "explanation": "Message group ID determines ordering scope. Messages within the same group are delivered in strict order. Different groups can be processed in parallel by different consumers, improving throughput while maintaining per-group ordering.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "SQS"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is Amazon EventBridge Pipes used for?",
+      "options": [
+        "Logging events to S3",
+        "Point-to-point integrations between event sources and targets with optional filtering/transformation",
+        "Encrypting event payloads",
+        "Creating VPC network connections"
+      ],
+      "answer": 1,
+      "explanation": "EventBridge Pipes creates point-to-point integrations from sources (SQS, Kinesis, DynamoDB Streams, Kafka) to targets. It supports filtering, enrichment (via Lambda/Step Functions/API Gateway), and transformation without custom code.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "EventBridge"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which API Gateway feature validates request parameters and body before invoking the backend?",
+      "options": [
+        "Request validators with models",
+        "Usage plans",
+        "Stage variables",
+        "API keys"
+      ],
+      "answer": 0,
+      "explanation": "Request validators check required parameters (query strings, headers, body) and validate body against JSON Schema models. Invalid requests receive 400 Bad Request without invoking the backend, reducing unnecessary Lambda/backend calls.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "API Gateway"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What authorization options does AppSync support?",
+      "options": [
+        "IAM roles only",
+        "API key, IAM, Cognito User Pools, OIDC, and Lambda authorizers",
+        "Cognito only",
+        "API keys only"
+      ],
+      "answer": 1,
+      "explanation": "AppSync supports multiple authorization modes that can be combined: API keys (simple, time-limited), IAM (AWS credentials), Cognito User Pools (user authentication), OIDC (third-party identity), and Lambda authorizers (custom logic).",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "AppSync",
+          "Cognito",
+          "IAM"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What happens when a Step Functions Express Workflow fails?",
+      "options": [
+        "The workflow automatically retries from the beginning",
+        "You must enable CloudWatch Logs to capture execution history; no automatic persistence",
+        "Execution history is retained for 90 days",
+        "State is automatically persisted for recovery"
+      ],
+      "answer": 1,
+      "explanation": "Express Workflows don't persist execution history in Step Functions. You must enable CloudWatch Logs to capture execution details. Standard Workflows automatically retain history for 90 days in the Step Functions console.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Step Functions",
+          "CloudWatch"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A mobile application needs to display real-time updates when data changes (new messages, status updates). Users should receive updates instantly without polling, and the app should work offline with automatic sync when connectivity returns.",
+      "requirements": [
+        "Real-time push updates to clients",
+        "Offline data access and sync",
+        "Efficient data fetching (only requested fields)",
+        "Works with DynamoDB backend"
+      ],
+      "solution": "Use **AWS AppSync** with GraphQL. Define a schema with queries, mutations, and **subscriptions** for real-time updates. Connect to **DynamoDB** using resolvers. Enable **AppSync offline** capabilities with Amplify DataStore for local caching and conflict resolution. Subscriptions push changes via WebSockets.",
+      "key_points": [
+        "GraphQL subscriptions provide real-time push without polling",
+        "AppSync Amplify DataStore handles offline sync automatically",
+        "Conflict resolution strategies: optimistic, auto-merge, or custom Lambda",
+        "Clients receive only requested fields, reducing bandwidth"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "AppSync",
+          "DynamoDB",
+          "Amplify"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company has microservices across multiple AWS accounts. They need centralized event processing where events from all accounts are collected, filtered, and routed to appropriate handlers in a central operations account.",
+      "requirements": [
+        "Events from multiple accounts",
+        "Centralized routing and filtering",
+        "Secure cross-account access",
+        "Audit trail of events"
+      ],
+      "solution": "Create a custom **EventBridge event bus** in the central account. In each source account, create EventBridge rules targeting the central event bus. Configure the central bus **resource policy** to allow PutEvents from source accounts. Create rules on the central bus to filter and route events. Enable **EventBridge archive** for audit trail.",
+      "key_points": [
+        "Resource policies on event buses control cross-account access",
+        "Use Organizations ID in policy for automatic access from member accounts",
+        "Central bus rules can route to different targets based on source or content",
+        "Archive and replay enables debugging and reprocessing"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "EventBridge",
+          "Organizations"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An API serves both internal microservices (high volume, trusted) and external partners (variable traffic, need rate limiting). Internal services need low latency; external partners need usage tracking and throttling.",
+      "requirements": [
+        "Low latency for internal traffic",
+        "Rate limiting per external partner",
+        "Usage tracking and analytics",
+        "Cost optimization"
+      ],
+      "solution": "Deploy **API Gateway HTTP API** for internal services (lower cost, lower latency) with IAM authentication. Deploy **REST API** for external partners with **usage plans** and **API keys** for per-partner rate limits. Enable **CloudWatch** metrics and **access logging** for analytics. Consider private API endpoints for internal traffic.",
+      "key_points": [
+        "HTTP APIs: 71% cheaper, lower latency, but no usage plans",
+        "REST APIs: full feature set including usage plans, caching, WAF",
+        "Private APIs accessible only from VPC via VPC endpoints",
+        "Stage variables enable environment-specific configuration"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "API Gateway",
+          "IAM",
+          "CloudWatch"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A document processing pipeline receives files via API upload. Each document must go through: virus scan, text extraction, classification, and storage. Some steps take minutes. The system needs to handle failures gracefully and allow human review for uncertain classifications.",
+      "requirements": [
+        "Multi-step orchestration",
+        "Handle long-running steps",
+        "Human review integration",
+        "Retry on failures"
+      ],
+      "solution": "Use **Step Functions Standard Workflow** to orchestrate the pipeline. Use **Task** states for virus scan and extraction Lambda functions. Implement **callback pattern** (waitForTaskToken) for human review - send task token to SQS for review application, pause until human responds. Configure **Retry** and **Catch** for error handling. Use **Parallel** state for independent steps.",
+      "key_points": [
+        "Standard Workflows support up to 1 year execution for human workflows",
+        "Callback pattern pauses execution without consuming resources",
+        "Retry with exponential backoff handles transient failures",
+        "Catch routes errors to error handling states"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Step Functions",
+          "Lambda",
+          "SQS"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An IoT platform ingests millions of device messages per day. Messages need to be filtered by device type, transformed, and routed to different processing systems: analytics (Kinesis), storage (S3), and alerts (Lambda).",
+      "requirements": [
+        "High-volume message ingestion",
+        "Content-based routing",
+        "Multiple destinations per message",
+        "Message transformation"
+      ],
+      "solution": "Devices publish to **SNS topic** with message attributes for device type. Create multiple **SQS subscriptions** with **filter policies** based on device type. For analytics, use **EventBridge Pipes** from SQS to Kinesis with transformation. For storage, SQS triggers Lambda to write to S3. For alerts, subscription filter routes critical messages directly to Lambda.",
+      "key_points": [
+        "SNS filter policies reduce unnecessary message delivery",
+        "Each subscriber processes only relevant messages",
+        "EventBridge Pipes transforms data between source and target",
+        "Fan-out pattern enables multiple independent processors"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "SNS",
+          "SQS",
+          "EventBridge",
+          "Kinesis",
+          "Lambda"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A batch processing system needs to process 10 million records stored in S3 CSV files nightly. Each record requires independent processing that takes 2-3 seconds. The system should complete within 4 hours and handle failures without reprocessing successful records.",
+      "requirements": [
+        "Process millions of items",
+        "Massive parallelism",
+        "Complete within time window",
+        "Track individual item failures"
+      ],
+      "solution": "Use **Step Functions Distributed Map** with S3 as the item source. Configure **maxConcurrency** up to 10,000 for parallel processing. Use **ItemBatcher** to group items for efficient processing. Enable **toleratedFailurePercentage** to continue despite some failures. Failed items are reported in the output for retry processing.",
+      "key_points": [
+        "Distributed Map processes up to 10,000 concurrent child executions",
+        "S3 item reader handles millions of items without loading into memory",
+        "ItemBatcher groups items for batch processing efficiency",
+        "Result writer saves output to S3 for large result sets"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Step Functions",
+          "S3",
+          "Lambda"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A chat application needs real-time messaging between users. The backend must maintain persistent connections with thousands of concurrent users, track connection state, and broadcast messages to specific chat rooms.",
+      "requirements": [
+        "Real-time bidirectional messaging",
+        "Thousands of concurrent connections",
+        "Connection state management",
+        "Room-based message routing"
+      ],
+      "solution": "Use **API Gateway WebSocket API** for persistent connections. Implement **$connect** route to register connections in **DynamoDB** with room associations. **$disconnect** route removes connections. Custom routes handle messages - Lambda queries DynamoDB for room members and uses **@connections API** to push messages to all members in the room.",
+      "key_points": [
+        "WebSocket APIs maintain persistent bidirectional connections",
+        "Connection IDs identify each client session",
+        "@connections API enables server-to-client push",
+        "DynamoDB tracks connection-to-room mappings for broadcast"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "API Gateway",
+          "Lambda",
+          "DynamoDB"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A SaaS platform needs to receive events from third-party services (Stripe payments, Zendesk tickets, Auth0 login events) and trigger internal workflows. Events should be processed reliably with the ability to replay past events.",
+      "requirements": [
+        "Ingest events from SaaS providers",
+        "Reliable event processing",
+        "Event replay capability",
+        "Centralized event management"
+      ],
+      "solution": "Use **EventBridge partner event sources** for supported SaaS providers (Stripe, Zendesk, Auth0 are supported). Associate partner event sources with a custom event bus. Create rules to route events to targets (Lambda, Step Functions, SQS). Enable **archive** on the event bus for replay capability. Set appropriate retention for compliance.",
+      "key_points": [
+        "EventBridge has 90+ SaaS partner integrations",
+        "Partner events appear on partner event sources after setup",
+        "Archives store events for up to indefinite retention",
+        "Replay sends archived events to the same or different bus"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "EventBridge"
+        ],
+        "domains": {
+          "SAP-C02": "domain_2"
+        }
+      }
+    }
+  ]
+}

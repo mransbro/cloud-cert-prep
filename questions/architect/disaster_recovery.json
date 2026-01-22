@@ -1,0 +1,422 @@
+{
+  "topic": "Disaster Recovery",
+  "exam": "architect",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "Which disaster recovery strategy has the LOWEST RTO but HIGHEST cost?",
+      "options": [
+        "Active-Active (Multi-Site)",
+        "Backup and Restore",
+        "Pilot Light",
+        "Warm Standby"
+      ],
+      "answer": 0,
+      "explanation": "Active-Active (Multi-Site) runs full production stacks in multiple regions simultaneously, providing near-zero RTO but at the highest cost. Backup and Restore is cheapest but has the longest RTO.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Disaster Recovery"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the PRIMARY difference between Pilot Light and Warm Standby?",
+      "options": [
+        "Warm Standby keeps a scaled-down but running environment",
+        "Pilot Light uses a different region",
+        "Pilot Light has lower RPO",
+        "Warm Standby uses different database technology"
+      ],
+      "answer": 0,
+      "explanation": "Pilot Light keeps only critical data replicated and core infrastructure ready but not running. Warm Standby runs a scaled-down version of the full environment, reducing RTO but increasing cost.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Disaster Recovery"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which AWS service provides automated block-level replication for disaster recovery?",
+      "options": [
+        "AWS Elastic Disaster Recovery (DRS)",
+        "S3 Cross-Region Replication",
+        "AWS Backup",
+        "RDS Read Replicas"
+      ],
+      "answer": 0,
+      "explanation": "AWS Elastic Disaster Recovery (formerly CloudEndure) provides continuous block-level replication to a staging area, enabling rapid recovery of servers. AWS Backup handles scheduled backups but not continuous replication.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Disaster Recovery"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What does RPO (Recovery Point Objective) measure?",
+      "options": [
+        "Cost of recovery operations",
+        "Maximum acceptable data loss (time)",
+        "How long it takes to recover",
+        "Number of recovery attempts allowed"
+      ],
+      "answer": 1,
+      "explanation": "RPO measures the maximum acceptable amount of data loss measured in time. If RPO is 1 hour, you can lose up to 1 hour of data. RTO (Recovery Time Objective) measures how long recovery takes.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Disaster Recovery"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which Route 53 feature enables automatic failover to a secondary region?",
+      "options": [
+        "Geolocation routing",
+        "Weighted routing",
+        "Latency-based routing",
+        "Failover routing with health checks"
+      ],
+      "answer": 3,
+      "explanation": "Failover routing with health checks automatically routes traffic to a secondary resource when the primary fails health checks. Geolocation and latency routing don't provide automatic failover.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Disaster Recovery"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A customer-facing app must recover from a regional outage within 30 minutes, but cost is a concern. The team wants to keep a minimal footprint in the secondary region.",
+      "requirements": [
+        "RTO \u2264 30 minutes",
+        "Minimize steady-state cost",
+        "Automated failover capability"
+      ],
+      "solution": "Use a **Pilot Light** strategy: keep critical data replicated (e.g., databases with cross-region replication, AMIs, and IaC). Maintain a small footprint in the secondary region and scale up during failover using automation.",
+      "key_points": [
+        "Pilot Light balances cost and recovery time",
+        "Automate scaling and infrastructure creation",
+        "Test failover regularly to validate RTO"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Disaster Recovery"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An internal system needs higher availability than Pilot Light but still must control costs. The secondary region should be partially running to reduce recovery time.",
+      "requirements": [
+        "Faster recovery than Pilot Light",
+        "Moderate steady-state costs",
+        "Repeatable, tested failover"
+      ],
+      "solution": "Use **Warm Standby**: run a scaled-down but functional environment in the secondary region. Replicate data continuously and scale up during failover.",
+      "key_points": [
+        "Warm Standby reduces RTO compared to Pilot Light",
+        "Keeps core services running at low scale",
+        "Requires scaling automation and runbooks"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Disaster Recovery"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A global e-commerce platform requires near-zero downtime and must continue serving traffic even if an entire region fails.",
+      "requirements": [
+        "Near-zero downtime",
+        "Active traffic in multiple regions",
+        "Automated failover"
+      ],
+      "solution": "Use an **Active-Active** architecture with multi-region traffic management (Route 53 or Global Accelerator), multi-region data replication, and regionally isolated stacks.",
+      "key_points": [
+        "Active-Active provides the lowest RTO/RPO",
+        "Requires conflict handling for data replication",
+        "Higher cost due to full duplicate stacks"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Disaster Recovery"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "Two regions are active for writes. The team is seeing data conflicts during failover testing.",
+      "requirements": [
+        "Active-active writes",
+        "Predictable conflict resolution",
+        "Low operational overhead"
+      ],
+      "solution": "Adopt **multi-region databases** with built-in conflict handling (e.g., DynamoDB Global Tables) or implement **last-writer-wins** with versioning/timestamps. Ensure application logic tolerates eventual consistency.",
+      "key_points": [
+        "Active-active requires conflict resolution strategy",
+        "Built-in conflict handling reduces custom logic",
+        "Test data consistency during failover drills"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Disaster Recovery"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A regulated workload requires RPO of minutes and RTO under one hour for its primary relational database.",
+      "requirements": [
+        "RPO in minutes",
+        "RTO under one hour",
+        "Regulatory compliance"
+      ],
+      "solution": "Use **cross-region read replicas** for RDS/Aurora with automated promotion runbooks. Combine with **Route 53** health checks for application failover.",
+      "key_points": [
+        "Read replicas reduce RPO for relational databases",
+        "Promotion reduces recovery time",
+        "Failover automation must be tested"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Disaster Recovery"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "lab",
+      "title": "Cross-Region S3 Replication for DR",
+      "objective": "Configure S3 Cross-Region Replication (CRR) to automatically replicate objects to a DR region, implementing a backup & restore DR strategy.",
+      "difficulty": "beginner",
+      "estimated_time": "25-35 min",
+      "services": [
+        "S3",
+        "IAM"
+      ],
+      "prerequisites": [
+        "Two AWS regions available",
+        "Understanding of S3 versioning"
+      ],
+      "requirements": [
+        "Create source bucket in primary region with versioning enabled",
+        "Create destination bucket in DR region with versioning enabled",
+        "Create an IAM role for S3 replication with appropriate permissions",
+        "Configure replication rule on source bucket to replicate all objects",
+        "Upload test files to source bucket",
+        "Verify objects appear in destination bucket (may take minutes)",
+        "Test delete replication: delete an object and verify delete marker replicates",
+        "Check replication metrics in S3 console"
+      ],
+      "hints": [
+        "Both buckets MUST have versioning enabled",
+        "Replication only applies to NEW objects after rule creation",
+        "Use S3 Batch Replication for existing objects",
+        "Delete markers replicate by default; actual deletes don't"
+      ],
+      "validation_criteria": [
+        "Source bucket has replication rule active",
+        "New objects appear in destination within 15 minutes",
+        "Object metadata shows replication status: COMPLETED",
+        "Delete markers replicate to destination",
+        "Understand this implements backup/restore DR strategy"
+      ],
+      "solution_overview": "S3 CRR automatically copies objects to a destination bucket in another region. This implements backup & restore DR - lowest cost, highest RTO/RPO. For lower RTO, combine with versioning to recover from accidental deletes. For even lower RTO, add S3 Batch Replication for existing objects.",
+      "cleanup": [
+        "Delete replication rule",
+        "Empty and delete both S3 buckets",
+        "Delete the IAM replication role"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "S3",
+          "Disaster Recovery"
+        ]
+      }
+    },
+    {
+      "type": "lab",
+      "title": "Pilot Light DR with AMI and Automation",
+      "objective": "Implement a pilot light DR strategy by copying AMIs cross-region and creating automation to launch infrastructure in the DR region.",
+      "difficulty": "intermediate",
+      "estimated_time": "40-50 min",
+      "services": [
+        "EC2",
+        "AMI",
+        "Lambda",
+        "EventBridge"
+      ],
+      "prerequisites": [
+        "Running EC2 instance to create AMI from",
+        "Basic Lambda knowledge"
+      ],
+      "requirements": [
+        "Create an AMI from an existing EC2 instance in the primary region",
+        "Copy the AMI to a DR region",
+        "Create a Lambda function in the DR region that launches an EC2 instance from the copied AMI",
+        "Create an EventBridge rule that triggers on a custom event (simulating failover signal)",
+        "Test by sending the custom event - verify instance launches in DR region",
+        "Add SNS notification when DR instance launches",
+        "Document the RTO (time from trigger to running instance)"
+      ],
+      "hints": [
+        "AMI copy is async - wait for 'available' state before using",
+        "Lambda needs ec2:RunInstances, ec2:DescribeImages permissions",
+        "Store AMI ID and subnet/security group in SSM Parameter Store",
+        "EventBridge custom events: aws events put-events --entries ..."
+      ],
+      "validation_criteria": [
+        "AMI exists in both primary and DR regions",
+        "Lambda successfully launches instance from DR AMI",
+        "EventBridge rule triggers Lambda on custom event",
+        "SNS notification sent on successful launch",
+        "Can measure RTO (typically 3-5 minutes)"
+      ],
+      "solution_overview": "Pilot light keeps minimal resources running in DR (just data replication). On failover, automation scales up the infrastructure. AMIs provide ready-to-launch server images. Lambda + EventBridge enables automated, event-driven failover. This provides lower RTO than backup/restore at moderate cost.",
+      "cleanup": [
+        "Terminate any launched instances",
+        "Deregister AMIs in both regions",
+        "Delete associated snapshots",
+        "Delete Lambda function and EventBridge rule",
+        "Delete SNS topic"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "EC2",
+          "Lambda",
+          "EventBridge",
+          "Disaster Recovery"
+        ]
+      }
+    },
+    {
+      "type": "lab",
+      "title": "Route 53 Health Checks and Failover",
+      "objective": "Configure Route 53 health checks and failover routing to automatically redirect traffic to a DR region when the primary becomes unhealthy.",
+      "difficulty": "intermediate",
+      "estimated_time": "35-45 min",
+      "services": [
+        "Route 53",
+        "EC2",
+        "ALB"
+      ],
+      "prerequisites": [
+        "Domain name (or use Route 53 for testing)",
+        "Resources in two regions to fail between"
+      ],
+      "requirements": [
+        "Deploy a simple web server in two regions (primary and DR)",
+        "Create Route 53 health checks for both endpoints",
+        "Configure health check settings: interval, failure threshold, regions",
+        "Create a failover routing policy: primary points to main region, secondary to DR",
+        "Associate health checks with the DNS records",
+        "Test normal operation - traffic goes to primary",
+        "Simulate failure (stop the primary instance or block health check)",
+        "Verify DNS fails over to secondary within expected time"
+      ],
+      "hints": [
+        "Health checks cost $0.50-$2/month depending on options",
+        "Failover happens when health check fails for threshold duration",
+        "DNS TTL affects how quickly clients see the change",
+        "Use low TTL (60s) for faster failover"
+      ],
+      "validation_criteria": [
+        "Health checks show 'Healthy' for both regions initially",
+        "Failover record set configured with health check association",
+        "Primary failure triggers health check to 'Unhealthy' (1-2 min)",
+        "DNS queries return DR region IP after failover",
+        "Restoring primary returns traffic to primary region"
+      ],
+      "solution_overview": "Route 53 health checks monitor endpoint availability from multiple global locations. Failover routing automatically updates DNS to point to healthy endpoints. Combined with low TTL, this provides automatic traffic redirection within minutes of failure detection.",
+      "cleanup": [
+        "Delete Route 53 records",
+        "Delete health checks",
+        "Terminate EC2 instances in both regions",
+        "Delete any ALBs if created"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Route 53",
+          "Disaster Recovery"
+        ]
+      }
+    }
+  ],
+  "services": [
+    "Disaster Recovery"
+  ]
+}

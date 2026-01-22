@@ -1,0 +1,333 @@
+{
+  "topic": "High-Performing Storage Solutions",
+  "exam": "associate",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "Which S3 storage class should you use for frequently accessed data?",
+      "options": [
+        "S3 Standard",
+        "S3 Glacier Deep Archive",
+        "S3 One Zone-IA",
+        "S3 Glacier"
+      ],
+      "answer": 0,
+      "explanation": "S3 Standard is designed for frequently accessed data with low latency and high throughput. It's the default and most versatile storage class.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "Storage Solutions"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between EBS and instance store?",
+      "options": [
+        "They are the same",
+        "EBS is faster",
+        "Instance store is persistent; EBS is temporary",
+        "EBS is persistent; instance store is temporary (data lost on stop/terminate)"
+      ],
+      "answer": 3,
+      "explanation": "EBS volumes persist independently from EC2 instances. Instance store is ephemeral - data is lost when the instance stops or terminates. Use EBS for data that must persist.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "Storage Solutions"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which EBS volume type is best for large sequential workloads like data warehouses?",
+      "options": [
+        "sc1 (Cold HDD)",
+        "io2 (Provisioned IOPS SSD)",
+        "gp3 (General Purpose SSD)",
+        "st1 (Throughput Optimized HDD)"
+      ],
+      "answer": 3,
+      "explanation": "st1 (Throughput Optimized HDD) is designed for large, sequential workloads like data warehouses, log processing, and big data. It provides high throughput at low cost.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "Storage Solutions"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is Amazon EFS best suited for?",
+      "options": [
+        "Object storage",
+        "Block storage for a single EC2 instance",
+        "Shared file storage accessible from multiple EC2 instances",
+        "Archive storage"
+      ],
+      "answer": 2,
+      "explanation": "Amazon EFS (Elastic File System) provides shared NFS file storage that can be mounted by multiple EC2 instances simultaneously. It's fully managed and scales automatically.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "Storage Solutions"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which service should you use to transfer large datasets to AWS over the internet efficiently?",
+      "options": [
+        "VPC Peering",
+        "S3 Transfer Acceleration",
+        "AWS Direct Connect",
+        "AWS Snowball"
+      ],
+      "answer": 1,
+      "explanation": "S3 Transfer Acceleration uses CloudFront edge locations to accelerate uploads over the internet. For extremely large datasets where bandwidth is limited, consider Snowball.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "Storage Solutions"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What does S3 versioning provide?",
+      "options": [
+        "The ability to preserve, retrieve, and restore every version of every object",
+        "Faster access",
+        "Encryption",
+        "Cross-region replication"
+      ],
+      "answer": 0,
+      "explanation": "Versioning keeps multiple versions of an object in the same bucket. You can recover from accidental deletions or overwrites by restoring a previous version.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "Storage Solutions"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the maximum size of a single S3 object?",
+      "options": [
+        "Unlimited",
+        "5 TB",
+        "5 GB",
+        "50 TB"
+      ],
+      "answer": 1,
+      "explanation": "The maximum size of a single S3 object is 5 TB. For uploads larger than 5 GB, you must use multipart upload.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "Storage Solutions"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which storage service provides the lowest cost for long-term archive?",
+      "options": [
+        "S3 Standard",
+        "S3 Glacier Deep Archive",
+        "EBS gp3",
+        "S3 Standard-IA"
+      ],
+      "answer": 1,
+      "explanation": "S3 Glacier Deep Archive is the lowest-cost storage class, designed for data retained for 7-10+ years that is rarely accessed. Retrieval takes 12-48 hours.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "Storage Solutions"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is AWS Storage Gateway used for?",
+      "options": [
+        "Connecting on-premises environments to cloud storage",
+        "Creating S3 buckets",
+        "Load balancing storage traffic",
+        "Encrypting storage"
+      ],
+      "answer": 0,
+      "explanation": "Storage Gateway provides hybrid storage between on-premises environments and AWS. It offers File Gateway, Volume Gateway, and Tape Gateway for different use cases.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "Storage Solutions"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which EBS feature allows you to change volume type or size without downtime?",
+      "options": [
+        "Elastic Volumes",
+        "EBS Encryption",
+        "Multi-Attach",
+        "EBS Snapshots"
+      ],
+      "answer": 0,
+      "explanation": "Elastic Volumes allows you to dynamically modify volume size, type, and IOPS without detaching the volume. Changes happen with no downtime.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "Storage Solutions"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A media company stores video files that are frequently accessed for the first 30 days, then rarely accessed but must be retained for 7 years.",
+      "requirements": [
+        "Fast access for first 30 days",
+        "Cost-effective long-term storage",
+        "Automated transitions"
+      ],
+      "solution": "Store videos in **S3 Standard**. Create an **S3 Lifecycle policy** to transition to **S3 Standard-IA** after 30 days, then to **S3 Glacier** after 90 days, and **Glacier Deep Archive** after 1 year. Set expiration at 7 years.",
+      "key_points": [
+        "Lifecycle policies automate transitions",
+        "Each tier has lower cost but higher retrieval cost/time",
+        "Standard-IA for infrequent but quick access",
+        "Glacier Deep Archive for long-term archive"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "Storage Solutions"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A web application needs shared storage for user-uploaded files accessible from multiple EC2 instances.",
+      "requirements": [
+        "Shared access from multiple instances",
+        "POSIX-compliant file system",
+        "Scales automatically"
+      ],
+      "solution": "Use **Amazon EFS** mounted to all EC2 instances. Create mount targets in each AZ. Configure security groups to allow NFS traffic. EFS scales automatically as files are added.",
+      "key_points": [
+        "EFS provides shared NFS storage",
+        "Mount targets enable access from multiple AZs",
+        "Throughput scales with file system size",
+        "Consider EFS IA for cost savings on cold files"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "Storage Solutions"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A database requires high IOPS performance with consistent low latency for a transaction processing system.",
+      "requirements": [
+        "High IOPS",
+        "Consistent low latency",
+        "SSD performance"
+      ],
+      "solution": "Use **io2 Block Express** EBS volumes for the highest performance (up to 256,000 IOPS). For less demanding workloads, **gp3** provides good baseline IOPS (3,000 baseline, up to 16,000) at lower cost.",
+      "key_points": [
+        "io2 for highest IOPS requirements",
+        "gp3 for most workloads (configure IOPS separately)",
+        "Both are SSD-based with low latency",
+        "Match IOPS to EC2 instance EBS bandwidth"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "Storage Solutions"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Storage Solutions"
+  ]
+}

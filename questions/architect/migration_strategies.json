@@ -1,0 +1,254 @@
+{
+  "topic": "Migration Strategies (6 Rs)",
+  "exam": "architect",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "Which of the '6 Rs' migration strategy involves moving an application to the cloud with NO changes?",
+      "options": [
+        "Rehost (Lift and Shift)",
+        "Replatform",
+        "Refactor",
+        "Repurchase"
+      ],
+      "answer": 0,
+      "explanation": "Rehost (Lift and Shift) moves applications to the cloud without any code changes. It's the fastest migration path but doesn't take advantage of cloud-native features.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Migration Strategies"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which AWS service automates lift-and-shift migrations by replicating source servers?",
+      "options": [
+        "AWS Transfer Family",
+        "AWS Database Migration Service",
+        "AWS DataSync",
+        "AWS Application Migration Service (MGN)"
+      ],
+      "answer": 3,
+      "explanation": "AWS Application Migration Service (MGN), formerly CloudEndure, automates lift-and-shift by continuously replicating source servers to AWS. DMS is for database migrations specifically.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Migration Strategies"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What does the 'Retain' strategy in the 6 Rs mean?",
+      "options": [
+        "Retain data but delete the application",
+        "Retain the original architecture in the cloud",
+        "Keep running on AWS after migration",
+        "Keep the application on-premises for now"
+      ],
+      "answer": 3,
+      "explanation": "Retain means keeping the application in its current environment (usually on-premises) and not migrating it yet. This is often used for applications that aren't ready or aren't worth migrating.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Migration Strategies"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which migration strategy would you use to replace a self-managed email server with Microsoft 365 or Google Workspace?",
+      "options": [
+        "Refactor",
+        "Rehost",
+        "Replatform",
+        "Repurchase"
+      ],
+      "answer": 3,
+      "explanation": "Repurchase (also called 'drop and shop') involves moving from a traditional license to a SaaS model. Replacing self-managed email with M365/Google Workspace is a classic Repurchase example.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Migration Strategies"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which of the 6 Rs requires the MOST effort but provides the MOST cloud-native benefits?",
+      "options": [
+        "Refactor/Re-architect",
+        "Replatform",
+        "Rehost",
+        "Retire"
+      ],
+      "answer": 0,
+      "explanation": "Refactor/Re-architect involves redesigning the application to be cloud-native (e.g., microservices, serverless). It requires the most effort but provides the greatest long-term benefits like scalability and agility.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Migration Strategies"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An application is outdated but stable. The team wants to move it quickly to AWS with minimal change to reduce risk.",
+      "requirements": [
+        "Minimal code changes",
+        "Fast migration",
+        "Low risk"
+      ],
+      "solution": "Use **Rehost (lift-and-shift)** with tools like **AWS Application Migration Service (MGN)**. Optimize later after migration.",
+      "key_points": [
+        "Rehost is fastest with minimal refactoring",
+        "MGN automates replication and cutover",
+        "Plan optimization as a follow-up phase"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Migration Strategies"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A monolithic application has scaling issues and needs improved agility. The team is willing to invest in redesign.",
+      "requirements": [
+        "Improve scalability and agility",
+        "Modern architecture",
+        "Long-term benefits"
+      ],
+      "solution": "Use **Refactor/Re-architect** into microservices or managed services (e.g., ECS/EKS, Lambda, Aurora).",
+      "key_points": [
+        "Refactor yields long-term benefits",
+        "Higher upfront effort and planning",
+        "Use domain boundaries to reduce risk"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Migration Strategies"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A vendor-managed application is no longer strategic, and the team wants to eliminate the workload entirely.",
+      "requirements": [
+        "Reduce operational burden",
+        "Retire the workload safely",
+        "Preserve historical data if needed"
+      ],
+      "solution": "Use the **Retire** strategy: decommission the application after exporting required data or archiving it to S3/Glacier.",
+      "key_points": [
+        "Retire reduces cost and operational overhead",
+        "Ensure data retention requirements are met",
+        "Validate dependencies before shutdown"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Migration Strategies"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A commercial application can be replaced by a SaaS offering with better capabilities and lower total cost.",
+      "requirements": [
+        "Reduce operational overhead",
+        "Modern capabilities",
+        "Lower long-term cost"
+      ],
+      "solution": "Use the **Re-purchase** strategy and migrate to a SaaS alternative. Plan data migration and integration changes.",
+      "key_points": [
+        "Re-purchase replaces custom/legacy software",
+        "Validate feature parity and compliance",
+        "Plan data migration and user cutover"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Migration Strategies"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An on-prem application needs minimal code changes but could benefit from a managed database and caching.",
+      "requirements": [
+        "Minimal app changes",
+        "Improve operational efficiency",
+        "Reduce maintenance"
+      ],
+      "solution": "Use **Re-platform** by moving the app to EC2/ECS and adopting managed services such as **RDS** and **ElastiCache** without major refactoring.",
+      "key_points": [
+        "Re-platform provides quick wins with limited changes",
+        "Managed services reduce ops burden",
+        "Lower risk than full refactor"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Migration Strategies"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Migration Strategies"
+  ]
+}

@@ -1,0 +1,502 @@
+{
+  "topic": "CloudWatch Monitoring & Observability",
+  "exam": "cloudops",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is the default metric resolution for CloudWatch standard metrics?",
+      "options": [
+        "10 seconds",
+        "1 minute (60 seconds)",
+        "5 minutes",
+        "1 second"
+      ],
+      "answer": 2,
+      "explanation": "Standard resolution metrics are stored at 5-minute intervals by default. Detailed monitoring (1-minute) and high-resolution custom metrics (1-second) are available at additional cost.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "CloudWatch"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the CloudWatch agent used for?",
+      "options": [
+        "Collecting system-level metrics and logs from EC2 and on-premises servers",
+        "Managing EC2 instances",
+        "Encrypting CloudWatch data",
+        "Creating alarms only"
+      ],
+      "answer": 0,
+      "explanation": "The CloudWatch agent collects system-level metrics (memory, disk, processes) and logs from EC2 instances, on-premises servers, and containers that aren't available by default.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "CloudWatch"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which CloudWatch feature allows you to search and analyze log data using a query language?",
+      "options": [
+        "CloudWatch Alarms",
+        "CloudWatch Events",
+        "Metric filters",
+        "CloudWatch Logs Insights"
+      ],
+      "answer": 3,
+      "explanation": "CloudWatch Logs Insights provides an interactive query language to search, filter, and analyze log data. It can query multiple log groups and visualize results.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "CloudWatch"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a composite alarm in CloudWatch?",
+      "options": [
+        "An alarm that combines multiple alarms using AND/OR logic",
+        "An alarm with multiple thresholds",
+        "An alarm across multiple regions",
+        "An alarm that triggers multiple actions"
+      ],
+      "answer": 0,
+      "explanation": "Composite alarms combine the states of multiple alarms using boolean logic (AND/OR). Useful for reducing alarm noise and creating complex alerting rules.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "CloudWatch"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the retention period for CloudWatch Logs by default?",
+      "options": [
+        "30 days",
+        "90 days",
+        "7 days",
+        "Never expires (indefinite)"
+      ],
+      "answer": 3,
+      "explanation": "By default, CloudWatch Logs are stored indefinitely and never expire. You should configure retention settings (1 day to 10 years) to manage costs.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "CloudWatch"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a metric filter in CloudWatch Logs?",
+      "options": [
+        "A filter for CloudWatch dashboards",
+        "A pattern that extracts metric data from log events",
+        "A security filter for logs",
+        "A way to delete unwanted metrics"
+      ],
+      "answer": 1,
+      "explanation": "Metric filters define patterns to search for in log data and turn matches into CloudWatch metrics. Useful for creating alarms based on log events.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "CloudWatch"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which EC2 metrics require the CloudWatch agent to collect?",
+      "options": [
+        "Network in/out",
+        "Status checks",
+        "CPU utilization",
+        "Memory utilization and disk space"
+      ],
+      "answer": 3,
+      "explanation": "Memory utilization, disk space, and other OS-level metrics require the CloudWatch agent. CPU, network, and disk I/O are provided by EC2 by default.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "CloudWatch"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is CloudWatch Contributor Insights?",
+      "options": [
+        "User access monitoring",
+        "Analysis of top contributors (top-N) to a metric or log pattern",
+        "Cost optimization recommendations",
+        "A billing dashboard"
+      ],
+      "answer": 1,
+      "explanation": "Contributor Insights analyzes log data to find top contributors (e.g., top IP addresses, top error codes). Useful for identifying performance bottlenecks.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "CloudWatch"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How can you share CloudWatch dashboards across AWS accounts?",
+      "options": [
+        "Only by copying dashboards manually",
+        "Using CloudWatch cross-account observability",
+        "Using IAM roles only",
+        "Dashboards cannot be shared"
+      ],
+      "answer": 1,
+      "explanation": "CloudWatch cross-account observability allows you to monitor and troubleshoot applications spanning multiple accounts from a central monitoring account.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "CloudWatch"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What alarm state indicates insufficient data to determine alarm status?",
+      "options": [
+        "INSUFFICIENT_DATA",
+        "OK",
+        "ALARM",
+        "PENDING"
+      ],
+      "answer": 0,
+      "explanation": "INSUFFICIENT_DATA means the alarm has just started, the metric is not available, or not enough data exists to determine the state.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "CloudWatch"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An operations team needs to monitor memory utilization across a fleet of EC2 instances and alert when any instance exceeds 80% memory usage.",
+      "requirements": [
+        "Collect memory metrics from all instances",
+        "Centralized monitoring",
+        "Alert on high memory usage",
+        "Minimal manual configuration per instance"
+      ],
+      "solution": "Deploy the **CloudWatch agent** using **Systems Manager** to all instances. Configure the agent to collect memory metrics. Create a **CloudWatch alarm** on the mem_used_percent metric with an 80% threshold.",
+      "key_points": [
+        "CloudWatch agent required for memory metrics",
+        "Use Systems Manager for fleet-wide deployment",
+        "Consider using metric math for aggregation",
+        "Set appropriate evaluation periods to avoid false alarms"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "CloudWatch"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A team wants to create a single alarm that only triggers when both CPU and memory are high, reducing false positives from individual metric spikes.",
+      "requirements": [
+        "Combine multiple metrics in one alert",
+        "Reduce alarm noise",
+        "Only alert when both conditions are true",
+        "Easy to manage"
+      ],
+      "solution": "Create individual alarms for CPU and memory thresholds. Create a **composite alarm** that uses AND logic to combine both alarms. The composite alarm only enters ALARM state when both child alarms are in ALARM.",
+      "key_points": [
+        "Composite alarms reduce alert fatigue",
+        "Support AND/OR/NOT logic",
+        "Child alarms can be suppressed (don't trigger actions)",
+        "Useful for complex alerting scenarios"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "CloudWatch"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An application logs errors to CloudWatch Logs. The team needs real-time alerting when error rate exceeds a threshold.",
+      "requirements": [
+        "Parse error messages from logs",
+        "Create metrics from log data",
+        "Real-time alerting",
+        "Correlation with application behavior"
+      ],
+      "solution": "Create a **metric filter** on the log group that matches error patterns. The filter creates a custom metric counting errors. Create a **CloudWatch alarm** on this metric to trigger SNS notifications.",
+      "key_points": [
+        "Metric filters extract numeric data from logs",
+        "Can filter by specific error patterns or codes",
+        "Alarm can trigger Lambda for auto-remediation",
+        "Use Logs Insights for deeper investigation"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "CloudWatch"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "lab",
+      "title": "CloudWatch Alarms and SNS Notifications",
+      "objective": "Create CloudWatch alarms to monitor EC2 metrics and send notifications via SNS when thresholds are breached.",
+      "difficulty": "beginner",
+      "estimated_time": "25-35 min",
+      "services": [
+        "CloudWatch",
+        "SNS",
+        "EC2"
+      ],
+      "prerequisites": [
+        "Running EC2 instance",
+        "Basic understanding of metrics"
+      ],
+      "requirements": [
+        "Create an SNS topic for alarm notifications",
+        "Subscribe your email to the SNS topic and confirm",
+        "Create a CloudWatch alarm on EC2 CPUUtilization metric",
+        "Configure: threshold 80%, evaluation period 2 of 3 datapoints, 1-minute period",
+        "Set alarm action to notify SNS topic",
+        "Generate CPU load on the instance (stress tool or CPU-intensive command)",
+        "Verify alarm transitions to ALARM state",
+        "Verify email notification received",
+        "Create a second alarm with OK action to notify when recovered"
+      ],
+      "hints": [
+        "Use 'stress' or 'yes > /dev/null' to generate CPU load",
+        "Evaluation period prevents false alarms from brief spikes",
+        "Treat missing data as 'breaching' or 'notBreaching' based on use case",
+        "Use dimensions to target specific instances"
+      ],
+      "validation_criteria": [
+        "Alarm transitions to ALARM when threshold exceeded",
+        "SNS notification received via email",
+        "Alarm returns to OK when load removed",
+        "Recovery notification sent",
+        "Understand evaluation period logic"
+      ],
+      "solution_overview": "CloudWatch alarms monitor metrics and trigger actions when thresholds are breached. SNS provides notification delivery to email, SMS, or other endpoints. This is the foundation of AWS operational monitoring and the starting point for auto-remediation.",
+      "cleanup": [
+        "Delete CloudWatch alarms",
+        "Delete SNS topic and subscriptions",
+        "Stop/terminate test EC2 instance if created"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "CloudWatch",
+          "SNS",
+          "EC2"
+        ]
+      }
+    },
+    {
+      "type": "lab",
+      "title": "CloudWatch Logs and Metric Filters",
+      "objective": "Configure CloudWatch Logs to collect application logs and create metric filters to generate custom metrics from log patterns.",
+      "difficulty": "intermediate",
+      "estimated_time": "30-40 min",
+      "services": [
+        "CloudWatch",
+        "Lambda",
+        "SNS"
+      ],
+      "prerequisites": [
+        "Lambda function or EC2 with CloudWatch agent",
+        "Application generating logs"
+      ],
+      "requirements": [
+        "Create a Lambda function that logs different message types: INFO, WARN, ERROR",
+        "Verify logs appear in CloudWatch Logs",
+        "Create a metric filter on the log group that matches 'ERROR' pattern",
+        "Configure the filter to create a custom metric (ErrorCount)",
+        "Create an alarm on the ErrorCount metric (threshold: 5 errors in 5 minutes)",
+        "Trigger the Lambda multiple times with error conditions",
+        "Verify metric filter counts errors and alarm triggers",
+        "Use Logs Insights to query: fields @timestamp, @message | filter @message like /ERROR/ | sort @timestamp desc"
+      ],
+      "hints": [
+        "Metric filter patterns use a specific syntax (space-delimited or JSON)",
+        "Test patterns in the console before creating filters",
+        "Metric filters only process NEW log events after creation",
+        "Logs Insights is powerful for ad-hoc log analysis"
+      ],
+      "validation_criteria": [
+        "Lambda logs appear in CloudWatch Logs",
+        "Metric filter creates ErrorCount metric",
+        "Custom metric shows in CloudWatch Metrics",
+        "Alarm triggers on error threshold",
+        "Logs Insights query returns matching events"
+      ],
+      "solution_overview": "Metric filters transform log data into CloudWatch metrics, enabling alerting on application behavior. This bridges the gap between logs and metrics. Combined with Logs Insights, you get both real-time alerting and ad-hoc investigation capabilities.",
+      "cleanup": [
+        "Delete metric filter",
+        "Delete CloudWatch alarm",
+        "Delete Lambda function",
+        "Delete log group"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "CloudWatch",
+          "Lambda"
+        ]
+      }
+    },
+    {
+      "type": "lab",
+      "title": "CloudWatch Dashboard and Composite Alarms",
+      "objective": "Build a CloudWatch dashboard for operational visibility and create composite alarms to reduce alert noise.",
+      "difficulty": "intermediate",
+      "estimated_time": "35-45 min",
+      "services": [
+        "CloudWatch",
+        "EC2",
+        "Lambda"
+      ],
+      "prerequisites": [
+        "Multiple resources to monitor (EC2, Lambda)",
+        "Existing simple alarms helpful"
+      ],
+      "requirements": [
+        "Create a CloudWatch dashboard with multiple widgets",
+        "Add: line graph for EC2 CPU, number widget for Lambda invocations, alarm status widget",
+        "Add a text widget with runbook links",
+        "Create two simple alarms: high CPU and high memory (or high Lambda errors)",
+        "Create a composite alarm that triggers only when BOTH alarms are in ALARM state (AND logic)",
+        "Test: trigger one alarm only - composite stays OK",
+        "Test: trigger both alarms - composite enters ALARM",
+        "Add the composite alarm to your dashboard"
+      ],
+      "hints": [
+        "Dashboard widgets support various visualization types",
+        "Use metric math for calculated metrics (e.g., error rate %)",
+        "Composite alarm expression: ALARM(alarm1) AND ALARM(alarm2)",
+        "Suppress actions on child alarms to reduce notification noise"
+      ],
+      "validation_criteria": [
+        "Dashboard displays multiple metrics clearly",
+        "Widgets update in near-real-time",
+        "Composite alarm only triggers when both conditions met",
+        "Single alarm breach doesn't trigger composite",
+        "Dashboard provides operational overview"
+      ],
+      "solution_overview": "Dashboards provide at-a-glance operational visibility. Composite alarms reduce alert fatigue by combining multiple conditions - critical for complex applications where individual metric spikes don't indicate real problems but combinations do.",
+      "cleanup": [
+        "Delete the CloudWatch dashboard",
+        "Delete composite and child alarms"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "CloudWatch"
+        ]
+      }
+    }
+  ],
+  "services": [
+    "CloudWatch"
+  ]
+}

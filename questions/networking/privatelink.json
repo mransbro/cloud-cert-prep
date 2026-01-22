@@ -1,0 +1,411 @@
+{
+  "topic": "PrivateLink",
+  "exam": "networking",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What does AWS PrivateLink provide?",
+      "options": [
+        "Private access to services over interface endpoints",
+        "VPC peering between two VPCs",
+        "Direct internet access without NAT",
+        "Public access to AWS services"
+      ],
+      "answer": 0,
+      "explanation": "PrivateLink enables private access to services via interface VPC endpoints without exposing traffic to the public internet.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SCS-C02"
+        ],
+        "services": [
+          "PrivateLink"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which component is required to expose a service to consumers via PrivateLink?",
+      "options": [
+        "VPC Endpoint Service with an NLB",
+        "Gateway Endpoint",
+        "Internet Gateway",
+        "NAT Gateway"
+      ],
+      "answer": 0,
+      "explanation": "A service provider creates a VPC Endpoint Service backed by a Network Load Balancer for PrivateLink consumers.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SCS-C02"
+        ],
+        "services": [
+          "PrivateLink"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which statement is true about interface endpoints?",
+      "options": [
+        "They are only available for S3 and DynamoDB",
+        "They are free of charge",
+        "They require route table updates",
+        "They use ENIs with private IPs in your subnets"
+      ],
+      "answer": 3,
+      "explanation": "Interface endpoints create ENIs with private IPs in your subnets and use private DNS for access.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SCS-C02"
+        ],
+        "services": [
+          "PrivateLink"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the pricing model for interface VPC endpoints?",
+      "options": [
+        "Only data processing charge",
+        "One-time setup fee",
+        "Free for all services",
+        "Hourly charge per endpoint plus data processing charge"
+      ],
+      "answer": 3,
+      "explanation": "Interface endpoints have an hourly charge per AZ and a per-GB data processing charge. Gateway endpoints (S3/DynamoDB) are free.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SCS-C02"
+        ],
+        "services": [
+          "PrivateLink"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is an endpoint policy?",
+      "options": [
+        "A resource policy that controls which AWS principals can use the endpoint",
+        "A routing policy",
+        "An encryption policy",
+        "An IAM policy for endpoint users"
+      ],
+      "answer": 0,
+      "explanation": "Endpoint policies are resource policies attached to VPC endpoints that control which principals, actions, and resources can be accessed through the endpoint.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SCS-C02"
+        ],
+        "services": [
+          "PrivateLink"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is private DNS for interface endpoints?",
+      "options": [
+        "A separate Route 53 service",
+        "DNS over HTTPS",
+        "A VPN for DNS traffic",
+        "Automatic DNS resolution that routes service requests to the endpoint"
+      ],
+      "answer": 3,
+      "explanation": "When private DNS is enabled, requests to the service's public DNS name (e.g., ec2.us-east-1.amazonaws.com) are automatically resolved to the endpoint's private IPs.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SCS-C02"
+        ],
+        "services": [
+          "PrivateLink"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A B2B SaaS company provides a fraud detection API used by 200 enterprise customers. Customers call the API millions of times daily with sensitive transaction data. Several large customers (banks, payment processors) have security policies prohibiting any traffic over the public internet - even TLS-encrypted API calls must traverse private network paths. The SaaS provider currently exposes their API via a public ALB with WAF, but they're losing deals because prospects' security teams reject internet-facing integrations. They need a way to offer private connectivity to customers without deploying dedicated infrastructure per customer or managing complex VPC peering arrangements.",
+      "requirements": [
+        "Private API access for enterprise customers (no public internet path)",
+        "Single provider infrastructure serving all customers (not per-customer deployments)",
+        "Customers in different AWS accounts must be able to connect",
+        "Provider controls which customers can connect (no unauthorized access)",
+        "Customer traffic must stay within AWS network (no NAT Gateway or IGW in traffic path)"
+      ],
+      "solution": "Deploy the fraud detection API behind a **Network Load Balancer** (required for PrivateLink) in the provider's VPC. Create a **VPC Endpoint Service** attached to the NLB - this generates a service name (com.amazonaws.vpce.region.vpce-svc-xxx) customers use to connect. Configure **acceptance required** so connection requests must be explicitly approved. Share the service name with authorized customers, who then create **Interface VPC Endpoints** in their own VPCs pointing to the service. When customers call the API, traffic flows from their VPC through the endpoint ENIs directly to the provider's NLB over AWS's private network - no internet gateway, NAT, or public IPs involved. For enterprise customers wanting custom DNS, configure **private DNS** for the endpoint service so customers can use api.frauddetect.example.com instead of the VPC endpoint DNS name.",
+      "key_points": [
+        "PrivateLink endpoint services require an NLB (not ALB) - NLB preserves client IP and supports non-HTTP protocols",
+        "Endpoint service creates a unique service name customers reference when creating endpoints",
+        "Acceptance required means provider must approve each endpoint connection request",
+        "Traffic never traverses the public internet - it stays on AWS's internal network fabric",
+        "Provider is charged for NLB; consumers are charged hourly per endpoint AZ + data processing ($0.01/GB)",
+        "Private DNS for endpoint services requires domain ownership verification via DNS TXT record",
+        "Each customer VPC that connects creates ENIs in their subnets - they control security groups on those ENIs"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SCS-C02"
+        ],
+        "services": [
+          "PrivateLink"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A large enterprise operates a shared services team that provides internal APIs (logging aggregation, secrets management, certificate services) to 80 application teams across different AWS accounts. The security team requires that only authorized accounts can connect to these internal services - they don't want a rogue account or compromised credentials creating unauthorized connections. Additionally, when a team is offboarded or their project ends, their access must be explicitly revoked. The shared services team needs an approval workflow: application teams request access, the platform team reviews and approves, and there's an audit trail of who has access to what.",
+      "requirements": [
+        "Only pre-approved AWS accounts can create endpoint connections",
+        "Explicit approval step before any connection becomes active",
+        "Ability to revoke access for specific accounts without affecting others",
+        "Audit trail of connection requests, approvals, and rejections",
+        "Support 80+ consumer accounts connecting to the same service"
+      ],
+      "solution": "Create a **VPC Endpoint Service** with **acceptance required** enabled (this is the default). Configure **endpoint service permissions** to allowlist specific AWS account IDs or IAM principals that are permitted to create endpoints - connection requests from non-listed accounts are rejected immediately. When an authorized account creates an endpoint, it enters 'pendingAcceptance' state until the provider explicitly accepts it via the console or AcceptVpcEndpointConnections API. Integrate the approval API with your ticketing system (ServiceNow, Jira) for workflow automation. To revoke access, call RejectVpcEndpointConnections for pending requests or delete the connection for active ones, then remove the account from endpoint service permissions. Use **CloudTrail** to log all PrivateLink API calls (CreateVpcEndpointServiceConfiguration, AcceptVpcEndpointConnections, RejectVpcEndpointConnections) for audit purposes.",
+      "key_points": [
+        "Endpoint service permissions control WHO can request connections (allowlist accounts/principals)",
+        "Acceptance required controls WHETHER pending connections become active (manual approval)",
+        "Both controls work together: permissions filter requests, acceptance approves them",
+        "Endpoints in 'pendingAcceptance' state cannot pass traffic - they're blocked until accepted",
+        "Revoking a connection doesn't delete the consumer's endpoint - they see it as 'rejected' state",
+        "CloudTrail records all PrivateLink control plane operations for compliance audits",
+        "You can automate approvals using Lambda triggered by CloudTrail events for AcceptVpcEndpointConnections"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SCS-C02"
+        ],
+        "services": [
+          "PrivateLink"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A defense contractor operates isolated VPCs for classified workloads with strict data exfiltration controls. They use interface endpoints to access AWS services privately (no internet gateway), but security auditors found a gap: the S3 interface endpoint allowed access to ANY S3 bucket, including personal buckets in other accounts. An insider could theoretically upload classified data to their personal S3 bucket through the company's own endpoint. The security team needs to ensure interface endpoints can only access company-owned resources - the S3 endpoint should only reach company buckets, the KMS endpoint should only access company KMS keys, etc. They also need to restrict which IAM actions are permitted through each endpoint.",
+      "requirements": [
+        "S3 endpoint can only access buckets owned by the company (specific account IDs)",
+        "KMS endpoint can only access keys in approved accounts",
+        "Block all S3 actions except GetObject and PutObject (no bucket deletion through endpoint)",
+        "Apply restrictions at the network layer (not just IAM policies)",
+        "Audit which resources are accessed through endpoints"
+      ],
+      "solution": "Attach **VPC endpoint policies** to each interface endpoint. For the S3 endpoint, create a policy that uses conditions to restrict access: allow s3:GetObject and s3:PutObject only when `aws:ResourceAccount` matches the company's account IDs (111111111111, 222222222222). Deny all other S3 actions explicitly. For KMS, allow kms:Encrypt and kms:Decrypt only for keys where the resource ARN includes approved account IDs. Endpoint policies are evaluated in addition to (not instead of) IAM policies - both must allow the request. Combine with **security groups** on the endpoint ENIs to restrict which instances can reach the endpoint at all. Enable **VPC Flow Logs** for endpoint ENIs to audit which instances are making requests through the endpoint, and use **CloudTrail** to log the specific API calls made.",
+      "key_points": [
+        "Endpoint policies are resource policies attached to VPC endpoints - they restrict what can pass through the endpoint",
+        "IAM policies AND endpoint policies must both allow the request (intersection, not union)",
+        "Use aws:ResourceAccount condition to restrict access to resources in specific accounts",
+        "Endpoint policies cannot grant more access than IAM allows - they can only further restrict",
+        "Default endpoint policy is full access - always customize for sensitive environments",
+        "Security groups on endpoint ENIs control which instances/CIDRs can reach the endpoint",
+        "Endpoint policies support all IAM condition keys: aws:PrincipalArn, aws:ResourceTag, etc."
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SCS-C02"
+        ],
+        "services": [
+          "PrivateLink"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A central platform team at a retail company provides a Kubernetes cluster management service (internal EKS-as-a-service) via PrivateLink to development teams. They recently discovered that a developer had shared the endpoint service name on an internal wiki, and teams from unrelated departments started creating endpoints without going through the proper onboarding process. Some of these unauthorized connections caused IP exhaustion in the provider's NLB subnets and billing surprises. The platform team needs to lock down who can even attempt to create endpoints - not just who can activate them. They want a whitelist of approved account IDs, and any endpoint creation attempt from non-approved accounts should fail immediately rather than sit in pending state.",
+      "requirements": [
+        "Only accounts from approved business units can create endpoint connection requests",
+        "Non-approved accounts should get immediate rejection (not pending state)",
+        "Approved list should be manageable without modifying the endpoint service itself",
+        "Support for approving specific IAM roles, not just entire accounts",
+        "Changes to the approved list take effect without disrupting existing connections"
+      ],
+      "solution": "Configure **endpoint service permissions** on the VPC Endpoint Service using the ModifyVpcEndpointServicePermissions API. Add entries for each approved principal: specific IAM roles (arn:aws:iam::111111111111:role/PlatformAccess), specific accounts (111111111111), or the entire AWS Organization (using organization ARN). When an account not in the permissions list attempts to create an endpoint, the API call fails immediately with 'UnauthorizedOperation' - it doesn't create a pending request. Combine with **acceptance required** for defense in depth: even approved accounts must have their connections explicitly accepted. For Organization-wide patterns, use `arn:aws:organizations::org-id:organization/o-xxxxxxxxxx` to allow any account in the org, then use acceptance required to control individual connections. Existing connections are not affected when you modify permissions - only new connection attempts are evaluated.",
+      "key_points": [
+        "Endpoint service permissions are evaluated BEFORE acceptance - unauthorized accounts can't even create pending requests",
+        "Permission entries can be: account ID, IAM role/user ARN, or Organization ARN",
+        "Organization ARN allows any account in the org to request connections (then use acceptance to filter)",
+        "Empty permissions list means no one can connect (unless acceptance is disabled, then anyone can)",
+        "ModifyVpcEndpointServicePermissions is additive - use RemoveAllowedPrincipals to remove entries",
+        "Permissions changes don't affect existing active connections - only new CreateVpcEndpoint requests",
+        "For large-scale management, use AWS Organizations SCPs to prevent endpoint creation in certain accounts"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SCS-C02"
+        ],
+        "services": [
+          "PrivateLink"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "lab",
+      "title": "Interface Endpoint for AWS Services",
+      "objective": "Create an Interface VPC Endpoint to privately access AWS Systems Manager (SSM) without internet access, enabling Session Manager on private instances.",
+      "difficulty": "intermediate",
+      "estimated_time": "30-40 min",
+      "services": [
+        "VPC Endpoints",
+        "PrivateLink",
+        "Systems Manager",
+        "IAM"
+      ],
+      "prerequisites": [
+        "VPC with a private subnet (no NAT Gateway or internet route)",
+        "Understanding of security groups"
+      ],
+      "requirements": [
+        "Create or use a VPC with a private subnet that has NO internet access",
+        "Create an IAM role for EC2 with AmazonSSMManagedInstanceCore policy",
+        "Launch an EC2 instance in the private subnet with the SSM role",
+        "Verify Session Manager FAILS (no connectivity to SSM endpoints)",
+        "Create Interface Endpoints for: ssm, ssmmessages, and ec2messages",
+        "Create a security group for endpoints allowing HTTPS (443) from the VPC CIDR",
+        "Verify Session Manager NOW WORKS via the AWS Console",
+        "Optionally: Add an endpoint policy to restrict actions"
+      ],
+      "hints": [
+        "You need 3 endpoints for Session Manager: ssm, ssmmessages, ec2messages",
+        "Enable Private DNS on the endpoints so AWS SDK uses the private IPs automatically",
+        "The endpoint security group must allow inbound 443 from instances",
+        "SSM agent on the instance connects outbound to these endpoints"
+      ],
+      "validation_criteria": [
+        "All 3 Interface Endpoints show 'available' status",
+        "Endpoints have Private DNS enabled",
+        "Security group allows HTTPS from VPC CIDR",
+        "Session Manager connect succeeds from AWS Console",
+        "Instance has no public IP and no route to internet/NAT"
+      ],
+      "solution_overview": "Interface Endpoints create ENIs in your subnet with private IPs. With Private DNS enabled, the AWS service DNS names (ssm.region.amazonaws.com) resolve to these private IPs instead of public IPs. The SSM agent on your instance connects to these local ENIs, enabling Session Manager without any internet access.",
+      "cleanup": [
+        "Terminate the EC2 instance",
+        "Delete all 3 Interface Endpoints (ssm, ssmmessages, ec2messages)",
+        "Delete the endpoint security group",
+        "Delete the IAM role if created for this lab"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SCS-C02"
+        ],
+        "services": [
+          "PrivateLink",
+          "VPC Endpoints",
+          "Systems Manager"
+        ]
+      }
+    },
+    {
+      "type": "lab",
+      "title": "PrivateLink Service Provider",
+      "objective": "Expose your own service via PrivateLink so other VPCs (or accounts) can access it privately without VPC peering or internet exposure.",
+      "difficulty": "advanced",
+      "estimated_time": "45-60 min",
+      "services": [
+        "PrivateLink",
+        "Network Load Balancer",
+        "VPC Endpoints"
+      ],
+      "prerequisites": [
+        "Two VPCs (Provider and Consumer) - can be same account",
+        "Basic understanding of NLB"
+      ],
+      "requirements": [
+        "In Provider VPC: Launch a simple web server (EC2 with nginx/httpd on port 80)",
+        "Create a Network Load Balancer pointing to the web server (NLB required for PrivateLink)",
+        "Create a VPC Endpoint Service using the NLB",
+        "Note the service name (com.amazonaws.vpce.region.vpce-svc-xxxxx)",
+        "In Consumer VPC: Create an Interface Endpoint using the service name",
+        "Accept the endpoint connection request in the Provider account",
+        "From Consumer VPC: Access the service via the endpoint DNS name",
+        "Verify traffic flows privately (no internet involved)"
+      ],
+      "hints": [
+        "Only NLB works with endpoint services, not ALB",
+        "Endpoint service has 'Acceptance required' by default - you must accept connections",
+        "Consumer uses the endpoint DNS name, not the NLB DNS",
+        "Security groups on both sides must allow the traffic"
+      ],
+      "validation_criteria": [
+        "Endpoint Service shows 'Available' with the NLB attached",
+        "Consumer endpoint shows 'Available' after acceptance",
+        "curl to endpoint DNS from Consumer VPC returns web server response",
+        "No internet gateway or public IPs involved in the traffic path"
+      ],
+      "solution_overview": "The Provider creates an NLB fronting their service, then creates an Endpoint Service pointing to that NLB. The Consumer creates an Interface Endpoint referencing the service name. After acceptance, the endpoint creates ENIs in the Consumer VPC that tunnel traffic over AWS's network to the Provider's NLB.",
+      "cleanup": [
+        "Delete the Interface Endpoint in Consumer VPC",
+        "Delete the Endpoint Service in Provider VPC",
+        "Delete the Network Load Balancer",
+        "Terminate EC2 instances",
+        "Delete VPCs if created for this lab"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "PrivateLink",
+          "Network Load Balancer",
+          "VPC Endpoints"
+        ]
+      }
+    }
+  ],
+  "services": [
+    "PrivateLink"
+  ]
+}

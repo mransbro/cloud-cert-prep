@@ -1,0 +1,519 @@
+{
+  "topic": "Auto Scaling & Elasticity",
+  "exam": "cloudops",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What are the three components of an EC2 Auto Scaling configuration?",
+      "options": [
+        "Launch template, Auto Scaling group, scaling policy",
+        "VPC, subnet, route table",
+        "AMI, instance type, security group",
+        "Load balancer, target group, health check"
+      ],
+      "answer": 0,
+      "explanation": "Auto Scaling requires: Launch template (what to launch), Auto Scaling group (where and how many), and scaling policies (when to scale).",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Auto Scaling"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between target tracking and step scaling policies?",
+      "options": [
+        "Step scaling is faster",
+        "Target tracking maintains a metric value; step scaling adds/removes based on alarm thresholds",
+        "Target tracking only works with CPU",
+        "They are the same"
+      ],
+      "answer": 1,
+      "explanation": "Target tracking automatically adjusts capacity to maintain a target metric value (e.g., 50% CPU). Step scaling uses CloudWatch alarms with defined step adjustments.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Auto Scaling"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a cooldown period in Auto Scaling?",
+      "options": [
+        "Time before health checks start",
+        "Time for instances to warm up",
+        "Time to wait before terminating instances",
+        "Time to wait after a scaling activity before another can start"
+      ],
+      "answer": 3,
+      "explanation": "Cooldown period prevents Auto Scaling from launching or terminating additional instances before previous scaling activity takes effect. Default is 300 seconds.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Auto Scaling"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is instance warm-up time?",
+      "options": [
+        "Time for instances to boot",
+        "Time until a new instance's metrics count toward aggregate metrics",
+        "Time before termination",
+        "Time to attach to load balancer"
+      ],
+      "answer": 1,
+      "explanation": "Warm-up time tells Auto Scaling to ignore new instance metrics until the instance is ready. Prevents scaling based on startup spikes.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Auto Scaling"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What happens when an instance fails a health check in an Auto Scaling group?",
+      "options": [
+        "It's rebooted",
+        "An alarm is sent",
+        "It's terminated and replaced",
+        "Nothing happens"
+      ],
+      "answer": 2,
+      "explanation": "Auto Scaling terminates unhealthy instances and launches replacements to maintain desired capacity. Health checks can use EC2 status or ELB health.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Auto Scaling"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is predictive scaling in Auto Scaling?",
+      "options": [
+        "Uses ML to forecast traffic and pre-scale capacity",
+        "Scales based on cost",
+        "Scales based on schedule only",
+        "Manual capacity planning"
+      ],
+      "answer": 0,
+      "explanation": "Predictive scaling uses machine learning to analyze historical traffic patterns and proactively scale capacity before demand increases.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Auto Scaling"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a lifecycle hook in Auto Scaling?",
+      "options": [
+        "A scaling policy",
+        "A pause in the launch/terminate process to perform custom actions",
+        "A termination policy",
+        "A health check"
+      ],
+      "answer": 1,
+      "explanation": "Lifecycle hooks pause instances during launch or termination so you can perform custom actions (e.g., install software, drain connections) before completing.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Auto Scaling"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between desired, minimum, and maximum capacity?",
+      "options": [
+        "Desired is current target; min/max are boundaries for scaling",
+        "Minimum is always used",
+        "Maximum is always used",
+        "They are all the same"
+      ],
+      "answer": 0,
+      "explanation": "Minimum is the floor, maximum is the ceiling, and desired is the current target capacity. Auto Scaling adjusts desired within min/max bounds.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Auto Scaling"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does Auto Scaling integrate with Elastic Load Balancing?",
+      "options": [
+        "They don't integrate",
+        "Only NLB is supported",
+        "Manual registration required",
+        "Auto Scaling automatically registers/deregisters instances with the target group"
+      ],
+      "answer": 3,
+      "explanation": "Auto Scaling automatically registers new instances with attached load balancer target groups and deregisters terminating instances.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Auto Scaling"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a mixed instances policy?",
+      "options": [
+        "Using multiple instance types and purchase options in one ASG",
+        "Mixing Windows and Linux",
+        "Mixing regions",
+        "Mixing VPCs"
+      ],
+      "answer": 0,
+      "explanation": "Mixed instances policies allow using multiple instance types and a mix of On-Demand and Spot instances in a single Auto Scaling group for cost optimization and availability.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Auto Scaling"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A web application experiences predictable traffic spikes every weekday at 9 AM. The team wants to ensure capacity is ready before the spike.",
+      "requirements": [
+        "Pre-scale before traffic increase",
+        "Reduce response time during spike",
+        "Cost optimization during off-peak",
+        "Minimal manual intervention"
+      ],
+      "solution": "Enable **predictive scaling** which uses ML to forecast traffic. Alternatively, use **scheduled scaling** to increase desired capacity before 9 AM. Combine with target tracking for dynamic adjustments.",
+      "key_points": [
+        "Predictive scaling learns traffic patterns automatically",
+        "Scheduled scaling for known recurring patterns",
+        "Warm-up time ensures instances are ready before counting",
+        "Can combine multiple scaling policy types"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Auto Scaling"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An application needs to perform cleanup tasks (drain connections, deregister from service discovery) before instances are terminated by Auto Scaling.",
+      "requirements": [
+        "Graceful shutdown",
+        "Time for cleanup tasks",
+        "No dropped requests",
+        "Integration with deployment pipeline"
+      ],
+      "solution": "Configure a **termination lifecycle hook** with sufficient timeout. Use **EventBridge** to trigger a **Lambda function** or **SSM Automation** that performs cleanup tasks. Signal completion when done.",
+      "key_points": [
+        "Lifecycle hooks pause termination for custom actions",
+        "Default timeout is 1 hour (configurable)",
+        "Must signal CONTINUE or ABANDON to proceed",
+        "Also useful for launch hooks (software installation)"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Auto Scaling"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A cost-conscious team wants to use Spot instances for non-critical workloads but needs to maintain availability when Spot capacity is unavailable.",
+      "requirements": [
+        "Cost optimization with Spot",
+        "Fallback to On-Demand",
+        "Maintain minimum availability",
+        "Diversify instance types"
+      ],
+      "solution": "Create an Auto Scaling group with a **mixed instances policy**. Specify multiple instance types for Spot diversification. Set allocation strategy to **capacity-optimized**. Configure On-Demand base capacity for minimum availability.",
+      "key_points": [
+        "Use capacity-optimized strategy for fewer interruptions",
+        "Diversify across instance types and AZs",
+        "On-Demand base ensures minimum capacity",
+        "Spot instances can save up to 90%"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Auto Scaling"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "lab",
+      "title": "Auto Scaling Group with Target Tracking",
+      "objective": "Create an Auto Scaling group with target tracking scaling policy that automatically adjusts capacity based on CPU utilization.",
+      "difficulty": "intermediate",
+      "estimated_time": "35-45 min",
+      "services": [
+        "Auto Scaling",
+        "EC2",
+        "CloudWatch"
+      ],
+      "prerequisites": [
+        "VPC with subnets",
+        "Understanding of EC2 launch templates"
+      ],
+      "requirements": [
+        "Create a launch template with Amazon Linux 2 AMI and t3.micro",
+        "Include user data to install stress tool: yum install -y stress",
+        "Create an Auto Scaling group: min=1, max=4, desired=2",
+        "Select multiple availability zones",
+        "Create a target tracking scaling policy: target CPU = 50%",
+        "Wait for instances to launch and stabilize",
+        "SSH/Session Manager into an instance and run: stress --cpu 2 --timeout 300",
+        "Watch ASG scale out as CPU exceeds target",
+        "Stop the stress test and watch ASG scale in",
+        "Review scaling activities in ASG console"
+      ],
+      "hints": [
+        "Target tracking automatically creates CloudWatch alarms",
+        "Scale-out is faster than scale-in (cooldowns differ)",
+        "Warm-up period prevents premature scaling decisions",
+        "Check Activity tab for scaling event history"
+      ],
+      "validation_criteria": [
+        "ASG launches initial capacity successfully",
+        "High CPU triggers scale-out action",
+        "Additional instances launch automatically",
+        "Low CPU triggers scale-in after cooldown",
+        "Instances terminate gracefully"
+      ],
+      "solution_overview": "Target tracking is the simplest scaling policy - you set a target and ASG maintains it. AWS automatically creates and manages the CloudWatch alarms. It's the recommended starting point for most workloads before considering step or scheduled scaling.",
+      "cleanup": [
+        "Delete the Auto Scaling group (terminates instances)",
+        "Delete the launch template"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Auto Scaling",
+          "EC2",
+          "CloudWatch"
+        ]
+      }
+    },
+    {
+      "type": "lab",
+      "title": "Auto Scaling Lifecycle Hooks",
+      "objective": "Configure lifecycle hooks to perform custom actions during instance launch and termination in an Auto Scaling group.",
+      "difficulty": "intermediate",
+      "estimated_time": "40-50 min",
+      "services": [
+        "Auto Scaling",
+        "Lambda",
+        "EventBridge",
+        "SNS"
+      ],
+      "prerequisites": [
+        "Existing Auto Scaling group",
+        "Basic Lambda knowledge"
+      ],
+      "requirements": [
+        "Create a launch lifecycle hook on your ASG (heartbeat timeout: 300 seconds)",
+        "Create a Lambda function that: logs the lifecycle event, performs 'initialization' (sleep 30s), signals CONTINUE to complete the hook",
+        "Create EventBridge rule to trigger Lambda on EC2 Instance-Launch Lifecycle Action",
+        "Scale up the ASG to trigger a new instance launch",
+        "Watch the instance stay in Pending:Wait state",
+        "Verify Lambda executes and signals completion",
+        "Instance should transition to InService",
+        "Create a termination hook and Lambda for graceful shutdown logging"
+      ],
+      "hints": [
+        "Use complete-lifecycle-action API to signal completion",
+        "Instance stays in Pending:Wait until signal or timeout",
+        "CONTINUE proceeds normally; ABANDON cancels the launch",
+        "SNS can also receive lifecycle notifications"
+      ],
+      "validation_criteria": [
+        "Instance pauses in Pending:Wait state",
+        "Lambda triggered by EventBridge",
+        "Lambda signals lifecycle completion",
+        "Instance proceeds to InService",
+        "Termination hook logs graceful shutdown"
+      ],
+      "solution_overview": "Lifecycle hooks enable custom actions during scaling events. Launch hooks: install software, register with service discovery, run health checks. Termination hooks: drain connections, deregister from load balancer, backup data. Essential for stateful applications.",
+      "cleanup": [
+        "Remove lifecycle hooks from ASG",
+        "Delete Lambda functions",
+        "Delete EventBridge rules",
+        "Delete ASG if created for lab"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Auto Scaling",
+          "Lambda",
+          "EventBridge"
+        ]
+      }
+    },
+    {
+      "type": "lab",
+      "title": "Scheduled Scaling for Predictable Workloads",
+      "objective": "Configure scheduled scaling actions to adjust Auto Scaling group capacity based on known traffic patterns.",
+      "difficulty": "beginner",
+      "estimated_time": "25-35 min",
+      "services": [
+        "Auto Scaling",
+        "EC2"
+      ],
+      "prerequisites": [
+        "Existing Auto Scaling group",
+        "Understanding of cron expressions"
+      ],
+      "requirements": [
+        "Create an ASG with min=1, max=6, desired=2",
+        "Create a scheduled action 'scale-up-morning': set min=3, desired=4, recurrence: weekdays 8 AM",
+        "Create a scheduled action 'scale-down-evening': set min=1, desired=2, recurrence: weekdays 6 PM",
+        "Create a one-time scheduled action for a specific date/time (5 minutes from now)",
+        "Wait for the one-time action to execute",
+        "Verify capacity changed as scheduled",
+        "View scheduled actions list and next execution times",
+        "Delete or disable a scheduled action"
+      ],
+      "hints": [
+        "Scheduled actions use cron or 'at' format",
+        "Time is in UTC by default",
+        "Scheduled actions override current desired/min/max",
+        "One-time actions execute once and disappear"
+      ],
+      "validation_criteria": [
+        "Scheduled actions created successfully",
+        "One-time action executes at specified time",
+        "Capacity adjusts according to schedule",
+        "Recurring actions show next execution",
+        "Understand scheduled vs dynamic scaling"
+      ],
+      "solution_overview": "Scheduled scaling pre-adjusts capacity for predictable patterns. Common uses: scale up before business hours, scale down overnight, handle weekly batch jobs. Combine with target tracking for both predictable and unpredictable load changes.",
+      "cleanup": [
+        "Delete scheduled actions",
+        "Delete or reset ASG"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Auto Scaling",
+          "EC2"
+        ]
+      }
+    }
+  ],
+  "services": [
+    "Auto Scaling"
+  ]
+}

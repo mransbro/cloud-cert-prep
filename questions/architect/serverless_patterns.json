@@ -1,0 +1,353 @@
+{
+  "topic": "Serverless Patterns",
+  "exam": "architect",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is the maximum execution timeout for an AWS Lambda function?",
+      "options": [
+        "15 minutes",
+        "30 minutes",
+        "5 minutes",
+        "10 minutes"
+      ],
+      "answer": 0,
+      "explanation": "Lambda functions have a maximum timeout of 15 minutes (900 seconds). For longer-running workloads, consider Step Functions, ECS/Fargate, or breaking the work into smaller chunks.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Serverless Patterns"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which service is best for orchestrating complex multi-step serverless workflows?",
+      "options": [
+        "AWS Step Functions",
+        "Amazon EventBridge",
+        "Amazon SQS",
+        "Amazon SNS"
+      ],
+      "answer": 0,
+      "explanation": "AWS Step Functions orchestrates complex workflows with visual state machines, built-in error handling, retries, and parallel execution. SQS and SNS are for messaging; EventBridge is for event routing.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Serverless Patterns"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is 'Lambda cold start'?",
+      "options": [
+        "A billing term for unused Lambda capacity",
+        "When Lambda function code is too large",
+        "When Lambda runs out of memory",
+        "The initialization time when a new execution environment is created"
+      ],
+      "answer": 3,
+      "explanation": "Cold start is the latency incurred when Lambda creates a new execution environment (downloading code, initializing runtime). Provisioned Concurrency eliminates cold starts by keeping environments warm.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Serverless Patterns"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which Lambda feature keeps execution environments initialized to eliminate cold starts?",
+      "options": [
+        "Reserved Concurrency",
+        "Provisioned Concurrency",
+        "Lambda Extensions",
+        "Lambda Layers"
+      ],
+      "answer": 1,
+      "explanation": "Provisioned Concurrency keeps a specified number of execution environments initialized and ready, eliminating cold start latency. Reserved Concurrency limits maximum concurrent executions but doesn't prevent cold starts.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Serverless Patterns"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the 'strangler fig' pattern in serverless migration?",
+      "options": [
+        "Replacing all services at once",
+        "Running serverless only during peak hours",
+        "Using Lambda to monitor legacy systems",
+        "Gradually replacing monolith components with serverless functions"
+      ],
+      "answer": 3,
+      "explanation": "The strangler fig pattern incrementally replaces parts of a monolith with serverless components. Traffic is gradually shifted until the legacy system can be retired, reducing migration risk.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Serverless Patterns"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A workflow processes documents through multiple steps and must support retries, error handling, and human approvals.",
+      "requirements": [
+        "Orchestrated workflow",
+        "Retries and error handling",
+        "Human approval steps"
+      ],
+      "solution": "Use **AWS Step Functions** to orchestrate **Lambda** tasks. Implement retries and catch blocks, and add **callback patterns** for human approvals.",
+      "key_points": [
+        "Step Functions provides workflow orchestration",
+        "Retries and error handling are built-in",
+        "Callback patterns enable manual approval steps"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Serverless Patterns"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A high-traffic API needs to handle spiky traffic and protect downstream services from overload.",
+      "requirements": [
+        "Handle spikes",
+        "Protect downstream services",
+        "Low operational overhead"
+      ],
+      "solution": "Use **API Gateway** with **Lambda** and **SQS** for asynchronous processing. Enable **throttling** and **usage plans** for protection.",
+      "key_points": [
+        "SQS decouples spikes from processing",
+        "API Gateway throttling protects backends",
+        "Lambda scales automatically"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Serverless Patterns"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "lab",
+      "title": "Serverless REST API with Lambda and API Gateway",
+      "objective": "Build a complete serverless REST API using API Gateway and Lambda, implementing CRUD operations for a simple resource.",
+      "difficulty": "intermediate",
+      "estimated_time": "40-50 min",
+      "services": [
+        "API Gateway",
+        "Lambda",
+        "DynamoDB",
+        "IAM"
+      ],
+      "prerequisites": [
+        "Basic Lambda knowledge",
+        "Understanding of REST APIs"
+      ],
+      "requirements": [
+        "Create a DynamoDB table for storing items (e.g., 'todos' with id as partition key)",
+        "Create Lambda functions for: GET all, GET by id, POST, PUT, DELETE",
+        "Configure IAM role with DynamoDB permissions for Lambda",
+        "Create a REST API in API Gateway",
+        "Create resources and methods: GET /items, GET /items/{id}, POST /items, etc.",
+        "Integrate each method with the appropriate Lambda function",
+        "Enable CORS if testing from browser",
+        "Deploy the API to a stage",
+        "Test all operations using curl or Postman"
+      ],
+      "hints": [
+        "Use Lambda proxy integration for simpler request/response handling",
+        "Path parameters come in event['pathParameters']",
+        "Body is in event['body'] (JSON string - needs parsing)",
+        "Return proper HTTP status codes (200, 201, 404, 500)"
+      ],
+      "validation_criteria": [
+        "POST /items creates new item and returns 201",
+        "GET /items returns all items",
+        "GET /items/{id} returns specific item or 404",
+        "PUT /items/{id} updates existing item",
+        "DELETE /items/{id} removes item",
+        "API Gateway URL is publicly accessible"
+      ],
+      "solution_overview": "This implements the classic serverless pattern: API Gateway handles HTTP routing, authentication, and throttling. Lambda executes business logic. DynamoDB provides scalable storage. All components scale automatically and you pay only for usage.",
+      "cleanup": [
+        "Delete the API Gateway API",
+        "Delete all Lambda functions",
+        "Delete the DynamoDB table",
+        "Delete the IAM role"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "API Gateway",
+          "Lambda",
+          "DynamoDB"
+        ]
+      }
+    },
+    {
+      "type": "lab",
+      "title": "Step Functions Workflow with Error Handling",
+      "objective": "Create a Step Functions state machine that orchestrates multiple Lambda functions with parallel execution, error handling, and retries.",
+      "difficulty": "intermediate",
+      "estimated_time": "35-45 min",
+      "services": [
+        "Step Functions",
+        "Lambda",
+        "SNS"
+      ],
+      "prerequisites": [
+        "Basic Lambda knowledge",
+        "Understanding of state machines concept"
+      ],
+      "requirements": [
+        "Create 3 Lambda functions: ValidateOrder, ProcessPayment, SendNotification",
+        "Make ProcessPayment randomly fail 50% of the time (for testing retries)",
+        "Create a Step Functions state machine that: validates order, processes payment with retry, sends notification",
+        "Add a Catch block to handle payment failures after retries exhausted",
+        "Configure retry: 3 attempts with exponential backoff",
+        "Add a Parallel state to run ProcessPayment and InventoryCheck simultaneously",
+        "Execute the state machine and observe the visual workflow",
+        "Test both success and failure paths"
+      ],
+      "hints": [
+        "Use Workflow Studio for visual state machine design",
+        "Retry config: MaxAttempts, IntervalSeconds, BackoffRate",
+        "Catch routes to error handling states",
+        "Pass state output between steps using ResultPath"
+      ],
+      "validation_criteria": [
+        "State machine executes in correct order",
+        "Parallel state runs tasks concurrently",
+        "Retry attempts visible in execution history",
+        "Failed executions route to error handler",
+        "Visual workflow shows execution path clearly"
+      ],
+      "solution_overview": "Step Functions provides orchestration for complex workflows. Retries handle transient failures automatically. Catch blocks provide graceful error handling. Parallel states optimize execution time. The visual console shows exactly what happened in each execution.",
+      "cleanup": [
+        "Delete the Step Functions state machine",
+        "Delete all Lambda functions",
+        "Delete any SNS topics created"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Step Functions",
+          "Lambda"
+        ]
+      }
+    },
+    {
+      "type": "lab",
+      "title": "Event-Driven Processing with S3 and Lambda",
+      "objective": "Build an event-driven image processing pipeline that automatically processes images uploaded to S3 using Lambda.",
+      "difficulty": "beginner",
+      "estimated_time": "30-40 min",
+      "services": [
+        "S3",
+        "Lambda",
+        "IAM"
+      ],
+      "prerequisites": [
+        "Basic Lambda knowledge",
+        "Understanding of S3 events"
+      ],
+      "requirements": [
+        "Create an S3 bucket for uploads (source bucket)",
+        "Create another S3 bucket for processed images (destination bucket)",
+        "Create a Lambda function that: receives S3 event, gets the uploaded object, performs simple processing (resize, convert, or just copy with metadata), saves to destination bucket",
+        "Configure S3 event notification to trigger Lambda on PUT events",
+        "Filter events to only trigger on .jpg or .png files",
+        "Add error handling for invalid files",
+        "Upload test images and verify processing",
+        "Check CloudWatch Logs for Lambda execution details"
+      ],
+      "hints": [
+        "S3 event contains bucket name and object key",
+        "Use boto3 to get and put objects",
+        "For real image processing, use Pillow layer or Lambda container",
+        "Event filter uses prefix/suffix to limit triggers"
+      ],
+      "validation_criteria": [
+        "Lambda triggers automatically on S3 upload",
+        "Only triggers for .jpg/.png files (test with .txt - no trigger)",
+        "Processed image appears in destination bucket",
+        "CloudWatch Logs show successful execution",
+        "Errors are logged for invalid files"
+      ],
+      "solution_overview": "Event-driven processing eliminates polling and manual triggers. S3 events invoke Lambda within seconds of upload. This pattern scales automatically - whether you upload 1 or 1000 images, Lambda handles them. Common use cases: thumbnails, transcoding, data validation.",
+      "cleanup": [
+        "Remove S3 event notification",
+        "Delete the Lambda function",
+        "Empty and delete both S3 buckets"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "S3",
+          "Lambda"
+        ]
+      }
+    }
+  ],
+  "services": [
+    "Serverless Patterns"
+  ]
+}

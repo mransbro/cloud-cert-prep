@@ -1,0 +1,663 @@
+{
+  "topic": "Data Security & Governance",
+  "exam": "data",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "Which AWS service provides centralized permission management for data lakes, including column-level security?",
+      "options": [
+        "AWS Secrets Manager",
+        "Amazon Macie",
+        "AWS Lake Formation",
+        "AWS IAM"
+      ],
+      "answer": 2,
+      "explanation": "Lake Formation provides centralized, fine-grained access control for data lakes, including database, table, column, and row-level permissions that work across Athena, Glue, EMR, and Redshift Spectrum.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Security Governance"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the principle of least privilege?",
+      "options": [
+        "Using the same permissions for all users",
+        "Granting all permissions to administrators",
+        "Denying all permissions by default without exceptions",
+        "Granting only the minimum permissions necessary to perform a task"
+      ],
+      "answer": 3,
+      "explanation": "Least privilege means granting only the permissions required to perform specific tasks, reducing the blast radius of compromised credentials and limiting accidental data exposure.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Security Governance"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which service should you use to store and automatically rotate database credentials?",
+      "options": [
+        "Amazon Cognito",
+        "AWS KMS",
+        "AWS Secrets Manager",
+        "AWS Systems Manager Parameter Store"
+      ],
+      "answer": 2,
+      "explanation": "AWS Secrets Manager stores secrets and can automatically rotate credentials for RDS, Redshift, and DocumentDB. It integrates with applications via SDK calls and IAM authentication.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Security Governance"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between encryption at rest and encryption in transit?",
+      "options": [
+        "At rest uses TLS; in transit uses AES",
+        "In transit encrypts stored data; at rest encrypts moving data",
+        "They are the same thing",
+        "At rest encrypts stored data; in transit encrypts data moving between systems"
+      ],
+      "answer": 3,
+      "explanation": "Encryption at rest protects stored data (S3, EBS, databases). Encryption in transit protects data as it moves between systems (TLS/SSL for HTTPS, VPN tunnels).",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Security Governance"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which service automatically discovers and classifies sensitive data like PII in S3?",
+      "options": [
+        "Amazon GuardDuty",
+        "Amazon Macie",
+        "AWS Config",
+        "AWS CloudTrail"
+      ],
+      "answer": 1,
+      "explanation": "Amazon Macie uses machine learning to automatically discover, classify, and protect sensitive data like PII (names, credit cards, SSNs) stored in S3 buckets.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Security Governance"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is AWS KMS used for?",
+      "options": [
+        "Managing IAM users",
+        "Creating and managing encryption keys",
+        "Storing database credentials",
+        "Monitoring API calls"
+      ],
+      "answer": 1,
+      "explanation": "AWS KMS (Key Management Service) creates and manages cryptographic keys used to encrypt data. It integrates with S3, EBS, RDS, Redshift, and many other AWS services.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Security Governance"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is data masking?",
+      "options": [
+        "Deleting sensitive data permanently",
+        "Moving data to a different region",
+        "Replacing sensitive data with fictional but realistic values",
+        "Compressing data for storage"
+      ],
+      "answer": 2,
+      "explanation": "Data masking replaces sensitive data with realistic but fictional values (e.g., replacing real SSNs with fake ones). It allows using production-like data for testing without exposing real PII.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Security Governance"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which IAM policy element explicitly denies actions regardless of other allow statements?",
+      "options": [
+        "Deny",
+        "Condition",
+        "Allow",
+        "Resource"
+      ],
+      "answer": 0,
+      "explanation": "An explicit Deny in an IAM policy always overrides any Allow statements. This is useful for creating guardrails that prevent specific actions even if other policies grant access.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Security Governance"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of VPC security groups in data engineering?",
+      "options": [
+        "To encrypt data at rest",
+        "To store secrets",
+        "To manage IAM permissions",
+        "To control inbound and outbound traffic to resources"
+      ],
+      "answer": 3,
+      "explanation": "Security groups act as virtual firewalls controlling inbound and outbound traffic for resources like Redshift clusters, RDS databases, and EMR nodes within a VPC.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Security Governance"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which service tracks configuration changes to AWS resources over time?",
+      "options": [
+        "Amazon CloudWatch",
+        "AWS X-Ray",
+        "AWS Config",
+        "AWS CloudTrail"
+      ],
+      "answer": 2,
+      "explanation": "AWS Config continuously monitors and records AWS resource configurations and allows you to evaluate them against desired configurations. It maintains a configuration history.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Security Governance"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is tag-based access control (TBAC)?",
+      "options": [
+        "Controlling access based on resource tags and user attributes",
+        "Controlling access based on API version",
+        "Controlling access based on time of day",
+        "Controlling access based on user location"
+      ],
+      "answer": 0,
+      "explanation": "TBAC grants permissions based on tags attached to resources and/or principals. In Lake Formation, LF-Tags enable scalable permissions by tagging databases, tables, and columns.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Security Governance"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of AWS PrivateLink?",
+      "options": [
+        "To manage IAM policies",
+        "To backup databases",
+        "To encrypt S3 data",
+        "To provide private connectivity to AWS services without traversing the public internet"
+      ],
+      "answer": 3,
+      "explanation": "AWS PrivateLink enables private connectivity between VPCs, AWS services, and on-premises networks without exposing traffic to the public internet, using interface VPC endpoints.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Security Governance"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does Redshift data sharing work?",
+      "options": [
+        "By providing read access to live data across Redshift clusters without copying",
+        "By using DMS replication",
+        "By copying data between clusters",
+        "By exporting data to S3"
+      ],
+      "answer": 0,
+      "explanation": "Redshift data sharing allows you to share live data across Redshift clusters (even across accounts) without copying. Consumers query up-to-date data from the producer cluster.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Security Governance"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is data sovereignty?",
+      "options": [
+        "The ability to delete data on demand",
+        "The requirement that data is subject to the laws of the country where it's stored",
+        "The encryption of data in transit",
+        "The backup of data across regions"
+      ],
+      "answer": 1,
+      "explanation": "Data sovereignty means data is subject to the laws of the country where it resides. Organizations must ensure data stays in specific regions to comply with regulations like GDPR.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Security Governance"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which S3 feature provides private endpoints for bucket access with custom access policies?",
+      "options": [
+        "S3 Versioning",
+        "S3 Lifecycle Policies",
+        "S3 Transfer Acceleration",
+        "S3 Access Points"
+      ],
+      "answer": 3,
+      "explanation": "S3 Access Points are named network endpoints with dedicated access policies, making it easier to manage access for shared datasets across many applications.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Security Governance"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of IAM Access Analyzer?",
+      "options": [
+        "To create IAM users",
+        "To rotate access keys",
+        "To identify resources shared with external entities and validate policies",
+        "To encrypt IAM credentials"
+      ],
+      "answer": 2,
+      "explanation": "IAM Access Analyzer identifies resources (S3 buckets, IAM roles, KMS keys) shared with external entities and validates IAM policies against best practices before deployment.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Security Governance"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is cross-account encryption with KMS?",
+      "options": [
+        "Using symmetric and asymmetric keys together",
+        "Using different keys for different file types",
+        "Allowing KMS keys in one account to encrypt/decrypt data in another account",
+        "Encrypting keys with other keys"
+      ],
+      "answer": 2,
+      "explanation": "Cross-account KMS encryption allows resources in one AWS account to use KMS keys owned by another account, requiring key policy grants and IAM permissions in both accounts.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Security Governance"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is row-level security in Redshift?",
+      "options": [
+        "Encrypting specific rows",
+        "Indexing rows for performance",
+        "Restricting which rows users can see based on their identity",
+        "Compressing rows for storage"
+      ],
+      "answer": 2,
+      "explanation": "Row-level security (RLS) in Redshift restricts which rows users can access based on policies. Users see only the rows they're authorized to view, even when querying the same table.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Security Governance"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is data anonymization?",
+      "options": [
+        "Compressing data for storage",
+        "Moving data to a different region",
+        "Encrypting data with KMS",
+        "Irreversibly removing identifying information so individuals cannot be re-identified"
+      ],
+      "answer": 3,
+      "explanation": "Anonymization permanently removes identifying information so individuals cannot be re-identified. Unlike masking or pseudonymization, anonymization is irreversible.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Security Governance"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which CloudTrail feature provides long-term storage and SQL query capability for audit events?",
+      "options": [
+        "CloudTrail Lake",
+        "CloudTrail Event History",
+        "CloudTrail Organizations Trail",
+        "CloudTrail Insights"
+      ],
+      "answer": 0,
+      "explanation": "CloudTrail Lake is a managed data lake for CloudTrail events that provides long-term retention and SQL query capabilities for security investigation and compliance auditing.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Security Governance"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A healthcare company needs to implement fine-grained access control for their data lake. Different teams need access to different columns based on their role, and some columns contain PHI that must be restricted.",
+      "requirements": [
+        "Column-level access control",
+        "Role-based permissions",
+        "Restrict PHI columns to authorized users",
+        "Centralized permission management"
+      ],
+      "solution": "Implement **AWS Lake Formation** with column-level permissions. Create **LF-Tags** for data classification (e.g., 'sensitivity=phi', 'sensitivity=public'). Grant permissions using tag-based access control (TBAC). Configure Lake Formation to manage permissions for Athena, Glue, and Redshift Spectrum queries.",
+      "key_points": [
+        "Lake Formation column-level security restricts which columns users can query",
+        "LF-Tags enable scalable permission management across many tables",
+        "TBAC reduces administrative overhead compared to explicit grants",
+        "Audit access with CloudTrail and Lake Formation logs"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Security Governance"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A financial services company must ensure all data in their Redshift data warehouse is encrypted at rest using customer-managed keys, with the ability to rotate keys annually for compliance.",
+      "requirements": [
+        "Encryption at rest with customer-managed keys",
+        "Annual key rotation",
+        "Audit trail of key usage",
+        "Compliance with regulatory requirements"
+      ],
+      "solution": "Enable **Redshift encryption** using **AWS KMS customer-managed keys (CMK)**. Configure **automatic annual key rotation** in KMS. Monitor key usage with **CloudTrail** logging for KMS API calls. Use KMS key policies to restrict which roles can use the encryption keys.",
+      "key_points": [
+        "Redshift supports KMS encryption at cluster creation or via snapshot restore",
+        "KMS automatic rotation creates new key material annually",
+        "Old key material is retained to decrypt previously encrypted data",
+        "Key policies control who can use, manage, and administer keys"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Security Governance"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A retail company needs to share aggregated sales data with external partners without exposing individual transaction details or customer PII. They want to automate PII detection and masking.",
+      "requirements": [
+        "Detect PII automatically",
+        "Mask sensitive data before sharing",
+        "Maintain data utility for analytics",
+        "Automated pipeline"
+      ],
+      "solution": "Use **Amazon Macie** to scan S3 data and identify PII fields. Create a **Glue ETL job** that reads the raw data, applies data masking transformations (hashing, tokenization, generalization), and writes to a separate 'partner-ready' S3 location. Use **Glue DataBrew** recipes for visual masking configuration.",
+      "key_points": [
+        "Macie automatically classifies over 100 PII data types",
+        "Glue DataBrew provides 25+ built-in PII transformations",
+        "Consider differential privacy for statistical aggregates",
+        "Validate masked data still supports partner use cases"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Security Governance"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A data engineering team needs to provide database credentials to multiple Lambda functions and Glue jobs securely, with automatic rotation and no hardcoded secrets in code.",
+      "requirements": [
+        "Centralized secret storage",
+        "Automatic credential rotation",
+        "Secure access from Lambda and Glue",
+        "No hardcoded credentials"
+      ],
+      "solution": "Store credentials in **AWS Secrets Manager** with automatic rotation enabled (using Lambda rotation functions for RDS/Redshift). Grant Lambda and Glue job IAM roles permission to retrieve specific secrets. Use the Secrets Manager SDK in code to fetch credentials at runtime.",
+      "key_points": [
+        "Secrets Manager provides built-in rotation for RDS, Redshift, DocumentDB",
+        "Use resource-based policies or IAM for fine-grained secret access",
+        "Cache secrets in memory to reduce API calls and latency",
+        "Glue connections can reference Secrets Manager directly"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Security Governance"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company must comply with GDPR requirements, ensuring EU customer data stays within EU regions and can be deleted upon request. They use a global data lake architecture.",
+      "requirements": [
+        "Data residency in EU regions",
+        "Right to deletion (erasure)",
+        "Audit trail for compliance",
+        "Prevent accidental replication to non-EU regions"
+      ],
+      "solution": "Create separate S3 buckets in EU regions for EU customer data. Use **S3 Bucket Policies** and **SCPs (Service Control Policies)** to prevent cross-region replication to non-EU regions. Implement a deletion pipeline that removes customer data across all systems when erasure is requested. Enable **CloudTrail** for audit logging.",
+      "key_points": [
+        "SCPs can deny S3 replication to non-compliant regions",
+        "S3 Object Lock prevents accidental deletion of audit logs",
+        "Maintain data lineage to ensure complete erasure",
+        "Document data processing activities for GDPR Article 30"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Security Governance"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company wants to share live Redshift data with a partner organization in a different AWS account without creating data copies or complex ETL pipelines.",
+      "requirements": [
+        "Share live data cross-account",
+        "No data copying",
+        "Producer controls what's shared",
+        "Consumer queries data in their own cluster"
+      ],
+      "solution": "Use **Redshift Data Sharing** to create a datashare in the producer account. Add specific schemas and tables to the datashare. Grant usage to the consumer account. The consumer creates a database from the datashare and queries live data without copying. Permissions are managed by the producer.",
+      "key_points": [
+        "Data sharing works across accounts and even across regions",
+        "Producer controls exactly which tables/schemas are shared",
+        "Consumer sees real-time data, no replication lag",
+        "Billing: producer pays for storage, consumer pays for compute"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Security Governance"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Security Governance"
+  ]
+}

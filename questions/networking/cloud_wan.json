@@ -1,0 +1,257 @@
+{
+  "topic": "Cloud WAN",
+  "category": "networking",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is the primary difference between AWS Cloud WAN and Transit Gateway?",
+      "options": [
+        "Transit Gateway supports more attachment types",
+        "Cloud WAN only supports VPC attachments",
+        "Cloud WAN provides a unified global network with policy-based management; Transit Gateway is regional",
+        "Cloud WAN is less expensive"
+      ],
+      "answer": 2,
+      "explanation": "Cloud WAN is a managed global network service that uses policies to automate network management across regions. Transit Gateway is regional (though inter-region peering exists). Cloud WAN simplifies multi-region network management with centralized policy control.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Cloud WAN",
+          "Transit Gateway"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a Cloud WAN core network?",
+      "options": [
+        "A physical network device",
+        "The global backbone that connects your network resources across AWS Regions",
+        "A VPN endpoint",
+        "A DNS resolver"
+      ],
+      "answer": 1,
+      "explanation": "The core network is the central component of Cloud WAN - a managed global network that spans AWS Regions. It's created from a core network policy and provides the backbone for connecting VPCs, VPNs, Direct Connect, and SD-WAN across regions.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Cloud WAN"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What are Cloud WAN segments used for?",
+      "options": [
+        "Dividing bandwidth allocation",
+        "Isolating and grouping network traffic for different routing domains (e.g., production vs development)",
+        "Load balancing",
+        "Encrypting traffic"
+      ],
+      "answer": 1,
+      "explanation": "Segments are routing domains within Cloud WAN that isolate network traffic. Common patterns include separating production/development, business units, or compliance boundaries. Attachments are assigned to segments, and segment actions control routing between segments.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Cloud WAN"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which attachment types does AWS Cloud WAN support?",
+      "options": [
+        "Direct Connect only",
+        "VPC, Site-to-Site VPN, Direct Connect Gateway, and Connect (SD-WAN/third-party)",
+        "VPC and VPN only",
+        "VPC only"
+      ],
+      "answer": 1,
+      "explanation": "Cloud WAN supports four attachment types: VPC attachments for AWS resources, VPN attachments for encrypted site connectivity, Direct Connect Gateway attachments for dedicated connections, and Connect attachments for SD-WAN and third-party appliance integration.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Cloud WAN",
+          "Direct Connect",
+          "VPN"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the core network policy in AWS Cloud WAN?",
+      "options": [
+        "A firewall rule set",
+        "A routing table",
+        "A JSON document that defines segments, segment actions, and attachment policies",
+        "An IAM policy for access control"
+      ],
+      "answer": 2,
+      "explanation": "The core network policy is a JSON document that defines the network configuration: which regions to deploy in, segment definitions, segment actions (sharing routes between segments), and attachment policies (rules for auto-accepting attachments).",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Cloud WAN"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does Cloud WAN handle routing between segments?",
+      "options": [
+        "Segments cannot communicate",
+        "All segments can communicate by default",
+        "Segment actions in the core network policy define which segments can share routes",
+        "Manual route table configuration is required"
+      ],
+      "answer": 2,
+      "explanation": "By default, segments are isolated. Segment actions in the core network policy control route sharing between segments. You can create share actions to allow specific segments to exchange routes, enabling controlled inter-segment communication.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Cloud WAN"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is an attachment policy in Cloud WAN?",
+      "options": [
+        "A firewall policy",
+        "A policy for bandwidth allocation",
+        "Rules that automatically map attachments to segments based on tags",
+        "A policy that defines encryption requirements"
+      ],
+      "answer": 2,
+      "explanation": "Attachment policies use tag-based rules to automatically assign attachments to segments. When a VPC or VPN attachment is created with matching tags, Cloud WAN automatically places it in the correct segment without manual intervention.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Cloud WAN"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the Cloud WAN global network?",
+      "options": [
+        "The same as the core network",
+        "A CDN service",
+        "A container resource that holds the core network and provides a single view of your network topology",
+        "The AWS backbone network"
+      ],
+      "answer": 2,
+      "explanation": "The global network is the top-level container in Cloud WAN. It contains your core network(s) and provides Network Manager integration for topology visualization, monitoring, and route analysis across your entire global network.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Cloud WAN",
+          "Network Manager"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A global enterprise needs to connect VPCs across 5 AWS regions with network segmentation for production, development, and shared services. They want centralized management and automated attachment handling based on environment tags.",
+      "requirements": [
+        "Multi-region connectivity",
+        "Network segmentation by environment",
+        "Automated attachment placement",
+        "Centralized policy management"
+      ],
+      "solution": "Create an **AWS Cloud WAN global network** and **core network**. Define three **segments** in the core network policy: production, development, and shared-services. Create **attachment policies** with tag conditions (e.g., Environment=prod maps to production segment). Configure **segment actions** to share routes from shared-services to both prod and dev, but isolate prod from dev.",
+      "key_points": [
+        "Core network policy defines segments and regions in one JSON document",
+        "Attachment policies automate segment assignment using resource tags",
+        "Segment actions control which segments can communicate",
+        "Network Manager provides visualization and monitoring"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Cloud WAN",
+          "Network Manager"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company is migrating from Transit Gateway in 3 regions to Cloud WAN. They have existing VPN connections to branch offices and a Direct Connect to their data center. They need to maintain connectivity during migration.",
+      "requirements": [
+        "Migrate from Transit Gateway to Cloud WAN",
+        "Maintain existing VPN and Direct Connect connectivity",
+        "No downtime during migration",
+        "Preserve network segmentation"
+      ],
+      "solution": "Create Cloud WAN **core network** with segments matching existing TGW route table isolation. Attach the existing **Direct Connect Gateway** to Cloud WAN. Create new **VPN attachments** in Cloud WAN for branch offices. Migrate VPCs by creating Cloud WAN attachments while keeping TGW attachments temporarily (dual-homed). Update routing to prefer Cloud WAN, then remove TGW attachments. Use **peering** between Cloud WAN and TGW during transition if needed.",
+      "key_points": [
+        "Direct Connect Gateways can attach to both TGW and Cloud WAN",
+        "VPCs can be dual-homed during migration (attached to both)",
+        "Cloud WAN and Transit Gateway can peer for gradual migration",
+        "Core network policy versioning enables safe rollback"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Cloud WAN",
+          "Transit Gateway",
+          "Direct Connect",
+          "VPN"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    }
+  ]
+}

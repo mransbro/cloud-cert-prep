@@ -1,0 +1,277 @@
+{
+  "topic": "Amazon Inspector",
+  "exam": "security",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What does Amazon Inspector scan for?",
+      "options": [
+        "Software vulnerabilities in EC2, Lambda, and container images (ECR)",
+        "IAM policy issues only",
+        "Only network vulnerabilities",
+        "S3 bucket misconfigurations"
+      ],
+      "answer": 0,
+      "explanation": "Inspector automatically discovers and scans EC2 instances, Lambda functions, and container images in ECR for software vulnerabilities and unintended network exposure.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Inspector"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does Amazon Inspector discover EC2 instances to scan?",
+      "options": [
+        "Only through API calls",
+        "Automatically via SSM Agent (managed instances)",
+        "Manual registration only",
+        "Via CloudFormation only"
+      ],
+      "answer": 1,
+      "explanation": "Inspector automatically discovers EC2 instances that are managed by Systems Manager (have the SSM Agent installed and running). No manual registration needed.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Inspector"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is continuous scanning in Amazon Inspector?",
+      "options": [
+        "Manual trigger required",
+        "Automatic rescanning when new vulnerabilities are published or resources change",
+        "Weekly scheduled scans only",
+        "One-time assessments only"
+      ],
+      "answer": 1,
+      "explanation": "Inspector performs continuous scanning, automatically rescanning resources when new CVEs are published, packages are updated, or resources change.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Inspector"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What types of findings does Inspector generate?",
+      "options": [
+        "Only configuration findings",
+        "Only compliance findings",
+        "Package vulnerabilities, network reachability, and code vulnerabilities (Lambda)",
+        "Only network findings"
+      ],
+      "answer": 2,
+      "explanation": "Inspector generates findings for package vulnerabilities (CVEs), network reachability issues, and code vulnerabilities in Lambda functions.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Inspector"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How are Inspector findings prioritized?",
+      "options": [
+        "Randomly",
+        "Alphabetically",
+        "Using a risk score based on CVSS, exploitability, and network exposure",
+        "By resource name"
+      ],
+      "answer": 2,
+      "explanation": "Inspector calculates a risk score combining CVSS severity, exploit availability, network exposure, and resource criticality to prioritize remediation.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Inspector"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which service can Inspector send findings to for centralized visibility?",
+      "options": [
+        "Only CloudWatch",
+        "Only SNS",
+        "Only S3",
+        "AWS Security Hub"
+      ],
+      "answer": 3,
+      "explanation": "Inspector integrates with Security Hub to aggregate findings with other security services. Findings can also go to EventBridge for automation.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Inspector"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How can Inspector be enabled across an AWS Organization?",
+      "options": [
+        "It cannot span accounts",
+        "Only via CloudFormation",
+        "Manual enablement per account only",
+        "Using a delegated administrator account"
+      ],
+      "answer": 3,
+      "explanation": "Inspector supports delegated administrator accounts to enable and manage scanning across all organization member accounts centrally.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Inspector"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is Inspector's SBOM (Software Bill of Materials) export feature?",
+      "options": [
+        "An IAM policy report",
+        "An export of all software packages discovered on scanned resources",
+        "A network diagram",
+        "A billing report"
+      ],
+      "answer": 1,
+      "explanation": "Inspector can export SBOMs in CycloneDX or SPDX format, listing all software packages found on EC2 instances and container images for supply chain security.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Inspector"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A security team needs to scan all EC2 instances and container images for known CVEs and prioritize remediation across 20 accounts.",
+      "requirements": [
+        "Organization-wide vulnerability scanning",
+        "Prioritized findings",
+        "Continuous scanning",
+        "Centralized visibility"
+      ],
+      "solution": "Enable **Amazon Inspector** with a delegated administrator account. Ensure SSM Agent is installed on all EC2 instances. Inspector automatically scans EC2, Lambda, and ECR. Aggregate findings in **Security Hub** for centralized triage.",
+      "key_points": [
+        "Delegated admin enables org-wide scanning",
+        "SSM Agent required for EC2 scanning",
+        "Continuous scanning detects new vulnerabilities automatically",
+        "Risk scores help prioritize remediation"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Inspector"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A DevOps team wants to scan container images for vulnerabilities before deployment and block images with critical CVEs.",
+      "requirements": [
+        "Pre-deployment vulnerability scanning",
+        "Block critical vulnerabilities",
+        "CI/CD integration",
+        "Fast feedback"
+      ],
+      "solution": "Enable **Inspector scanning for ECR**. Use **ECR image scanning on push**. Configure CI/CD pipeline to check Inspector findings via API before deployment. Block deployments if critical vulnerabilities exist.",
+      "key_points": [
+        "Inspector scans ECR images on push",
+        "Findings available via API for CI/CD integration",
+        "EventBridge can trigger on new findings",
+        "Combine with ECR lifecycle policies"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Inspector"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A compliance team needs to demonstrate that all EC2 instances are scanned for vulnerabilities and generate reports for auditors.",
+      "requirements": [
+        "Coverage reporting",
+        "Vulnerability scan evidence",
+        "Exportable reports",
+        "Historical data"
+      ],
+      "solution": "Use **Inspector's coverage dashboard** to verify all EC2 instances are scanned. Export **findings reports** to S3 for auditors. Use **SBOM exports** to document software inventory. Integrate with **Audit Manager** for compliance evidence.",
+      "key_points": [
+        "Coverage dashboard shows scan status",
+        "Findings can be exported to S3",
+        "SBOM provides software inventory",
+        "Security Hub findings can be Audit Manager evidence"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Inspector"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Inspector"
+  ]
+}

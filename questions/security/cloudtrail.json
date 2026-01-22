@@ -1,0 +1,428 @@
+{
+  "topic": "CloudTrail",
+  "exam": "security",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is the purpose of CloudTrail log file validation?",
+      "options": [
+        "Filtering management events",
+        "Reducing storage costs",
+        "Encrypting logs at rest",
+        "Detecting log file tampering"
+      ],
+      "answer": 3,
+      "explanation": "Log file validation uses hashes to detect whether log files have been altered after delivery.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "CloudTrail"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which CloudTrail feature provides insights into unusual API activity?",
+      "options": [
+        "Organization trails",
+        "Event selectors",
+        "Data events",
+        "CloudTrail Insights"
+      ],
+      "answer": 3,
+      "explanation": "CloudTrail Insights analyzes write API calls for unusual activity patterns.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "CloudTrail"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is an organization trail?",
+      "options": [
+        "A trail that logs data events only",
+        "A trail that logs only read events",
+        "A trail that logs all accounts in an organization",
+        "A trail that only logs one region"
+      ],
+      "answer": 2,
+      "explanation": "Organization trails collect CloudTrail events for all member accounts in an AWS Organization.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "CloudTrail"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between management events and data events in CloudTrail?",
+      "options": [
+        "They are the same type of event",
+        "Data events are logged by default; management events require configuration",
+        "Management events are logged by default; data events require explicit configuration",
+        "Management events cost more than data events"
+      ],
+      "answer": 2,
+      "explanation": "Management events (control plane operations) are logged by default. Data events (S3 object operations, Lambda invocations) must be explicitly enabled and incur additional charges.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "CloudTrail"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How long does CloudTrail retain events in Event History by default?",
+      "options": [
+        "Indefinitely",
+        "1 year",
+        "90 days",
+        "30 days"
+      ],
+      "answer": 2,
+      "explanation": "CloudTrail Event History retains the last 90 days of management events for free. For longer retention, deliver logs to S3.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "CloudTrail"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is CloudTrail Lake?",
+      "options": [
+        "A data lake for storing CloudTrail logs",
+        "A managed audit data lake for querying events with SQL",
+        "A VPC for CloudTrail",
+        "A CloudTrail backup service"
+      ],
+      "answer": 1,
+      "explanation": "CloudTrail Lake is a managed data lake that lets you aggregate, store, and query CloudTrail events using SQL. Events are stored for up to 7 years.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "CloudTrail"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which service can you use to receive real-time CloudTrail events?",
+      "options": [
+        "S3 Event Notifications",
+        "Amazon EventBridge",
+        "CloudTrail Event History",
+        "AWS Backup"
+      ],
+      "answer": 1,
+      "explanation": "CloudTrail integrates with EventBridge to deliver events in near real-time. You can create rules to trigger automated responses to specific API calls.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "CloudTrail"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of a trail in CloudTrail?",
+      "options": [
+        "To encrypt CloudTrail data",
+        "To filter out unwanted events",
+        "To deliver events to S3, CloudWatch Logs, or both for long-term storage",
+        "To view events in the console only"
+      ],
+      "answer": 2,
+      "explanation": "A trail configures CloudTrail to deliver events to S3 buckets and optionally CloudWatch Logs for long-term storage, analysis, and alerting.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "CloudTrail"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A publicly traded company with 150 AWS accounts is preparing for SOX (Sarbanes-Oxley) compliance. Auditors require proof that API activity logs: (1) exist for all accounts without exception, (2) cannot be modified or deleted by anyone including AWS administrators, (3) are stored for 7 years, and (4) can be proven authentic if subpoenaed. Currently, each account team manages their own CloudTrail configuration - some deliver to local S3 buckets, some to CloudWatch, and 20 accounts have no trail at all. A recent incident revealed that a terminated administrator had deleted CloudTrail logs in their former account before leaving, destroying evidence of unauthorized resource creation.",
+      "requirements": [
+        "CloudTrail enabled in ALL accounts automatically, including future accounts",
+        "Logs immutable - no one (including root) can modify or delete log files",
+        "Cryptographic proof of log integrity for legal proceedings",
+        "7-year retention with cost-effective storage tiering",
+        "Centralized access for security team without depending on individual account permissions"
+      ],
+      "solution": "Create an **organization trail** from the management account - this automatically enables CloudTrail in all member accounts and cannot be disabled by individual accounts. Deliver logs to a centralized S3 bucket in a dedicated logging account. Enable **log file integrity validation** (creates SHA-256 digest files hourly) to cryptographically prove logs haven't been tampered with. Configure the S3 bucket with **Object Lock in Compliance mode** with a 7-year retention period - even the root user cannot delete objects during this period. Apply a **bucket policy** denying s3:DeleteObject and s3:PutObject to all principals except CloudTrail service. Use **S3 Lifecycle rules** to transition logs to Glacier after 90 days for cost savings while maintaining the retention lock. Enable **MFA Delete** on the bucket as an additional safeguard.",
+      "key_points": [
+        "Organization trails cannot be modified or deleted by member accounts - only management account controls them",
+        "Log file validation creates digest files with SHA-256 hashes - use aws cloudtrail validate-logs to verify integrity",
+        "S3 Object Lock Compliance mode is truly immutable - not even AWS Support can delete objects",
+        "Digest files are delivered to a separate prefix (CloudTrail-Digest/) - protect these equally",
+        "Encrypt logs with a CMK in the logging account; member accounts don't need KMS access to write logs",
+        "CloudTrail delivers logs within 5-15 minutes; near-real-time requires CloudWatch Logs integration",
+        "Organization trails log member account activity but events show the member account ID in recipientAccountId"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "CloudTrail"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A SOC needs real-time alerts for suspicious API activity such as credential exfiltration.",
+      "requirements": [
+        "Near real-time detection",
+        "Organization-wide visibility",
+        "Actionable alerts"
+      ],
+      "solution": "Enable **CloudTrail Insights** and stream events to **CloudWatch Logs** with metric filters and alarms. Optionally forward to SIEM via Kinesis.",
+      "key_points": [
+        "Insights detects unusual API patterns",
+        "CloudWatch alarms provide near real-time alerts",
+        "Centralize to a SIEM for correlation"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "CloudTrail"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A security team needs to log S3 object-level activity across multiple accounts but wants to control cost.",
+      "requirements": [
+        "Object-level visibility",
+        "Multi-account coverage",
+        "Cost control"
+      ],
+      "solution": "Enable **CloudTrail data events** for specific S3 buckets and use **event selectors** to limit scope. Aggregate in an **organization trail** to a centralized S3 bucket.",
+      "key_points": [
+        "Data events are higher volume and cost",
+        "Use scoped selectors to control cost",
+        "Centralized trails simplify audit access"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "CloudTrail"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A compliance team needs auditing for DynamoDB table item access and Lambda function invocations.",
+      "requirements": [
+        "Data event logging",
+        "Selective scope",
+        "Cost control"
+      ],
+      "solution": "Enable **CloudTrail data events** for specific DynamoDB tables and Lambda functions, and filter with **event selectors** to avoid unnecessary volume.",
+      "key_points": [
+        "Data events capture DynamoDB and Lambda activity",
+        "Event selectors control scope",
+        "Monitor costs for high-volume events"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "CloudTrail"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "lab",
+      "title": "CloudTrail Setup with Log File Validation",
+      "objective": "Create a CloudTrail trail with log file integrity validation and learn to investigate API activity for security incidents.",
+      "difficulty": "beginner",
+      "estimated_time": "25-35 min",
+      "services": [
+        "CloudTrail",
+        "S3",
+        "IAM"
+      ],
+      "prerequisites": [
+        "AWS account with CloudTrail permissions",
+        "Basic understanding of API logging"
+      ],
+      "requirements": [
+        "Create an S3 bucket for CloudTrail logs",
+        "Create a CloudTrail trail for all regions with log file validation enabled",
+        "Enable CloudWatch Logs integration (create new log group)",
+        "Perform several AWS actions: create EC2 key pair, create security group, describe instances",
+        "Wait 5-15 minutes for logs to appear",
+        "Find your actions in CloudTrail Event History in the console",
+        "Download logs from S3 and examine the JSON structure",
+        "Verify log file integrity using aws cloudtrail validate-logs"
+      ],
+      "hints": [
+        "Log file validation creates digest files for tamper detection",
+        "Event History shows last 90 days without needing a trail",
+        "Look for eventName, userIdentity, sourceIPAddress in the JSON",
+        "Filter by username or event name in Event History"
+      ],
+      "validation_criteria": [
+        "Trail shows 'Logging: On' in CloudTrail console",
+        "S3 bucket contains CloudTrail log files in expected folder structure",
+        "Digest files exist alongside log files",
+        "aws cloudtrail validate-logs returns valid for recent time range",
+        "Can find your API calls in Event History with correct details"
+      ],
+      "solution_overview": "CloudTrail records API calls with who, what, when, and where details. Log file validation uses SHA-256 hashes in digest files to detect tampering. For incident investigation, filter by userIdentity for 'who', eventName for 'what', and eventTime for 'when'. S3 provides durable storage; CloudWatch enables real-time alerting.",
+      "cleanup": [
+        "Delete the CloudTrail trail",
+        "Delete the CloudWatch Log Group",
+        "Empty and delete the S3 bucket"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "CloudTrail",
+          "S3"
+        ]
+      }
+    },
+    {
+      "type": "lab",
+      "title": "CloudTrail Alerting with CloudWatch",
+      "objective": "Create CloudWatch metric filters and alarms to detect and alert on security-relevant API calls like IAM changes or root login.",
+      "difficulty": "intermediate",
+      "estimated_time": "35-45 min",
+      "services": [
+        "CloudTrail",
+        "CloudWatch",
+        "SNS"
+      ],
+      "prerequisites": [
+        "CloudTrail trail sending logs to CloudWatch Logs",
+        "SNS topic for receiving alerts (or create one)"
+      ],
+      "requirements": [
+        "Ensure CloudTrail is sending to a CloudWatch Log Group",
+        "Create an SNS topic and subscribe your email",
+        "Create a metric filter for root account login: { $.userIdentity.type = 'Root' && $.eventType != 'AwsServiceEvent' }",
+        "Create a CloudWatch Alarm on this metric (threshold >= 1)",
+        "Configure the alarm to notify your SNS topic",
+        "Create another metric filter for IAM policy changes",
+        "Test by making an IAM change (create/delete a policy)",
+        "Verify you receive an email alert"
+      ],
+      "hints": [
+        "Metric filter patterns use JSON path syntax",
+        "Root login filter: { $.userIdentity.type = 'Root' }",
+        "IAM changes: { ($.eventName = CreatePolicy) || ($.eventName = DeletePolicy) }",
+        "Set alarm period to 5 minutes and threshold to 1"
+      ],
+      "validation_criteria": [
+        "Metric filter appears in CloudWatch Log Group",
+        "Custom metric shows data points when filtered events occur",
+        "CloudWatch Alarm enters ALARM state when threshold breached",
+        "Email notification received via SNS",
+        "Can correlate alarm to specific CloudTrail events"
+      ],
+      "solution_overview": "CloudTrail + CloudWatch enables real-time security monitoring. Metric filters parse log events and emit CloudWatch metrics. Alarms trigger when metrics cross thresholds. Common security filters: root login, IAM changes, security group changes, unauthorized API calls (errorCode = 'UnauthorizedAccess').",
+      "cleanup": [
+        "Delete CloudWatch Alarms",
+        "Delete Metric Filters",
+        "Unsubscribe and delete SNS topic",
+        "Keep or delete the CloudTrail trail"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "CloudTrail",
+          "CloudWatch",
+          "SNS"
+        ]
+      }
+    }
+  ],
+  "services": [
+    "CloudTrail"
+  ]
+}

@@ -1,0 +1,277 @@
+{
+  "topic": "Amazon Verified Permissions",
+  "exam": "security",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is Amazon Verified Permissions?",
+      "options": [
+        "A fine-grained authorization service for custom applications using Cedar policy language",
+        "An IAM policy service",
+        "An identity provider",
+        "A network firewall"
+      ],
+      "answer": 0,
+      "explanation": "Verified Permissions is a scalable authorization service for applications that uses the Cedar policy language to define and evaluate fine-grained permissions.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Verified Permissions"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is Cedar?",
+      "options": [
+        "An open-source policy language designed for authorization",
+        "A database service",
+        "A logging service",
+        "An AWS Region"
+      ],
+      "answer": 0,
+      "explanation": "Cedar is an open-source policy language created by AWS that's designed for expressing authorization policies in a human-readable, analyzable format.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Verified Permissions"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a policy store in Verified Permissions?",
+      "options": [
+        "A container for policies and schema that defines authorization for an application",
+        "An S3 bucket",
+        "An IAM policy repository",
+        "A KMS key"
+      ],
+      "answer": 0,
+      "explanation": "A policy store contains the Cedar policies and schema that define authorization rules for your application. Each application typically has its own policy store.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Verified Permissions"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does Verified Permissions differ from IAM?",
+      "options": [
+        "IAM is for custom applications",
+        "Verified Permissions is for AWS services only",
+        "No difference",
+        "IAM authorizes AWS API calls; Verified Permissions authorizes custom application actions"
+      ],
+      "answer": 3,
+      "explanation": "IAM controls access to AWS resources and APIs. Verified Permissions provides authorization for your custom application's actions and resources.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Verified Permissions"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a principal in Verified Permissions?",
+      "options": [
+        "The entity (user, role, group) requesting access to perform an action",
+        "A policy document",
+        "A resource type",
+        "An AWS account"
+      ],
+      "answer": 0,
+      "explanation": "In Verified Permissions, a principal is the user or entity requesting to perform an action. Principals are defined in your application's context (often from Cognito).",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Verified Permissions"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does Verified Permissions integrate with Cognito?",
+      "options": [
+        "They are unrelated",
+        "Cognito replaces Verified Permissions",
+        "Cognito provides identity; Verified Permissions provides authorization based on that identity",
+        "They cannot be used together"
+      ],
+      "answer": 2,
+      "explanation": "Cognito handles authentication and provides user identity and attributes. Verified Permissions uses this identity to make authorization decisions based on Cedar policies.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Verified Permissions"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the IsAuthorized API in Verified Permissions?",
+      "options": [
+        "The API that evaluates Cedar policies and returns allow/deny decisions",
+        "A user management API",
+        "An authentication API",
+        "A policy creation API"
+      ],
+      "answer": 0,
+      "explanation": "IsAuthorized evaluates the request against Cedar policies in the policy store and returns whether the action is allowed or denied.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Verified Permissions"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a schema in Verified Permissions?",
+      "options": [
+        "A database schema",
+        "The definition of entity types, actions, and attributes used in policies",
+        "An IAM policy template",
+        "A network diagram"
+      ],
+      "answer": 1,
+      "explanation": "The schema defines the structure of principals, resources, and actions for your application, enabling policy validation and providing context for Cedar policies.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Verified Permissions"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A SaaS application needs fine-grained authorization where users can only access documents they own or that are shared with them.",
+      "requirements": [
+        "Document-level permissions",
+        "Owner and sharing model",
+        "Scalable authorization",
+        "Application integration"
+      ],
+      "solution": "Create a **Verified Permissions policy store** with a schema defining User and Document entities. Write Cedar policies for owners (`permit(principal, action, resource) when { resource.owner == principal }`) and shared access. Call **IsAuthorized** API before each document access.",
+      "key_points": [
+        "Cedar policies express complex authorization logic",
+        "Schema validates policies against your data model",
+        "IsAuthorized provides millisecond decisions",
+        "Policies can reference entity attributes"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Verified Permissions"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An application with Cognito authentication needs role-based access control where admins can do everything but regular users have limited access.",
+      "requirements": [
+        "Role-based access control",
+        "Integration with Cognito",
+        "Centralized policy management",
+        "Audit capability"
+      ],
+      "solution": "Configure **Verified Permissions** identity source linked to your **Cognito user pool**. Create Cedar policies using Cognito groups as principals (e.g., `permit(principal in Group::\"Admins\", action, resource)`). Use **IsAuthorizedWithToken** with Cognito tokens.",
+      "key_points": [
+        "Cognito groups map to Cedar principals",
+        "IsAuthorizedWithToken validates Cognito tokens",
+        "Centralized policies simplify management",
+        "CloudTrail logs authorization decisions"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Verified Permissions"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A development team wants to test authorization policies before deploying them to production.",
+      "requirements": [
+        "Policy testing",
+        "Validate before deployment",
+        "Catch errors early",
+        "Ensure expected behavior"
+      ],
+      "solution": "Use Verified Permissions **policy validation** against the schema during development. Use the **test bench** feature to simulate authorization requests. Deploy policies through CI/CD with validation gates before production deployment.",
+      "key_points": [
+        "Schema validation catches policy errors",
+        "Test bench simulates authorization decisions",
+        "Validate policies before deployment",
+        "Use templates for consistent policy patterns"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Verified Permissions"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Verified Permissions"
+  ]
+}

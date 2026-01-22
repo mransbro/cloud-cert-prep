@@ -1,0 +1,399 @@
+{
+  "topic": "CloudFront",
+  "exam": "networking",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "Which statement best distinguishes CloudFront Functions from Lambda@Edge?",
+      "options": [
+        "CloudFront Functions run only at origin response events",
+        "Lambda@Edge is limited to viewer request events only",
+        "CloudFront Functions can access VPC resources",
+        "Lambda@Edge supports longer runtime and more complex logic"
+      ],
+      "answer": 3,
+      "explanation": "Lambda@Edge supports longer runtimes and more complex logic across more event types. CloudFront Functions are lightweight and run at the edge for simple request/response manipulation.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "CloudFront"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which is the recommended way to keep an S3 origin private with CloudFront?",
+      "options": [
+        "Make the bucket public and enable HTTPS",
+        "Use an Origin Access Control (OAC) with a bucket policy",
+        "Use a Gateway Endpoint to S3",
+        "Use a VPC interface endpoint"
+      ],
+      "answer": 1,
+      "explanation": "Origin Access Control (OAC) is the current recommended method to restrict S3 bucket access to CloudFront only.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "CloudFront"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "When multiple cache behaviors match a request path, which one is used?",
+      "options": [
+        "The one with the shortest path pattern",
+        "The one with the longest matching path pattern",
+        "The first one defined",
+        "The default cache behavior"
+      ],
+      "answer": 1,
+      "explanation": "CloudFront selects the cache behavior with the most specific (longest) matching path pattern.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "CloudFront"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the main purpose of a CloudFront Origin Shield?",
+      "options": [
+        "Encrypting traffic between edge and origin",
+        "Reducing origin load by centralizing cache misses",
+        "Enabling private IPv6 access",
+        "Blocking Layer 7 attacks"
+      ],
+      "answer": 1,
+      "explanation": "Origin Shield adds an extra caching layer to reduce load on your origin by centralizing cache misses.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "CloudFront"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the default TTL for CloudFront if the origin doesn't specify caching headers?",
+      "options": [
+        "0 seconds",
+        "60 seconds",
+        "30 days",
+        "24 hours (86400 seconds)"
+      ],
+      "answer": 3,
+      "explanation": "If the origin doesn't include Cache-Control or Expires headers, CloudFront uses a default TTL of 24 hours (86400 seconds).",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "CloudFront"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which CloudFront feature restricts content access to specific countries?",
+      "options": [
+        "Field-level encryption",
+        "Signed URLs",
+        "Origin Access Control",
+        "Geographic restrictions (Geo-blocking)"
+      ],
+      "answer": 3,
+      "explanation": "Geographic restrictions (Geo-blocking) allows you to allow or block viewers in specific countries from accessing your content.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "CloudFront"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between CloudFront signed URLs and signed cookies?",
+      "options": [
+        "There is no difference",
+        "Signed cookies are more secure than signed URLs",
+        "Signed URLs work for individual files; signed cookies work for multiple files",
+        "Signed URLs require Lambda@Edge"
+      ],
+      "answer": 2,
+      "explanation": "Signed URLs are used to restrict access to individual files. Signed cookies are used when you want to provide access to multiple restricted files without changing URLs.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "CloudFront"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What type of SSL certificate can you use with CloudFront?",
+      "options": [
+        "Only certificates uploaded to IAM",
+        "Only certificates from AWS Certificate Manager",
+        "Only self-signed certificates",
+        "ACM certificates (free) or IAM certificates (uploaded)"
+      ],
+      "answer": 3,
+      "explanation": "CloudFront supports ACM certificates (free, auto-renewed) for custom domains. You can also upload certificates to IAM, though ACM is recommended.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "CloudFront"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of an invalidation in CloudFront?",
+      "options": [
+        "To delete the distribution",
+        "To block specific IP addresses",
+        "To remove cached content before TTL expires",
+        "To rotate SSL certificates"
+      ],
+      "answer": 2,
+      "explanation": "Invalidations remove objects from CloudFront edge caches before their TTL expires. Useful when you need to update content immediately.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "CloudFront"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which HTTP methods does CloudFront cache by default?",
+      "options": [
+        "All methods (GET, POST, PUT, DELETE, etc.)",
+        "GET and HEAD only",
+        "No methods are cached by default",
+        "GET, HEAD, and OPTIONS"
+      ],
+      "answer": 1,
+      "explanation": "By default, CloudFront caches GET and HEAD requests. POST, PUT, DELETE, and other methods are forwarded to the origin without caching.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "CloudFront"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A team wants to serve static assets from S3 globally with low latency. The S3 bucket must not be public, and they want to block malicious requests at the edge.",
+      "requirements": [
+        "Private S3 origin",
+        "Low latency global delivery",
+        "Edge protection"
+      ],
+      "solution": "Create a **CloudFront distribution** with **S3 origin** protected by **Origin Access Control (OAC)**. Attach **AWS WAF** to the distribution to block malicious requests at the edge.",
+      "key_points": [
+        "OAC keeps the S3 bucket private",
+        "CloudFront provides global edge caching",
+        "WAF can be attached directly to CloudFront distributions"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "CloudFront"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An API team needs to serve dynamic content with low latency and wants to normalize headers and query strings at the edge to improve cache efficiency.",
+      "requirements": [
+        "Dynamic content",
+        "Normalize request headers and query strings",
+        "Improve cache hit ratio"
+      ],
+      "solution": "Use **CloudFront** with **Lambda@Edge** (or **CloudFront Functions** for lightweight logic) on viewer request to normalize headers and query strings. Configure cache policies to include only normalized values.",
+      "key_points": [
+        "Edge logic can rewrite/normalize requests before caching",
+        "Cache policies should include only needed headers/query params",
+        "Lambda@Edge supports more complex logic than Functions"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "CloudFront"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A SaaS product sees cache fragmentation because user-specific headers and query strings are forwarded to the origin unnecessarily.",
+      "requirements": [
+        "Improve cache hit ratio",
+        "Avoid forwarding unnecessary headers and query strings",
+        "Maintain correct content delivery"
+      ],
+      "solution": "Create a **custom cache policy** that includes only the minimum required headers and query strings, and use an **origin request policy** to forward only what the origin needs. This reduces cache key cardinality.",
+      "key_points": [
+        "Cache policy controls the cache key",
+        "Origin request policy controls what is forwarded to the origin",
+        "Reducing cache key cardinality increases hit ratio"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "CloudFront"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A media site needs to deliver premium content that should only be accessible to authenticated users for a limited time.",
+      "requirements": [
+        "Time-limited access",
+        "Restrict content to authenticated users",
+        "Edge delivery"
+      ],
+      "solution": "Use **CloudFront signed URLs or signed cookies** with a trusted key pair. Configure the distribution to require signed requests for the protected content paths.",
+      "key_points": [
+        "Signed URLs/cookies enforce time-limited access",
+        "Use key pairs to sign requests",
+        "Protect specific path patterns with signed requests"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "CloudFront"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A global site must handle DDoS and application-layer attacks while maintaining low latency for users worldwide.",
+      "requirements": [
+        "DDoS protection",
+        "Layer 7 protections",
+        "Low latency globally"
+      ],
+      "solution": "Use **CloudFront** with **AWS Shield** for DDoS protection and **AWS WAF** for application-layer rules. Enable logging for visibility.",
+      "key_points": [
+        "Shield provides DDoS protection at the edge",
+        "WAF rules can block malicious patterns",
+        "CloudFront provides global edge delivery"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "CloudFront"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "CloudFront"
+  ]
+}

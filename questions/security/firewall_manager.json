@@ -1,0 +1,288 @@
+{
+  "topic": "AWS Firewall Manager",
+  "exam": "security",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is AWS Firewall Manager?",
+      "options": [
+        "A VPC firewall",
+        "A centralized security management service for WAF, Shield, security groups, and Network Firewall across accounts",
+        "A host-based firewall",
+        "An IAM policy manager"
+      ],
+      "answer": 1,
+      "explanation": "Firewall Manager centrally configures and manages firewall rules across accounts and resources in an AWS Organization.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "ANS-C01"
+        ],
+        "services": [
+          "Firewall Manager"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which services can Firewall Manager manage?",
+      "options": [
+        "Only Network Firewall",
+        "WAF, Shield Advanced, VPC security groups, Network Firewall, Route 53 Resolver DNS Firewall",
+        "Only AWS WAF",
+        "Only security groups"
+      ],
+      "answer": 1,
+      "explanation": "Firewall Manager manages WAF rules, Shield Advanced protections, security groups, Network Firewall policies, and DNS Firewall rules across your organization.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "ANS-C01"
+        ],
+        "services": [
+          "Firewall Manager"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a prerequisite for using AWS Firewall Manager?",
+      "options": [
+        "Only an IAM user",
+        "Only a VPC",
+        "Only CloudTrail",
+        "AWS Organizations with all features enabled and AWS Config enabled"
+      ],
+      "answer": 3,
+      "explanation": "Firewall Manager requires AWS Organizations with all features enabled, AWS Config enabled in all accounts/regions, and a Firewall Manager administrator account.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "ANS-C01"
+        ],
+        "services": [
+          "Firewall Manager"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a Firewall Manager security policy?",
+      "options": [
+        "A VPC configuration",
+        "An IAM policy",
+        "An S3 bucket policy",
+        "A set of firewall rules and the scope of resources they apply to"
+      ],
+      "answer": 3,
+      "explanation": "A security policy defines the firewall rules (WAF, security groups, etc.) and specifies which accounts and resources the policy applies to.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "ANS-C01"
+        ],
+        "services": [
+          "Firewall Manager"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does Firewall Manager handle new resources?",
+      "options": [
+        "New resources must be manually added",
+        "It automatically applies policies to new in-scope resources",
+        "It requires a Lambda trigger",
+        "It only applies to existing resources"
+      ],
+      "answer": 1,
+      "explanation": "Firewall Manager automatically discovers and protects new resources that match the policy scope, ensuring consistent protection across your organization.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "ANS-C01"
+        ],
+        "services": [
+          "Firewall Manager"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is auto-remediation in Firewall Manager?",
+      "options": [
+        "Automatic backup creation",
+        "Automatic deletion of resources",
+        "Automatically fixing non-compliant resources to match the security policy",
+        "Automatic patching of EC2 instances"
+      ],
+      "answer": 2,
+      "explanation": "Auto-remediation automatically corrects non-compliant resources by applying the required firewall rules or security group configurations.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "ANS-C01"
+        ],
+        "services": [
+          "Firewall Manager"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which account can be designated as the Firewall Manager administrator?",
+      "options": [
+        "Any member account automatically",
+        "Only accounts in the root OU",
+        "Only the management account",
+        "The management account or a delegated administrator account"
+      ],
+      "answer": 3,
+      "explanation": "You can use the management account or designate a member account as a delegated administrator for Firewall Manager.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "ANS-C01"
+        ],
+        "services": [
+          "Firewall Manager"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What happens when a resource is out of compliance with a Firewall Manager policy?",
+      "options": [
+        "Firewall Manager marks it as non-compliant and can auto-remediate if enabled",
+        "The account is suspended",
+        "Nothing happens",
+        "The resource is deleted"
+      ],
+      "answer": 0,
+      "explanation": "Non-compliant resources are flagged in the Firewall Manager console. If auto-remediation is enabled, Firewall Manager automatically applies the required rules.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "ANS-C01"
+        ],
+        "services": [
+          "Firewall Manager"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company needs to ensure all ALBs and CloudFront distributions across 50 accounts have consistent WAF rules protecting against SQL injection and XSS.",
+      "requirements": [
+        "Centralized WAF management",
+        "Consistent rules across all accounts",
+        "Automatic protection for new resources",
+        "Compliance visibility"
+      ],
+      "solution": "Set up **AWS Firewall Manager** with a delegated administrator account. Create a **WAF security policy** with AWS managed rule groups (SQLi, XSS protection). Define scope to include all accounts and target ALBs and CloudFront. Enable **auto-remediation**.",
+      "key_points": [
+        "Firewall Manager deploys WAF rules organization-wide",
+        "New ALBs/CloudFront distributions are automatically protected",
+        "Compliance dashboard shows protection status",
+        "Managed rule groups reduce maintenance"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "ANS-C01"
+        ],
+        "services": [
+          "Firewall Manager"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A security team needs to enforce that all VPCs have a baseline set of security group rules and prevent overly permissive rules (0.0.0.0/0 on SSH).",
+      "requirements": [
+        "Enforce baseline security groups",
+        "Detect overly permissive rules",
+        "Auto-remediate violations",
+        "Organization-wide coverage"
+      ],
+      "solution": "Create a **Firewall Manager security group policy** with two components: a **common security group** policy to deploy baseline rules, and a **content audit policy** to detect and remediate overly permissive rules like 0.0.0.0/0 on port 22.",
+      "key_points": [
+        "Common policies deploy baseline security groups",
+        "Audit policies detect and fix violations",
+        "Auto-remediation removes non-compliant rules",
+        "Scope by OU, account, or resource tags"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "ANS-C01"
+        ],
+        "services": [
+          "Firewall Manager"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An organization subscribed to Shield Advanced wants centralized DDoS protection management across all accounts and automatic protection for new resources.",
+      "requirements": [
+        "Shield Advanced across all accounts",
+        "Automatic protection for new ALBs, CloudFront, Route 53",
+        "Centralized visibility",
+        "Proactive engagement configuration"
+      ],
+      "solution": "Use **Firewall Manager Shield Advanced policy** to automatically protect in-scope resources across all accounts. Configure **proactive engagement** in the Shield Advanced settings. Monitor via the Firewall Manager compliance dashboard.",
+      "key_points": [
+        "Shield Advanced policies auto-protect new resources",
+        "Proactive engagement enables AWS DDoS response team contact",
+        "Centralized visibility across all protected resources",
+        "Requires Shield Advanced subscription"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "ANS-C01"
+        ],
+        "services": [
+          "Firewall Manager"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Firewall Manager"
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "domain": "Network Implementation",
+  "domain_id": "domain_2",
+  "labs": [
+    {
+      "id": "lab_site_to_site_vpn",
+      "title": "Site-to-Site VPN with Simulated On-Premises",
+      "difficulty": "intermediate",
+      "duration_minutes": 60,
+      "cost_estimate": "$2-5",
+      "description": "Create a Site-to-Site VPN connection between an AWS VPC and a simulated on-premises network (another VPC with a software VPN appliance).",
+      "objectives": [
+        "Create a Customer Gateway and Virtual Private Gateway",
+        "Configure Site-to-Site VPN connection",
+        "Set up routing for VPN traffic",
+        "Test connectivity through the VPN tunnel"
+      ],
+      "services": ["VPC", "VPN", "EC2"],
+      "checklist": [
+        "Create 'AWS VPC' with CIDR 10.0.0.0/16",
+        "Create 'On-Prem VPC' (simulated) with CIDR 192.168.0.0/16",
+        "Launch EC2 instance in On-Prem VPC with Elastic IP (this simulates the customer gateway device)",
+        "Install and configure strongSwan or OpenSwan on the EC2 instance",
+        "Create Customer Gateway in AWS console pointing to the Elastic IP",
+        "Create Virtual Private Gateway and attach to AWS VPC",
+        "Create Site-to-Site VPN connection",
+        "Download VPN configuration for your software (generic or strongSwan)",
+        "Configure the on-prem EC2 with VPN settings",
+        "Enable route propagation in AWS VPC route tables",
+        "Add route to 10.0.0.0/16 in on-prem VPC route table via the VPN instance",
+        "Launch test instances in both VPCs",
+        "Verify tunnel status shows UP in AWS console",
+        "Test ping between instances across the VPN"
+      ],
+      "watch_out_for": [
+        "Security groups must allow UDP 500, UDP 4500, and ESP (protocol 50)",
+        "Source/dest check must be disabled on the VPN instance",
+        "AWS creates 2 tunnels for redundancy - configure both",
+        "IKE and IPsec parameters must match exactly"
+      ],
+      "cleanup": [
+        "Delete VPN connection",
+        "Detach and delete Virtual Private Gateway",
+        "Delete Customer Gateway",
+        "Terminate EC2 instances",
+        "Release Elastic IP",
+        "Delete VPCs"
+      ],
+      "iac_prompt": "Create Terraform/CloudFormation for a Site-to-Site VPN setup between two VPCs (one simulating on-premises with a strongSwan EC2 instance). Include the VPN connection, Customer Gateway, Virtual Private Gateway, and route table updates."
+    },
+    {
+      "id": "lab_privatelink_service",
+      "title": "PrivateLink Endpoint Service",
+      "difficulty": "intermediate",
+      "duration_minutes": 45,
+      "cost_estimate": "$2-4",
+      "description": "Create a PrivateLink endpoint service to expose an application to consumers in other VPCs without VPC peering.",
+      "objectives": [
+        "Create an NLB-backed application",
+        "Configure PrivateLink endpoint service",
+        "Create Interface Endpoint in consumer VPC",
+        "Test private connectivity"
+      ],
+      "services": ["VPC", "NLB", "PrivateLink", "EC2"],
+      "checklist": [
+        "Create Provider VPC (10.0.0.0/16) with private subnets",
+        "Create Consumer VPC (10.1.0.0/16) with private subnets",
+        "Launch web server EC2 in Provider VPC",
+        "Create Network Load Balancer (internal) in Provider VPC",
+        "Create target group and register the EC2 instance",
+        "Create VPC Endpoint Service pointing to the NLB",
+        "Note the service name (com.amazonaws.vpce.region.vpce-svc-xxx)",
+        "Optionally: require acceptance for new endpoints",
+        "In Consumer VPC: Create Interface Endpoint for the service",
+        "Accept the endpoint connection (if required)",
+        "Note the endpoint DNS names",
+        "Launch test EC2 in Consumer VPC",
+        "Test: curl the endpoint DNS name from Consumer EC2",
+        "Verify traffic does NOT go over internet"
+      ],
+      "watch_out_for": [
+        "NLB must be internal (not internet-facing) for PrivateLink",
+        "Consumer needs the exact service name to create endpoint",
+        "Private DNS requires Route 53 private hosted zone (optional)",
+        "Cross-AZ traffic may incur charges"
+      ],
+      "cleanup": [
+        "Delete Interface Endpoint in Consumer VPC",
+        "Delete Endpoint Service in Provider VPC",
+        "Delete NLB and target group",
+        "Terminate EC2 instances",
+        "Delete VPCs"
+      ],
+      "iac_prompt": "Create Terraform/CloudFormation for an AWS PrivateLink setup with a provider VPC (NLB + EC2) and consumer VPC (Interface Endpoint). Include the endpoint service configuration and acceptance workflow."
+    },
+    {
+      "id": "lab_transit_gateway_vpn",
+      "title": "Transit Gateway with VPN Attachment",
+      "difficulty": "advanced",
+      "duration_minutes": 75,
+      "cost_estimate": "$5-10",
+      "description": "Connect on-premises (simulated) to Transit Gateway using Site-to-Site VPN, enabling access to multiple VPCs.",
+      "objectives": [
+        "Create Transit Gateway with multiple VPC attachments",
+        "Configure VPN attachment to Transit Gateway",
+        "Enable ECMP for VPN load balancing",
+        "Test multi-VPC access from on-premises"
+      ],
+      "services": ["Transit Gateway", "VPN", "VPC", "EC2"],
+      "checklist": [
+        "Create Transit Gateway with ECMP support enabled",
+        "Create 2 spoke VPCs (10.1.0.0/16 and 10.2.0.0/16)",
+        "Create simulated on-prem VPC (192.168.0.0/16) with VPN appliance",
+        "Attach spoke VPCs to Transit Gateway",
+        "Create Customer Gateway for on-prem",
+        "Create VPN attachment to Transit Gateway (not VGW)",
+        "Configure VPN on the on-prem appliance",
+        "Enable route propagation from VPN attachment",
+        "Add static routes or configure BGP for on-prem CIDR",
+        "Update spoke VPC route tables to route 192.168.0.0/16 to TGW",
+        "Launch test instances in all VPCs",
+        "Verify: on-prem can reach both spoke VPCs",
+        "Verify: spoke VPCs can reach on-prem"
+      ],
+      "watch_out_for": [
+        "TGW VPN attachment is different from VGW-based VPN",
+        "ECMP requires BGP - static routes don't load balance",
+        "TGW route tables must be configured for traffic flow",
+        "Both VPN tunnels should be active for redundancy"
+      ],
+      "cleanup": [
+        "Delete VPN attachment",
+        "Delete VPC attachments",
+        "Delete Transit Gateway",
+        "Delete Customer Gateway",
+        "Terminate EC2 instances",
+        "Delete VPCs"
+      ],
+      "iac_prompt": "Create Terraform/CloudFormation for a Transit Gateway with 2 VPC attachments and a Site-to-Site VPN attachment. Enable ECMP for the VPN. Include route table configuration for full connectivity."
+    }
+  ]
+}

@@ -1,0 +1,361 @@
+{
+  "topic": "High-Performing Network Architectures",
+  "exam": "associate",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is Amazon CloudFront?",
+      "options": [
+        "A load balancer",
+        "A firewall service",
+        "A DNS service",
+        "A content delivery network (CDN) that caches content at edge locations"
+      ],
+      "answer": 3,
+      "explanation": "CloudFront is AWS's CDN that caches static and dynamic content at edge locations worldwide, reducing latency by serving content from locations closer to users.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "ANS-C01"
+        ],
+        "services": [
+          "Network Architectures"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between CloudFront and Global Accelerator?",
+      "options": [
+        "CloudFront doesn't use edge locations",
+        "They are the same service",
+        "CloudFront caches content; Global Accelerator routes traffic over AWS backbone without caching",
+        "Global Accelerator is only for static content"
+      ],
+      "answer": 2,
+      "explanation": "CloudFront is a CDN that caches content. Global Accelerator provides static IP addresses and routes TCP/UDP traffic over the AWS backbone to endpoints, optimizing path without caching.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "ANS-C01"
+        ],
+        "services": [
+          "Network Architectures"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which Route 53 routing policy sends traffic to the server with the lowest latency?",
+      "options": [
+        "Latency-based routing",
+        "Geolocation routing",
+        "Weighted routing",
+        "Simple routing"
+      ],
+      "answer": 0,
+      "explanation": "Latency-based routing directs traffic to the AWS Region that provides the lowest latency for the user. Route 53 maintains a latency database across Regions.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "ANS-C01"
+        ],
+        "services": [
+          "Network Architectures"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of a VPC peering connection?",
+      "options": [
+        "To enable private connectivity between two VPCs",
+        "To create subnets",
+        "To connect to on-premises networks",
+        "To connect a VPC to the internet"
+      ],
+      "answer": 0,
+      "explanation": "VPC peering creates a private connection between two VPCs, allowing instances to communicate using private IP addresses. Traffic stays on the AWS network.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "ANS-C01"
+        ],
+        "services": [
+          "Network Architectures"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is AWS Direct Connect?",
+      "options": [
+        "A dedicated network connection from on-premises to AWS",
+        "A CDN",
+        "A load balancer",
+        "A VPN service"
+      ],
+      "answer": 0,
+      "explanation": "Direct Connect provides a dedicated, private network connection between your data center and AWS. It offers consistent performance and can reduce network costs for high data transfer volumes.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "ANS-C01"
+        ],
+        "services": [
+          "Network Architectures"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a Transit Gateway used for?",
+      "options": [
+        "Connecting a single VPC to the internet",
+        "Load balancing traffic",
+        "Centrally connecting multiple VPCs and on-premises networks",
+        "DNS resolution"
+      ],
+      "answer": 2,
+      "explanation": "Transit Gateway is a network hub that connects VPCs, VPNs, and Direct Connect connections. It simplifies network architecture by avoiding complex VPC peering meshes.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "ANS-C01"
+        ],
+        "services": [
+          "Network Architectures"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which load balancer type should you use for HTTP/HTTPS traffic with path-based routing?",
+      "options": [
+        "Gateway Load Balancer",
+        "Network Load Balancer",
+        "Classic Load Balancer",
+        "Application Load Balancer"
+      ],
+      "answer": 3,
+      "explanation": "Application Load Balancer operates at Layer 7 (HTTP/HTTPS) and supports path-based routing, host-based routing, and can route to Lambda functions. NLB operates at Layer 4.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "ANS-C01"
+        ],
+        "services": [
+          "Network Architectures"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the benefit of using VPC Flow Logs?",
+      "options": [
+        "To accelerate network traffic",
+        "To encrypt network traffic",
+        "To block malicious traffic",
+        "To capture information about IP traffic going to and from network interfaces"
+      ],
+      "answer": 3,
+      "explanation": "VPC Flow Logs capture metadata about IP traffic (source, destination, ports, action). They're useful for troubleshooting, security analysis, and monitoring network patterns.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "ANS-C01"
+        ],
+        "services": [
+          "Network Architectures"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is AWS PrivateLink used for?",
+      "options": [
+        "Creating VPN connections",
+        "Encrypting S3 buckets",
+        "Privately accessing services without exposing traffic to the internet",
+        "Managing DNS"
+      ],
+      "answer": 2,
+      "explanation": "PrivateLink provides private connectivity between VPCs, AWS services, and on-premises applications. Traffic doesn't traverse the internet, improving security and performance.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "ANS-C01"
+        ],
+        "services": [
+          "Network Architectures"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the maximum size of a single VPC?",
+      "options": [
+        "/16 (65,536 IP addresses)",
+        "Unlimited",
+        "/24 (256 IP addresses)",
+        "/8 (16 million IP addresses)"
+      ],
+      "answer": 0,
+      "explanation": "A VPC can have a CIDR block from /16 (65,536 IPs) to /28 (16 IPs). You can add secondary CIDR blocks, but the primary block sets the initial size.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "ANS-C01"
+        ],
+        "services": [
+          "Network Architectures"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A global web application needs to deliver static content (images, videos) to users worldwide with low latency.",
+      "requirements": [
+        "Global content delivery",
+        "Low latency",
+        "Cost-effective for static content"
+      ],
+      "solution": "Use **Amazon CloudFront** with an **S3 bucket** as the origin. Enable **Origin Access Control** to restrict direct S3 access. Configure **cache behaviors** with appropriate TTLs for different content types.",
+      "key_points": [
+        "CloudFront caches at 450+ edge locations",
+        "OAC secures S3 origin access",
+        "Cache behaviors optimize different content",
+        "Use invalidation for urgent updates"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "ANS-C01"
+        ],
+        "services": [
+          "Network Architectures"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company has 20 VPCs that need to communicate with each other and with an on-premises data center.",
+      "requirements": [
+        "Connect multiple VPCs",
+        "On-premises connectivity",
+        "Simplified management"
+      ],
+      "solution": "Deploy **AWS Transit Gateway** as a central hub. Attach all VPCs and the **Site-to-Site VPN** or **Direct Connect Gateway**. Use **route tables** to control traffic flow between attachments.",
+      "key_points": [
+        "Transit Gateway replaces complex peering meshes",
+        "Centralized routing and security",
+        "Supports thousands of connections",
+        "Route tables segment traffic"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "ANS-C01"
+        ],
+        "services": [
+          "Network Architectures"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A gaming company needs to reduce latency for players connecting to their servers globally. The traffic is TCP-based and cannot be cached.",
+      "requirements": [
+        "Global low latency",
+        "TCP traffic (not cacheable)",
+        "Static IP addresses"
+      ],
+      "solution": "Deploy **AWS Global Accelerator** with endpoints in multiple regions. Global Accelerator provides static anycast IPs that route traffic over the AWS backbone to the optimal regional endpoint.",
+      "key_points": [
+        "Global Accelerator for non-cacheable traffic",
+        "Static IPs simplify whitelisting",
+        "Automatic failover between regions",
+        "Uses AWS backbone, not public internet"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "ANS-C01"
+        ],
+        "services": [
+          "Network Architectures"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An application needs to route different URL paths to different backend services (e.g., /api to API servers, /images to S3).",
+      "requirements": [
+        "Path-based routing",
+        "Multiple backend services",
+        "SSL termination"
+      ],
+      "solution": "Use **Application Load Balancer** with **path-based routing rules**. Create target groups for each backend. Configure listener rules to route /api/* to API servers and /images/* to S3 (via Lambda or EC2).",
+      "key_points": [
+        "ALB supports path-based and host-based routing",
+        "Multiple target groups per ALB",
+        "SSL termination at ALB",
+        "Can route to Lambda functions"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "ANS-C01"
+        ],
+        "services": [
+          "Network Architectures"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Network Architectures"
+  ]
+}

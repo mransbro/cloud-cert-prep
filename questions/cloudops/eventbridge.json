@@ -1,0 +1,508 @@
+{
+  "topic": "Amazon EventBridge",
+  "exam": "cloudops",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is Amazon EventBridge?",
+      "options": [
+        "A serverless event bus for event-driven architectures",
+        "A notification service",
+        "A message queue",
+        "A logging service"
+      ],
+      "answer": 0,
+      "explanation": "EventBridge is a serverless event bus that receives events from AWS services, SaaS apps, and custom applications, routing them to targets based on rules.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "EventBridge"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is an EventBridge rule?",
+      "options": [
+        "An IAM policy",
+        "A pattern that matches events and routes them to targets",
+        "A scheduling mechanism only",
+        "A security policy"
+      ],
+      "answer": 1,
+      "explanation": "Rules match incoming events against patterns (or schedules) and route matching events to one or more targets like Lambda, SNS, SQS, or Step Functions.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "EventBridge"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is an event pattern in EventBridge?",
+      "options": [
+        "A logging format",
+        "A cron expression",
+        "A notification template",
+        "JSON structure that defines which events trigger a rule"
+      ],
+      "answer": 3,
+      "explanation": "Event patterns are JSON structures that match against event attributes like source, detail-type, and detail fields. Only matching events trigger the rule.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "EventBridge"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do you create a scheduled task in EventBridge?",
+      "options": [
+        "Using event patterns",
+        "Using a schedule expression (cron or rate)",
+        "Using CloudWatch Alarms",
+        "Using SNS"
+      ],
+      "answer": 1,
+      "explanation": "EventBridge Scheduler (or schedule rules) use cron or rate expressions to trigger targets on a schedule (e.g., rate(5 minutes) or cron(0 12 * * ? *)).",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "EventBridge"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the default event bus?",
+      "options": [
+        "A cross-account bus",
+        "The AWS-managed bus that receives events from AWS services",
+        "A custom event bus",
+        "A regional bus"
+      ],
+      "answer": 1,
+      "explanation": "Every account has a default event bus that automatically receives events from AWS services. You can also create custom event buses for your applications.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "EventBridge"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How can you send events to EventBridge from custom applications?",
+      "options": [
+        "Using the PutEvents API",
+        "Events are sent automatically",
+        "Only through CloudWatch",
+        "Only through S3"
+      ],
+      "answer": 0,
+      "explanation": "Applications use the PutEvents API to send custom events to EventBridge. Events must specify source, detail-type, and detail fields.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "EventBridge"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is an EventBridge archive?",
+      "options": [
+        "A dead letter queue",
+        "A log archive",
+        "A backup of rules",
+        "Storage for replaying past events"
+      ],
+      "answer": 3,
+      "explanation": "Archives store events for later replay. Useful for testing, disaster recovery, or reprocessing events that failed. Configure retention period and event pattern.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "EventBridge"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is input transformation in EventBridge?",
+      "options": [
+        "Encrypting events",
+        "Modifying event data before sending to target",
+        "Changing event source",
+        "Filtering events"
+      ],
+      "answer": 1,
+      "explanation": "Input transformation customizes the JSON sent to targets. You can extract specific fields, add static data, or restructure the event to match target requirements.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "EventBridge"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What happens to events that fail to deliver to a target?",
+      "options": [
+        "They're lost",
+        "They're logged only",
+        "They can be sent to a dead-letter queue (DLQ)",
+        "They're automatically retried forever"
+      ],
+      "answer": 2,
+      "explanation": "EventBridge retries failed deliveries with exponential backoff. Configure a dead-letter queue (SQS) to capture events that exceed retry limits for troubleshooting.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "EventBridge"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How can you share events across AWS accounts?",
+      "options": [
+        "Using IAM roles only",
+        "Using cross-account event bus permissions or EventBridge pipes",
+        "Only through S3",
+        "Events can't cross accounts"
+      ],
+      "answer": 1,
+      "explanation": "Configure event bus policies to allow other accounts to put events or create rules. EventBridge can also send events to buses in other accounts.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "EventBridge"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An operations team needs to automatically stop EC2 instances tagged 'environment=dev' every night at 8 PM to save costs.",
+      "requirements": [
+        "Scheduled automation",
+        "Target specific instances by tag",
+        "No servers to manage",
+        "Reliable execution"
+      ],
+      "solution": "Create an **EventBridge schedule** with cron expression for 8 PM. Target a **Lambda function** that queries EC2 instances by tag and stops them. Alternatively, target **SSM Automation** with AWS-StopEC2Instance document.",
+      "key_points": [
+        "EventBridge Scheduler for complex schedules",
+        "Lambda provides flexibility for tag-based targeting",
+        "SSM Automation for simpler instance operations",
+        "Add CloudWatch alarms for execution monitoring"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "EventBridge"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "When an EC2 instance changes to 'stopped' state, the team wants to automatically notify the operations channel and log the event.",
+      "requirements": [
+        "React to EC2 state changes",
+        "Send notification",
+        "Log for auditing",
+        "No polling required"
+      ],
+      "solution": "Create an **EventBridge rule** matching EC2 state-change events with state='stopped'. Add **SNS topic** as target for notifications. Add **CloudWatch Logs** as second target for audit logging.",
+      "key_points": [
+        "EC2 emits state-change events automatically",
+        "Rules can have multiple targets",
+        "Event pattern filters specific states",
+        "Input transformation can customize notification message"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "EventBridge"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A microservices application needs to decouple services using events. Failed event processing should be retried and eventually captured for manual review.",
+      "requirements": [
+        "Decoupled event-driven architecture",
+        "Retry failed processing",
+        "Capture failed events",
+        "Cross-service communication"
+      ],
+      "solution": "Create a **custom event bus** for the application. Services publish events using **PutEvents API**. Create rules routing to Lambda/SQS targets. Configure **dead-letter queues** for failed events. Enable **archive** for replay capability.",
+      "key_points": [
+        "Custom event bus isolates application events",
+        "Schema registry documents event formats",
+        "DLQ captures failures for investigation",
+        "Archive enables event replay for recovery"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "EventBridge"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "lab",
+      "title": "EventBridge Rules for AWS Service Events",
+      "objective": "Create EventBridge rules to automatically respond to AWS service events like EC2 state changes and S3 object creation.",
+      "difficulty": "beginner",
+      "estimated_time": "25-35 min",
+      "services": [
+        "EventBridge",
+        "EC2",
+        "S3",
+        "Lambda",
+        "SNS"
+      ],
+      "prerequisites": [
+        "EC2 instance to test with",
+        "S3 bucket",
+        "Basic Lambda knowledge"
+      ],
+      "requirements": [
+        "Create an SNS topic for notifications",
+        "Create an EventBridge rule for EC2 state changes (stopped state)",
+        "Set SNS as the target - receive notification when instance stops",
+        "Stop an EC2 instance and verify notification",
+        "Create a Lambda function to log event details",
+        "Create a rule for S3 object creation with Lambda target",
+        "Upload a file to S3 and verify Lambda triggered",
+        "Use input transformation to customize the notification message"
+      ],
+      "hints": [
+        "Event pattern uses JSON matching syntax",
+        "detail-type and source are key fields for AWS events",
+        "Multiple targets can be attached to one rule",
+        "Input transformer extracts and formats specific fields"
+      ],
+      "validation_criteria": [
+        "EC2 stop event triggers SNS notification",
+        "S3 upload triggers Lambda function",
+        "Lambda logs show event details",
+        "Input transformation customizes message format",
+        "Understand event pattern structure"
+      ],
+      "solution_overview": "EventBridge is the central event router for AWS. Service events are automatically published. Rules match events by pattern and route to targets. This enables event-driven automation without polling or custom integrations.",
+      "cleanup": [
+        "Delete EventBridge rules",
+        "Delete Lambda function",
+        "Delete SNS topic"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "EventBridge",
+          "Lambda",
+          "SNS"
+        ]
+      }
+    },
+    {
+      "type": "lab",
+      "title": "EventBridge Scheduler for Automation",
+      "objective": "Use EventBridge Scheduler to create scheduled tasks that invoke AWS services at specified times or intervals.",
+      "difficulty": "beginner",
+      "estimated_time": "25-35 min",
+      "services": [
+        "EventBridge",
+        "Lambda",
+        "Systems Manager"
+      ],
+      "prerequisites": [
+        "Lambda function to invoke",
+        "EC2 instances for SSM targets"
+      ],
+      "requirements": [
+        "Create a Lambda function that logs 'Scheduled execution at: ' + timestamp",
+        "Create an EventBridge schedule: run every 5 minutes (rate expression)",
+        "Set Lambda as the target",
+        "Wait for two executions and verify in Lambda logs",
+        "Create another schedule using cron: run at specific time (10 minutes from now)",
+        "Create a schedule that targets SSM Run Command to run a command on EC2",
+        "Configure flexible time window (5-minute window for batch tasks)",
+        "Enable/disable schedules and observe behavior"
+      ],
+      "hints": [
+        "Rate: rate(5 minutes), Cron: cron(0 12 * * ? *)",
+        "Flexible time window spreads executions to reduce spikes",
+        "Scheduler can directly invoke many AWS services (not just Lambda)",
+        "One-time schedules delete after execution by default"
+      ],
+      "validation_criteria": [
+        "Rate-based schedule triggers regularly",
+        "Cron schedule triggers at specified time",
+        "SSM Run Command executes on schedule",
+        "Schedule enable/disable works correctly",
+        "Understand rate vs cron expressions"
+      ],
+      "solution_overview": "EventBridge Scheduler is purpose-built for scheduled tasks, replacing CloudWatch Events scheduled rules. It supports millions of schedules, one-time and recurring, with flexible time windows. Can invoke 200+ AWS services directly without Lambda.",
+      "cleanup": [
+        "Delete all created schedules",
+        "Delete Lambda function if created"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "EventBridge",
+          "Lambda",
+          "Systems Manager"
+        ]
+      }
+    },
+    {
+      "type": "lab",
+      "title": "EventBridge with Dead-Letter Queue",
+      "objective": "Configure EventBridge with a dead-letter queue to capture failed event deliveries for troubleshooting and retry.",
+      "difficulty": "intermediate",
+      "estimated_time": "30-40 min",
+      "services": [
+        "EventBridge",
+        "Lambda",
+        "SQS"
+      ],
+      "prerequisites": [
+        "Understanding of EventBridge rules",
+        "SQS basics"
+      ],
+      "requirements": [
+        "Create an SQS queue to serve as the dead-letter queue",
+        "Create a Lambda function that ALWAYS fails (throw error intentionally)",
+        "Create an EventBridge rule targeting the failing Lambda",
+        "Configure the rule with retry policy: 3 retries, 1 minute max age",
+        "Attach the SQS DLQ to the rule target",
+        "Trigger an event that matches the rule",
+        "Observe Lambda failing multiple times (check CloudWatch)",
+        "Check SQS queue - failed event should appear",
+        "Inspect the DLQ message for debugging information"
+      ],
+      "hints": [
+        "DLQ captures events after retry exhaustion",
+        "Message attributes include error details",
+        "Retry policy: MaximumRetryAttempts and MaximumEventAgeInSeconds",
+        "Use SQS DLQ redrive to reprocess after fixing"
+      ],
+      "validation_criteria": [
+        "Lambda fails and retries occur",
+        "After retry exhaustion, event lands in DLQ",
+        "DLQ message contains original event",
+        "Can identify failure reason from message",
+        "Understand DLQ for event-driven reliability"
+      ],
+      "solution_overview": "Dead-letter queues ensure no events are lost when targets fail. EventBridge retries with exponential backoff, then sends to DLQ. Operations teams monitor DLQ depth for issues. After fixing the target, you can reprocess DLQ messages.",
+      "cleanup": [
+        "Delete EventBridge rule",
+        "Delete Lambda function",
+        "Delete SQS queue"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "EventBridge",
+          "Lambda",
+          "SQS"
+        ]
+      }
+    }
+  ],
+  "services": [
+    "EventBridge"
+  ]
+}

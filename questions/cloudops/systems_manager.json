@@ -1,0 +1,559 @@
+{
+  "topic": "AWS Systems Manager",
+  "exam": "cloudops",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is AWS Systems Manager used for?",
+      "options": [
+        "Database management only",
+        "Operational management of AWS and on-premises resources",
+        "Network configuration only",
+        "Billing management"
+      ],
+      "answer": 1,
+      "explanation": "Systems Manager provides operational tools for managing EC2, on-premises servers, and other AWS resources including patching, automation, inventory, and parameter storage.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SCS-C02"
+        ],
+        "services": [
+          "Systems Manager"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the SSM Agent?",
+      "options": [
+        "A security scanner",
+        "A monitoring tool",
+        "A load balancer",
+        "Software installed on instances to enable Systems Manager features"
+      ],
+      "answer": 3,
+      "explanation": "The SSM Agent runs on EC2 instances and on-premises servers to enable Systems Manager features like Run Command, Session Manager, and Patch Manager.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SCS-C02"
+        ],
+        "services": [
+          "Systems Manager"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is Systems Manager Run Command?",
+      "options": [
+        "A terminal emulator",
+        "A deployment tool",
+        "A monitoring dashboard",
+        "A feature to remotely execute commands on managed instances without SSH"
+      ],
+      "answer": 3,
+      "explanation": "Run Command lets you remotely execute commands on managed instances at scale without SSH or RDP. Results are logged to S3 or CloudWatch.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SCS-C02"
+        ],
+        "services": [
+          "Systems Manager"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is Systems Manager Session Manager?",
+      "options": [
+        "Secure shell access to instances without opening inbound ports",
+        "A load balancer session manager",
+        "A database session tool",
+        "An IAM session tool"
+      ],
+      "answer": 0,
+      "explanation": "Session Manager provides secure, auditable shell access to instances without needing SSH keys, bastion hosts, or open inbound ports. Sessions are logged to S3/CloudWatch.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SCS-C02"
+        ],
+        "services": [
+          "Systems Manager"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is an SSM Document (runbook)?",
+      "options": [
+        "A billing document",
+        "A CloudFormation template",
+        "An IAM policy",
+        "A JSON/YAML document defining actions Systems Manager performs"
+      ],
+      "answer": 3,
+      "explanation": "SSM Documents define the actions Systems Manager performs. They're used by Run Command, State Manager, Automation, and other features. AWS provides managed documents.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SCS-C02"
+        ],
+        "services": [
+          "Systems Manager"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is Systems Manager Parameter Store?",
+      "options": [
+        "A database service",
+        "A file storage service",
+        "Secure, hierarchical storage for configuration data and secrets",
+        "A caching service"
+      ],
+      "answer": 2,
+      "explanation": "Parameter Store provides centralized storage for configuration data, secrets, and license keys. Supports encryption with KMS and parameter versioning.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SCS-C02"
+        ],
+        "services": [
+          "Systems Manager"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between Parameter Store and Secrets Manager?",
+      "options": [
+        "Parameter Store is for secrets only",
+        "Secrets Manager has automatic rotation; Parameter Store is simpler and cheaper",
+        "Secrets Manager doesn't support encryption",
+        "They are the same service"
+      ],
+      "answer": 1,
+      "explanation": "Secrets Manager provides automatic secret rotation and costs more. Parameter Store is simpler, cheaper (free tier), but requires manual rotation.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SCS-C02"
+        ],
+        "services": [
+          "Systems Manager"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What does Systems Manager Patch Manager do?",
+      "options": [
+        "Patches CloudFormation templates",
+        "Automates patching of managed instances with security updates",
+        "Patches network configurations",
+        "Patches IAM policies"
+      ],
+      "answer": 1,
+      "explanation": "Patch Manager automates patching EC2 instances and on-premises servers with OS and application patches. Uses patch baselines to define approval rules.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SCS-C02"
+        ],
+        "services": [
+          "Systems Manager"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a maintenance window in Systems Manager?",
+      "options": [
+        "A monitoring interval",
+        "A time when AWS performs maintenance",
+        "A backup window",
+        "A scheduled time to run tasks like patching or automation"
+      ],
+      "answer": 3,
+      "explanation": "Maintenance windows define schedules for running disruptive tasks like patching, updates, or automation runbooks during approved time periods.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SCS-C02"
+        ],
+        "services": [
+          "Systems Manager"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is Systems Manager Automation?",
+      "options": [
+        "Auto-remediation only",
+        "Automatic deployments",
+        "Workflows for common operational tasks defined in runbooks",
+        "Automatic scaling"
+      ],
+      "answer": 2,
+      "explanation": "Automation runs workflows (runbooks) for operational tasks like creating AMIs, patching instances, or remediating issues. Supports approvals and conditional logic.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SCS-C02"
+        ],
+        "services": [
+          "Systems Manager"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An operations team needs to patch hundreds of EC2 instances monthly with the latest security updates during a specific maintenance window.",
+      "requirements": [
+        "Automated patching",
+        "Scheduled during off-hours",
+        "Apply only approved patches",
+        "Track compliance"
+      ],
+      "solution": "Use **Patch Manager** with a custom **patch baseline** defining approved patches. Create a **maintenance window** scheduled for off-hours. Use **patch groups** to target instances. View compliance in Patch Manager dashboard.",
+      "key_points": [
+        "Patch baselines define which patches are approved",
+        "Maintenance windows control when patching occurs",
+        "Patch groups tag instances for targeting",
+        "Compliance dashboard shows patch status"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SCS-C02"
+        ],
+        "services": [
+          "Systems Manager"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A security team requires all administrative access to EC2 instances be audited and not use SSH keys that could be lost or shared.",
+      "requirements": [
+        "No SSH keys or open ports",
+        "Full session audit logging",
+        "IAM-based access control",
+        "Support for Linux and Windows"
+      ],
+      "solution": "Use **Session Manager** for shell access. Configure session logging to **S3** and **CloudWatch Logs**. Control access via **IAM policies**. No need for bastion hosts or inbound security group rules.",
+      "key_points": [
+        "Session Manager works without inbound ports",
+        "Sessions logged for compliance and audit",
+        "IAM controls who can start sessions",
+        "Works with EC2 and on-premises servers"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SCS-C02"
+        ],
+        "services": [
+          "Systems Manager"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "When a CloudWatch alarm triggers, the team wants to automatically restart the affected EC2 instance and notify the on-call engineer.",
+      "requirements": [
+        "Automatic remediation",
+        "Restart instance on alarm",
+        "Send notification",
+        "Log the action"
+      ],
+      "solution": "Create a CloudWatch alarm that triggers an **EventBridge rule**. The rule invokes a **Systems Manager Automation** runbook (AWS-RestartEC2Instance). Add an **SNS notification** action to the alarm.",
+      "key_points": [
+        "Automation runbooks can be triggered by EventBridge",
+        "AWS provides pre-built runbooks for common tasks",
+        "Automation execution history provides audit trail",
+        "Can add approval steps for critical actions"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SCS-C02"
+        ],
+        "services": [
+          "Systems Manager"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "lab",
+      "title": "Systems Manager Session Manager",
+      "objective": "Configure Session Manager for secure shell access to EC2 instances without SSH keys or open inbound ports.",
+      "difficulty": "beginner",
+      "estimated_time": "25-35 min",
+      "services": [
+        "Systems Manager",
+        "EC2",
+        "IAM",
+        "CloudWatch"
+      ],
+      "prerequisites": [
+        "EC2 instance with SSM Agent (Amazon Linux 2 has it pre-installed)",
+        "Instance profile with SSM permissions"
+      ],
+      "requirements": [
+        "Create an IAM role with AmazonSSMManagedInstanceCore policy",
+        "Attach the role to an EC2 instance (or launch new instance with role)",
+        "Verify instance appears in Systems Manager Fleet Manager",
+        "Start a Session Manager session from the console",
+        "Run commands in the shell session",
+        "Enable session logging: create S3 bucket and CloudWatch log group",
+        "Configure Session Manager preferences to log to S3 and CloudWatch",
+        "Start another session and verify logs appear in both destinations"
+      ],
+      "hints": [
+        "Instance needs outbound internet or VPC endpoints for SSM",
+        "Check Systems Manager > Fleet Manager for managed instances",
+        "Session logging captures all commands and output",
+        "No security group inbound rules needed!"
+      ],
+      "validation_criteria": [
+        "Instance shows as 'Online' in Fleet Manager",
+        "Can start session and run commands",
+        "No inbound ports open in security group",
+        "Session logs appear in S3 and CloudWatch",
+        "Understand security benefits over SSH"
+      ],
+      "solution_overview": "Session Manager provides secure, auditable shell access without managing SSH keys or bastion hosts. All sessions are logged for compliance. IAM controls who can connect to which instances. This is the recommended approach for EC2 administrative access.",
+      "cleanup": [
+        "Terminate EC2 instance",
+        "Delete IAM role",
+        "Empty and delete S3 bucket",
+        "Delete CloudWatch log group"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SCS-C02"
+        ],
+        "services": [
+          "Systems Manager",
+          "EC2",
+          "IAM"
+        ]
+      }
+    },
+    {
+      "type": "lab",
+      "title": "Systems Manager Run Command",
+      "objective": "Use Run Command to execute commands across multiple EC2 instances simultaneously without SSH access.",
+      "difficulty": "beginner",
+      "estimated_time": "25-35 min",
+      "services": [
+        "Systems Manager",
+        "EC2"
+      ],
+      "prerequisites": [
+        "Multiple EC2 instances managed by SSM",
+        "Instances with SSM agent running"
+      ],
+      "requirements": [
+        "Tag multiple EC2 instances with a common tag (e.g., Environment=Test)",
+        "Open Systems Manager Run Command",
+        "Select AWS-RunShellScript (Linux) or AWS-RunPowerShellScript (Windows)",
+        "Target instances by tag (Environment=Test)",
+        "Run a simple command: 'hostname && uptime' (Linux) or 'hostname' (Windows)",
+        "View command execution on each instance",
+        "Check command output and status for each target",
+        "Run a second command with rate control: 1 instance at a time, stop on 1 error"
+      ],
+      "hints": [
+        "Run Command uses SSM Documents (pre-built or custom)",
+        "Rate control prevents overwhelming all instances at once",
+        "Error threshold stops execution if too many failures",
+        "Output is stored in S3 or displayed in console (first 48K)"
+      ],
+      "validation_criteria": [
+        "Command executes on all tagged instances",
+        "Output visible for each instance",
+        "Rate control limits concurrent execution",
+        "Error handling stops on threshold",
+        "Understand Run Command vs Session Manager use cases"
+      ],
+      "solution_overview": "Run Command executes commands across fleets of instances without interactive sessions. Perfect for operational tasks like collecting diagnostics, installing software, or running scripts. Rate control and error thresholds provide safe fleet-wide operations.",
+      "cleanup": [
+        "No specific cleanup needed",
+        "Terminate test instances if created"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SCS-C02"
+        ],
+        "services": [
+          "Systems Manager",
+          "EC2"
+        ]
+      }
+    },
+    {
+      "type": "lab",
+      "title": "Systems Manager Parameter Store",
+      "objective": "Store and retrieve configuration data and secrets using Parameter Store, with encryption for sensitive values.",
+      "difficulty": "beginner",
+      "estimated_time": "20-30 min",
+      "services": [
+        "Systems Manager",
+        "KMS",
+        "Lambda"
+      ],
+      "prerequisites": [
+        "Basic understanding of configuration management",
+        "Lambda or EC2 to test retrieval"
+      ],
+      "requirements": [
+        "Create a String parameter: /myapp/config/environment = 'production'",
+        "Create a StringList parameter: /myapp/config/allowed-regions = 'us-east-1,us-west-2'",
+        "Create a SecureString parameter: /myapp/secrets/api-key = '<your-secret>' (use default KMS key)",
+        "Retrieve parameters using AWS CLI: aws ssm get-parameter --name /myapp/config/environment",
+        "Retrieve SecureString with decryption: --with-decryption flag",
+        "Create a Lambda function that retrieves parameters at runtime",
+        "Use get-parameters-by-path to retrieve all /myapp/config/* parameters",
+        "Enable parameter versioning and update a value to see version history"
+      ],
+      "hints": [
+        "SecureString uses KMS encryption (default or custom key)",
+        "Hierarchical naming enables get-parameters-by-path",
+        "Lambda needs ssm:GetParameter permission (and kms:Decrypt for SecureString)",
+        "Standard parameters are free; Advanced have higher limits and cost"
+      ],
+      "validation_criteria": [
+        "All parameter types created successfully",
+        "CLI retrieves parameters correctly",
+        "SecureString decrypted with proper permissions",
+        "Lambda retrieves configuration at runtime",
+        "Version history shows parameter changes"
+      ],
+      "solution_overview": "Parameter Store provides centralized configuration management. Use hierarchies to organize by application/environment. SecureString encrypts sensitive data with KMS. Applications retrieve configuration at runtime rather than embedding in code or environment variables.",
+      "cleanup": [
+        "Delete all created parameters",
+        "Delete Lambda function if created"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Systems Manager",
+          "KMS"
+        ]
+      }
+    },
+    {
+      "type": "lab",
+      "title": "Systems Manager Automation Runbook",
+      "objective": "Create and execute an Automation runbook to perform a multi-step operational task with approval gates.",
+      "difficulty": "intermediate",
+      "estimated_time": "35-45 min",
+      "services": [
+        "Systems Manager",
+        "EC2",
+        "SNS"
+      ],
+      "prerequisites": [
+        "EC2 instance to operate on",
+        "Understanding of automation concepts"
+      ],
+      "requirements": [
+        "Explore pre-built AWS runbooks: AWS-RestartEC2Instance, AWS-StopEC2Instance",
+        "Execute AWS-RestartEC2Instance on a test instance",
+        "Create a custom runbook that: stops an instance, waits for stopped state, creates an AMI, starts the instance",
+        "Add an approval step before the stop action",
+        "Configure SNS notification for approval requests",
+        "Execute the runbook - verify approval email arrives",
+        "Approve the execution and watch the steps complete",
+        "Check execution history and step outputs"
+      ],
+      "hints": [
+        "Use Document Builder in console for visual runbook creation",
+        "aws:approve step sends notification and waits",
+        "aws:waitForAwsResourceProperty polls for state changes",
+        "aws:createImage creates AMI from instance"
+      ],
+      "validation_criteria": [
+        "Pre-built runbook executes successfully",
+        "Custom runbook creates with multiple steps",
+        "Approval notification sent via SNS",
+        "Execution pauses until approval",
+        "All steps complete after approval"
+      ],
+      "solution_overview": "Automation runbooks codify operational procedures. Approval steps add human oversight for critical operations. This enables safe, repeatable operations that can be triggered manually or automatically (via EventBridge, CloudWatch alarms). Essential for operational excellence.",
+      "cleanup": [
+        "Delete custom runbook",
+        "Deregister AMI if created",
+        "Delete associated snapshot",
+        "Delete SNS topic"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SCS-C02"
+        ],
+        "services": [
+          "Systems Manager",
+          "EC2",
+          "SNS"
+        ]
+      }
+    }
+  ],
+  "services": [
+    "Systems Manager"
+  ]
+}

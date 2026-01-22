@@ -1,0 +1,431 @@
+{
+  "topic": "Route 53",
+  "exam": "networking",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "Which Route 53 routing policy would you use to route traffic based on the location of your users?",
+      "options": [
+        "Geolocation routing",
+        "Failover routing",
+        "Weighted routing",
+        "Simple routing"
+      ],
+      "answer": 0,
+      "explanation": "Geolocation routing lets you route traffic based on the geographic location of your users (the location that DNS queries originate from). This is useful for content localization, restricting content distribution, or balancing load across regions.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Route 53"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between Geolocation and Geoproximity routing in Route 53?",
+      "options": [
+        "Geolocation routes by user location; Geoproximity routes by resource location with bias",
+        "Geolocation requires health checks; Geoproximity does not",
+        "They are the same thing",
+        "Geoproximity is faster than Geolocation"
+      ],
+      "answer": 0,
+      "explanation": "Geolocation routes based on user location to predefined geographic regions. Geoproximity routes based on the geographic location of resources and allows you to shift traffic using a 'bias' value to expand or shrink the geographic region from which traffic is routed.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Route 53"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which record type should you use to point a domain to an AWS resource like an ALB or CloudFront distribution?",
+      "options": [
+        "A record with the IP address",
+        "Alias record",
+        "TXT record",
+        "CNAME record"
+      ],
+      "answer": 1,
+      "explanation": "Alias records are Route 53-specific extensions that let you route traffic to AWS resources. Unlike CNAME records, Alias records can be used at the zone apex (naked domain) and queries to Alias records are free when pointing to AWS resources.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Route 53"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between a public and private hosted zone?",
+      "options": [
+        "Private zones support more record types",
+        "Public zones resolve from the internet; private zones resolve only within associated VPCs",
+        "Public zones are faster",
+        "Public zones cost more than private zones"
+      ],
+      "answer": 1,
+      "explanation": "Public hosted zones resolve DNS queries from the internet. Private hosted zones resolve queries only from VPCs you associate with the zone.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Route 53"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of a health check in Route 53?",
+      "options": [
+        "To monitor endpoint health and enable automatic DNS failover",
+        "To cache DNS responses longer",
+        "To encrypt DNS queries",
+        "To bill based on traffic volume"
+      ],
+      "answer": 0,
+      "explanation": "Health checks monitor the health of endpoints and can trigger automatic DNS failover to healthy resources when combined with failover routing.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Route 53"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the TTL (Time to Live) in DNS?",
+      "options": [
+        "The time a domain is valid before expiring",
+        "The maximum lifetime of a hosted zone",
+        "The time before a health check fails",
+        "The duration DNS resolvers cache a record before querying again"
+      ],
+      "answer": 3,
+      "explanation": "TTL specifies how long DNS resolvers cache a record. Lower TTL means faster propagation of changes but more DNS queries to Route 53.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Route 53"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is Route 53 Traffic Flow?",
+      "options": [
+        "A CDN for DNS",
+        "A visual editor for creating complex routing configurations",
+        "A DDoS protection service",
+        "A VPC flow log feature"
+      ],
+      "answer": 1,
+      "explanation": "Traffic Flow is a visual editor for creating complex routing policies by combining routing types like weighted, geolocation, and failover into reusable traffic policies.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Route 53"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which Route 53 Resolver component enables DNS queries from your VPC to on-premises DNS servers?",
+      "options": [
+        "Inbound endpoint",
+        "Resolver rule association",
+        "Private hosted zone",
+        "Outbound endpoint"
+      ],
+      "answer": 3,
+      "explanation": "Outbound endpoints forward DNS queries from your VPC to on-premises DNS servers using resolver rules.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Route 53"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A global e-commerce company wants to serve customers from the nearest regional deployment while maintaining the ability to quickly shift traffic away from a region experiencing issues. They also need to comply with data residency requirements in the EU.",
+      "requirements": [
+        "Route users to nearest healthy region",
+        "Ability to quickly shift traffic during incidents",
+        "EU users must be served from EU region",
+        "Minimize DNS query costs"
+      ],
+      "solution": "Use a combination of **Geolocation routing** for EU compliance (EU users \u2192 EU region) and **Geoproximity routing** with Traffic Flow for other regions. Set up health checks on all endpoints. Use Traffic Flow policies to manage the routing logic and adjust bias values during incidents to shift traffic.",
+      "key_points": [
+        "Geolocation takes precedence - use it for compliance requirements",
+        "Traffic Flow provides visual editor for complex routing",
+        "Health checks enable automatic failover",
+        "Geoproximity bias can quickly shift traffic (-99 to +99)"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Route 53"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company needs hybrid DNS where on-premises clients resolve private VPC records and VPC workloads resolve on-premises zones.",
+      "requirements": [
+        "On-premises resolution of private hosted zones",
+        "VPC resolution of on-premises zones",
+        "Hybrid DNS"
+      ],
+      "solution": "Use **Route 53 Resolver inbound endpoints** for on-premises to resolve VPC records and **outbound endpoints** with resolver rules to forward VPC queries to on-premises DNS servers.",
+      "key_points": [
+        "Inbound endpoints allow on-premises to query VPC DNS",
+        "Outbound endpoints forward queries to on-premises DNS",
+        "Resolver rules control domain-specific forwarding"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Route 53"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company wants conditional DNS forwarding so that only certain domains are sent to on-premises while everything else uses standard AWS DNS.",
+      "requirements": [
+        "Conditional forwarding",
+        "On-premises DNS integration",
+        "Centralized management"
+      ],
+      "solution": "Create **Route 53 Resolver rules** for specific domains and associate them with VPCs. Use **outbound endpoints** to forward the matching queries to on-premises DNS servers.",
+      "key_points": [
+        "Resolver rules control domain-based forwarding",
+        "Outbound endpoints forward to on-premises",
+        "Association applies rules across VPCs"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Route 53"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A security team wants to block DNS queries to known malicious domains from within VPCs.",
+      "requirements": [
+        "Block malicious domains",
+        "Centralized control",
+        "VPC-level enforcement"
+      ],
+      "solution": "Use **Route 53 Resolver DNS Firewall** with managed rule groups and associate the firewall rules with VPCs.",
+      "key_points": [
+        "DNS Firewall blocks or alerts on domain queries",
+        "Managed rule groups provide threat intel",
+        "Association applies to all VPC DNS queries"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Route 53"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "lab",
+      "title": "Private Hosted Zone for Internal DNS",
+      "objective": "Create a Route 53 Private Hosted Zone to provide custom DNS names for resources within your VPC, enabling friendly names like db.internal instead of IP addresses.",
+      "difficulty": "beginner",
+      "estimated_time": "20-30 min",
+      "services": [
+        "Route 53",
+        "VPC"
+      ],
+      "prerequisites": [
+        "VPC with DNS hostnames and DNS resolution enabled",
+        "At least one EC2 instance running"
+      ],
+      "requirements": [
+        "Create a Private Hosted Zone for 'internal.company' (or any domain you choose)",
+        "Associate the hosted zone with your VPC",
+        "Launch or use existing EC2 instances in the VPC",
+        "Create an A record: db.internal.company -> private IP of an instance",
+        "Create a CNAME record: api.internal.company -> another instance's private DNS name",
+        "From an instance in the VPC, verify: nslookup db.internal.company returns the correct IP",
+        "Verify the domain is NOT resolvable from outside the VPC"
+      ],
+      "hints": [
+        "Private hosted zones only work within associated VPCs",
+        "VPC must have enableDnsHostnames and enableDnsSupport set to true",
+        "You can use any domain name - you don't need to own it for private zones",
+        "Multiple VPCs can be associated with the same private hosted zone"
+      ],
+      "validation_criteria": [
+        "Private Hosted Zone shows associated VPC",
+        "nslookup db.internal.company from VPC instance returns correct IP",
+        "nslookup api.internal.company returns the target hostname",
+        "ping db.internal.company works from within the VPC",
+        "Resolution fails from your local machine (not in VPC)"
+      ],
+      "solution_overview": "Private Hosted Zones extend Route 53 DNS to your VPC with custom domain names. Create the zone, associate it with VPCs that need access, then add records. The VPC's DNS resolver (AmazonProvidedDNS at .2 address) automatically resolves these names for instances in associated VPCs.",
+      "cleanup": [
+        "Delete DNS records in the hosted zone",
+        "Delete the Private Hosted Zone ($0.50/month if left running)",
+        "Terminate EC2 instances if created for this lab"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Route 53",
+          "VPC"
+        ]
+      }
+    },
+    {
+      "type": "lab",
+      "title": "Split-View DNS (Public and Private)",
+      "objective": "Configure the same domain name to resolve differently inside vs outside your VPC - internal users get private IPs, external users get public IPs.",
+      "difficulty": "intermediate",
+      "estimated_time": "30-40 min",
+      "services": [
+        "Route 53",
+        "VPC",
+        "EC2"
+      ],
+      "prerequisites": [
+        "A domain name you control with public DNS",
+        "VPC with public and private resources"
+      ],
+      "requirements": [
+        "Create a Public Hosted Zone for your domain (or use existing)",
+        "Create a Private Hosted Zone for the SAME domain name",
+        "Associate the Private Hosted Zone with your VPC",
+        "In Public zone: app.yourdomain.com -> public IP or ALB",
+        "In Private zone: app.yourdomain.com -> private IP",
+        "From outside AWS: verify app.yourdomain.com resolves to public IP",
+        "From inside VPC: verify app.yourdomain.com resolves to private IP"
+      ],
+      "hints": [
+        "Private hosted zone takes precedence for VPC instances",
+        "Use the same domain name in both zones for split-view",
+        "This pattern reduces NAT/data transfer costs for internal traffic",
+        "Ensure both zones have the records you need"
+      ],
+      "validation_criteria": [
+        "Public hosted zone shows public IP for app.yourdomain.com",
+        "Private hosted zone shows private IP for same name",
+        "nslookup from your laptop returns public IP",
+        "nslookup from EC2 in VPC returns private IP",
+        "Internal traffic stays on private network (verify with traceroute)"
+      ],
+      "solution_overview": "Split-view DNS serves different answers based on where the query originates. VPC instances use the private hosted zone (which takes precedence), getting private IPs and keeping traffic internal. External users hit the public hosted zone and get public-facing addresses. Same domain, different resolution.",
+      "cleanup": [
+        "Delete Private Hosted Zone records and zone",
+        "Delete Public Hosted Zone records (keep zone if you use it)",
+        "Terminate EC2 instances if created for this lab"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Route 53",
+          "VPC"
+        ]
+      }
+    }
+  ],
+  "services": [
+    "Route 53"
+  ]
+}

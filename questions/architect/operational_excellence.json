@@ -1,0 +1,389 @@
+{
+  "topic": "Operational Excellence",
+  "exam": "architect",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "Which CloudWatch feature uses machine learning to detect anomalies without manually setting thresholds?",
+      "options": [
+        "CloudWatch Logs Insights",
+        "CloudWatch Alarms",
+        "CloudWatch Anomaly Detection",
+        "CloudWatch Dashboards"
+      ],
+      "answer": 2,
+      "explanation": "CloudWatch Anomaly Detection uses machine learning to analyze metric history and create a model of expected values. It automatically adjusts for time-based patterns (daily/weekly) and trends.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Operational Excellence"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of CloudWatch Contributor Insights?",
+      "options": [
+        "Monitor IAM user activity",
+        "Analyze log data to identify top contributors to system behavior",
+        "Track AWS costs by contributor",
+        "Create custom metrics"
+      ],
+      "answer": 1,
+      "explanation": "Contributor Insights analyzes log data to create time-series visualizations showing the top contributors (e.g., top IP addresses, top error codes). Useful for identifying bad actors or problematic resources.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Operational Excellence"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which service provides distributed tracing for microservices applications?",
+      "options": [
+        "CloudTrail",
+        "CloudWatch Logs",
+        "VPC Flow Logs",
+        "AWS X-Ray"
+      ],
+      "answer": 3,
+      "explanation": "AWS X-Ray provides end-to-end tracing across microservices, showing request flow, latency breakdown, and error rates. It helps identify performance bottlenecks and failed components.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Operational Excellence"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a CloudWatch composite alarm?",
+      "options": [
+        "An alarm that triggers multiple actions",
+        "An alarm that monitors multiple metrics simultaneously",
+        "An alarm that combines multiple alarms using AND/OR logic",
+        "An alarm shared across accounts"
+      ],
+      "answer": 2,
+      "explanation": "Composite alarms combine the states of multiple alarms using boolean logic (AND/OR/NOT). This reduces alarm noise by only alerting when multiple conditions are met.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Operational Excellence"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which Systems Manager capability automates common maintenance tasks with pre-built or custom runbooks?",
+      "options": [
+        "Automation",
+        "Parameter Store",
+        "Session Manager",
+        "Patch Manager"
+      ],
+      "answer": 0,
+      "explanation": "Systems Manager Automation executes runbooks (documents) that define maintenance tasks. AWS provides pre-built runbooks, and you can create custom ones for your workflows.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Operational Excellence"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is AWS Systems Manager OpsCenter used for?",
+      "options": [
+        "Centralized location to view and resolve operational issues (OpsItems)",
+        "SSH access to instances",
+        "Configuration management",
+        "Patch deployment"
+      ],
+      "answer": 0,
+      "explanation": "OpsCenter aggregates operational issues (OpsItems) from multiple sources (CloudWatch, Config, Security Hub) into a single dashboard for investigation and resolution.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Operational Excellence"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which EventBridge feature allows you to automatically respond to AWS service events?",
+      "options": [
+        "Rules with targets",
+        "Schema registry",
+        "Archives",
+        "Event buses"
+      ],
+      "answer": 0,
+      "explanation": "EventBridge rules match incoming events and route them to targets (Lambda, SNS, SSM Automation, etc.). This enables event-driven automation like auto-remediation of issues.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Operational Excellence"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between CloudWatch metrics resolution of 1 minute vs 1 second?",
+      "options": [
+        "1 second metrics are aggregated to 1 minute",
+        "1 minute is standard; 1 second is high-resolution (additional cost)",
+        "1 second is only available for custom metrics",
+        "There is no difference"
+      ],
+      "answer": 1,
+      "explanation": "Standard resolution metrics are stored at 1-minute intervals. High-resolution metrics can be stored at 1-second intervals for more granular monitoring, but incur additional costs.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Operational Excellence"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which CloudWatch Logs feature allows you to query and analyze log data using SQL-like syntax?",
+      "options": [
+        "Metric Filters",
+        "Subscription Filters",
+        "Log Streams",
+        "Logs Insights"
+      ],
+      "answer": 3,
+      "explanation": "CloudWatch Logs Insights provides a query language to search, filter, and aggregate log data. It can analyze gigabytes of logs in seconds and visualize results.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Operational Excellence"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of AWS Health Dashboard?",
+      "options": [
+        "Monitor on-premises server health",
+        "Monitor application health only",
+        "Track employee wellness",
+        "View AWS service health and account-specific events"
+      ],
+      "answer": 3,
+      "explanation": "AWS Health Dashboard shows AWS service status (Service Health) and events affecting your specific resources (Your Account Health). It can trigger EventBridge rules for automation.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Operational Excellence"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A team wants to automatically remediate common issues like stopped EC2 instances or security group changes without manual intervention.",
+      "requirements": [
+        "Automatic detection of issues",
+        "Automatic remediation",
+        "Audit trail of actions"
+      ],
+      "solution": "Use **EventBridge rules** to detect events (EC2 state changes, Config rule violations) and trigger **Systems Manager Automation** runbooks for remediation. Log all actions to **CloudTrail** and **CloudWatch Logs**.",
+      "key_points": [
+        "EventBridge captures real-time service events",
+        "SSM Automation provides pre-built remediation runbooks",
+        "Config rules detect compliance drift",
+        "CloudTrail provides audit trail of all actions"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Operational Excellence"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A microservices application has intermittent latency spikes. The team needs to identify which service is causing the bottleneck.",
+      "requirements": [
+        "End-to-end request tracing",
+        "Latency breakdown by service",
+        "Identify error sources"
+      ],
+      "solution": "Instrument the application with **AWS X-Ray**. Use X-Ray service map to visualize dependencies and identify latency bottlenecks. Analyze traces to see timing for each service hop.",
+      "key_points": [
+        "X-Ray traces requests across services",
+        "Service map shows dependencies and health",
+        "Annotations and metadata enable filtering",
+        "Integrates with Lambda, ECS, EKS, and EC2"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Operational Excellence"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "Operations receives too many alerts, causing alert fatigue. They need to reduce noise while still catching real issues.",
+      "requirements": [
+        "Reduce false positives",
+        "Catch correlated issues",
+        "Actionable alerts only"
+      ],
+      "solution": "Implement **CloudWatch composite alarms** that only alert when multiple conditions are met. Use **Anomaly Detection** instead of static thresholds. Route alerts through **SNS** with filtering to appropriate teams.",
+      "key_points": [
+        "Composite alarms reduce noise with AND/OR logic",
+        "Anomaly Detection adapts to normal patterns",
+        "Tiered alerting routes by severity",
+        "Consider PagerDuty/OpsGenie integration"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Operational Excellence"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company needs centralized operational visibility across multiple AWS accounts with the ability to investigate and track issues to resolution.",
+      "requirements": [
+        "Multi-account visibility",
+        "Centralized issue tracking",
+        "Integration with existing monitoring"
+      ],
+      "solution": "Deploy **Systems Manager OpsCenter** with cross-account access. Create **OpsItems** automatically from CloudWatch alarms, Config rules, and Security Hub findings. Use **runbooks** for guided remediation.",
+      "key_points": [
+        "OpsCenter aggregates issues from multiple sources",
+        "OpsItems track investigation and resolution",
+        "Runbooks provide step-by-step remediation",
+        "Integrates with incident management tools"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Operational Excellence"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An application generates millions of log events daily. The team needs to quickly identify trends and troubleshoot issues without reading through all logs.",
+      "requirements": [
+        "Fast log analysis",
+        "Pattern identification",
+        "Historical comparison"
+      ],
+      "solution": "Use **CloudWatch Logs Insights** for ad-hoc queries. Create **Contributor Insights** rules to identify top contributors (IPs, error codes). Set up **metric filters** to track key patterns over time.",
+      "key_points": [
+        "Logs Insights queries gigabytes in seconds",
+        "Contributor Insights shows top-N contributors",
+        "Metric filters create CloudWatch metrics from logs",
+        "Consider log aggregation to S3 for long-term analysis"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Operational Excellence"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Operational Excellence"
+  ]
+}

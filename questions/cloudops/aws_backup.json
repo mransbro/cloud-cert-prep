@@ -1,0 +1,336 @@
+{
+  "topic": "AWS Backup & Disaster Recovery",
+  "exam": "cloudops",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is AWS Backup?",
+      "options": [
+        "A centralized service to automate backups across AWS services",
+        "A manual snapshot service",
+        "A database backup tool only",
+        "A service to backup on-premises data only"
+      ],
+      "answer": 0,
+      "explanation": "AWS Backup provides centralized backup management for EC2, EBS, RDS, DynamoDB, EFS, FSx, and more. It automates backup scheduling, retention, and lifecycle.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "AWS Backup"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a backup plan in AWS Backup?",
+      "options": [
+        "A compliance document",
+        "A disaster recovery plan",
+        "A policy defining backup schedule, retention, and lifecycle rules",
+        "A pricing tier"
+      ],
+      "answer": 2,
+      "explanation": "A backup plan defines when backups occur (schedule), how long to keep them (retention), and lifecycle rules (transition to cold storage). Applied to resources via resource assignments.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "AWS Backup"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do you specify which resources AWS Backup protects?",
+      "options": [
+        "By region only",
+        "By resource tags or resource IDs in resource assignments",
+        "By VPC",
+        "All resources are backed up automatically"
+      ],
+      "answer": 1,
+      "explanation": "Resource assignments specify which resources a backup plan protects using resource IDs, resource types, or tags (e.g., backup=true).",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "AWS Backup"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a backup vault?",
+      "options": [
+        "A physical storage location",
+        "A VPC configuration",
+        "An encrypted container that stores and organizes backups",
+        "A backup schedule"
+      ],
+      "answer": 2,
+      "explanation": "Backup vaults are encrypted containers for storing backups. You can use vault access policies and vault lock for additional security and compliance.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "AWS Backup"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is AWS Backup Vault Lock?",
+      "options": [
+        "Encryption key rotation",
+        "WORM (write-once-read-many) protection preventing backup deletion",
+        "Password protection for vaults",
+        "Access logging"
+      ],
+      "answer": 1,
+      "explanation": "Vault Lock enforces retention policies and prevents anyone (including root) from deleting backups before the retention period expires. Supports compliance requirements.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "AWS Backup"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is point-in-time recovery (PITR) for RDS?",
+      "options": [
+        "Restoring to the latest state only",
+        "Manual recovery process",
+        "Restoring to a specific snapshot",
+        "Restoring to any point within the backup retention period"
+      ],
+      "answer": 3,
+      "explanation": "PITR allows restoring an RDS database to any second within the backup retention period (up to 35 days) using transaction logs. Restores to a new instance.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "AWS Backup"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is cross-region backup in AWS Backup?",
+      "options": [
+        "Backing up cross-account only",
+        "Automatically copying backups to another region for DR",
+        "Regional failover",
+        "Backing up to multiple AZs"
+      ],
+      "answer": 1,
+      "explanation": "Cross-region backup copies backups to another region automatically, enabling disaster recovery. Configure in the backup plan's copy action.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "AWS Backup"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between an EBS snapshot and an AMI?",
+      "options": [
+        "Snapshot includes the OS",
+        "AMI is faster",
+        "Snapshot backs up a volume; AMI includes OS, configuration, and can launch instances",
+        "They are the same"
+      ],
+      "answer": 2,
+      "explanation": "EBS snapshots backup individual volumes. AMIs are machine images including the OS, root volume snapshot, and launch configuration for creating new EC2 instances.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "AWS Backup"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does AWS Backup handle cross-account backups?",
+      "options": [
+        "Manual export required",
+        "Copy backups to backup vaults in other accounts using Organizations",
+        "Only for S3",
+        "Not supported"
+      ],
+      "answer": 1,
+      "explanation": "AWS Backup supports cross-account backup using AWS Organizations. Backups can be copied to vaults in other accounts for centralized backup management or isolation.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "AWS Backup"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is continuous backup for DynamoDB?",
+      "options": [
+        "Real-time replication",
+        "Scheduled backups",
+        "Manual backups",
+        "Point-in-time recovery with 35-day retention and per-second granularity"
+      ],
+      "answer": 3,
+      "explanation": "DynamoDB continuous backup (PITR) maintains continuous backups for 35 days, allowing restore to any second. Different from on-demand snapshots.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "AWS Backup"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A compliance team requires that all production EC2 instances and RDS databases be backed up daily with 30-day retention, and backups must be immutable.",
+      "requirements": [
+        "Automated daily backups",
+        "30-day retention",
+        "Protect backups from deletion",
+        "Centralized management"
+      ],
+      "solution": "Create an **AWS Backup plan** with daily schedule and 30-day retention. Assign resources using the **backup=production** tag. Store backups in a vault with **Vault Lock** enabled for WORM protection.",
+      "key_points": [
+        "Tag-based resource assignment scales automatically",
+        "Vault Lock prevents deletion even by administrators",
+        "Backup plan can include multiple schedules",
+        "Monitor compliance in AWS Backup dashboard"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "AWS Backup"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A disaster recovery strategy requires that all critical data be recoverable in another region within 4 hours (RTO) with no more than 1 hour of data loss (RPO).",
+      "requirements": [
+        "RPO: 1 hour",
+        "RTO: 4 hours",
+        "Cross-region recovery",
+        "Automated backup replication"
+      ],
+      "solution": "Configure **AWS Backup** with hourly backup schedule (1-hour RPO). Add **cross-region copy** to DR region. Test restores regularly to ensure 4-hour RTO is achievable. Use backup reports for compliance.",
+      "key_points": [
+        "Backup frequency determines RPO",
+        "Cross-region copy enables DR",
+        "Regular restore testing validates RTO",
+        "Consider RDS read replicas for lower RPO"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "AWS Backup"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An operations team needs to restore an RDS database to recover data that was accidentally deleted 2 hours ago.",
+      "requirements": [
+        "Recover deleted data",
+        "Minimal data loss",
+        "Don't affect production database",
+        "Quick recovery"
+      ],
+      "solution": "Use **RDS Point-in-Time Recovery** to restore the database to a timestamp just before the deletion. PITR creates a new DB instance. Export recovered data and merge back to production if needed.",
+      "key_points": [
+        "PITR restores to a new instance (not in-place)",
+        "Can restore to any second within retention period",
+        "Automated backups must be enabled",
+        "Consider using a different instance class for cost"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "AWS Backup"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "AWS Backup"
+  ]
+}

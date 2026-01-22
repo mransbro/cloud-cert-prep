@@ -1,0 +1,932 @@
+{
+  "topic": "Resilient Architectures",
+  "category": "associate",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "A company requires their EC2 instances to be placed on dedicated physical servers for licensing compliance. Which placement option should they use?",
+      "options": [
+        "Partition placement group",
+        "Dedicated Hosts",
+        "Cluster placement group",
+        "Spread placement group"
+      ],
+      "answer": 1,
+      "explanation": "Dedicated Hosts provide physical servers dedicated to your use, giving visibility into sockets and cores for software licensing. Cluster placement groups pack instances close together for low latency. Spread placement groups place instances on distinct hardware to reduce correlated failures. Partition placement groups divide instances into logical partitions on separate racks.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "EC2"
+        ],
+        "domains": {
+          "SAA-C03": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is EC2 hibernation used for?",
+      "options": [
+        "Saving instance RAM to EBS and resuming quickly with state preserved",
+        "Permanently stopping an instance without data loss",
+        "Creating a backup of the instance",
+        "Migrating an instance to another Availability Zone"
+      ],
+      "answer": 0,
+      "explanation": "EC2 hibernation saves the in-memory (RAM) contents to the root EBS volume, then stops the instance. When started again, RAM is restored and the instance resumes from where it left off. This is useful for long-running processes that take time to initialize. Requires an encrypted EBS root volume large enough to store RAM.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "EC2",
+          "EBS"
+        ],
+        "domains": {
+          "SAA-C03": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which placement group strategy provides the lowest network latency between EC2 instances?",
+      "options": [
+        "Default placement (no group)",
+        "Spread placement group",
+        "Partition placement group",
+        "Cluster placement group"
+      ],
+      "answer": 3,
+      "explanation": "Cluster placement groups pack instances close together within a single Availability Zone, providing the lowest latency and highest throughput for tightly-coupled applications like HPC. The trade-off is reduced fault tolerance since all instances are in close proximity. Spread and partition groups prioritize fault isolation over performance.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "EC2"
+        ],
+        "domains": {
+          "SAA-C03": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "An Auto Scaling group has a desired capacity of 4 instances. One instance becomes unhealthy. What happens?",
+      "options": [
+        "The desired capacity is automatically reduced to 3",
+        "The unhealthy instance continues running",
+        "Auto Scaling terminates the unhealthy instance and launches a replacement",
+        "Auto Scaling notifies an administrator to manually replace it"
+      ],
+      "answer": 2,
+      "explanation": "Auto Scaling automatically replaces instances that fail health checks. It terminates the unhealthy instance and launches a new one to maintain the desired capacity. Health checks can be EC2 status checks or ELB health checks. This automatic replacement is a core feature for maintaining application availability.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "Auto Scaling"
+        ],
+        "domains": {
+          "SAA-C03": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of Auto Scaling lifecycle hooks?",
+      "options": [
+        "To automatically update application code during scaling",
+        "To pause instance launch or termination to perform custom actions",
+        "To change the instance type during scaling",
+        "To modify security groups during scaling"
+      ],
+      "answer": 1,
+      "explanation": "Lifecycle hooks pause Auto Scaling at launch or termination to perform custom actions. For example, on launch you might install software or register with a configuration service. On termination, you might drain connections or deregister from external systems. The instance remains in Pending:Wait or Terminating:Wait state until the hook completes or times out.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "Auto Scaling"
+        ],
+        "domains": {
+          "SAA-C03": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which Auto Scaling termination policy should you use to keep instances evenly distributed across Availability Zones?",
+      "options": [
+        "OldestInstance",
+        "Default (balanced AZ distribution first)",
+        "NewestInstance",
+        "OldestLaunchConfiguration"
+      ],
+      "answer": 1,
+      "explanation": "The default termination policy first balances instances across Availability Zones before applying other criteria. If AZs are imbalanced, it terminates instances from the AZ with the most instances. Then it considers launch configuration age and instance age. OldestInstance and NewestInstance don't prioritize AZ balance.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "Auto Scaling"
+        ],
+        "domains": {
+          "SAA-C03": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between target tracking and step scaling policies in Auto Scaling?",
+      "options": [
+        "Target tracking is for scheduled scaling; step scaling is for dynamic scaling",
+        "Target tracking only works with CPU metrics",
+        "Step scaling is faster than target tracking",
+        "Target tracking automatically adjusts capacity to maintain a metric; step scaling adjusts based on alarm thresholds"
+      ],
+      "answer": 3,
+      "explanation": "Target tracking automatically adjusts capacity to keep a metric (like average CPU) at a target value, similar to a thermostat. Step scaling performs specific scaling adjustments based on CloudWatch alarm thresholds (e.g., add 2 instances when CPU > 70%, add 4 when > 90%). Target tracking is simpler; step scaling offers more control.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "Auto Scaling",
+          "CloudWatch"
+        ],
+        "domains": {
+          "SAA-C03": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which Elastic Load Balancer type should you use for a TCP-based application requiring ultra-low latency?",
+      "options": [
+        "Gateway Load Balancer (GWLB)",
+        "Application Load Balancer (ALB)",
+        "Classic Load Balancer (CLB)",
+        "Network Load Balancer (NLB)"
+      ],
+      "answer": 3,
+      "explanation": "Network Load Balancer operates at Layer 4 (TCP/UDP) and is designed for extreme performance with ultra-low latency (millions of requests per second). ALB operates at Layer 7 (HTTP/HTTPS) with higher latency due to content inspection. CLB is legacy. GWLB is for deploying network appliances, not general application load balancing.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "ELB"
+        ],
+        "domains": {
+          "SAA-C03": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "An Application Load Balancer health check is configured with a 30-second interval and unhealthy threshold of 2. How long before an unhealthy instance is marked unhealthy?",
+      "options": [
+        "30 seconds",
+        "60 seconds (2 failed checks)",
+        "90 seconds",
+        "Immediately after the first failure"
+      ],
+      "answer": 1,
+      "explanation": "With an interval of 30 seconds and unhealthy threshold of 2, the instance must fail 2 consecutive health checks before being marked unhealthy. This takes at least 60 seconds (30 seconds between each check \u00d7 2 failures). This prevents brief glitches from causing unnecessary deregistration.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "ELB"
+        ],
+        "domains": {
+          "SAA-C03": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What happens to existing connections when an instance is deregistered from an ALB target group?",
+      "options": [
+        "Connections are migrated to another instance",
+        "The load balancer waits for the deregistration delay before closing connections",
+        "The instance remains registered until all connections close naturally",
+        "Connections are immediately terminated"
+      ],
+      "answer": 1,
+      "explanation": "When an instance is deregistered, the ALB stops sending new connections but allows existing connections to complete within the deregistration delay (default 300 seconds). This connection draining prevents disruption to in-flight requests. After the delay expires, remaining connections are forcibly closed.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "ELB"
+        ],
+        "domains": {
+          "SAA-C03": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does Aurora Multi-AZ deployment improve availability?",
+      "options": [
+        "By using multiple database engines",
+        "By spreading data across multiple S3 buckets",
+        "By replicating data to another AWS Region",
+        "By maintaining a standby replica in a different AZ that automatically takes over during failure"
+      ],
+      "answer": 3,
+      "explanation": "Aurora Multi-AZ maintains copies of data across multiple Availability Zones automatically. Aurora stores 6 copies of data across 3 AZs by default. If the primary instance fails, Aurora automatically promotes a read replica (if available) or creates a new instance. Failover typically completes in under 30 seconds.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "Aurora"
+        ],
+        "domains": {
+          "SAA-C03": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the benefit of using Aurora read replicas?",
+      "options": [
+        "They offload read traffic and provide failover targets",
+        "They replace the need for backups",
+        "They reduce storage costs",
+        "They provide write scaling"
+      ],
+      "answer": 0,
+      "explanation": "Aurora read replicas serve read traffic, reducing load on the primary instance. They share the same underlying storage, so replica lag is typically under 10ms. Up to 15 read replicas can be created. They also serve as automatic failover targets - Aurora promotes a replica to primary if the primary fails.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "Aurora"
+        ],
+        "domains": {
+          "SAA-C03": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the Aurora cluster endpoint used for?",
+      "options": [
+        "Connecting to the primary instance for read/write operations",
+        "Connecting to read replicas only",
+        "Connecting to a specific instance by name",
+        "Connecting to Aurora Global Database"
+      ],
+      "answer": 0,
+      "explanation": "The cluster endpoint (writer endpoint) always points to the current primary instance for read/write operations. During failover, it automatically redirects to the new primary. The reader endpoint load balances across read replicas. Instance endpoints connect to specific instances regardless of their role.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "Aurora"
+        ],
+        "domains": {
+          "SAA-C03": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "An EBS volume needs to be encrypted but was created without encryption. What should you do?",
+      "options": [
+        "Encryption cannot be added after creation",
+        "Enable encryption on the existing volume",
+        "Create an encrypted snapshot of the volume and create a new encrypted volume from it",
+        "Contact AWS Support to enable encryption"
+      ],
+      "answer": 2,
+      "explanation": "You cannot encrypt an existing unencrypted EBS volume directly. The solution is: create a snapshot of the unencrypted volume, copy the snapshot with encryption enabled, then create a new encrypted volume from the encrypted snapshot. The new volume will be encrypted. The original volume and instance need to be replaced.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "EBS"
+        ],
+        "domains": {
+          "SAA-C03": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the maximum size of a single EBS volume?",
+      "options": [
+        "1 TB",
+        "64 TB",
+        "16 TB",
+        "256 TB"
+      ],
+      "answer": 1,
+      "explanation": "EBS volumes can be up to 64 TB in size. However, instance and operating system limits may restrict the usable size. For example, some older instance types or operating systems may have lower limits. For storage beyond 64 TB, you can use multiple volumes or consider other storage options like S3 or EFS.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "EBS"
+        ],
+        "domains": {
+          "SAA-C03": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What happens to data on an instance store volume when the instance is stopped?",
+      "options": [
+        "Data is migrated to an EBS volume",
+        "Data is automatically backed up to S3",
+        "Data is preserved until the instance is terminated",
+        "Data is lost - instance store is ephemeral"
+      ],
+      "answer": 3,
+      "explanation": "Instance store volumes are ephemeral storage physically attached to the host computer. Data persists only while the instance is running. If the instance stops, terminates, or the underlying hardware fails, all data is lost. Instance store is suitable for temporary data like caches or buffers, not persistent storage.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "EC2"
+        ],
+        "domains": {
+          "SAA-C03": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which EBS snapshot feature allows you to create point-in-time backups without impacting volume performance?",
+      "options": [
+        "Snapshots require volume detachment",
+        "Snapshots use separate I/O channels",
+        "Snapshots are incremental and capture only changed blocks",
+        "Snapshots always impact performance"
+      ],
+      "answer": 2,
+      "explanation": "EBS snapshots are incremental - only blocks that have changed since the last snapshot are saved. This minimizes storage costs and time. Snapshots occur asynchronously in the background, so the volume remains fully usable. However, for consistent snapshots of databases, you should pause I/O or use application-consistent methods.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "EBS"
+        ],
+        "domains": {
+          "SAA-C03": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between EFS General Purpose and Max I/O performance modes?",
+      "options": [
+        "General Purpose is for small files; Max I/O is for large files",
+        "General Purpose only works in one Availability Zone",
+        "Max I/O is less expensive",
+        "General Purpose has lower latency; Max I/O supports higher throughput and parallelism"
+      ],
+      "answer": 3,
+      "explanation": "General Purpose mode offers the lowest per-operation latency and is recommended for most workloads. Max I/O mode supports higher aggregate throughput and operations per second but with slightly higher latency. Use Max I/O for highly parallelized workloads with thousands of EC2 instances accessing the file system simultaneously.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "EFS"
+        ],
+        "domains": {
+          "SAA-C03": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which EFS throughput mode should you use for unpredictable workloads with occasional bursts?",
+      "options": [
+        "Bursting throughput",
+        "Standard throughput",
+        "Elastic throughput",
+        "Provisioned throughput"
+      ],
+      "answer": 2,
+      "explanation": "Elastic throughput automatically scales throughput up or down based on workload, ideal for unpredictable or spiky workloads. You pay only for throughput used. Bursting throughput scales with storage size and accumulates burst credits. Provisioned throughput provides fixed throughput regardless of storage size, suitable for predictable high-throughput needs.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "EFS"
+        ],
+        "domains": {
+          "SAA-C03": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does SQS help create loosely coupled architectures?",
+      "options": [
+        "By converting message formats",
+        "By load balancing requests across services",
+        "By buffering messages between producers and consumers, allowing them to operate independently",
+        "By encrypting messages between services"
+      ],
+      "answer": 2,
+      "explanation": "SQS decouples application components by providing a message buffer. Producers send messages to the queue without waiting for consumers. Consumers retrieve messages at their own pace. This allows components to scale independently, handles traffic spikes, and improves fault tolerance - if a consumer fails, messages remain in the queue.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "SQS"
+        ],
+        "domains": {
+          "SAA-C03": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of SQS visibility timeout?",
+      "options": [
+        "To set how long messages are stored in the queue",
+        "To prevent other consumers from processing a message while it's being processed",
+        "To encrypt messages during transit",
+        "To limit the number of messages retrieved"
+      ],
+      "answer": 1,
+      "explanation": "Visibility timeout hides a message from other consumers after it's retrieved. This prevents duplicate processing. If the consumer processes and deletes the message within the timeout, it's removed. If not (e.g., consumer crashes), the message becomes visible again for reprocessing. Default is 30 seconds, configurable up to 12 hours.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "SQS"
+        ],
+        "domains": {
+          "SAA-C03": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What happens to messages in an SQS dead-letter queue?",
+      "options": [
+        "They are automatically deleted after 24 hours",
+        "They are stored for investigation after exceeding the maximum receive count",
+        "They are retried indefinitely",
+        "They are sent to an SNS topic"
+      ],
+      "answer": 1,
+      "explanation": "A dead-letter queue (DLQ) receives messages that couldn't be processed successfully after a specified number of attempts (maxReceiveCount). This isolates problematic messages for investigation without blocking the main queue. Messages in the DLQ follow the standard retention period (up to 14 days) unless manually deleted.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "SQS"
+        ],
+        "domains": {
+          "SAA-C03": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the SNS fan-out pattern used for?",
+      "options": [
+        "Reducing message delivery time",
+        "Sending the same message to multiple SQS queues simultaneously",
+        "Sending messages to a single subscriber",
+        "Compressing message payloads"
+      ],
+      "answer": 1,
+      "explanation": "SNS fan-out publishes a single message to multiple subscribers in parallel. By subscribing multiple SQS queues to an SNS topic, the same message is delivered to all queues simultaneously. Each queue's consumers process the message independently. This is useful for parallel processing, analytics, and audit logging.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "SNS",
+          "SQS"
+        ],
+        "domains": {
+          "SAA-C03": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of AWS Backup?",
+      "options": [
+        "To compress backup data",
+        "To backup data to on-premises storage",
+        "To centrally manage and automate backups across AWS services",
+        "To replicate data across AWS Regions only"
+      ],
+      "answer": 2,
+      "explanation": "AWS Backup provides a centralized service to manage backups across EC2, EBS, RDS, DynamoDB, EFS, FSx, and more. It uses backup plans to define schedules, retention, and lifecycle rules. Backups are stored in backup vaults with encryption. It supports cross-region and cross-account backup for disaster recovery.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "AWS Backup"
+        ],
+        "domains": {
+          "SAA-C03": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is an AWS Backup vault used for?",
+      "options": [
+        "Storing encryption keys only",
+        "A container that stores and organizes backup recovery points",
+        "Monitoring backup status",
+        "Running backup jobs"
+      ],
+      "answer": 1,
+      "explanation": "A backup vault is a container that stores backup recovery points. Each vault has an encryption key and access policy. You can create multiple vaults for different purposes (e.g., separate vaults for production and development, or different retention requirements). Vault lock prevents deletion of backups for compliance.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "AWS Backup"
+        ],
+        "domains": {
+          "SAA-C03": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How can you protect backups from accidental or malicious deletion?",
+      "options": [
+        "Enable S3 versioning",
+        "Create multiple copies manually",
+        "Store backups in a private subnet",
+        "Use AWS Backup Vault Lock with a retention policy"
+      ],
+      "answer": 3,
+      "explanation": "AWS Backup Vault Lock enforces a write-once-read-many (WORM) model on your backup vault. Once locked, backups cannot be deleted by anyone (including root) until the retention period expires. This provides immutable backups for compliance with regulations like SEC Rule 17a-4 and protects against ransomware attacks.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "AWS Backup"
+        ],
+        "domains": {
+          "SAA-C03": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "An application needs sticky sessions to maintain user state. Which load balancer feature should you use?",
+      "options": [
+        "Cross-zone load balancing",
+        "Session affinity (sticky sessions) using cookies",
+        "Health check customization",
+        "Connection draining"
+      ],
+      "answer": 1,
+      "explanation": "Sticky sessions (session affinity) route requests from the same client to the same target. ALB supports application-based cookies (set by the application) and duration-based cookies (generated by the load balancer). This maintains session state but can cause uneven load distribution. For better scalability, consider externalizing session state to ElastiCache.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "ELB"
+        ],
+        "domains": {
+          "SAA-C03": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is cross-zone load balancing?",
+      "options": [
+        "Load balancing between AWS Regions",
+        "Replicating the load balancer across zones",
+        "Failover between Availability Zones",
+        "Distributing traffic evenly across all registered targets in all enabled AZs"
+      ],
+      "answer": 3,
+      "explanation": "With cross-zone load balancing enabled, the load balancer distributes traffic evenly across all registered targets in all Availability Zones. Without it, each AZ receives equal traffic regardless of target count. ALB has cross-zone enabled by default (free). NLB has it disabled by default (charges apply when enabled).",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "ELB"
+        ],
+        "domains": {
+          "SAA-C03": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which RDS feature provides automated backups with point-in-time recovery?",
+      "options": [
+        "Automated backups with transaction log retention",
+        "Read replicas",
+        "Multi-AZ deployment",
+        "Manual snapshots only"
+      ],
+      "answer": 0,
+      "explanation": "RDS automated backups include daily snapshots and transaction log backups every 5 minutes. This enables point-in-time recovery to any second within the retention period (up to 35 days). Restores create a new instance. Manual snapshots are user-initiated and retained until deleted. Multi-AZ is for availability, not backup.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "RDS"
+        ],
+        "domains": {
+          "SAA-C03": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between RDS Multi-AZ and read replicas?",
+      "options": [
+        "Multi-AZ supports cross-region deployment",
+        "Read replicas provide better availability",
+        "They are the same feature",
+        "Multi-AZ is for high availability with synchronous replication; read replicas are for read scaling with asynchronous replication"
+      ],
+      "answer": 3,
+      "explanation": "Multi-AZ deploys a synchronous standby replica in another AZ for high availability. Failover is automatic, but the standby doesn't serve traffic until failover. Read replicas use asynchronous replication to offload read traffic and can be promoted to standalone databases. For both HA and read scaling, use Multi-AZ with read replicas.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "RDS"
+        ],
+        "domains": {
+          "SAA-C03": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company runs a web application on EC2 instances behind an Application Load Balancer. During peak hours, response times increase significantly and some requests timeout. The instances show CPU utilization above 90% during peaks.",
+      "requirements": [
+        "Handle variable traffic loads automatically",
+        "Maintain consistent response times",
+        "Minimize costs during low-traffic periods",
+        "Ensure high availability across AZs"
+      ],
+      "solution": "Implement **Auto Scaling** with a **target tracking scaling policy** to maintain average CPU utilization at 60-70%. Configure the Auto Scaling group across **multiple Availability Zones** for high availability. Set appropriate **minimum, maximum, and desired capacity** values. Use **ALB health checks** for Auto Scaling to replace unhealthy instances quickly. Consider using **predictive scaling** if traffic patterns are predictable.",
+      "key_points": [
+        "Target tracking scaling automatically adjusts capacity to maintain the target metric",
+        "Multi-AZ deployment ensures instances are distributed for fault tolerance",
+        "Setting CPU target below 90% provides headroom for traffic spikes",
+        "ALB health checks catch application-level failures that EC2 checks miss"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "Auto Scaling",
+          "ELB",
+          "EC2"
+        ],
+        "domains": {
+          "SAA-C03": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A media company processes uploaded videos asynchronously. Users upload videos to the website, and processing takes 5-10 minutes. The current architecture directly calls the processing service, causing timeouts during high upload volumes and lost jobs when the processing service restarts.",
+      "requirements": [
+        "Handle variable upload volumes",
+        "Prevent job loss during service restarts",
+        "Decouple upload handling from processing",
+        "Process videos in the order received"
+      ],
+      "solution": "Use **Amazon SQS** between the upload handler and processing service. When a video is uploaded, send a message to an **SQS queue** with the video location. The processing service polls the queue, processes videos, and deletes messages upon completion. Use **visibility timeout** longer than processing time (e.g., 15 minutes) to prevent duplicate processing. Configure a **dead-letter queue** to capture failed messages for investigation.",
+      "key_points": [
+        "SQS decouples components and buffers requests during traffic spikes",
+        "Messages persist in the queue until explicitly deleted after processing",
+        "Visibility timeout should exceed maximum processing time",
+        "Dead-letter queue prevents problematic videos from blocking the main queue"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "SQS"
+        ],
+        "domains": {
+          "SAA-C03": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An e-commerce company experiences database failures that cause significant downtime. Their MySQL database runs on a single RDS instance. They need to minimize downtime during failures while keeping costs reasonable.",
+      "requirements": [
+        "Minimize database downtime during failures",
+        "Automatic failover without manual intervention",
+        "Maintain current MySQL compatibility",
+        "Cost-effective solution"
+      ],
+      "solution": "Enable **RDS Multi-AZ deployment** for the MySQL instance. This creates a synchronous standby replica in a different Availability Zone. During failure, RDS automatically fails over to the standby (typically 60-120 seconds). Update the application to use the **RDS endpoint** (not the IP address) so failover is transparent. For even faster failover and better performance, consider migrating to **Amazon Aurora MySQL** which offers sub-30-second failover.",
+      "key_points": [
+        "Multi-AZ failover is automatic - no DNS changes or manual intervention needed",
+        "Applications must use the RDS endpoint, not IP addresses, for transparent failover",
+        "Standby replica doesn't serve read traffic - only used during failover",
+        "Aurora offers faster failover (under 30 seconds) and shares storage across replicas"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "RDS",
+          "Aurora"
+        ],
+        "domains": {
+          "SAA-C03": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company needs to share files across multiple EC2 instances running in different Availability Zones. The instances run a content management system that requires POSIX-compliant file access with concurrent read/write operations.",
+      "requirements": [
+        "Shared file storage across multiple instances",
+        "POSIX-compliant file system",
+        "Accessible from multiple Availability Zones",
+        "Support concurrent access from many instances"
+      ],
+      "solution": "Use **Amazon EFS** (Elastic File System) with **mount targets in each Availability Zone** where instances run. Choose **General Purpose** performance mode for typical workloads or **Max I/O** for highly parallel access. Select **Elastic throughput** mode for variable workloads. Mount EFS on each EC2 instance using the NFS client. Enable **encryption at rest** with KMS and **encryption in transit** via TLS mount option.",
+      "key_points": [
+        "EFS provides NFS file system accessible from multiple AZs simultaneously",
+        "Mount targets must be created in each AZ where instances need access",
+        "General Purpose mode suits most workloads; Max I/O for massive parallelism",
+        "EFS automatically scales storage capacity as files are added/removed"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "EFS",
+          "EC2"
+        ],
+        "domains": {
+          "SAA-C03": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An order processing system needs to send order events to multiple downstream systems: an analytics data warehouse, an inventory management system, and an email notification service. Each system needs to process events independently.",
+      "requirements": [
+        "Deliver same event to multiple consumers",
+        "Each consumer processes independently",
+        "Handle different processing speeds",
+        "Ensure no events are lost"
+      ],
+      "solution": "Implement **SNS fan-out to SQS** pattern. Create an **SNS topic** for order events. Create separate **SQS queues** for each consumer (analytics, inventory, notifications). **Subscribe each queue** to the SNS topic. Each downstream system polls its own queue independently. This decouples consumers and allows each to scale and process at its own pace. Configure **dead-letter queues** for each SQS queue to capture processing failures.",
+      "key_points": [
+        "SNS delivers the message to all subscribed queues simultaneously",
+        "Each SQS queue buffers messages independently for its consumer",
+        "Consumers can process at different rates without affecting others",
+        "SQS provides message durability - events persist until processed"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "SNS",
+          "SQS"
+        ],
+        "domains": {
+          "SAA-C03": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company needs a backup strategy for their AWS resources including EC2 instances, RDS databases, EFS file systems, and DynamoDB tables. They require daily backups retained for 30 days with copies in another region for disaster recovery.",
+      "requirements": [
+        "Centralized backup management",
+        "Daily automated backups",
+        "30-day retention",
+        "Cross-region backup copies"
+      ],
+      "solution": "Use **AWS Backup** to create a unified backup strategy. Create a **backup plan** with a rule for daily backups at a consistent time. Set **retention to 30 days**. Enable **cross-region copy** to a secondary region with its own retention policy. Create a **backup vault** with appropriate encryption. Assign resources to the backup plan using **resource assignments** with tags or resource IDs. Enable **AWS Backup Audit Manager** for compliance reporting.",
+      "key_points": [
+        "AWS Backup provides single console for managing backups across multiple services",
+        "Backup plans define schedule, retention, and copy rules",
+        "Cross-region copy provides disaster recovery with automatic replication",
+        "Tag-based resource assignment automatically includes new matching resources"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "AWS Backup",
+          "EC2",
+          "RDS",
+          "EFS",
+          "DynamoDB"
+        ],
+        "domains": {
+          "SAA-C03": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A financial services company needs to deploy application servers that require specific software licensing based on physical cores and sockets. They must have visibility into the underlying hardware for license compliance audits.",
+      "requirements": [
+        "Control over physical host hardware",
+        "Visibility into cores and sockets",
+        "Support bring-your-own-license (BYOL)",
+        "Consistent hardware for compliance"
+      ],
+      "solution": "Use **EC2 Dedicated Hosts** which provide physical servers dedicated to your use. Dedicated Hosts show the number of **sockets and physical cores**, required for many per-core or per-socket licenses (Windows Server, SQL Server, Oracle). Use **host affinity** to ensure instances consistently launch on the same host. Consider **Dedicated Host Reservations** for cost savings on long-term commitments. Track license usage with **AWS License Manager**.",
+      "key_points": [
+        "Dedicated Hosts provide visibility into physical cores and sockets for licensing",
+        "Host affinity ensures instances launch on the same physical host",
+        "Different from Dedicated Instances which don't provide hardware visibility",
+        "AWS License Manager tracks license usage across Dedicated Hosts"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "EC2"
+        ],
+        "domains": {
+          "SAA-C03": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A gaming company runs game servers that need extremely low latency between instances for real-time multiplayer gameplay. The servers are already in the same Availability Zone but players still report occasional lag spikes.",
+      "requirements": [
+        "Lowest possible network latency between instances",
+        "High bandwidth for game state synchronization",
+        "Instances in the same failure domain is acceptable",
+        "Support for enhanced networking"
+      ],
+      "solution": "Place game server instances in a **cluster placement group**. This positions instances close together on the same underlying hardware, providing the lowest latency and highest packet-per-second performance. Use **enhanced networking** with Elastic Network Adapter (ENA) for high bandwidth and low latency. Choose **instance types that support placement groups** and enhanced networking. Accept the trade-off that correlated failures are possible.",
+      "key_points": [
+        "Cluster placement groups provide lowest latency for tightly-coupled workloads",
+        "All instances should be launched together for best placement",
+        "Enhanced networking (ENA) is essential for maximum network performance",
+        "Trade-off: increased risk of correlated failures if underlying hardware fails"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "EC2"
+        ],
+        "domains": {
+          "SAA-C03": "domain_2"
+        }
+      }
+    }
+  ]
+}

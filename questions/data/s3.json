@@ -1,0 +1,469 @@
+{
+  "topic": "S3",
+  "exam": "architect",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is required to enable S3 Object Lock?",
+      "options": [
+        "Versioning must be enabled",
+        "Bucket must be public",
+        "S3 Inventory must be enabled",
+        "Transfer Acceleration must be enabled"
+      ],
+      "answer": 0,
+      "explanation": "S3 Object Lock requires versioning. It provides write-once-read-many (WORM) protection for objects.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "S3"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which statement is true about S3 Intelligent-Tiering?",
+      "options": [
+        "It is only available for Glacier Deep Archive",
+        "It automatically moves objects between access tiers based on usage",
+        "It requires a minimum object size of 128 MB",
+        "It never charges retrieval fees for any tier"
+      ],
+      "answer": 1,
+      "explanation": "Intelligent-Tiering automatically moves objects between access tiers based on access patterns. Archive tiers may have retrieval fees.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "S3"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What does S3 Inventory provide?",
+      "options": [
+        "Automatic object tagging",
+        "Encryption key rotation",
+        "A scheduled report of object metadata and configuration",
+        "Real-time object change notifications"
+      ],
+      "answer": 2,
+      "explanation": "S3 Inventory provides scheduled reports of object metadata and storage class, useful for audits and analytics.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "S3"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which S3 feature can help prevent accidental deletion of objects without making the bucket public?",
+      "options": [
+        "Access Points",
+        "S3 Transfer Acceleration",
+        "Bucket policies only",
+        "MFA Delete with versioning"
+      ],
+      "answer": 3,
+      "explanation": "MFA Delete (with versioning enabled) requires MFA to permanently delete objects, helping prevent accidental deletion.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "S3"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the maximum size of a single PUT operation in S3?",
+      "options": [
+        "Unlimited",
+        "5 GB",
+        "100 MB",
+        "5 TB"
+      ],
+      "answer": 1,
+      "explanation": "A single PUT operation can upload up to 5 GB. For larger objects (up to 5 TB), you must use multipart upload.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "S3"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which S3 storage class has the lowest storage cost but longest retrieval time?",
+      "options": [
+        "S3 Glacier Flexible Retrieval",
+        "S3 One Zone-IA",
+        "S3 Standard-IA",
+        "S3 Glacier Deep Archive"
+      ],
+      "answer": 3,
+      "explanation": "S3 Glacier Deep Archive has the lowest storage cost but retrieval takes 12-48 hours. It's designed for data accessed once or twice per year.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "S3"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is S3 Transfer Acceleration used for?",
+      "options": [
+        "Speeding up data transfer using CloudFront edge locations",
+        "Replicating objects across regions",
+        "Compressing objects automatically",
+        "Encrypting objects in transit"
+      ],
+      "answer": 0,
+      "explanation": "S3 Transfer Acceleration uses CloudFront edge locations to accelerate uploads and downloads over long distances. It's useful for global users uploading to a central bucket.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "S3"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which S3 event notification destination does NOT require additional configuration?",
+      "options": [
+        "SQS queue",
+        "EventBridge",
+        "SNS topic",
+        "Lambda function"
+      ],
+      "answer": 1,
+      "explanation": "EventBridge integration doesn't require destination configuration\u2014you enable it on the bucket and create EventBridge rules. Lambda, SQS, and SNS require destination-specific permissions.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "S3"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the consistency model for S3?",
+      "options": [
+        "Eventually consistent for all operations",
+        "Strong read-after-write consistency for all operations",
+        "Strong consistency for reads, eventual for writes",
+        "Depends on the storage class"
+      ],
+      "answer": 1,
+      "explanation": "S3 provides strong read-after-write consistency for all operations (PUT, DELETE, LIST) at no additional cost or performance impact.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "S3"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the minimum storage duration charge for S3 Standard-IA?",
+      "options": [
+        "No minimum",
+        "180 days",
+        "30 days",
+        "90 days"
+      ],
+      "answer": 2,
+      "explanation": "S3 Standard-IA has a minimum storage duration charge of 30 days. Objects deleted before 30 days are charged for the full 30 days.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "S3"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which feature allows you to create multiple named access points for a bucket with different permissions?",
+      "options": [
+        "S3 Access Points",
+        "Bucket policies",
+        "S3 Batch Operations",
+        "S3 Object Lambda"
+      ],
+      "answer": 0,
+      "explanation": "S3 Access Points provide named network endpoints with distinct permissions and network controls. Useful for simplifying access management at scale.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "S3"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A financial company must store records for 7 years with immutability guarantees and legal holds.",
+      "requirements": [
+        "Write-once-read-many (WORM)",
+        "Legal hold support",
+        "Long-term retention"
+      ],
+      "solution": "Enable **S3 Object Lock** in compliance mode on a versioned bucket. Use **legal holds** for specific objects and retention periods for compliance.",
+      "key_points": [
+        "Object Lock requires versioning",
+        "Compliance mode enforces retention",
+        "Legal holds can be applied per object"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "S3"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An analytics team needs to reduce S3 storage costs while keeping frequently accessed data fast and older data retrievable within hours.",
+      "requirements": [
+        "Lower storage costs",
+        "Keep frequent data fast",
+        "Allow retrieval of older data within hours"
+      ],
+      "solution": "Use **S3 Lifecycle policies** to transition objects from Standard to **Intelligent-Tiering** or **S3 Standard-IA**, and then to **Glacier Instant Retrieval** or **Glacier Flexible Retrieval** based on access patterns and retrieval needs.",
+      "key_points": [
+        "Lifecycle transitions automate cost optimization",
+        "Choose Glacier class based on retrieval time requirements",
+        "Intelligent-Tiering reduces operational overhead"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "S3"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A global app needs low-latency access to S3 objects from multiple regions while keeping access policies centralized.",
+      "requirements": [
+        "Low-latency multi-region access",
+        "Centralized access control",
+        "Single application endpoint"
+      ],
+      "solution": "Use **S3 Multi-Region Access Points** backed by buckets in multiple regions. Apply a single access point policy to control access and route users to the nearest region.",
+      "key_points": [
+        "MRAP provides a single global endpoint",
+        "Policies are centralized at the access point",
+        "Traffic is routed to the nearest bucket region"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "S3"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A backup bucket must replicate objects to another region and preserve KMS encryption while meeting compliance requirements.",
+      "requirements": [
+        "Cross-region replication",
+        "Preserve KMS encryption",
+        "Compliance and auditability"
+      ],
+      "solution": "Enable **S3 Cross-Region Replication** with **KMS encryption** using customer managed keys in both regions. Update key policies to allow the S3 replication service and destination account to use the keys.",
+      "key_points": [
+        "CRR can replicate encrypted objects with appropriate KMS permissions",
+        "Use separate KMS keys per region",
+        "Bucket policies and key policies must allow replication"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "S3"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A compliance team needs periodic reports of all objects, their storage classes, and encryption status for audit purposes.",
+      "requirements": [
+        "Inventory reporting",
+        "Storage class visibility",
+        "Encryption auditability"
+      ],
+      "solution": "Enable **S3 Inventory** and configure a daily or weekly report delivered to a dedicated audit bucket. Use Athena or other tools for analysis.",
+      "key_points": [
+        "Inventory provides scheduled object metadata reports",
+        "Reports include storage class and encryption status",
+        "Use a separate bucket for audit logs"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "S3"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A large dataset needs to be retagged and have lifecycle policies applied without writing custom scripts.",
+      "requirements": [
+        "Bulk operations",
+        "No custom scripting",
+        "Audit of results"
+      ],
+      "solution": "Use **S3 Batch Operations** with an S3 Inventory report as input, and apply a Lambda function or built-in operation to update tags and copy objects with new metadata.",
+      "key_points": [
+        "Batch Operations can process billions of objects",
+        "Inventory reports provide the object list",
+        "Job reports provide auditability"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02",
+          "DEA-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "S3"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "S3"
+  ]
+}

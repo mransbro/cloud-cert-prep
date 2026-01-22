@@ -1,0 +1,291 @@
+{
+  "topic": "IP Addressing",
+  "category": "networking",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is the valid CIDR block range for an AWS VPC?",
+      "options": [
+        "/8 to /28",
+        "/16 to /32",
+        "/16 to /28",
+        "/12 to /24"
+      ],
+      "answer": 2,
+      "explanation": "VPC CIDR blocks must be between /16 (65,536 IP addresses) and /28 (16 IP addresses). The /16 is the largest allowed to prevent routing conflicts. The /28 is the smallest, providing 16 IPs (11 usable after AWS reservations). You can add secondary CIDR blocks to expand a VPC.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "VPC"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How many IP addresses does AWS reserve in each VPC subnet?",
+      "options": [
+        "5",
+        "3",
+        "2",
+        "4"
+      ],
+      "answer": 0,
+      "explanation": "AWS reserves 5 IP addresses in each subnet: 1) Network address (first IP), 2) VPC router (first IP + 1), 3) DNS server (first IP + 2), 4) Reserved for future use (first IP + 3), 5) Broadcast address (last IP). For a /24 subnet (256 IPs), only 251 are usable.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "VPC"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What are secondary CIDR blocks used for in a VPC?",
+      "options": [
+        "Creating subnets in other regions",
+        "Creating backup IP ranges",
+        "Enabling IPv6",
+        "Expanding the VPC's IP address range when the primary CIDR is exhausted"
+      ],
+      "answer": 3,
+      "explanation": "Secondary CIDR blocks expand a VPC's IP address space. You can add up to 5 IPv4 CIDR blocks (default, can be increased). Use cases: running out of IPs, adding non-overlapping ranges for peering, or using RFC 6598 (100.64.0.0/10) for shared services. Secondary CIDRs must not overlap with existing CIDRs or peered VPCs.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "VPC"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is an Elastic IP address and what are its key characteristics?",
+      "options": [
+        "A static public IPv4 address that persists until released and can be remapped between instances",
+        "A private IP address",
+        "A dynamic public IP that changes on instance stop",
+        "An IPv6 address"
+      ],
+      "answer": 0,
+      "explanation": "An Elastic IP (EIP) is a static public IPv4 address that you own until you release it. Unlike auto-assigned public IPs, EIPs persist when instances stop. You can remap an EIP to another instance for failover. EIPs are free when associated with a running instance; there's a charge for unused EIPs. Default limit: 5 per region.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "VPC",
+          "EC2"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is BYOIP (Bring Your Own IP) in AWS?",
+      "options": [
+        "Using private IP addresses from on-premises",
+        "Bringing your own public IP address range to use in AWS, allowing you to keep existing IPs during migration",
+        "Using IPv6 addresses in AWS",
+        "Assigning custom private IPs to instances"
+      ],
+      "answer": 1,
+      "explanation": "BYOIP lets you bring your publicly routable IPv4 or IPv6 address range to AWS. Benefits: keep existing IPs during migration (maintain reputation, allowlists), use your IP space in AWS. Requirements: own the IP range, create ROA (Route Origin Authorization), range must be /24 or larger for IPv4. AWS advertises the range from their network.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "VPC",
+          "EC2"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the default limit for Elastic IPs per region and can it be increased?",
+      "options": [
+        "5 per region, can be increased via service quota request",
+        "Unlimited",
+        "3 per region, cannot be increased",
+        "10 per region, fixed limit"
+      ],
+      "answer": 0,
+      "explanation": "The default limit is 5 Elastic IPs per region per account. This is a soft limit that can be increased by submitting a service quota increase request. AWS charges for EIPs not associated with a running instance to encourage efficient use. Consider if you actually need static IPs or if DNS-based solutions work.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAA-C03"
+        ],
+        "services": [
+          "VPC",
+          "EC2"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What happens to an EC2 instance's public IP address when the instance is stopped and started?",
+      "options": [
+        "It remains the same",
+        "Auto-assigned public IPs change; Elastic IPs remain the same",
+        "All public IPs are released",
+        "The instance loses internet access permanently"
+      ],
+      "answer": 1,
+      "explanation": "Auto-assigned public IP addresses are released when an instance stops and a new one is assigned on start. Elastic IPs remain associated through stop/start cycles (that's their purpose). If you need a persistent public IP, use an Elastic IP. For cost optimization, use DNS names or load balancers instead of EIPs when possible.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAA-C03"
+        ],
+        "services": [
+          "EC2",
+          "VPC"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the RFC 6598 CIDR range (100.64.0.0/10) and why is it useful in AWS?",
+      "options": [
+        "IPv6 transition addresses",
+        "A range reserved for AWS internal use only",
+        "Shared address space (carrier-grade NAT) that doesn't overlap with RFC 1918; useful for shared services VPCs",
+        "A private IP range like 10.0.0.0/8"
+      ],
+      "answer": 2,
+      "explanation": "100.64.0.0/10 is shared address space (RFC 6598) used for carrier-grade NAT. In AWS, it's useful as a secondary CIDR when you need addresses that won't overlap with typical on-premises networks (10.x, 172.16-31.x, 192.168.x). Great for shared services VPCs that peer with many VPCs with varying CIDR ranges.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "VPC"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do you calculate the number of usable IP addresses in a subnet?",
+      "options": [
+        "2^(32-prefix) exactly",
+        "2^prefix - 5",
+        "2^(32-prefix) - 2 for network and broadcast",
+        "2^(32-prefix) - 5 because AWS reserves 5 addresses"
+      ],
+      "answer": 3,
+      "explanation": "For AWS subnets: Total IPs = 2^(32-prefix), Usable = Total - 5. Example: /24 subnet has 2^8 = 256 total IPs, minus 5 reserved = 251 usable. /28 (smallest) has 2^4 = 16 total, minus 5 = 11 usable. Always account for AWS reservations when planning subnet sizes.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "VPC"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company is migrating to AWS and has existing public IP addresses (203.0.113.0/24) with established reputation for email and known to partners. They want to continue using these IPs in AWS.",
+      "requirements": [
+        "Keep existing public IP addresses",
+        "Use IPs for EC2 instances and load balancers",
+        "Maintain IP reputation",
+        "Minimal disruption during migration"
+      ],
+      "solution": "Use **BYOIP (Bring Your Own IP)** to bring the 203.0.113.0/24 range to AWS. Create a **Route Origin Authorization (ROA)** with your Regional Internet Registry (RIR). Provision the range in AWS, then allocate addresses from it as Elastic IPs. Associate these EIPs with EC2 instances or use them with Network Load Balancers. AWS will advertise the range from their network.",
+      "key_points": [
+        "BYOIP requires minimum /24 for IPv4",
+        "Must own the IP range and create ROA",
+        "Can take up to 3 weeks for propagation",
+        "BYOIP addresses can be used as Elastic IPs",
+        "Works with NLB for static IPs on load balancers",
+        "Useful for maintaining email reputation and firewall allowlists"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "VPC",
+          "EC2",
+          "BYOIP"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company's VPC (10.0.0.0/16) is running out of IP addresses. They have already used all subnets and cannot change the existing CIDR due to established peering connections.",
+      "requirements": [
+        "Expand IP address space",
+        "Don't disrupt existing resources or peering",
+        "Add new subnets for growth",
+        "Avoid overlapping with peered VPCs"
+      ],
+      "solution": "Add a **secondary CIDR block** to the VPC. Choose a range that doesn't overlap with existing CIDRs or peered VPCs (e.g., 10.1.0.0/16 or 100.64.0.0/16 if 10.x ranges might conflict). Create new subnets from the secondary CIDR. Update route tables as needed. Existing resources and peering connections remain unaffected.",
+      "key_points": [
+        "Can add up to 5 secondary IPv4 CIDRs (quota can be increased)",
+        "Secondary CIDRs can be from any private range or RFC 6598",
+        "Must not overlap with existing CIDRs or peered VPCs",
+        "Existing resources continue using original CIDR",
+        "Consider using 100.64.0.0/10 range to avoid future conflicts"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "VPC"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    }
+  ]
+}

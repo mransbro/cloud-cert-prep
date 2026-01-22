@@ -1,0 +1,361 @@
+{
+  "topic": "High-Performing Database Solutions",
+  "exam": "associate",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "When should you choose DynamoDB over RDS?",
+      "options": [
+        "When you need ACID transactions across multiple tables",
+        "When you need single-digit millisecond latency at any scale with flexible schema",
+        "When you need complex SQL queries and joins",
+        "When you have a small, predictable workload"
+      ],
+      "answer": 1,
+      "explanation": "DynamoDB excels at key-value and document workloads requiring consistent single-digit millisecond latency at any scale. Choose RDS for complex queries, joins, and traditional relational workloads.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "Database Solutions"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is Amazon Aurora?",
+      "options": [
+        "A data warehouse",
+        "A graph database",
+        "A NoSQL database",
+        "A MySQL/PostgreSQL-compatible relational database with enhanced performance"
+      ],
+      "answer": 3,
+      "explanation": "Aurora is AWS's cloud-native relational database, compatible with MySQL and PostgreSQL. It offers up to 5x better performance than MySQL and 3x better than PostgreSQL, with automated scaling.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "Database Solutions"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of RDS Read Replicas?",
+      "options": [
+        "To backup the database",
+        "To provide automatic failover",
+        "To scale read traffic and offload queries from the primary database",
+        "To encrypt the database"
+      ],
+      "answer": 2,
+      "explanation": "Read Replicas use asynchronous replication to create read-only copies of your database. Applications can query replicas to reduce load on the primary. They can also be promoted for DR.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "Database Solutions"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which caching service is fully managed and compatible with Redis or Memcached?",
+      "options": [
+        "Amazon Redshift",
+        "Amazon RDS",
+        "Amazon DynamoDB",
+        "Amazon ElastiCache"
+      ],
+      "answer": 3,
+      "explanation": "Amazon ElastiCache is a fully managed caching service supporting Redis and Memcached. It provides sub-millisecond latency for read-heavy workloads and reduces database load.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "Database Solutions"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is DynamoDB Accelerator (DAX)?",
+      "options": [
+        "A backup service for DynamoDB",
+        "A migration tool",
+        "An in-memory cache for DynamoDB providing microsecond response times",
+        "A replication service"
+      ],
+      "answer": 2,
+      "explanation": "DAX is a fully managed, in-memory cache for DynamoDB. It reduces read latency from milliseconds to microseconds and is API-compatible with DynamoDB, requiring minimal code changes.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "Database Solutions"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which database service is best for petabyte-scale data warehousing?",
+      "options": [
+        "Amazon Aurora",
+        "Amazon Redshift",
+        "Amazon DynamoDB",
+        "Amazon RDS"
+      ],
+      "answer": 1,
+      "explanation": "Amazon Redshift is a fully managed data warehouse optimized for analytics on petabytes of data. It uses columnar storage and massively parallel processing (MPP) for fast query performance.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "Database Solutions"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between RDS provisioned IOPS and general purpose storage?",
+      "options": [
+        "Provisioned IOPS is cheaper",
+        "Provisioned IOPS guarantees consistent performance for I/O-intensive workloads",
+        "General purpose has higher IOPS",
+        "There is no difference"
+      ],
+      "answer": 1,
+      "explanation": "Provisioned IOPS (io1/io2) guarantees consistent IOPS performance, ideal for I/O-intensive workloads like OLTP databases. General purpose (gp3) is more cost-effective for moderate workloads.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "Database Solutions"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is Amazon Aurora Serverless?",
+      "options": [
+        "Aurora without storage",
+        "An auto-scaling Aurora configuration that adjusts capacity based on demand",
+        "A Lambda-based database",
+        "A version of Aurora without networking"
+      ],
+      "answer": 1,
+      "explanation": "Aurora Serverless automatically starts up, scales capacity, and shuts down based on application needs. It's ideal for variable workloads, development environments, and infrequently used applications.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "Database Solutions"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which service helps reduce database connection overhead for serverless applications?",
+      "options": [
+        "DynamoDB",
+        "Redshift",
+        "ElastiCache",
+        "RDS Proxy"
+      ],
+      "answer": 3,
+      "explanation": "RDS Proxy pools and manages database connections, allowing many Lambda connections to share fewer database connections. It improves scalability and reduces connection exhaustion.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "Database Solutions"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the primary use case for Amazon Neptune?",
+      "options": [
+        "Time-series data",
+        "Graph databases for highly connected data",
+        "Document storage",
+        "Relational data"
+      ],
+      "answer": 1,
+      "explanation": "Amazon Neptune is a graph database for highly connected datasets like social networks, recommendation engines, and fraud detection. It supports Gremlin and SPARQL query languages.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "Database Solutions"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A social media application needs to store user profiles and posts with very high read traffic and low latency requirements.",
+      "requirements": [
+        "High read throughput",
+        "Low latency",
+        "Flexible schema"
+      ],
+      "solution": "Use **DynamoDB** with **on-demand capacity** for unpredictable traffic. For extremely read-heavy access patterns, add **DAX** for microsecond read latency. Design tables with efficient partition keys to distribute load.",
+      "key_points": [
+        "DynamoDB provides consistent single-digit ms latency",
+        "DAX caches reads for microsecond latency",
+        "On-demand mode handles traffic spikes",
+        "Partition key design is critical for performance"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "Database Solutions"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An e-commerce application needs a relational database with high availability and the ability to scale read traffic during sales events.",
+      "requirements": [
+        "Relational database",
+        "High availability",
+        "Read scaling"
+      ],
+      "solution": "Deploy **Amazon Aurora MySQL** with **Multi-AZ** for high availability. Create **Aurora Replicas** (up to 15) for read scaling. Enable **Auto Scaling** for replicas based on CPU or connections.",
+      "key_points": [
+        "Aurora provides 5x MySQL performance",
+        "Multi-AZ with automatic failover",
+        "Up to 15 Aurora Replicas for reads",
+        "Replica Auto Scaling handles demand"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "Database Solutions"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A web application frequently reads the same data from the database, causing high database load and slow response times.",
+      "requirements": [
+        "Reduce database load",
+        "Improve response times",
+        "Minimal code changes"
+      ],
+      "solution": "Implement **Amazon ElastiCache for Redis** as a caching layer. Use **lazy loading** (cache-aside) pattern: check cache first, read from database on miss, populate cache. Set appropriate **TTL** values.",
+      "key_points": [
+        "ElastiCache provides sub-millisecond latency",
+        "Lazy loading only caches accessed data",
+        "TTL prevents stale data",
+        "Monitor cache hit rate for sizing"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "Database Solutions"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A startup needs a database for a new application but usage patterns are unpredictable and they want to minimize costs during early stages.",
+      "requirements": [
+        "Handle unpredictable traffic",
+        "Minimize costs when idle",
+        "Scale automatically"
+      ],
+      "solution": "Use **Aurora Serverless v2** for relational workloads or **DynamoDB with on-demand capacity** for NoSQL. Both scale to zero (or near-zero) when idle and automatically handle traffic spikes.",
+      "key_points": [
+        "Aurora Serverless scales in ACUs (Aurora Capacity Units)",
+        "DynamoDB on-demand: pay per request",
+        "No capacity planning required",
+        "Good for dev/test and variable production"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "Database Solutions"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Database Solutions"
+  ]
+}

@@ -1,0 +1,288 @@
+{
+  "topic": "AWS Verified Access",
+  "exam": "security",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is AWS Verified Access?",
+      "options": [
+        "A zero-trust service for secure access to applications without VPN",
+        "A network firewall",
+        "A VPN service",
+        "An IAM policy validator"
+      ],
+      "answer": 0,
+      "explanation": "Verified Access provides secure access to corporate applications without requiring a VPN, using identity and device security status to make access decisions.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "ANS-C01"
+        ],
+        "services": [
+          "Verified Access"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the zero-trust principle that Verified Access implements?",
+      "options": [
+        "Never trust, always verify - validate identity and device for every request",
+        "Trust based on IP address only",
+        "Trust based on network location",
+        "Trust all internal network traffic"
+      ],
+      "answer": 0,
+      "explanation": "Zero-trust means every access request is verified based on user identity and device security posture, regardless of network location.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "ANS-C01"
+        ],
+        "services": [
+          "Verified Access"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What trust providers can Verified Access integrate with?",
+      "options": [
+        "Only SAML providers",
+        "IAM Identity Center, OIDC IdPs, and device management providers (Jamf, CrowdStrike, etc.)",
+        "Only AWS IAM Identity Center",
+        "Only Active Directory"
+      ],
+      "answer": 1,
+      "explanation": "Verified Access integrates with IAM Identity Center, third-party OIDC identity providers, and device trust providers like Jamf, CrowdStrike, and JumpCloud.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "ANS-C01"
+        ],
+        "services": [
+          "Verified Access"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a Verified Access policy?",
+      "options": [
+        "A security group rule",
+        "A Cedar policy that defines access conditions based on identity and device context",
+        "A network ACL",
+        "An IAM policy"
+      ],
+      "answer": 1,
+      "explanation": "Verified Access uses Cedar policy language to define access rules based on user identity claims, group membership, and device trust signals.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "ANS-C01"
+        ],
+        "services": [
+          "Verified Access"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a Verified Access endpoint?",
+      "options": [
+        "An API Gateway endpoint",
+        "The entry point that routes authenticated traffic to your application",
+        "A DNS endpoint",
+        "A VPN endpoint"
+      ],
+      "answer": 1,
+      "explanation": "A Verified Access endpoint is the access point for your application. Users connect to it, and after policy evaluation, traffic is routed to the application.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "ANS-C01"
+        ],
+        "services": [
+          "Verified Access"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does Verified Access differ from a traditional VPN?",
+      "options": [
+        "VPN grants network-level access; Verified Access grants application-level access with continuous verification",
+        "VPN supports zero-trust by default",
+        "Verified Access is less secure",
+        "They are the same"
+      ],
+      "answer": 0,
+      "explanation": "VPNs grant broad network access once connected. Verified Access provides application-level access with continuous identity and device verification per request.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "ANS-C01"
+        ],
+        "services": [
+          "Verified Access"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is device trust in Verified Access?",
+      "options": [
+        "Trusting all devices automatically",
+        "Only checking device IP address",
+        "Evaluating device security posture (managed, compliant, patched) before granting access",
+        "Requiring physical device verification"
+      ],
+      "answer": 2,
+      "explanation": "Device trust uses signals from device management providers (MDM/EDR) to verify the device meets security requirements before granting access.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "ANS-C01"
+        ],
+        "services": [
+          "Verified Access"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Where can Verified Access access logs be sent?",
+      "options": [
+        "Only to third-party SIEM",
+        "Logs are not available",
+        "CloudWatch Logs, S3, or Kinesis Data Firehose",
+        "Only CloudWatch Logs"
+      ],
+      "answer": 2,
+      "explanation": "Verified Access can send access logs to CloudWatch Logs, S3, or Kinesis Data Firehose for monitoring and analysis.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "ANS-C01"
+        ],
+        "services": [
+          "Verified Access"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company wants to provide remote employees secure access to internal web applications without deploying VPN infrastructure.",
+      "requirements": [
+        "No VPN required",
+        "Identity-based access",
+        "Device security validation",
+        "Per-application access control"
+      ],
+      "solution": "Deploy **AWS Verified Access** with **IAM Identity Center** as the identity provider. Integrate with a device trust provider (e.g., CrowdStrike). Create **Verified Access endpoints** for each application with Cedar policies requiring valid identity and compliant device.",
+      "key_points": [
+        "Verified Access eliminates VPN complexity",
+        "Cedar policies enforce identity and device requirements",
+        "Each application has its own endpoint and policy",
+        "Access logs enable monitoring and auditing"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "ANS-C01"
+        ],
+        "services": [
+          "Verified Access"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A security team wants to restrict access to a sensitive internal application to only users in the 'Finance' group using managed, compliant devices.",
+      "requirements": [
+        "Group-based access control",
+        "Device compliance required",
+        "Audit trail",
+        "Deny all other access"
+      ],
+      "solution": "Create a **Verified Access policy** using Cedar that checks `context.identity.groups` contains 'Finance' AND `context.device.compliance_status == 'compliant'`. Enable access logging to CloudWatch. Deny is the default for non-matching requests.",
+      "key_points": [
+        "Cedar policies support group membership checks",
+        "Device context includes compliance status",
+        "Default deny for requests not matching policy",
+        "Logs capture all access attempts"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "ANS-C01"
+        ],
+        "services": [
+          "Verified Access"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An organization migrating from VPN wants to gradually roll out Verified Access to specific applications while maintaining VPN for others.",
+      "requirements": [
+        "Phased migration",
+        "Coexistence with VPN",
+        "Per-application rollout",
+        "Low risk transition"
+      ],
+      "solution": "Deploy **Verified Access endpoints** for target applications one at a time. Configure DNS to route to Verified Access endpoints for migrated apps. Keep VPN active for remaining applications. Monitor access logs and adjust policies before expanding.",
+      "key_points": [
+        "Verified Access can coexist with VPN",
+        "Per-application endpoints enable phased migration",
+        "DNS changes route traffic to Verified Access",
+        "Monitor logs to validate policies before expanding"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "ANS-C01"
+        ],
+        "services": [
+          "Verified Access"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Verified Access"
+  ]
+}

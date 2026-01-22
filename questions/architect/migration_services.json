@@ -1,0 +1,747 @@
+{
+  "topic": "Migration Services",
+  "category": "architect",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is AWS Migration Hub primarily used for?",
+      "options": [
+        "Performing database migrations",
+        "Transferring files to S3",
+        "Tracking migration progress across multiple AWS and partner tools from a single location",
+        "Managing physical data transfer devices"
+      ],
+      "answer": 2,
+      "explanation": "Migration Hub provides a single location to track migration progress across AWS tools (Application Migration Service, DMS, etc.) and partner tools. It doesn't perform migrations itself but aggregates status from migration tools, showing application-level migration progress.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Migration Hub"
+        ],
+        "domains": {
+          "SAP-C02": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between AWS Application Discovery Service agent-based and agentless discovery?",
+      "options": [
+        "Agent-based collects detailed data including processes and connections; agentless collects VM configuration from VMware vCenter only",
+        "Agentless works on physical servers; agent-based only works on VMs",
+        "There is no difference; they provide identical data",
+        "Agent-based is faster; agentless provides more detail"
+      ],
+      "answer": 0,
+      "explanation": "Agent-based discovery installs an agent on each server to collect detailed data: running processes, network connections, system performance, and dependencies. Agentless discovery uses the Discovery Connector with VMware vCenter to collect basic VM information (CPU, memory, disk, network config) without installing agents on servers.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Application Discovery Service"
+        ],
+        "domains": {
+          "SAP-C02": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What does AWS DMS use for continuous replication from source to target database?",
+      "options": [
+        "Change Data Capture (CDC) using transaction logs",
+        "Application-level writes to both databases",
+        "Periodic full exports",
+        "Database triggers"
+      ],
+      "answer": 0,
+      "explanation": "DMS uses Change Data Capture (CDC) to read transaction logs from the source database and replicate changes continuously to the target. This enables ongoing replication with minimal impact on the source. For CDC to work, the source database must have logging enabled (e.g., binary logging for MySQL, archive logging for Oracle).",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "DMS"
+        ],
+        "domains": {
+          "SAP-C02": "domain_4",
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "When is AWS Schema Conversion Tool (SCT) required for DMS migrations?",
+      "options": [
+        "For all database migrations",
+        "Only for migrations to Aurora",
+        "Only for heterogeneous migrations where source and target database engines differ",
+        "Only when migrating from Oracle"
+      ],
+      "answer": 2,
+      "explanation": "SCT is needed for heterogeneous migrations (e.g., Oracle to PostgreSQL, SQL Server to MySQL) to convert schema objects, stored procedures, and application code. Homogeneous migrations (e.g., MySQL to MySQL, Oracle to Oracle) don't require SCT as schemas are compatible.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "DMS",
+          "Schema Conversion Tool"
+        ],
+        "domains": {
+          "SAP-C02": "domain_4",
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of DMS validation?",
+      "options": [
+        "Comparing source and target data to ensure successful migration",
+        "Validating network connectivity",
+        "Checking database credentials",
+        "Validating CloudFormation templates"
+      ],
+      "answer": 0,
+      "explanation": "DMS validation compares data between source and target databases to verify migration accuracy. It checks row counts and actual data values, reporting discrepancies. Validation runs alongside the migration task and can be enabled for full load, CDC, or both phases.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "DMS"
+        ],
+        "domains": {
+          "SAP-C02": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does AWS DataSync transfer data?",
+      "options": [
+        "By shipping physical devices",
+        "Using a purpose-built protocol with parallelism, compression, and integrity checking",
+        "Using standard file copy protocols only",
+        "Through database replication"
+      ],
+      "answer": 1,
+      "explanation": "DataSync uses a purpose-built network protocol optimized for data transfer. It uses parallelism, compression, sparse file detection, and inline data verification with checksums. This enables transfer speeds up to 10x faster than standard tools while ensuring data integrity.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "DataSync"
+        ],
+        "domains": {
+          "SAP-C02": "domain_4",
+          "DEA-C01": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Where must the AWS DataSync agent be deployed?",
+      "options": [
+        "DataSync does not require an agent",
+        "On the destination storage",
+        "On-premises near the source data, or as an EC2 instance for cloud-to-cloud transfers",
+        "In the AWS Region only"
+      ],
+      "answer": 2,
+      "explanation": "The DataSync agent must be deployed where it can access source data. For on-premises sources (NFS, SMB, HDFS, object storage), deploy the agent as a VMware/Hyper-V/KVM VM on-premises. For AWS-to-AWS transfers (S3, EFS, FSx), deploy as an EC2 instance or use agentless for supported services.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "DataSync"
+        ],
+        "domains": {
+          "SAP-C02": "domain_4",
+          "DEA-C01": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What protocols does AWS Transfer Family support?",
+      "options": [
+        "SFTP, FTPS, FTP, and AS2",
+        "NFS and SMB only",
+        "SCP only",
+        "HTTP and HTTPS only"
+      ],
+      "answer": 0,
+      "explanation": "Transfer Family provides fully managed file transfer services supporting SFTP (SSH File Transfer Protocol), FTPS (FTP over SSL), FTP (unencrypted, not recommended), and AS2 (Applicability Statement 2 for B2B). Files are stored in S3 or EFS.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "Transfer Family"
+        ],
+        "domains": {
+          "SAP-C02": "domain_4",
+          "DEA-C01": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does AWS Transfer Family authenticate users?",
+      "options": [
+        "AWS credentials only",
+        "Username/password only",
+        "Service-managed users, Active Directory, or custom identity provider via Lambda/API Gateway",
+        "SSH keys only"
+      ],
+      "answer": 2,
+      "explanation": "Transfer Family supports three authentication methods: service-managed users (username + SSH key or password stored in Transfer Family), AWS Directory Service (Microsoft AD or AD Connector), or custom identity provider using Lambda or API Gateway to integrate with any authentication system.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "Transfer Family"
+        ],
+        "domains": {
+          "SAP-C02": "domain_4",
+          "DEA-C01": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the storage capacity of AWS Snowball Edge Storage Optimized?",
+      "options": [
+        "100 PB",
+        "80 TB usable",
+        "8 TB",
+        "210 TB"
+      ],
+      "answer": 1,
+      "explanation": "Snowball Edge Storage Optimized provides 80 TB of usable storage with 40 vCPUs for local compute. Snowball Edge Compute Optimized provides 42 TB usable with 52 vCPUs and optional GPU. Both are suitable for data transfer and edge computing workloads.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Snow Family"
+        ],
+        "domains": {
+          "SAP-C02": "domain_4",
+          "SAA-C03": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "When should you consider AWS Snowmobile over Snowball?",
+      "options": [
+        "When you need frequent data transfers",
+        "For migrations under 10 TB",
+        "For migrations of 10 PB or more where Snowmobile's capacity justifies logistics",
+        "For edge computing requirements"
+      ],
+      "answer": 2,
+      "explanation": "Snowmobile is a 45-foot shipping container with 100 PB capacity. It's cost-effective for 10+ PB migrations where shipping multiple Snowballs would be impractical. For smaller volumes, multiple Snowball devices are more practical and can be processed in parallel.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Snow Family"
+        ],
+        "domains": {
+          "SAP-C02": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is AWS Snowcone designed for?",
+      "options": [
+        "Large data center migrations",
+        "Edge computing and data transfer in space-constrained or harsh environments",
+        "Only as a storage gateway",
+        "Petabyte-scale migrations"
+      ],
+      "answer": 1,
+      "explanation": "Snowcone is the smallest Snow Family device (4.5 lbs, 8 or 14 TB). It's designed for edge locations with limited space, no data center, or harsh environments. It can be carried in a backpack, powered by portable batteries, and shipped via standard carriers.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Snow Family"
+        ],
+        "domains": {
+          "SAP-C02": "domain_4",
+          "SAA-C03": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the Migration Hub Refactor Spaces used for?",
+      "options": [
+        "Converting application code languages",
+        "Managing incremental application refactoring from monolith to microservices",
+        "Restructuring database schemas",
+        "Optimizing S3 storage"
+      ],
+      "answer": 1,
+      "explanation": "Refactor Spaces helps incrementally refactor monolithic applications to microservices. It creates an environment with API Gateway and Lambda routing, allowing you to gradually extract services while maintaining the original application. Traffic can be shifted incrementally using routing rules.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Migration Hub"
+        ],
+        "domains": {
+          "SAP-C02": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does DMS handle large binary objects (LOBs) during migration?",
+      "options": [
+        "Three modes: limited LOB (truncated to max size), full LOB (separate lookup), or inline LOB (inline if under threshold)",
+        "LOBs must be migrated separately",
+        "LOBs are automatically converted to references",
+        "LOBs are always excluded from migration"
+      ],
+      "answer": 0,
+      "explanation": "DMS offers three LOB modes: Limited LOB mode truncates LOBs to a specified maximum size (fastest). Full LOB mode migrates complete LOBs using a separate lookup per row (slowest but complete). Inline LOB mode includes LOBs inline if under a threshold, otherwise uses lookup.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "DMS"
+        ],
+        "domains": {
+          "SAP-C02": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of AWS Application Migration Service (MGN)?",
+      "options": [
+        "Application code conversion",
+        "Container migration only",
+        "Lift-and-shift server migration with automated block-level replication",
+        "Database migration only"
+      ],
+      "answer": 2,
+      "explanation": "Application Migration Service (MGN) enables lift-and-shift (rehost) migrations by continuously replicating source servers to AWS at the block level. It supports physical, virtual, and cloud servers. During cutover, it automatically converts boot settings and installs drivers for AWS.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Application Migration Service"
+        ],
+        "domains": {
+          "SAP-C02": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a DMS replication instance?",
+      "options": [
+        "A read replica created during migration",
+        "A copy of the source database",
+        "A backup of the target database",
+        "An EC2 instance that runs replication tasks connecting to source and target"
+      ],
+      "answer": 3,
+      "explanation": "A DMS replication instance is a managed EC2 instance that runs migration tasks. It connects to source and target databases, performs the actual data migration, and stores cached changes during CDC. Instance size affects migration performance and should be chosen based on data volume and table count.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "DMS"
+        ],
+        "domains": {
+          "SAP-C02": "domain_4",
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What filtering options does DataSync provide for data transfer?",
+      "options": [
+        "Only filtering by file size",
+        "No filtering available - all data must be transferred",
+        "Only filtering by file extension",
+        "Include and exclude filters based on file patterns, paths, and timestamps"
+      ],
+      "answer": 3,
+      "explanation": "DataSync supports include and exclude filters using patterns (wildcards), paths, and file metadata. You can also filter by modification time to transfer only recently changed files. This enables incremental transfers and selective data movement without transferring entire datasets.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "DataSync"
+        ],
+        "domains": {
+          "SAP-C02": "domain_4",
+          "DEA-C01": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does Transfer Family workflow feature extend file transfer capabilities?",
+      "options": [
+        "Workflows are not supported",
+        "Managed workflows execute steps (copy, tag, decrypt, custom Lambda) after file upload",
+        "Only for file validation",
+        "Only for downloading files"
+      ],
+      "answer": 1,
+      "explanation": "Transfer Family managed workflows automate post-upload processing. Workflow steps can: copy files to another location, tag files with S3 tags, decrypt files using PGP, delete source after processing, or invoke custom Lambda functions. Workflows support conditional branching on file patterns.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "DEA-C01"
+        ],
+        "services": [
+          "Transfer Family"
+        ],
+        "domains": {
+          "SAP-C02": "domain_4",
+          "DEA-C01": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is OpsHub for Snow Family?",
+      "options": [
+        "A monitoring dashboard only",
+        "A graphical user interface application for managing Snow devices locally",
+        "AWS Console for Snow devices",
+        "A command-line tool"
+      ],
+      "answer": 1,
+      "explanation": "AWS OpsHub is a GUI application installed on your local computer that provides a visual interface to manage Snow devices. It enables unlocking devices, configuring storage, launching EC2 instances, managing data transfer, and monitoring device status without using the CLI.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Snow Family"
+        ],
+        "domains": {
+          "SAP-C02": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What DMS task setting controls how table definitions are loaded to the target?",
+      "options": [
+        "Source endpoint configuration",
+        "Replication instance size",
+        "Target table preparation mode: do nothing, drop and create, or truncate",
+        "Full load settings only"
+      ],
+      "answer": 2,
+      "explanation": "Target table preparation mode determines how DMS handles target tables: 'Do nothing' leaves existing tables as-is, 'Drop tables' drops and recreates tables from source schema, and 'Truncate' empties existing tables before loading. Choose based on whether target schema already exists and contains data.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "DMS"
+        ],
+        "domains": {
+          "SAP-C02": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do you minimize network bandwidth usage with DataSync?",
+      "options": [
+        "Configure bandwidth throttling in task settings to limit bytes per second",
+        "Use smaller files only",
+        "Bandwidth cannot be controlled",
+        "Transfer only during off-peak hours"
+      ],
+      "answer": 0,
+      "explanation": "DataSync allows bandwidth throttling to limit the transfer rate in bytes per second. You can set this to avoid saturating network links or impacting production workloads. Throttling can be configured per task and scheduled during specific time windows.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "DataSync"
+        ],
+        "domains": {
+          "SAP-C02": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between Snow Family's S3 adapter and file interface?",
+      "options": [
+        "They are the same",
+        "S3 adapter provides S3-compatible API; file interface provides NFS mount point for file operations",
+        "S3 adapter is faster",
+        "File interface only works with Snowmobile"
+      ],
+      "answer": 1,
+      "explanation": "Snow devices offer two data transfer interfaces: S3 adapter provides an S3-compatible API endpoint for applications using AWS SDK or CLI. File interface exposes an NFS mount point for standard file system operations. S3 adapter is recommended for better performance and easier import to S3.",
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Snow Family"
+        ],
+        "domains": {
+          "SAP-C02": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company is migrating their on-premises data center to AWS. They have 500 servers running various applications including databases, web servers, and batch processing systems. Management wants visibility into migration progress across all workloads and teams.",
+      "requirements": [
+        "Centralized migration tracking",
+        "Track progress of different migration tools",
+        "Group servers by application",
+        "Measure migration velocity"
+      ],
+      "solution": "Use **AWS Migration Hub** as the central tracking dashboard. Enable **Application Discovery Service** with agents on servers to collect dependency data and group servers into applications. Connect **Application Migration Service** for server migration and **DMS** for databases to Migration Hub. Create applications in Migration Hub to group related servers and track migration status per application.",
+      "key_points": [
+        "Migration Hub aggregates status from multiple migration tools",
+        "Application Discovery Service identifies dependencies for grouping",
+        "Applications in Migration Hub represent business workloads",
+        "Migration Hub shows progress metrics and migration velocity"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Migration Hub",
+          "Application Discovery Service",
+          "Application Migration Service",
+          "DMS"
+        ],
+        "domains": {
+          "SAP-C02": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A media company needs to migrate 500 TB of video files from their on-premises NAS to Amazon S3. Their internet connection is 1 Gbps, and they want to complete the migration within 2 weeks while continuing daily operations.",
+      "requirements": [
+        "Migrate 500 TB within 2 weeks",
+        "Minimize impact on production network",
+        "Ensure data integrity",
+        "Files range from 100 MB to 50 GB"
+      ],
+      "solution": "Use **AWS Snowball Edge Storage Optimized** devices. Order 7 devices (80 TB each = 560 TB capacity). Use the **S3 adapter** for efficient transfer. Transfer data in parallel across devices using DataSync agent on-premises to the devices. Enable data validation with checksums. Ship devices to AWS for import to S3. This avoids network saturation and completes faster than network transfer (500 TB at 1 Gbps = ~46 days).",
+      "key_points": [
+        "At 1 Gbps, 500 TB would take 46+ days over network",
+        "Multiple Snowball devices can be loaded in parallel",
+        "S3 adapter on Snowball provides better performance than NFS interface",
+        "AWS validates data integrity during import to S3"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "Snow Family",
+          "S3"
+        ],
+        "domains": {
+          "SAP-C02": "domain_4",
+          "SAA-C03": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company is migrating from Oracle to Aurora PostgreSQL. The database is 2 TB with hundreds of stored procedures, triggers, and packages. They need minimal downtime and must ensure data consistency between the cutover.",
+      "requirements": [
+        "Heterogeneous migration (Oracle to PostgreSQL)",
+        "Convert stored procedures and packages",
+        "Minimal downtime during cutover",
+        "Data validation after migration"
+      ],
+      "solution": "Use **AWS Schema Conversion Tool (SCT)** to convert Oracle schema, stored procedures, and packages to PostgreSQL syntax. Generate migration assessment report to identify conversion issues. Create **DMS replication instance** and endpoints. Configure a migration task with **full load plus CDC** for continuous replication. Enable **DMS validation** to compare source and target. During cutover: stop source writes, wait for CDC to complete, validate data, switch applications to Aurora.",
+      "key_points": [
+        "SCT converts schema and code; DMS migrates data",
+        "SCT assessment report identifies items requiring manual conversion",
+        "CDC enables minimal downtime by replicating changes until cutover",
+        "DMS validation ensures data consistency before switching"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "DMS",
+          "Schema Conversion Tool",
+          "Aurora"
+        ],
+        "domains": {
+          "SAP-C02": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A healthcare company receives patient data files via SFTP from hundreds of external partners. They want to move this workflow to AWS while maintaining the same SFTP endpoints for partners. Files must be encrypted, validated, and processed automatically.",
+      "requirements": [
+        "Partners continue using SFTP unchanged",
+        "Files stored in S3 with encryption",
+        "Automated post-upload processing",
+        "Integration with existing Active Directory"
+      ],
+      "solution": "Deploy **AWS Transfer Family SFTP server** with **custom hostname** using Route 53 to maintain partner endpoints. Use **AWS Directory Service AD Connector** for partner authentication against existing AD. Configure **S3 bucket** with **SSE-KMS** encryption as the storage backend. Create a **managed workflow** that triggers on upload: validate file format, tag with partner metadata, invoke Lambda to process data, and move to processed bucket.",
+      "key_points": [
+        "Custom hostnames maintain partner SFTP endpoints",
+        "AD Connector enables existing AD authentication without schema changes",
+        "Managed workflows automate post-upload processing",
+        "S3 encryption at rest meets healthcare compliance requirements"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Transfer Family",
+          "Directory Service",
+          "S3",
+          "Lambda"
+        ],
+        "domains": {
+          "SAP-C02": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company needs to continuously replicate their on-premises file server data to Amazon S3 for backup and disaster recovery. The file server has 50 TB of data with 500 GB of daily changes across 10 million files.",
+      "requirements": [
+        "Initial bulk transfer of 50 TB",
+        "Daily incremental sync of changes",
+        "Preserve file permissions and timestamps",
+        "Monitor transfer progress and failures"
+      ],
+      "solution": "Deploy **DataSync agent** as a VM on-premises. Create a **DataSync task** with source as the file server (NFS or SMB) and destination as S3 bucket. Configure task to **preserve metadata** (timestamps, permissions). Run initial task for full transfer. Schedule task to run daily for **incremental sync** (DataSync automatically transfers only changed files). Enable **CloudWatch metrics and logs** for monitoring. Set up **SNS notifications** for task completion or failures.",
+      "key_points": [
+        "DataSync automatically detects and transfers only changed files",
+        "Metadata preservation maintains file attributes in S3 object metadata",
+        "CloudWatch integration provides detailed transfer metrics",
+        "Scheduled tasks enable automated ongoing replication"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "DataSync",
+          "S3",
+          "CloudWatch"
+        ],
+        "domains": {
+          "SAP-C02": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A retail company is incrementally migrating their monolithic e-commerce application to microservices on AWS. They want to extract the inventory service first while keeping the rest of the application running on-premises.",
+      "requirements": [
+        "Gradual extraction of services",
+        "Route specific APIs to new microservice",
+        "Maintain single entry point for clients",
+        "Ability to roll back if issues arise"
+      ],
+      "solution": "Use **Migration Hub Refactor Spaces** to create an application environment with a unified API Gateway. Configure the default route to the existing monolith via **proxy URL**. Extract the inventory service to Lambda or ECS. Create a new **service route** in Refactor Spaces pointing /inventory/* to the new microservice. Use **traffic shifting** to gradually move traffic from monolith to microservice. Monitor CloudWatch metrics and roll back route if issues occur.",
+      "key_points": [
+        "Refactor Spaces provides unified API Gateway for strangler fig pattern",
+        "Services can be extracted incrementally without disrupting clients",
+        "Traffic can be shifted gradually with instant rollback capability",
+        "Environment creates networking (VPC, Transit Gateway) automatically"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Migration Hub",
+          "API Gateway",
+          "Lambda"
+        ],
+        "domains": {
+          "SAP-C02": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company has a VMware environment with 200 virtual machines. They need to understand application dependencies before migration to create proper migration waves. They cannot install agents on all systems due to change management restrictions.",
+      "requirements": [
+        "Discover all VMs and configurations",
+        "No agents on production VMs",
+        "Identify network dependencies",
+        "Export data for analysis"
+      ],
+      "solution": "Deploy **AWS Application Discovery Service Agentless Discovery Connector** as a VM in the VMware environment. Connect it to **vCenter** using read-only credentials. The connector collects VM inventory, configurations, and resource utilization. For deeper dependency mapping without agents, analyze **VPC Flow Logs** after migration or use **third-party tools**. Export discovery data to **Amazon Athena** using the Data Exploration feature for custom analysis and migration planning.",
+      "key_points": [
+        "Agentless discovery connects to vCenter API, not individual VMs",
+        "Collects VM specs, disk, network config, and utilization metrics",
+        "Does not collect process-level or network connection data",
+        "Data Exploration enables SQL queries on discovery data in Athena"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02"
+        ],
+        "services": [
+          "Application Discovery Service",
+          "Athena"
+        ],
+        "domains": {
+          "SAP-C02": "domain_4"
+        }
+      }
+    }
+  ]
+}

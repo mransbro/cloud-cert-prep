@@ -1,0 +1,347 @@
+{
+  "topic": "High-Performing Compute Solutions",
+  "exam": "associate",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "Which EC2 instance family is optimized for compute-intensive workloads?",
+      "options": [
+        "R (memory optimized)",
+        "T (burstable)",
+        "I (storage optimized)",
+        "C (compute optimized)"
+      ],
+      "answer": 3,
+      "explanation": "C-family (compute optimized) instances have high-performance processors and are ideal for compute-intensive tasks like batch processing, gaming servers, and scientific modeling.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "Compute Solutions"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is EC2 Auto Scaling target tracking?",
+      "options": [
+        "Following instance locations",
+        "Manually setting instance counts",
+        "Tracking instance costs",
+        "Automatically adjusting capacity to maintain a target metric (like 50% CPU)"
+      ],
+      "answer": 3,
+      "explanation": "Target tracking automatically adjusts capacity to keep a metric (CPU utilization, request count, etc.) at a specified target value. It's the simplest scaling policy to configure.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "Compute Solutions"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "When should you use EC2 Spot Instances?",
+      "options": [
+        "For critical production databases",
+        "For stateful applications",
+        "For fault-tolerant, flexible workloads that can handle interruptions",
+        "For workloads requiring guaranteed availability"
+      ],
+      "answer": 2,
+      "explanation": "Spot Instances offer up to 90% discount but can be interrupted with 2 minutes notice. Use them for batch jobs, data analysis, CI/CD, and containerized workloads that can handle interruptions.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "Compute Solutions"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the maximum execution time for a Lambda function?",
+      "options": [
+        "5 minutes",
+        "10 minutes",
+        "15 minutes",
+        "1 hour"
+      ],
+      "answer": 2,
+      "explanation": "Lambda functions can run for a maximum of 15 minutes (900 seconds). For longer-running workloads, consider Step Functions, ECS/Fargate, or splitting into smaller functions.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "Compute Solutions"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which service should you use to run batch computing jobs at scale?",
+      "options": [
+        "AWS Batch",
+        "Amazon EC2 only",
+        "Amazon SQS",
+        "AWS Lambda"
+      ],
+      "answer": 0,
+      "explanation": "AWS Batch dynamically provisions the optimal quantity and type of compute resources based on the volume and requirements of batch jobs. It manages job queues and compute environments.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "Compute Solutions"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between ECS and EKS?",
+      "options": [
+        "EKS is serverless only",
+        "They are identical services",
+        "ECS is AWS-native container orchestration; EKS is managed Kubernetes",
+        "ECS is for Windows; EKS is for Linux"
+      ],
+      "answer": 2,
+      "explanation": "ECS is AWS's proprietary container orchestration service. EKS provides managed Kubernetes for organizations that want Kubernetes compatibility. Both can run on Fargate or EC2.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "Compute Solutions"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What are T3 instances designed for?",
+      "options": [
+        "GPU computing",
+        "Constant high CPU workloads",
+        "Memory-intensive applications",
+        "Burstable workloads with variable CPU usage"
+      ],
+      "answer": 3,
+      "explanation": "T3 instances are burstable, earning CPU credits when idle and spending them when busy. They're cost-effective for workloads with variable CPU needs like web servers and development environments.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "Compute Solutions"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a Lambda layer?",
+      "options": [
+        "A ZIP archive containing libraries, custom runtimes, or other dependencies",
+        "A security feature",
+        "A logging mechanism",
+        "A separate Lambda function"
+      ],
+      "answer": 0,
+      "explanation": "Lambda layers contain additional code or data (libraries, custom runtimes). Layers reduce deployment package size and enable sharing common components across multiple functions.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "Compute Solutions"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which metric should you use to scale an Auto Scaling group based on request load?",
+      "options": [
+        "NetworkIn",
+        "DiskWriteOps",
+        "CPUUtilization only",
+        "ALBRequestCountPerTarget"
+      ],
+      "answer": 3,
+      "explanation": "ALBRequestCountPerTarget measures the average number of requests per target in an Auto Scaling group. It's better than CPU for request-based workloads as it scales based on actual demand.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "Compute Solutions"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is EC2 instance hibernation?",
+      "options": [
+        "Saving RAM contents to EBS and stopping the instance for faster restart",
+        "Moving to a different AZ",
+        "Permanently shutting down an instance",
+        "Reducing instance size"
+      ],
+      "answer": 0,
+      "explanation": "Hibernation saves the instance's RAM to the root EBS volume before stopping. On restart, RAM is restored, allowing the instance to resume quickly without reinitializing applications.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "Compute Solutions"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A batch processing workload runs overnight to process daily data. The workload is flexible on timing and cost is the primary concern.",
+      "requirements": [
+        "Process nightly batch jobs",
+        "Minimize cost",
+        "Flexible timing"
+      ],
+      "solution": "Use **AWS Batch** with **Spot Instances**. Define compute environments with Spot Instance types. AWS Batch manages job queues and provisions Spot capacity automatically. If Spot is interrupted, jobs retry.",
+      "key_points": [
+        "Spot Instances provide up to 90% discount",
+        "AWS Batch handles job scheduling",
+        "Use multiple instance types for better Spot availability",
+        "Configure retry strategies for interruptions"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "Compute Solutions"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A web application has unpredictable traffic patterns with occasional spikes that overwhelm the current fixed-size infrastructure.",
+      "requirements": [
+        "Handle traffic spikes",
+        "Maintain performance",
+        "Cost-effective when quiet"
+      ],
+      "solution": "Deploy behind an **Application Load Balancer** with an **Auto Scaling group**. Configure **target tracking** scaling policy to maintain 60% average CPU. Set min=2 for availability, max based on budget, desired=2.",
+      "key_points": [
+        "Auto Scaling adds capacity during spikes",
+        "Scales in when traffic decreases",
+        "Target tracking is simplest to configure",
+        "Consider predictive scaling for known patterns"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "Compute Solutions"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An API processes image thumbnails on upload. Processing takes 2-3 seconds per image. Traffic is highly variable, from 0 to 1000 images per minute.",
+      "requirements": [
+        "Scale from zero to high volume",
+        "No servers to manage",
+        "Pay only when processing"
+      ],
+      "solution": "Use **API Gateway** to receive uploads, triggering **Lambda** functions. Store images in **S3**. Lambda processes thumbnails and stores results back in S3. Lambda scales automatically to concurrent executions.",
+      "key_points": [
+        "Lambda scales automatically",
+        "Pay per 100ms of compute time",
+        "Scales to zero when idle",
+        "Configure provisioned concurrency if cold starts matter"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "Compute Solutions"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company needs to run a containerized application with steady, predictable traffic. They want to minimize management while controlling costs.",
+      "requirements": [
+        "Run containers",
+        "Predictable traffic",
+        "Balance cost and simplicity"
+      ],
+      "solution": "Use **ECS on Fargate** for serverless containers. For cost optimization with predictable baseline, consider **ECS on EC2** with **Savings Plans** or **Reserved Instances** for the baseline, Fargate for spikes.",
+      "key_points": [
+        "Fargate: no EC2 management, higher per-unit cost",
+        "EC2 with Savings Plans: lower cost, more management",
+        "Hybrid approach optimizes cost and flexibility",
+        "Right-size task definitions for efficiency"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "Compute Solutions"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Compute Solutions"
+  ]
+}

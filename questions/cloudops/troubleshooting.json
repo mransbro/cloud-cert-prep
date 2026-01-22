@@ -1,0 +1,323 @@
+{
+  "topic": "Operational Troubleshooting",
+  "exam": "cloudops",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "An EC2 instance shows 'running' but cannot be reached via SSH. What should you check first?",
+      "options": [
+        "Instance type",
+        "Security group rules and network ACLs",
+        "AMI version",
+        "Reserved capacity"
+      ],
+      "answer": 1,
+      "explanation": "Check security group allows inbound SSH (port 22), NACL allows traffic, instance has public IP (or connectivity path), and route table has internet gateway route.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "Troubleshooting"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What does an EBS volume status check 'impaired' indicate?",
+      "options": [
+        "Volume is full",
+        "Underlying hardware issue affecting I/O",
+        "Normal operation",
+        "Volume is encrypted"
+      ],
+      "answer": 1,
+      "explanation": "Impaired status indicates the volume's data is potentially inconsistent due to hardware issues. Stop/start the instance to move to new hardware, or restore from snapshot.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "Troubleshooting"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do you troubleshoot an EC2 instance that fails to launch with 'InsufficientInstanceCapacity' error?",
+      "options": [
+        "Contact AWS billing",
+        "Retry immediately",
+        "Wait and retry, try different AZ, or use different instance type",
+        "Check IAM permissions"
+      ],
+      "answer": 2,
+      "explanation": "InsufficientInstanceCapacity means AWS doesn't have capacity for that instance type in that AZ. Wait, try different AZ, different instance type, or use Capacity Reservations.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "Troubleshooting"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the first step when an Auto Scaling group isn't launching new instances?",
+      "options": [
+        "Increase desired capacity",
+        "Create new launch template",
+        "Check Activity History for error messages",
+        "Delete the group"
+      ],
+      "answer": 2,
+      "explanation": "Activity History shows launch attempt details and failure reasons. Common issues: launch template errors, insufficient capacity, IAM role problems, or subnet issues.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "Troubleshooting"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do you access the console output of a stopped EC2 instance?",
+      "options": [
+        "Only via SSH",
+        "Only via Session Manager",
+        "Use get-console-output even when instance is stopped",
+        "You cannot access it when stopped"
+      ],
+      "answer": 2,
+      "explanation": "Console output is preserved and can be retrieved with get-console-output API/CLI even when the instance is stopped. Useful for boot-time troubleshooting.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "Troubleshooting"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What causes 'InstanceLimitExceeded' error when launching EC2 instances?",
+      "options": [
+        "Instance type not available",
+        "Reached account limit for that instance type in the region",
+        "Insufficient EBS capacity",
+        "Security group limit"
+      ],
+      "answer": 1,
+      "explanation": "You've reached the vCPU or instance limit for your account. Request a Service Quotas increase for the specific instance family.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "Troubleshooting"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "An RDS instance shows 'Storage Full' status. What's the immediate remediation?",
+      "options": [
+        "Restart the instance",
+        "Create a read replica",
+        "Delete the instance",
+        "Modify instance to increase allocated storage"
+      ],
+      "answer": 3,
+      "explanation": "Modify the instance to increase allocated storage. Enable storage autoscaling to prevent future issues. Also investigate what's consuming storage (logs, temp files).",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "Troubleshooting"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do you troubleshoot Lambda function timeout errors?",
+      "options": [
+        "Change runtime",
+        "Increase memory only",
+        "Delete and recreate function",
+        "Check logs, increase timeout, optimize code, check downstream dependencies"
+      ],
+      "answer": 3,
+      "explanation": "Review CloudWatch Logs for bottlenecks. Increase timeout if appropriate. Optimize code, check cold starts, verify downstream services (databases, APIs) are responding quickly.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "Troubleshooting"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What tool helps diagnose network connectivity issues between AWS resources?",
+      "options": [
+        "VPC Reachability Analyzer",
+        "CloudTrail",
+        "CloudWatch Logs",
+        "AWS Config"
+      ],
+      "answer": 0,
+      "explanation": "Reachability Analyzer tests network paths between resources without sending actual traffic, identifying security group rules, NACLs, or route table issues blocking connectivity.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "Troubleshooting"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do you identify the cause of sudden cost increases?",
+      "options": [
+        "Only through Support tickets",
+        "EC2 console only",
+        "CloudWatch only",
+        "AWS Cost Explorer with filtering by service, region, and tags"
+      ],
+      "answer": 3,
+      "explanation": "Cost Explorer shows cost breakdown by service, region, instance type, and tags. Use filters to identify unexpected charges. Enable detailed billing reports for granular analysis.",
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "Troubleshooting"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An application on EC2 suddenly stops responding. The instance status checks pass but the application is unresponsive.",
+      "requirements": [
+        "Diagnose application issue",
+        "Access instance without SSH",
+        "Check application logs",
+        "Minimal downtime"
+      ],
+      "solution": "Use **Session Manager** to access the instance (no SSH required). Check application processes with **top** and **ps**. Review application logs and system logs (**/var/log/messages**). Use **EC2 Serial Console** if OS is unresponsive.",
+      "key_points": [
+        "Instance status checks verify EC2 hypervisor, not application",
+        "Session Manager works when SSH fails",
+        "Serial Console provides low-level access",
+        "Consider adding application health checks to ALB"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "Troubleshooting"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "CloudFormation stack update is stuck in UPDATE_IN_PROGRESS for over an hour.",
+      "requirements": [
+        "Identify stuck resource",
+        "Unblock the update",
+        "Understand root cause",
+        "Prevent recurrence"
+      ],
+      "solution": "Check **stack events** for the resource that's taking time. Common causes: Lambda-backed custom resource timeout, ECS service deployment stuck, or resource waiting for signal. Cancel update if necessary and fix the issue.",
+      "key_points": [
+        "Stack events show per-resource progress",
+        "Custom resources have timeout settings",
+        "ECS deployments wait for stable state",
+        "WaitCondition resources wait for signals"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "Troubleshooting"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "Lambda functions are intermittently failing with 'Task timed out' errors, but only during peak traffic.",
+      "requirements": [
+        "Identify cause of timeouts",
+        "Scale appropriately",
+        "Reduce cold starts",
+        "Improve reliability"
+      ],
+      "solution": "Analyze **CloudWatch Logs** for duration patterns. Check for cold start impact with **Provisioned Concurrency**. Verify downstream services (RDS, external APIs) aren't bottlenecked. Increase Lambda timeout and memory if needed.",
+      "key_points": [
+        "Cold starts add latency, especially in VPC",
+        "Provisioned Concurrency eliminates cold starts",
+        "Check RDS connection limits during peak",
+        "Use Lambda Insights for detailed performance data"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02"
+        ],
+        "services": [
+          "Troubleshooting"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Troubleshooting"
+  ]
+}

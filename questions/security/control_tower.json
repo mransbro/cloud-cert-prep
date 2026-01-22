@@ -1,0 +1,286 @@
+{
+  "topic": "AWS Control Tower",
+  "exam": "security",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is AWS Control Tower?",
+      "options": [
+        "A service for managing IAM users",
+        "A network monitoring tool",
+        "A service for setting up and governing a secure multi-account AWS environment",
+        "A container orchestration service"
+      ],
+      "answer": 2,
+      "explanation": "Control Tower automates the setup and governance of a secure, well-architected multi-account environment based on AWS best practices.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Control Tower"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What are Control Tower controls (formerly guardrails)?",
+      "options": [
+        "S3 bucket policies",
+        "High-level rules for governance that can be preventive, detective, or proactive",
+        "IAM policies only",
+        "Network ACLs"
+      ],
+      "answer": 1,
+      "explanation": "Controls are governance rules that can be preventive (SCPs), detective (Config rules), or proactive (CloudFormation hooks) to enforce policies across accounts.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Control Tower"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between mandatory and optional controls in Control Tower?",
+      "options": [
+        "Mandatory controls are free; optional controls cost extra",
+        "Mandatory controls are always on; optional controls can be enabled per OU",
+        "There is no difference",
+        "Mandatory controls only apply to the management account"
+      ],
+      "answer": 1,
+      "explanation": "Mandatory controls are always enforced and cannot be disabled. Optional controls can be enabled or disabled per OU based on your requirements.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Control Tower"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a landing zone in Control Tower?",
+      "options": [
+        "A well-architected, multi-account environment with security and compliance baselines",
+        "An S3 bucket for logs",
+        "A VPC configuration",
+        "A single AWS account"
+      ],
+      "answer": 0,
+      "explanation": "A landing zone is the overall multi-account environment that Control Tower sets up, including core accounts (management, log archive, audit) and baseline configurations.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Control Tower"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which accounts does Control Tower create automatically?",
+      "options": [
+        "Networking and Shared Services accounts",
+        "Only the management account",
+        "Development and Production accounts",
+        "Log Archive and Audit (Security) accounts"
+      ],
+      "answer": 3,
+      "explanation": "Control Tower creates a Log Archive account (centralized logging) and an Audit/Security account (cross-account access for security teams) in addition to using your management account.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Control Tower"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does Control Tower integrate with AWS Organizations?",
+      "options": [
+        "They are completely separate services",
+        "It only works without Organizations",
+        "It uses Organizations as the foundation and adds governance capabilities",
+        "It replaces Organizations"
+      ],
+      "answer": 2,
+      "explanation": "Control Tower builds on top of AWS Organizations, using OUs and SCPs while adding Account Factory, controls, and centralized logging.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Control Tower"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is Account Factory in Control Tower?",
+      "options": [
+        "A billing management tool",
+        "A tool for deleting accounts",
+        "A provisioning tool for creating new accounts with pre-configured baselines",
+        "A compliance reporting tool"
+      ],
+      "answer": 2,
+      "explanation": "Account Factory automates the provisioning of new AWS accounts with standardized configurations, network settings, and governance controls.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Control Tower"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a proactive control in Control Tower?",
+      "options": [
+        "A control that only generates reports",
+        "A control that detects violations after deployment",
+        "A control that prevents non-compliant resources from being provisioned via CloudFormation hooks",
+        "A control that requires manual approval"
+      ],
+      "answer": 2,
+      "explanation": "Proactive controls use CloudFormation hooks to check resource configurations before deployment, preventing non-compliant resources from being created.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Control Tower"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company is setting up a new AWS environment and needs centralized logging, security baselines, and automated account provisioning for multiple business units.",
+      "requirements": [
+        "Centralized audit logging",
+        "Security baselines across all accounts",
+        "Automated account creation",
+        "Governance controls"
+      ],
+      "solution": "Deploy **AWS Control Tower** to create a landing zone with Log Archive and Audit accounts. Use **Account Factory** to provision accounts for each business unit. Enable **mandatory controls** and select **optional controls** based on security requirements.",
+      "key_points": [
+        "Control Tower automates landing zone setup",
+        "Log Archive centralizes CloudTrail and Config logs",
+        "Account Factory standardizes new account creation",
+        "Controls provide preventive and detective guardrails"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Control Tower"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A security team wants to prevent any account from creating public S3 buckets while allowing other S3 operations.",
+      "requirements": [
+        "Prevent public S3 bucket creation",
+        "Allow normal S3 operations",
+        "Apply across all accounts in specific OUs"
+      ],
+      "solution": "Enable the **'Disallow public access to Amazon S3 buckets'** preventive control (SCP-based) on the target OUs in Control Tower. This blocks S3 public access settings without affecting other S3 operations.",
+      "key_points": [
+        "Preventive controls are implemented via SCPs",
+        "Controls can be applied at the OU level",
+        "Specific controls target specific security risks",
+        "Does not affect existing public buckets (use detective controls for that)"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Control Tower"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An organization with existing AWS accounts wants to bring them under Control Tower governance.",
+      "requirements": [
+        "Enroll existing accounts",
+        "Apply governance controls",
+        "Minimal disruption to workloads"
+      ],
+      "solution": "Use **Control Tower account enrollment** to register existing accounts. Move accounts to registered OUs. Control Tower will apply baselines and controls. Review and remediate any control violations.",
+      "key_points": [
+        "Existing accounts can be enrolled into Control Tower",
+        "Accounts must be moved to registered OUs",
+        "Baseline resources (Config, CloudTrail) are deployed",
+        "Test in non-production first"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Control Tower"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Control Tower"
+  ]
+}

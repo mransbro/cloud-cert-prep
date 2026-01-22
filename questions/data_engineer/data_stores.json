@@ -1,0 +1,831 @@
+{
+  "topic": "Data Store Management",
+  "exam": "data",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "Which Amazon Redshift feature allows you to query data directly in S3 without loading it into Redshift tables?",
+      "options": [
+        "Redshift Data Sharing",
+        "Redshift Materialized Views",
+        "Redshift Federated Query",
+        "Redshift Spectrum"
+      ],
+      "answer": 3,
+      "explanation": "Redshift Spectrum enables you to query exabytes of data in S3 using Redshift SQL without loading it. It leverages the Redshift query engine and scales independently.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Data Stores"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is AWS Lake Formation primarily used for?",
+      "options": [
+        "Database migration",
+        "Real-time data streaming",
+        "Building data lakes with centralized security and governance",
+        "Data visualization"
+      ],
+      "answer": 2,
+      "explanation": "Lake Formation simplifies building secure data lakes by providing centralized permission management, data cataloging, and ETL orchestration on top of S3.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Data Stores"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which open table format supports ACID transactions, time travel, and schema evolution on data lakes?",
+      "options": [
+        "Avro",
+        "CSV",
+        "Apache Iceberg",
+        "Parquet"
+      ],
+      "answer": 2,
+      "explanation": "Apache Iceberg is an open table format that provides ACID transactions, time travel, schema evolution, and partition evolution for data lakes. AWS services like Athena, EMR, and Glue support Iceberg tables.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Data Stores"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of the AWS Glue Data Catalog?",
+      "options": [
+        "To visualize data relationships",
+        "To store actual data files",
+        "To provide a centralized metadata repository for data assets",
+        "To transform data between formats"
+      ],
+      "answer": 2,
+      "explanation": "The Glue Data Catalog is a centralized metadata repository that stores table definitions, schemas, and partition information. It's compatible with the Apache Hive metastore and used by Athena, EMR, and Redshift Spectrum.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Data Stores"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which vector index type provides approximate nearest neighbor search with high recall and is commonly used with Amazon Aurora PostgreSQL?",
+      "options": [
+        "Full-text index",
+        "Hash index",
+        "HNSW (Hierarchical Navigable Small Worlds)",
+        "B-tree"
+      ],
+      "answer": 2,
+      "explanation": "HNSW is a graph-based algorithm for approximate nearest neighbor search. Aurora PostgreSQL with pgvector extension supports HNSW indexes for efficient vector similarity searches.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Data Stores"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the primary benefit of using S3 Lifecycle policies for data management?",
+      "options": [
+        "Improved query performance",
+        "Enhanced security controls",
+        "Automatic transition of objects between storage classes and expiration",
+        "Real-time data replication"
+      ],
+      "answer": 2,
+      "explanation": "S3 Lifecycle policies automate transitioning objects to lower-cost storage classes (e.g., Standard to Glacier) and can automatically expire/delete objects after a specified period.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Data Stores"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which DynamoDB feature automatically deletes expired items?",
+      "options": [
+        "On-Demand Backup",
+        "Time to Live (TTL)",
+        "Global Tables",
+        "DynamoDB Streams"
+      ],
+      "answer": 1,
+      "explanation": "DynamoDB TTL automatically deletes items after a specified timestamp, useful for session data, temporary records, or data retention compliance without consuming write capacity.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Data Stores"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of the Redshift COPY command?",
+      "options": [
+        "To create table backups",
+        "To copy data between schemas",
+        "To efficiently load data from S3, DynamoDB, or EMR into Redshift tables",
+        "To replicate tables between clusters"
+      ],
+      "answer": 2,
+      "explanation": "The COPY command is the most efficient way to load large amounts of data into Redshift. It parallelizes the load across nodes and supports multiple data formats and compression types.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Data Stores"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of the Redshift UNLOAD command?",
+      "options": [
+        "To disconnect users from the cluster",
+        "To delete data from tables",
+        "To remove a table from the database",
+        "To export query results to S3"
+      ],
+      "answer": 3,
+      "explanation": "UNLOAD exports query results from Redshift to S3 in parallel, supporting formats like Parquet, CSV, and JSON. It's commonly used for data lake exports and cross-system data sharing.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Data Stores"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which AWS service provides fast key-value access with microsecond latency and Redis compatibility?",
+      "options": [
+        "Amazon ElastiCache",
+        "Amazon DocumentDB",
+        "Amazon MemoryDB",
+        "Amazon DynamoDB"
+      ],
+      "answer": 2,
+      "explanation": "Amazon MemoryDB is a Redis-compatible, durable, in-memory database with microsecond read latency. Unlike ElastiCache, it provides durability with transaction logs.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Data Stores"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of AWS Glue crawlers?",
+      "options": [
+        "To migrate databases",
+        "To automatically discover schemas and populate the Data Catalog",
+        "To monitor data quality",
+        "To transform data formats"
+      ],
+      "answer": 1,
+      "explanation": "Glue crawlers scan data stores (S3, JDBC sources, DynamoDB), infer schemas, and create/update table definitions in the Glue Data Catalog automatically.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Data Stores"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of Redshift Federated Query?",
+      "options": [
+        "To query S3 data",
+        "To share data between Redshift clusters",
+        "To query live data in RDS and Aurora databases without copying",
+        "To replicate data across regions"
+      ],
+      "answer": 2,
+      "explanation": "Redshift Federated Query enables you to query live data in Amazon RDS (PostgreSQL/MySQL) and Aurora directly from Redshift without ETL, useful for real-time operational analytics.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Data Stores"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which partitioning strategy is most effective for time-series data in a data lake?",
+      "options": [
+        "Partition by user ID",
+        "Partition by file size",
+        "Partition by date (year/month/day)",
+        "No partitioning"
+      ],
+      "answer": 2,
+      "explanation": "Partitioning by date (year/month/day hierarchy) is optimal for time-series data because queries typically filter by time ranges, allowing partition pruning to reduce data scanned.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Data Stores"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the AWS Schema Conversion Tool (SCT) used for?",
+      "options": [
+        "Converting S3 bucket configurations",
+        "Converting database schemas and code from one database engine to another",
+        "Converting IAM policies",
+        "Converting data formats (CSV to Parquet)"
+      ],
+      "answer": 1,
+      "explanation": "AWS SCT converts database schemas, stored procedures, and application code from source databases (Oracle, SQL Server) to target databases (Aurora, Redshift, PostgreSQL).",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Data Stores"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a Redshift distribution style, and why is it important?",
+      "options": [
+        "It controls user access; important for security",
+        "It controls how data is distributed across nodes; important for query performance",
+        "It controls how backups are stored; important for disaster recovery",
+        "It controls logging; important for auditing"
+      ],
+      "answer": 1,
+      "explanation": "Distribution style (KEY, ALL, EVEN, AUTO) determines how table data is distributed across Redshift nodes. Proper distribution minimizes data movement during joins and aggregations.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Data Stores"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of Redshift sort keys?",
+      "options": [
+        "To compress data more efficiently",
+        "To control user access to columns",
+        "To optimize query performance by organizing data on disk",
+        "To encrypt data at rest"
+      ],
+      "answer": 2,
+      "explanation": "Sort keys determine the order in which data is stored on disk. Queries that filter on sort key columns can skip large portions of data blocks, significantly improving performance.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Data Stores"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is data lineage?",
+      "options": [
+        "The storage tier of data",
+        "The access pattern of data",
+        "The encryption method used for data",
+        "The tracking of data origin, transformations, and movement through systems"
+      ],
+      "answer": 3,
+      "explanation": "Data lineage tracks the origin, transformations, and movement of data throughout its lifecycle. It's essential for debugging, compliance, impact analysis, and understanding data quality issues.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Data Stores"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which service can track ML data lineage including datasets, models, and experiments?",
+      "options": [
+        "Amazon QuickSight",
+        "AWS Glue",
+        "Amazon SageMaker ML Lineage Tracking",
+        "AWS CloudTrail"
+      ],
+      "answer": 2,
+      "explanation": "SageMaker ML Lineage Tracking automatically tracks the relationships between datasets, processing jobs, model training, and endpoints, providing full ML workflow lineage.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Data Stores"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the IVF (Inverted File) vector index type best suited for?",
+      "options": [
+        "Small datasets with exact search requirements",
+        "Time-series data",
+        "Large-scale approximate nearest neighbor search with clustering",
+        "Text search only"
+      ],
+      "answer": 2,
+      "explanation": "IVF (Inverted File Index) uses clustering to partition vectors into buckets, enabling fast approximate nearest neighbor search on large datasets. It trades some accuracy for speed.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Data Stores"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of Amazon Bedrock knowledge bases?",
+      "options": [
+        "To manage IAM policies",
+        "To store relational data",
+        "To enable RAG (Retrieval Augmented Generation) by connecting LLMs to your data",
+        "To backup S3 buckets"
+      ],
+      "answer": 2,
+      "explanation": "Bedrock knowledge bases allow you to connect foundation models to your data sources (S3, web crawlers) for RAG applications, automatically handling chunking, embedding, and vector storage.",
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Data Stores"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A healthcare company needs to build a data lake for clinical trial data. They need to support ACID transactions, time travel for auditing, and handle schema changes as new data fields are added over time.",
+      "requirements": [
+        "ACID transactions for data consistency",
+        "Time travel for regulatory audits",
+        "Schema evolution without breaking existing queries",
+        "Query performance at scale"
+      ],
+      "solution": "Build the data lake on **S3** using **Apache Iceberg** table format. Use **AWS Glue** for ETL jobs that write to Iceberg tables. Configure the Glue Data Catalog as the Iceberg catalog. Query data using **Athena** which natively supports Iceberg time travel queries.",
+      "key_points": [
+        "Iceberg provides ACID transactions and time travel out of the box",
+        "Schema evolution allows adding/renaming columns without rewriting data",
+        "Partition evolution enables changing partitioning without reprocessing",
+        "Glue 4.0+ has native Iceberg support"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Data Stores"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An e-commerce company needs to combine real-time inventory data from their operational Aurora PostgreSQL database with historical sales data in Redshift for dashboard reporting, without data replication delays.",
+      "requirements": [
+        "Real-time operational data access",
+        "Join with historical warehouse data",
+        "No ETL delays",
+        "Minimal operational database impact"
+      ],
+      "solution": "Use **Redshift Federated Query** to query live data from Aurora PostgreSQL directly within Redshift SQL. Create views that join federated tables with native Redshift tables. For frequently accessed data, create **materialized views** that refresh on a schedule.",
+      "key_points": [
+        "Federated Query enables live queries to RDS/Aurora",
+        "Materialized views cache federated data for performance",
+        "Consider connection pooling to reduce Aurora connections",
+        "Use for real-time dashboards, not heavy ETL workloads"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Data Stores"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A data team needs to provide centralized access control for a data lake spanning multiple S3 buckets, with different permissions for data scientists, analysts, and data engineers across multiple AWS accounts.",
+      "requirements": [
+        "Centralized permission management",
+        "Fine-grained access control (table/column level)",
+        "Cross-account access",
+        "Audit trail for compliance"
+      ],
+      "solution": "Implement **AWS Lake Formation** as the central governance layer. Register S3 locations with Lake Formation and grant permissions at the database, table, and column level. Use Lake Formation's cross-account sharing to provide access to data consumers in other accounts. Enable **CloudTrail** for audit logging.",
+      "key_points": [
+        "Lake Formation abstracts S3 bucket policies with table-level permissions",
+        "Column-level and row-level security for fine-grained access",
+        "Tag-based access control (LF-Tags) simplifies permission management",
+        "Cross-account sharing via Lake Formation or Redshift Data Sharing"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Data Stores"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A media company stores petabytes of video metadata in their data lake. They need to optimize storage costs while maintaining fast access to recent data and allowing occasional access to historical data.",
+      "requirements": [
+        "Optimize storage costs",
+        "Fast access to recent data (< 90 days)",
+        "Occasional access to historical data",
+        "Automated lifecycle management"
+      ],
+      "solution": "Implement **S3 Lifecycle policies** to transition objects: keep recent data in **S3 Standard**, move to **S3 Standard-IA** after 30 days, then to **S3 Glacier Instant Retrieval** after 90 days, and **Glacier Deep Archive** after 1 year. Use **S3 Intelligent-Tiering** for data with unpredictable access patterns.",
+      "key_points": [
+        "Glacier Instant Retrieval provides millisecond access at lower cost than Standard-IA",
+        "Glacier Deep Archive is lowest cost for rarely accessed data (12-48 hour retrieval)",
+        "Consider minimum storage duration charges when designing transitions",
+        "Use S3 Storage Lens to analyze access patterns before configuring policies"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Data Stores"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A financial services company needs to migrate their Oracle data warehouse to Amazon Redshift. The warehouse contains complex stored procedures, materialized views, and custom functions.",
+      "requirements": [
+        "Convert Oracle schemas to Redshift",
+        "Migrate stored procedures and functions",
+        "Validate data after migration",
+        "Minimize downtime"
+      ],
+      "solution": "Use **AWS Schema Conversion Tool (SCT)** to analyze the Oracle schema and convert to Redshift DDL. SCT will identify objects that require manual conversion. Use **AWS DMS** for the actual data migration with CDC for minimal downtime. Create a **DMS validation task** to compare source and target data.",
+      "key_points": [
+        "SCT generates assessment reports showing conversion complexity",
+        "Some Oracle PL/SQL may need manual conversion to Redshift SQL",
+        "DMS handles full load + CDC for near-zero downtime migration",
+        "Consider Redshift distribution and sort keys during schema design"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Data Stores"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A retail company needs to build a product recommendation system using vector similarity search. They have millions of product embeddings and need sub-second query latency.",
+      "requirements": [
+        "Store millions of vector embeddings",
+        "Sub-second similarity search",
+        "Integration with existing PostgreSQL applications",
+        "Scalable solution"
+      ],
+      "solution": "Use **Amazon Aurora PostgreSQL** with the **pgvector** extension. Create a table with a vector column for embeddings and build an **HNSW index** for approximate nearest neighbor search. For higher scale, consider **Amazon OpenSearch Service** with k-NN plugin or **Amazon Bedrock** knowledge bases with vector store.",
+      "key_points": [
+        "HNSW indexes provide fast approximate nearest neighbor search",
+        "pgvector supports cosine similarity, L2 distance, and inner product",
+        "Tune HNSW parameters (m, ef_construction) for recall vs speed tradeoff",
+        "OpenSearch k-NN scales better for billions of vectors"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Data Stores"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "lab",
+      "title": "DynamoDB for Analytics: Export to S3",
+      "objective": "Configure DynamoDB table export to S3 for analytics, enabling Athena queries on DynamoDB data without impacting table performance.",
+      "difficulty": "beginner",
+      "estimated_time": "25-35 min",
+      "services": [
+        "DynamoDB",
+        "S3",
+        "Athena",
+        "Glue"
+      ],
+      "prerequisites": [
+        "DynamoDB table with sample data",
+        "Point-in-time recovery enabled on the table"
+      ],
+      "requirements": [
+        "Create a DynamoDB table with sample data (or use existing)",
+        "Enable Point-in-Time Recovery (PITR) on the table - required for export",
+        "Create an S3 bucket for export destination",
+        "Initiate a DynamoDB export to S3 (console or CLI)",
+        "Choose export format: DynamoDB JSON or Amazon Ion",
+        "Wait for export completion (may take minutes)",
+        "Examine the exported files in S3 (structure and format)",
+        "Create a Glue crawler to catalog the exported data",
+        "Query the exported data using Athena"
+      ],
+      "hints": [
+        "Export uses PITR data - doesn't consume read capacity",
+        "DynamoDB JSON preserves type information (S, N, M, L, etc.)",
+        "Export is point-in-time snapshot, not continuous",
+        "For continuous analytics, consider DynamoDB Streams + Kinesis"
+      ],
+      "validation_criteria": [
+        "Export completes successfully",
+        "S3 contains exported data files",
+        "Glue crawler creates table with correct schema",
+        "Athena can query the DynamoDB data",
+        "Understand export vs streams for analytics use cases"
+      ],
+      "solution_overview": "DynamoDB export to S3 enables analytics on operational data without impacting DynamoDB performance. The export uses PITR snapshots, consuming no read capacity. Combined with Athena or Glue, this enables ad-hoc analytics on DynamoDB data. For real-time analytics, use DynamoDB Streams.",
+      "cleanup": [
+        "Delete Glue table and crawler",
+        "Empty and delete S3 bucket",
+        "Optionally delete DynamoDB table"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "DynamoDB",
+          "S3",
+          "Athena",
+          "Glue"
+        ]
+      }
+    },
+    {
+      "type": "lab",
+      "title": "S3 Data Lake with Partitioning",
+      "objective": "Design and implement a properly partitioned S3 data lake structure that optimizes query performance and cost with Athena.",
+      "difficulty": "intermediate",
+      "estimated_time": "30-40 min",
+      "services": [
+        "S3",
+        "Athena",
+        "Glue"
+      ],
+      "prerequisites": [
+        "Sample data to partition (logs, events, or sales data)",
+        "Understanding of partition pruning"
+      ],
+      "requirements": [
+        "Create an S3 bucket with partitioned folder structure: s3://bucket/data/year=2024/month=01/day=15/",
+        "Upload sample data files into appropriate partitions",
+        "Create a Glue database and external table with partition columns defined",
+        "Add partitions using: MSCK REPAIR TABLE or ALTER TABLE ADD PARTITION",
+        "Run Athena queries WITH and WITHOUT partition filters",
+        "Compare 'Data scanned' between queries to see partition pruning",
+        "Create a Glue crawler with partition detection",
+        "Test adding new partitions and updating the catalog"
+      ],
+      "hints": [
+        "Partition column names must match folder format: column=value",
+        "MSCK REPAIR TABLE auto-discovers Hive-style partitions",
+        "Partition columns are virtual - not in the data files",
+        "Query cost = data scanned, so partitioning directly saves money"
+      ],
+      "validation_criteria": [
+        "Partitioned folder structure created correctly",
+        "Glue table shows partition columns",
+        "Athena queries with partition filters scan less data",
+        "New partitions are discoverable",
+        "Understand partition pruning impact on cost"
+      ],
+      "solution_overview": "Partitioning is the most important optimization for data lakes. Partition by commonly filtered columns (date, region, category). Athena and Redshift Spectrum skip entire partitions that don't match the query. This can reduce data scanned (and cost) by 90%+ for typical queries.",
+      "cleanup": [
+        "Delete Glue table and database",
+        "Delete Glue crawler if created",
+        "Empty and delete S3 bucket"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "S3",
+          "Athena",
+          "Glue"
+        ]
+      }
+    },
+    {
+      "type": "lab",
+      "title": "Athena Query Optimization",
+      "objective": "Apply Athena best practices to optimize query performance and reduce costs through format selection, partitioning, and query tuning.",
+      "difficulty": "intermediate",
+      "estimated_time": "35-45 min",
+      "services": [
+        "Athena",
+        "S3",
+        "Glue"
+      ],
+      "prerequisites": [
+        "Data in S3 (preferably both CSV and Parquet versions)",
+        "Glue catalog tables"
+      ],
+      "requirements": [
+        "Create two versions of the same dataset: CSV and Parquet in S3",
+        "Create Glue tables for both formats",
+        "Run the same query on both and compare: execution time, data scanned",
+        "Add partitioning to the Parquet table and compare again",
+        "Test columnar benefits: query selecting 2 columns vs SELECT *",
+        "Use EXPLAIN to analyze query execution plans",
+        "Enable query result caching and test cache hits",
+        "Create a workgroup with data scanned limit for cost control"
+      ],
+      "hints": [
+        "Parquet typically scans 10-100x less data than CSV",
+        "Only SELECT columns you need - columnar formats benefit greatly",
+        "Use LIMIT for exploration, but it doesn't reduce data scanned",
+        "Workgroup limits prevent runaway query costs"
+      ],
+      "validation_criteria": [
+        "Parquet queries scan significantly less data than CSV",
+        "Partitioned queries scan less than non-partitioned",
+        "Column selection reduces data scanned in Parquet",
+        "EXPLAIN shows query execution details",
+        "Workgroup limit prevents exceeding threshold"
+      ],
+      "solution_overview": "Athena costs are based on data scanned. Optimize by: using columnar formats (Parquet/ORC), partitioning by filter columns, selecting only needed columns, and compressing data. These optimizations can reduce costs by 90%+ and improve query speed dramatically.",
+      "cleanup": [
+        "Delete Glue tables",
+        "Delete workgroup if created",
+        "Clean up S3 data"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Athena",
+          "S3",
+          "Glue"
+        ]
+      }
+    }
+  ],
+  "services": [
+    "Data Stores"
+  ]
+}

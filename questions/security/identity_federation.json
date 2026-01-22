@@ -1,0 +1,490 @@
+{
+  "topic": "Identity and Federation",
+  "category": "security",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is the effect of a Service Control Policy (SCP) that contains only Allow statements?",
+      "options": [
+        "It allows those actions and implicitly denies all others",
+        "It allows those actions but doesn't restrict anything else - SCPs are deny by default",
+        "It overrides all IAM policies in the account",
+        "It sets a permission boundary that limits what actions CAN be allowed by IAM policies"
+      ],
+      "answer": 3,
+      "explanation": "SCPs define guardrails - they set the maximum permissions available. An SCP with Allow statements specifies which actions CAN be allowed by IAM policies. Actions not in the SCP cannot be performed even if IAM policies allow them. SCPs don't grant permissions; they filter what's possible. The implicit deny removes permissions not explicitly allowed.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Organizations",
+          "SCPs"
+        ],
+        "domains": {
+          "SCS-C02": "domain_4",
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do SCPs apply to the management account of an AWS Organization?",
+      "options": [
+        "SCPs fully apply to the management account like any other account",
+        "Management account cannot have SCPs attached",
+        "SCPs do NOT affect users and roles in the management account",
+        "SCPs only apply to root user in the management account"
+      ],
+      "answer": 2,
+      "explanation": "SCPs do NOT affect users or roles in the management (master) account, even if SCPs are attached to the root or an OU containing the management account. This is a security consideration - the management account should have minimal workloads. Best practice is to use the management account only for organization management.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Organizations",
+          "SCPs"
+        ],
+        "domains": {
+          "SCS-C02": "domain_4",
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the inheritance model for SCPs in AWS Organizations?",
+      "options": [
+        "SCPs attached to parent OUs override SCPs on child OUs",
+        "Only SCPs attached directly to an account apply",
+        "Child OUs inherit SCPs and can add more permissions than the parent",
+        "SCPs are inherited down the hierarchy; effective permissions are the intersection of all SCPs from root to account"
+      ],
+      "answer": 3,
+      "explanation": "SCPs are inherited down the organization hierarchy. The effective permissions are the intersection (AND) of all SCPs from the root to the OU to the account. A child OU cannot grant more permissions than its parent allows. To perform an action, it must be allowed at every level of the hierarchy.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Organizations",
+          "SCPs"
+        ],
+        "domains": {
+          "SCS-C02": "domain_4",
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What happens if you remove the default FullAWSAccess SCP from an OU without attaching a replacement?",
+      "options": [
+        "All actions are denied for all accounts in that OU because there are no Allow statements",
+        "The SCP cannot be removed",
+        "Nothing - the OU inherits permissions from the parent",
+        "Only read actions are allowed"
+      ],
+      "answer": 0,
+      "explanation": "If no SCP is attached to an OU, there are no Allow statements, so all actions are implicitly denied. The FullAWSAccess SCP allows all actions and is attached by default. Before removing it, ensure you attach a replacement SCP that allows the actions you need, otherwise all accounts in that OU lose access to AWS services.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Organizations",
+          "SCPs"
+        ],
+        "domains": {
+          "SCS-C02": "domain_4",
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What are the AWS Directory Service options and when would you use each?",
+      "options": [
+        "Simple AD for Linux; Managed AD for Windows",
+        "AD Connector is the only option for hybrid environments",
+        "There is only one option: AWS Managed Microsoft AD",
+        "Simple AD for small workloads; AD Connector to proxy to on-premises AD; Managed Microsoft AD for full AD features in AWS"
+      ],
+      "answer": 3,
+      "explanation": "AWS offers three options: 1) Simple AD - Samba-based, for small workloads (<5000 users) without advanced AD features. 2) AD Connector - proxy to on-premises AD, no caching, requires connectivity to on-prem. 3) AWS Managed Microsoft AD - full Microsoft AD in AWS, supports trusts, can work standalone or with on-premises AD trust.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Directory Service"
+        ],
+        "domains": {
+          "SCS-C02": "domain_4",
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a trust relationship in AWS Directory Service and what does it enable?",
+      "options": [
+        "A connection between two VPCs",
+        "A relationship that allows users from one AD domain to access resources in another domain",
+        "An IAM role assumption pattern",
+        "A backup configuration for directory data"
+      ],
+      "answer": 1,
+      "explanation": "A trust relationship allows users in one Active Directory domain to authenticate and access resources in another trusted domain. AWS Managed Microsoft AD supports both one-way and two-way trusts with on-premises AD. This enables hybrid identity scenarios where on-premises users can access AWS resources using their existing credentials.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Directory Service"
+        ],
+        "domains": {
+          "SCS-C02": "domain_4",
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is AWS IAM Identity Center (formerly AWS SSO)?",
+      "options": [
+        "A replacement for IAM roles",
+        "A centralized service to manage SSO access to multiple AWS accounts and business applications",
+        "A VPN service for secure access",
+        "A service to create IAM users in bulk"
+      ],
+      "answer": 1,
+      "explanation": "IAM Identity Center provides centralized SSO access to multiple AWS accounts and business applications (Salesforce, Microsoft 365, etc.). It integrates with identity providers (AD, Okta, Azure AD) via SAML 2.0 or SCIM. Users sign in once and can access all assigned accounts/applications. It simplifies multi-account access management.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "IAM Identity Center"
+        ],
+        "domains": {
+          "SCS-C02": "domain_4",
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a permission set in IAM Identity Center?",
+      "options": [
+        "An SCP for SSO users",
+        "A collection of AWS accounts",
+        "A group of IAM users",
+        "A template that defines AWS permissions; when assigned to a user/group and account, it creates IAM roles"
+      ],
+      "answer": 3,
+      "explanation": "A permission set is a collection of IAM policies that define access permissions. When you assign a permission set to a user/group for specific AWS accounts, IAM Identity Center creates IAM roles in those accounts. Permission sets can use AWS managed policies, customer managed policies, or inline policies. They standardize access across accounts.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "IAM Identity Center"
+        ],
+        "domains": {
+          "SCS-C02": "domain_4",
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between identity-based policies and resource-based policies?",
+      "options": [
+        "Identity-based attach to users/roles/groups; resource-based attach to resources and specify who can access them",
+        "Identity-based policies only work within the same account",
+        "They are the same thing with different names",
+        "Resource-based policies are more restrictive"
+      ],
+      "answer": 0,
+      "explanation": "Identity-based policies are attached to IAM users, groups, or roles and specify what that identity can do. Resource-based policies are attached to resources (S3 buckets, SQS queues, KMS keys) and specify who can access that resource. Resource-based policies enable cross-account access without assuming a role (the principal keeps their identity).",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "IAM"
+        ],
+        "domains": {
+          "SCS-C02": "domain_4",
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "When granting cross-account access, what is the advantage of using resource-based policies over IAM roles?",
+      "options": [
+        "The principal retains their original permissions and identity; no need to give up permissions to assume a role",
+        "There is no advantage",
+        "Resource-based policies are more secure",
+        "Resource-based policies work in all regions"
+      ],
+      "answer": 0,
+      "explanation": "With resource-based policies, the principal (user/role from another account) keeps their original identity and permissions while accessing the resource. With role assumption, the principal gives up their original permissions and takes on only the role's permissions. Resource-based policies also don't require the principal to assume anything - simpler workflow.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "IAM"
+        ],
+        "domains": {
+          "SCS-C02": "domain_4",
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What identity sources can IAM Identity Center use?",
+      "options": [
+        "Built-in directory, Active Directory (AWS Managed or AD Connector), or external IdP via SAML 2.0",
+        "Only the built-in Identity Center directory",
+        "Only AWS Managed Microsoft AD",
+        "Only external SAML providers"
+      ],
+      "answer": 0,
+      "explanation": "IAM Identity Center supports three identity sources: 1) Built-in Identity Center directory (create users directly in IAM Identity Center), 2) Active Directory (AWS Managed Microsoft AD or AD Connector to on-premises), 3) External identity provider via SAML 2.0 (Okta, Azure AD, Ping, etc.). You can only have one identity source at a time.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "IAM Identity Center"
+        ],
+        "domains": {
+          "SCS-C02": "domain_4",
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is SCIM in the context of IAM Identity Center?",
+      "options": [
+        "A protocol for automatic user/group provisioning from external identity providers",
+        "A type of SCP",
+        "A security scanning tool",
+        "A compliance framework"
+      ],
+      "answer": 0,
+      "explanation": "SCIM (System for Cross-domain Identity Management) is an open standard for automating user provisioning. With SCIM, when you create/modify/delete users in your external IdP (Okta, Azure AD, etc.), those changes are automatically synchronized to IAM Identity Center. This eliminates manual user management in IAM Identity Center.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "IAM Identity Center"
+        ],
+        "domains": {
+          "SCS-C02": "domain_4"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company with 50 AWS accounts wants to prevent any account from launching EC2 instances in unapproved regions. Only us-east-1 and eu-west-1 are approved. This must be enforced organization-wide and individual accounts should not be able to override it.",
+      "requirements": [
+        "Prevent EC2 launches in unapproved regions",
+        "Organization-wide enforcement",
+        "Cannot be overridden by account admins",
+        "Allow us-east-1 and eu-west-1 only"
+      ],
+      "solution": "Create an **SCP** with a Deny statement for EC2 RunInstances when the region is NOT in the approved list. Attach it to the Root of the organization. Use a condition key like `aws:RequestedRegion` with StringNotEquals for the allowed regions. SCPs cannot be overridden by account-level IAM policies.",
+      "key_points": [
+        "SCPs are guardrails that cannot be overridden by IAM policies",
+        "Use Deny statements with NotEquals condition for region restrictions",
+        "Attach to Root to apply organization-wide",
+        "Consider excluding break-glass or admin accounts if needed",
+        "Test in a development OU before applying to production"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Organizations",
+          "SCPs"
+        ],
+        "domains": {
+          "SCS-C02": "domain_4",
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company is migrating to AWS and wants employees to use their existing corporate Active Directory credentials to access AWS accounts. They need SSO to multiple AWS accounts and some SaaS applications. The corporate AD is on-premises.",
+      "requirements": [
+        "Use existing on-premises AD credentials",
+        "SSO to multiple AWS accounts",
+        "SSO to SaaS applications",
+        "Centralized access management"
+      ],
+      "solution": "Set up **IAM Identity Center** with **AD Connector** pointing to the on-premises Active Directory (requires Direct Connect or VPN connectivity). Configure permission sets for different access levels and assign them to AD groups for specific AWS accounts. Add SAML-based applications for SaaS SSO. Alternatively, establish a trust between on-premises AD and **AWS Managed Microsoft AD**, then use that as the identity source.",
+      "key_points": [
+        "AD Connector requires network connectivity to on-premises AD",
+        "AD Connector doesn't cache credentials - relies on on-premises AD availability",
+        "Permission sets define what users can do in assigned accounts",
+        "IAM Identity Center creates IAM roles in target accounts automatically",
+        "For higher availability, consider AWS Managed Microsoft AD with trust relationship"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "IAM Identity Center",
+          "Directory Service",
+          "AD Connector"
+        ],
+        "domains": {
+          "SCS-C02": "domain_4",
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company has a centralized logging account where all accounts send CloudTrail logs to a shared S3 bucket. Application accounts need write access to deliver logs, but only the security team in the logging account should read the logs.",
+      "requirements": [
+        "Multiple accounts can write logs to S3 bucket",
+        "Only security team can read logs",
+        "Logs stored in central logging account",
+        "Cross-account access required"
+      ],
+      "solution": "Use an **S3 bucket policy** (resource-based policy) on the logging bucket. Grant `s3:PutObject` to CloudTrail service principal from member accounts. Restrict `s3:GetObject` to the security team's IAM role in the logging account. The bucket policy handles cross-account writes; IAM policies in the logging account control read access.",
+      "key_points": [
+        "S3 bucket policies enable cross-account access without role assumption",
+        "CloudTrail can write directly to a bucket in another account via bucket policy",
+        "Separate write (application accounts) from read (security team) permissions",
+        "Use aws:SourceAccount condition to limit which accounts can write",
+        "Consider S3 Object Lock for log immutability"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "S3",
+          "IAM",
+          "CloudTrail"
+        ],
+        "domains": {
+          "SCS-C02": "domain_4",
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A financial services company needs to run Windows workloads on EC2 that require Group Policy Objects (GPOs) and must join an Active Directory domain. They also need seamless authentication between AWS workloads and on-premises AD resources.",
+      "requirements": [
+        "EC2 instances join AD domain",
+        "Group Policy Objects for Windows management",
+        "Seamless authentication between AWS and on-premises",
+        "High availability for directory services"
+      ],
+      "solution": "Deploy **AWS Managed Microsoft AD** in AWS with Multi-AZ deployment for high availability. Establish a **two-way trust** with the on-premises Active Directory domain. Join EC2 Windows instances to the AWS Managed AD domain. Users can authenticate with on-premises credentials due to the trust, and GPOs can be applied from either domain.",
+      "key_points": [
+        "AWS Managed Microsoft AD runs real Microsoft AD, supports GPOs",
+        "Two-way trust enables authentication in both directions",
+        "One-way trust if you only need on-premises users to access AWS",
+        "Managed AD is deployed across two AZs for high availability",
+        "Use AD Connector only if you don't need AD features in AWS (just proxy)"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Directory Service",
+          "EC2"
+        ],
+        "domains": {
+          "SCS-C02": "domain_4",
+          "SAP-C02": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Can SCPs restrict the root user of a member account?",
+      "options": [
+        "No, SCPs never apply to root users",
+        "Only for specific services",
+        "Yes, SCPs restrict all principals in member accounts including the root user",
+        "Only Deny statements apply to root users"
+      ],
+      "answer": 2,
+      "explanation": "SCPs apply to ALL principals in member accounts, including the root user. This is a key security feature - you can use SCPs to restrict what even the root user can do in member accounts. However, SCPs do NOT affect the root user (or any user) in the management account.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "Organizations",
+          "SCPs"
+        ],
+        "domains": {
+          "SCS-C02": "domain_4",
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which AWS services support resource-based policies?",
+      "options": [
+        "S3, SQS, SNS, KMS, Lambda, API Gateway, Secrets Manager, and others (but not all services)",
+        "Only S3 and IAM",
+        "All AWS services",
+        "Only services that support cross-account access"
+      ],
+      "answer": 0,
+      "explanation": "Resource-based policies are supported by many services including S3 (bucket policies), SQS, SNS, Lambda, KMS, Secrets Manager, API Gateway, ECR, Glacier, and others. However, not all services support resource-based policies. For services that don't (like DynamoDB tables, EC2 instances), use IAM roles for cross-account access.",
+      "tags": {
+        "exams": [
+          "SCS-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "IAM"
+        ],
+        "domains": {
+          "SCS-C02": "domain_4",
+          "SAP-C02": "domain_1"
+        }
+      }
+    }
+  ]
+}

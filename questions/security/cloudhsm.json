@@ -1,0 +1,277 @@
+{
+  "topic": "AWS CloudHSM",
+  "exam": "security",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is AWS CloudHSM?",
+      "options": [
+        "A dedicated hardware security module (HSM) for cryptographic operations",
+        "A software encryption service",
+        "A key management service",
+        "A secrets storage service"
+      ],
+      "answer": 0,
+      "explanation": "CloudHSM provides dedicated, single-tenant HSM appliances in AWS for cryptographic key storage and operations, offering full control over keys.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "CloudHSM"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does CloudHSM differ from KMS?",
+      "options": [
+        "CloudHSM is free",
+        "KMS is single-tenant",
+        "CloudHSM is single-tenant with full key control; KMS is multi-tenant and AWS-managed",
+        "No difference"
+      ],
+      "answer": 2,
+      "explanation": "CloudHSM provides dedicated HSMs where you control all keys (AWS cannot access them). KMS is a managed service where AWS manages the HSMs and you manage keys through policies.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "CloudHSM"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What compliance standards does CloudHSM help meet?",
+      "options": [
+        "None",
+        "FIPS 140-2 Level 3, PCI DSS, HIPAA, and others requiring HSM-level security",
+        "Only ISO 27001",
+        "Only SOC 2"
+      ],
+      "answer": 1,
+      "explanation": "CloudHSM is FIPS 140-2 Level 3 certified and helps meet compliance requirements for PCI DSS, HIPAA, and regulations requiring tamper-evident HSMs.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "CloudHSM"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Who manages the keys in CloudHSM?",
+      "options": [
+        "A third party manages keys",
+        "Keys are shared with AWS",
+        "You have exclusive control; AWS cannot access or recover your keys",
+        "AWS manages all keys"
+      ],
+      "answer": 2,
+      "explanation": "You have exclusive control over CloudHSM keys. AWS has no access to your keys and cannot recover them if you lose your credentials.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "CloudHSM"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a CloudHSM cluster?",
+      "options": [
+        "A single HSM",
+        "Multiple HSMs that sync keys for high availability",
+        "A VPC configuration",
+        "A group of EC2 instances"
+      ],
+      "answer": 1,
+      "explanation": "A CloudHSM cluster contains multiple HSMs across AZs that automatically synchronize keys and provide high availability and redundancy.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "CloudHSM"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do applications connect to CloudHSM?",
+      "options": [
+        "Via ENIs in your VPC using CloudHSM client and PKCS#11/JCE/OpenSSL libraries",
+        "Via S3",
+        "Via AWS API only",
+        "Via public internet"
+      ],
+      "answer": 0,
+      "explanation": "CloudHSM deploys ENIs in your VPC. Applications use the CloudHSM client with industry-standard APIs (PKCS#11, JCE, OpenSSL) to perform cryptographic operations.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "CloudHSM"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the CloudHSM custom key store in KMS?",
+      "options": [
+        "A separate CloudHSM service",
+        "A key import feature",
+        "A key export feature",
+        "A feature that lets KMS use CloudHSM as the backing store for CMKs"
+      ],
+      "answer": 3,
+      "explanation": "KMS custom key stores let you create CMKs backed by CloudHSM, combining KMS ease of use with CloudHSM's dedicated HSMs for key storage.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "CloudHSM"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What happens if all HSMs in a cluster fail?",
+      "options": [
+        "Keys are automatically recreated",
+        "AWS recovers keys automatically",
+        "Keys are stored in S3",
+        "Keys are lost unless you have backups; you must restore from backup"
+      ],
+      "answer": 3,
+      "explanation": "You are responsible for CloudHSM backups. If all HSMs fail without backups, keys are lost. CloudHSM automatically creates encrypted backups that you can restore.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "CloudHSM"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A financial services company needs HSM-level security for cryptographic operations with FIPS 140-2 Level 3 compliance.",
+      "requirements": [
+        "FIPS 140-2 Level 3",
+        "Dedicated HSM",
+        "High availability",
+        "Full key control"
+      ],
+      "solution": "Deploy a **CloudHSM cluster** with HSMs in multiple AZs. Initialize the cluster and create the crypto officer user. Deploy applications using PKCS#11 or JCE libraries to connect via VPC ENIs.",
+      "key_points": [
+        "CloudHSM is FIPS 140-2 Level 3 certified",
+        "Multi-AZ cluster for high availability",
+        "You have exclusive key control",
+        "Use industry-standard crypto APIs"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "CloudHSM"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company wants to use KMS for ease of integration but requires dedicated HSMs for regulatory compliance.",
+      "requirements": [
+        "KMS API compatibility",
+        "Dedicated HSM backing",
+        "AWS service integration",
+        "Regulatory compliance"
+      ],
+      "solution": "Create a **KMS custom key store** backed by a CloudHSM cluster. Create CMKs in the custom key store. Use these CMKs with AWS services like S3, EBS, and RDS that integrate with KMS.",
+      "key_points": [
+        "Custom key store combines KMS with CloudHSM",
+        "CMKs stored in dedicated HSMs",
+        "Works with all KMS-integrated services",
+        "Maintains FIPS 140-2 Level 3 compliance"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "CloudHSM"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An organization needs to offload TLS/SSL processing from web servers using HSM-stored private keys.",
+      "requirements": [
+        "SSL/TLS offloading",
+        "Private keys in HSM",
+        "High performance",
+        "Integration with web servers"
+      ],
+      "solution": "Deploy **CloudHSM cluster** and generate or import SSL private keys. Configure web servers (Apache, Nginx) to use the **CloudHSM OpenSSL engine** for TLS operations. Keys never leave the HSM.",
+      "key_points": [
+        "OpenSSL engine enables web server integration",
+        "Private keys stored securely in HSM",
+        "Cryptographic operations happen in HSM",
+        "Supports high-throughput TLS"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "CloudHSM"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "CloudHSM"
+  ]
+}

@@ -1,0 +1,389 @@
+{
+  "topic": "Tagging & Cost Visibility",
+  "exam": "architect",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is the purpose of AWS cost allocation tags?",
+      "options": [
+        "To automatically scale resources",
+        "To encrypt data",
+        "To secure resources",
+        "To categorize and track AWS costs by business dimensions"
+      ],
+      "answer": 3,
+      "explanation": "Cost allocation tags allow you to categorize resources (e.g., by project, team, environment) and track costs in Cost Explorer and Cost and Usage Reports. Tags must be activated in the Billing console.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Tagging Cost Visibility"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between user-defined and AWS-generated cost allocation tags?",
+      "options": [
+        "User-defined are free; AWS-generated cost extra",
+        "There is no difference",
+        "User-defined you create; AWS-generated are automatically created by AWS (e.g., aws:createdBy)",
+        "AWS-generated are more detailed"
+      ],
+      "answer": 2,
+      "explanation": "User-defined tags are custom tags you apply to resources. AWS-generated tags are created automatically by AWS services (prefixed with 'aws:'). Both must be activated for cost allocation.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Tagging Cost Visibility"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which AWS service provides granular cost and usage data that can be queried with Athena?",
+      "options": [
+        "AWS Budgets",
+        "AWS Cost Explorer",
+        "AWS Cost and Usage Reports (CUR)",
+        "AWS Trusted Advisor"
+      ],
+      "answer": 2,
+      "explanation": "Cost and Usage Reports provide the most detailed cost data, delivered to S3. You can query CUR data with Athena, visualize with QuickSight, or integrate with custom tools for advanced analysis.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Tagging Cost Visibility"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What does AWS Budgets allow you to do?",
+      "options": [
+        "Only view historical costs",
+        "Negotiate AWS pricing",
+        "Automatically reduce spending",
+        "Set custom cost and usage budgets with alerts and automated actions"
+      ],
+      "answer": 3,
+      "explanation": "AWS Budgets lets you set custom budgets for cost, usage, Reserved Instance utilization, and Savings Plans coverage. You can configure alerts and automated actions (like stopping EC2 instances) when thresholds are exceeded.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Tagging Cost Visibility"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which service automatically detects unusual spending patterns?",
+      "options": [
+        "AWS Budgets",
+        "AWS Cost Anomaly Detection",
+        "AWS Trusted Advisor",
+        "AWS Cost Explorer"
+      ],
+      "answer": 1,
+      "explanation": "AWS Cost Anomaly Detection uses machine learning to identify unusual spending patterns. It can monitor by service, account, cost allocation tag, or cost category and sends alerts via SNS or email.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Tagging Cost Visibility"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What are AWS Cost Categories used for?",
+      "options": [
+        "Defining IAM permissions",
+        "Creating S3 storage classes",
+        "Categorizing EC2 instance types",
+        "Grouping costs using rule-based logic for organizational reporting"
+      ],
+      "answer": 3,
+      "explanation": "Cost Categories allow you to group costs using rules based on dimensions like accounts, tags, services, or charge types. They enable organizational cost reporting (e.g., by business unit) in Cost Explorer.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Tagging Cost Visibility"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How many tags can be applied to most AWS resources?",
+      "options": [
+        "50",
+        "20",
+        "Unlimited",
+        "10"
+      ],
+      "answer": 0,
+      "explanation": "Most AWS resources support up to 50 user-defined tags. Some resources may have different limits. AWS-generated tags (aws:* prefix) don't count against this limit.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Tagging Cost Visibility"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which AWS Organizations feature can enforce tagging policies across accounts?",
+      "options": [
+        "Service Control Policies (SCPs)",
+        "Tag Policies",
+        "Backup Policies",
+        "AI Services Opt-out Policies"
+      ],
+      "answer": 1,
+      "explanation": "Tag Policies define rules for tag keys and allowed values across your organization. They can standardize tags and report on non-compliant resources, but don't enforce at resource creation (use SCPs for that).",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Tagging Cost Visibility"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of AWS Resource Groups?",
+      "options": [
+        "To organize resources that share common tags for viewing and automation",
+        "To create cost budgets",
+        "To share resources across accounts",
+        "To encrypt resources"
+      ],
+      "answer": 0,
+      "explanation": "Resource Groups let you organize resources by tags or CloudFormation stacks. You can view grouped resources together and perform actions on them using Systems Manager.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Tagging Cost Visibility"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which service helps identify untagged resources?",
+      "options": [
+        "AWS Inspector",
+        "AWS Config with required-tags rule",
+        "AWS CloudTrail",
+        "AWS Shield"
+      ],
+      "answer": 1,
+      "explanation": "AWS Config with the 'required-tags' managed rule identifies resources missing required tags. You can also use Tag Editor in Resource Groups to find and bulk-tag untagged resources.",
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Tagging Cost Visibility"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company wants to track AWS costs by project, environment, and team to enable accurate chargeback to business units.",
+      "requirements": [
+        "Chargeback by business dimensions",
+        "Consistent tagging",
+        "Automated reporting"
+      ],
+      "solution": "Define a **tagging strategy** with mandatory tags (Project, Environment, Team, CostCenter). Use **Tag Policies** in Organizations to standardize. Activate tags for **cost allocation** and use **Cost Categories** to group by business unit. Report via **Cost Explorer** or **CUR + QuickSight**.",
+      "key_points": [
+        "Define mandatory tags in a tagging standard",
+        "Tag Policies standardize tag keys/values",
+        "Activate tags in Billing for cost allocation",
+        "Cost Categories enable business unit grouping"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Tagging Cost Visibility"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A team wants to be alerted when monthly spending exceeds budget and automatically stop non-critical development resources.",
+      "requirements": [
+        "Budget alerts",
+        "Automated cost control",
+        "Protect production resources"
+      ],
+      "solution": "Create **AWS Budgets** with cost thresholds for development accounts. Configure **Budget Actions** to stop EC2 instances tagged as non-critical when 100% of budget is reached. Use **SCPs** to prevent budget action bypass.",
+      "key_points": [
+        "Budgets support automated actions",
+        "Tag resources to identify non-critical workloads",
+        "Use IAM policies to control which resources actions affect",
+        "Test budget actions in non-production first"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Tagging Cost Visibility"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "Finance needs detailed cost analysis by service, resource, and time period, with the ability to run custom queries.",
+      "requirements": [
+        "Granular cost data",
+        "Custom queries",
+        "Historical analysis"
+      ],
+      "solution": "Enable **Cost and Usage Reports (CUR)** with hourly granularity and resource IDs. Deliver to **S3** and query with **Amazon Athena**. Visualize with **QuickSight** dashboards for interactive analysis.",
+      "key_points": [
+        "CUR provides the most detailed cost data",
+        "Include resource IDs for per-resource analysis",
+        "Athena enables SQL queries on cost data",
+        "QuickSight enables self-service dashboards"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Tagging Cost Visibility"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "Unexpected charges appeared on the bill from a service the team didn't know was being used. They want proactive alerts for unusual spending.",
+      "requirements": [
+        "Detect unusual spending",
+        "Proactive alerts",
+        "Root cause identification"
+      ],
+      "solution": "Enable **AWS Cost Anomaly Detection** with monitors for each service and account. Configure **SNS alerts** with root cause analysis. Review anomalies in the **Cost Explorer** anomaly detection view.",
+      "key_points": [
+        "ML-based detection adapts to spending patterns",
+        "Alerts include root cause analysis",
+        "Create monitors by service, account, or tag",
+        "Set alert thresholds to reduce noise"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Tagging Cost Visibility"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An organization with 100+ accounts needs to ensure all resources are tagged according to company policy and identify non-compliant resources.",
+      "requirements": [
+        "Enforce tagging standards",
+        "Identify untagged resources",
+        "Organization-wide compliance"
+      ],
+      "solution": "Create **Tag Policies** in AWS Organizations with required tags and allowed values. Use **AWS Config** with the 'required-tags' rule to identify non-compliant resources. Use **Tag Editor** for bulk remediation. Consider **SCPs** to deny resource creation without required tags.",
+      "key_points": [
+        "Tag Policies define the standard; Config enforces",
+        "Tag Editor enables bulk tagging",
+        "SCPs can prevent untagged resource creation",
+        "Report on compliance with Config aggregator"
+      ],
+      "tags": {
+        "exams": [
+          "SAP-C02",
+          "SOA-C02"
+        ],
+        "services": [
+          "Tagging Cost Visibility"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Tagging Cost Visibility"
+  ]
+}

@@ -1,0 +1,637 @@
+{
+  "topic": "Data Ingestion & Transformation",
+  "exam": "data",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "Which AWS service is best suited for ingesting real-time streaming data from thousands of IoT devices?",
+      "options": [
+        "Amazon S3",
+        "Amazon Kinesis Data Streams",
+        "Amazon RDS",
+        "AWS Glue"
+      ],
+      "answer": 1,
+      "explanation": "Kinesis Data Streams is designed for real-time streaming data ingestion at scale. It can handle thousands of data producers and provides millisecond latency for data availability.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Ingestion Transformation"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the primary difference between Amazon Kinesis Data Streams and Amazon Kinesis Data Firehose?",
+      "options": [
+        "Firehose automatically delivers data to destinations; Data Streams requires custom consumers",
+        "Firehose provides exactly-once delivery; Data Streams does not",
+        "Data Streams is serverless; Firehose requires capacity planning",
+        "Data Streams only supports S3 as a destination"
+      ],
+      "answer": 0,
+      "explanation": "Kinesis Data Firehose is a fully managed delivery service that automatically batches, compresses, and delivers data to destinations like S3, Redshift, or OpenSearch. Data Streams requires you to build custom consumers using KCL or Lambda.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Ingestion Transformation"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which service should you use to capture and replicate ongoing changes from an on-premises Oracle database to Amazon S3?",
+      "options": [
+        "Amazon AppFlow",
+        "AWS Database Migration Service (DMS) with CDC",
+        "AWS DataSync",
+        "AWS Transfer Family"
+      ],
+      "answer": 1,
+      "explanation": "AWS DMS with Change Data Capture (CDC) can continuously replicate ongoing changes from source databases to targets like S3, enabling near real-time data lake ingestion.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Ingestion Transformation"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the maximum retention period for Amazon Kinesis Data Streams?",
+      "options": [
+        "7 days",
+        "Unlimited",
+        "24 hours",
+        "365 days"
+      ],
+      "answer": 3,
+      "explanation": "Kinesis Data Streams supports a maximum retention period of 365 days (extended retention). Default is 24 hours, and standard extended retention is up to 7 days.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Ingestion Transformation"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which AWS Glue feature automatically infers schema and populates the Data Catalog?",
+      "options": [
+        "Glue Crawlers",
+        "Glue DataBrew",
+        "Glue Workflows",
+        "Glue ETL Jobs"
+      ],
+      "answer": 0,
+      "explanation": "Glue Crawlers scan data sources, infer schemas, and automatically create or update table definitions in the Glue Data Catalog.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Ingestion Transformation"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What does 'replayability' mean in the context of data ingestion pipelines?",
+      "options": [
+        "The ability to reverse data transformations",
+        "The ability to reprocess historical data from a specific point in time",
+        "The ability to duplicate data across regions",
+        "The ability to delete and recreate pipelines"
+      ],
+      "answer": 1,
+      "explanation": "Replayability refers to the ability to reprocess data from a specific point in time, which is crucial for recovering from failures, testing changes, or recomputing results with updated logic.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Ingestion Transformation"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which service is used to ingest data from SaaS applications like Salesforce, ServiceNow, and Slack into AWS?",
+      "options": [
+        "Amazon EventBridge",
+        "AWS DMS",
+        "Amazon Kinesis",
+        "AWS AppFlow"
+      ],
+      "answer": 3,
+      "explanation": "Amazon AppFlow is a fully managed integration service that enables secure data transfer between SaaS applications and AWS services like S3 and Redshift.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Ingestion Transformation"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a stateless data transaction?",
+      "options": [
+        "A transaction that requires a persistent connection",
+        "A transaction that uses session tokens",
+        "A transaction that processes each request independently without relying on previous requests",
+        "A transaction that maintains context between requests"
+      ],
+      "answer": 2,
+      "explanation": "Stateless transactions process each request independently without storing session information. This enables better scalability and fault tolerance in distributed systems.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Ingestion Transformation"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which method should you use to invoke a Lambda function directly from Kinesis Data Streams?",
+      "options": [
+        "Kinesis Data Firehose transformation",
+        "Amazon EventBridge rule",
+        "Event Source Mapping",
+        "SNS subscription"
+      ],
+      "answer": 2,
+      "explanation": "Event Source Mapping allows Lambda to poll Kinesis Data Streams and automatically invoke your function with batches of records. This is the native integration method.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Ingestion Transformation"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of fan-out in streaming data architectures?",
+      "options": [
+        "Distributing data from one source to multiple consumers",
+        "Reducing the number of shards",
+        "Combining multiple streams into one",
+        "Compressing data for storage"
+      ],
+      "answer": 0,
+      "explanation": "Fan-out distributes data from a single source to multiple downstream consumers or applications. Kinesis Enhanced Fan-Out provides dedicated throughput for each consumer.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Ingestion Transformation"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which AWS Glue job type is optimized for streaming ETL?",
+      "options": [
+        "Spark Streaming",
+        "Ray",
+        "Python Shell",
+        "Spark"
+      ],
+      "answer": 0,
+      "explanation": "AWS Glue Spark Streaming jobs can process data continuously from streaming sources like Kinesis and Kafka, enabling near real-time ETL pipelines.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Ingestion Transformation"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the recommended approach to handle API rate limits when ingesting data?",
+      "options": [
+        "Increase API timeout values",
+        "Implement exponential backoff with jitter",
+        "Disable retry logic",
+        "Use synchronous API calls only"
+      ],
+      "answer": 1,
+      "explanation": "Exponential backoff with jitter is the recommended pattern for handling rate limits. It progressively increases wait times between retries while adding randomness to prevent thundering herd problems.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Ingestion Transformation"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which data format provides the best query performance and compression for analytical workloads in AWS?",
+      "options": [
+        "JSON",
+        "CSV",
+        "Apache Parquet",
+        "XML"
+      ],
+      "answer": 2,
+      "explanation": "Apache Parquet is a columnar format that provides excellent compression and query performance for analytical workloads. It's the recommended format for data lakes and services like Athena and Redshift Spectrum.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Ingestion Transformation"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the primary benefit of using AWS Step Functions over Lambda for orchestrating data pipelines?",
+      "options": [
+        "Built-in state management, error handling, and visual workflow",
+        "Faster execution speed",
+        "Support for more programming languages",
+        "Lower cost per execution"
+      ],
+      "answer": 0,
+      "explanation": "Step Functions provides built-in state management, error handling, retries, and a visual workflow designer. It's ideal for complex, multi-step data pipelines that need coordination and visibility.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Ingestion Transformation"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which service provides managed Apache Kafka for streaming data?",
+      "options": [
+        "Amazon MQ",
+        "Amazon Kinesis",
+        "Amazon SQS",
+        "Amazon MSK"
+      ],
+      "answer": 3,
+      "explanation": "Amazon Managed Streaming for Apache Kafka (MSK) is a fully managed service for running Apache Kafka. It handles cluster provisioning, patching, and monitoring.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Ingestion Transformation"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of DynamoDB Streams in data ingestion?",
+      "options": [
+        "To backup DynamoDB tables",
+        "To replicate tables across regions",
+        "To capture item-level changes for downstream processing",
+        "To improve query performance"
+      ],
+      "answer": 2,
+      "explanation": "DynamoDB Streams captures item-level changes (inserts, updates, deletes) in near real-time, enabling CDC patterns for downstream analytics, replication, or event-driven architectures.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Ingestion Transformation"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which scheduling service is best for triggering AWS Glue jobs on a cron schedule?",
+      "options": [
+        "Amazon EventBridge Scheduler",
+        "AWS Lambda",
+        "AWS Step Functions",
+        "Amazon SQS"
+      ],
+      "answer": 0,
+      "explanation": "Amazon EventBridge Scheduler (formerly CloudWatch Events) can trigger Glue jobs, Lambda functions, and other AWS services on cron or rate-based schedules.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Ingestion Transformation"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between batch and micro-batch processing?",
+      "options": [
+        "Batch is faster than micro-batch",
+        "Batch uses streaming; micro-batch uses files",
+        "Micro-batch processes smaller, more frequent batches for near real-time results",
+        "They are the same concept"
+      ],
+      "answer": 2,
+      "explanation": "Micro-batch processing handles smaller data sets at more frequent intervals (seconds to minutes) compared to traditional batch (hours to days), providing near real-time analytics while maintaining batch processing benefits.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Ingestion Transformation"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which AWS service is commonly used to create data APIs for external consumption?",
+      "options": [
+        "Amazon CloudFront",
+        "Both A and B",
+        "AWS AppSync",
+        "Amazon API Gateway"
+      ],
+      "answer": 1,
+      "explanation": "Both API Gateway (REST/HTTP APIs) and AppSync (GraphQL APIs) can be used to create data APIs. API Gateway integrates with Lambda, while AppSync can directly query DynamoDB, RDS, and other data sources.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Ingestion Transformation"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of S3 Event Notifications in data pipelines?",
+      "options": [
+        "To compress objects automatically",
+        "To replicate objects across regions",
+        "To trigger downstream processing when objects are created or deleted",
+        "To encrypt objects at rest"
+      ],
+      "answer": 2,
+      "explanation": "S3 Event Notifications can trigger Lambda functions, SQS queues, SNS topics, or EventBridge when objects are created, deleted, or restored, enabling event-driven data pipelines.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Ingestion Transformation"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A retail company needs to ingest clickstream data from their website in real-time for personalization. They expect 50,000 events per second during peak hours and need data available for analytics within 1 minute.",
+      "requirements": [
+        "Handle 50,000 events/second",
+        "Sub-minute latency to analytics",
+        "Cost-effective solution",
+        "Automatic scaling"
+      ],
+      "solution": "Use **Amazon Kinesis Data Streams** with on-demand capacity mode to ingest clickstream events. Configure **Kinesis Data Firehose** to buffer and deliver data to **S3** in Parquet format with a 60-second buffer interval. Use **AWS Glue** crawlers to update the Data Catalog, enabling queries via **Athena**.",
+      "key_points": [
+        "Kinesis on-demand mode handles variable throughput without capacity planning",
+        "Firehose handles format conversion (JSON to Parquet) and delivery",
+        "60-second buffer provides sub-minute latency",
+        "Parquet format optimizes query performance and storage costs"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Ingestion Transformation"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A financial services company needs to migrate transaction data from an on-premises PostgreSQL database to Amazon Redshift. They require zero downtime and ongoing replication of changes.",
+      "requirements": [
+        "Zero downtime migration",
+        "Continuous replication of changes",
+        "Data validation",
+        "Minimal impact on source database"
+      ],
+      "solution": "Use **AWS Database Migration Service (DMS)** with CDC enabled. Create a replication instance, configure source and target endpoints, and create a migration task with 'full load plus CDC' option. Enable **DMS validation** to ensure data integrity. Use **Redshift** as the target with appropriate distribution and sort keys.",
+      "key_points": [
+        "DMS CDC captures ongoing changes from PostgreSQL WAL",
+        "Full load + CDC ensures no data loss during migration",
+        "DMS validation compares source and target row counts",
+        "Consider using DMS Serverless for variable workloads"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Ingestion Transformation"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A media company needs to process video metadata from multiple SaaS applications (Salesforce for customer data, Zendesk for support tickets) and combine it with internal data in S3 for unified analytics.",
+      "requirements": [
+        "Secure SaaS data transfer",
+        "Scheduled and on-demand ingestion",
+        "Data transformation before loading",
+        "Centralized data lake"
+      ],
+      "solution": "Use **Amazon AppFlow** to connect to Salesforce and Zendesk with scheduled flows. Configure data transformation rules within AppFlow to filter and map fields. Deliver data to **S3** in the data lake. Use **AWS Glue** ETL jobs to join SaaS data with existing S3 data and create unified datasets.",
+      "key_points": [
+        "AppFlow provides native connectors for 50+ SaaS applications",
+        "Built-in transformations reduce need for custom ETL",
+        "Private connectivity via PrivateLink for sensitive data",
+        "Glue jobs can join data from multiple sources"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Ingestion Transformation"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An IoT platform processes sensor data from 100,000 devices. The data needs real-time anomaly detection, with alerts sent within seconds of detecting issues. Historical data must be stored for batch analytics.",
+      "requirements": [
+        "Real-time anomaly detection",
+        "Sub-second alerting",
+        "Long-term storage for analytics",
+        "Cost-effective at scale"
+      ],
+      "solution": "Ingest data via **Amazon Kinesis Data Streams**. Use **Lambda** with event source mapping for real-time anomaly detection and **SNS** for alerting. In parallel, use **Kinesis Data Firehose** to deliver data to **S3** for long-term storage. Use **Athena** or **EMR** for batch analytics.",
+      "key_points": [
+        "Lambda event source mapping provides serverless stream processing",
+        "Parallel consumption: Lambda for real-time, Firehose for storage",
+        "Enhanced fan-out provides dedicated throughput per consumer",
+        "S3 Intelligent-Tiering optimizes storage costs over time"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Ingestion Transformation"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A data engineering team needs to orchestrate a complex ETL pipeline that extracts data from multiple sources, transforms it with dependencies, and loads it into a data warehouse. The pipeline must handle failures gracefully and provide visibility into job status.",
+      "requirements": [
+        "Multi-step workflow with dependencies",
+        "Error handling and retries",
+        "Job status visibility",
+        "Parallel execution where possible"
+      ],
+      "solution": "Use **AWS Step Functions** to orchestrate the pipeline. Define parallel states for independent extractions, then use sequential states for dependent transformations. Configure retry policies with exponential backoff. Use **CloudWatch** for monitoring and **SNS** for failure notifications. Alternatively, use **Amazon MWAA** (Managed Airflow) for teams familiar with Airflow DAGs.",
+      "key_points": [
+        "Step Functions provides visual workflow and built-in error handling",
+        "Parallel states enable concurrent execution",
+        "Express Workflows for high-volume, short-duration workloads",
+        "MWAA is better for complex DAGs with many dependencies"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Ingestion Transformation"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company is experiencing throttling when reading from a DynamoDB table that feeds their analytics pipeline. The table has a hot partition key, and they need to smooth out the read pattern.",
+      "requirements": [
+        "Reduce throttling",
+        "Maintain data freshness",
+        "Minimal application changes",
+        "Cost-effective solution"
+      ],
+      "solution": "Enable **DynamoDB Streams** to capture changes instead of polling the table directly. Process the stream with **Lambda** to write to a **Kinesis Data Stream** for buffering. This decouples the analytics workload from the operational table and provides natural rate smoothing.",
+      "key_points": [
+        "DynamoDB Streams provides ordered change events without table polling",
+        "Kinesis acts as a buffer between DynamoDB and consumers",
+        "Consider DAX for read-heavy workloads on the table itself",
+        "Redesigning partition keys may be needed for long-term fix"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Ingestion Transformation"
+        ],
+        "domains": {
+          "DEA-C01": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Ingestion Transformation"
+  ]
+}

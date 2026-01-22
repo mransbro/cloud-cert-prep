@@ -1,0 +1,640 @@
+{
+  "topic": "High-Performing Architectures",
+  "category": "associate",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "Which EC2 instance family is optimized for compute-intensive workloads like batch processing and gaming servers?",
+      "options": [
+        "T family (burstable)",
+        "I family (storage optimized)",
+        "R family (memory optimized)",
+        "C family (compute optimized)"
+      ],
+      "answer": 3,
+      "explanation": "C family instances (C5, C6i, C7g) are compute optimized with high CPU-to-memory ratio. They're ideal for batch processing, gaming, scientific modeling, and CPU-intensive applications. R family is for memory-intensive workloads, T family for variable workloads, and I family for storage-intensive workloads.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "EC2"
+        ],
+        "domains": {
+          "SAA-C03": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which EC2 instance family should you choose for in-memory databases like Redis or SAP HANA?",
+      "options": [
+        "M family (general purpose)",
+        "T family (burstable)",
+        "C family (compute optimized)",
+        "R family (memory optimized)"
+      ],
+      "answer": 3,
+      "explanation": "R family instances (R5, R6i, R7g) are memory optimized with high memory-to-CPU ratio. They're ideal for in-memory databases, real-time big data analytics, and memory-intensive applications. X family provides even more memory for extreme workloads like SAP HANA.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "EC2"
+        ],
+        "domains": {
+          "SAA-C03": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the key advantage of EBS gp3 volumes over gp2?",
+      "options": [
+        "gp3 allows independent provisioning of IOPS and throughput regardless of volume size",
+        "gp3 doesn't support encryption",
+        "gp3 is only for large volumes",
+        "gp2 is faster than gp3"
+      ],
+      "answer": 0,
+      "explanation": "gp3 decouples IOPS and throughput from volume size. You can provision up to 16,000 IOPS and 1,000 MB/s regardless of volume size. gp2 ties performance to size (3 IOPS per GB). gp3 is also 20% cheaper at baseline. Both support encryption.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "EBS"
+        ],
+        "domains": {
+          "SAA-C03": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "When should you use io2 Block Express volumes instead of gp3?",
+      "options": [
+        "For workloads requiring sustained high IOPS (up to 256,000) and sub-millisecond latency",
+        "For infrequently accessed data",
+        "For cold storage",
+        "For boot volumes only"
+      ],
+      "answer": 0,
+      "explanation": "io2 Block Express provides up to 256,000 IOPS, 4,000 MB/s throughput, and sub-millisecond latency. Use it for I/O-intensive databases, critical business applications, and workloads requiring consistent high performance. gp3 maxes out at 16,000 IOPS.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "EBS"
+        ],
+        "domains": {
+          "SAA-C03": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which EBS volume type is most cost-effective for throughput-intensive workloads like big data and log processing?",
+      "options": [
+        "io2 (Provisioned IOPS SSD)",
+        "sc1 (Cold HDD)",
+        "st1 (Throughput Optimized HDD)",
+        "gp3 (General Purpose SSD)"
+      ],
+      "answer": 2,
+      "explanation": "st1 (Throughput Optimized HDD) provides low-cost, high-throughput storage for frequently accessed, throughput-intensive workloads. It offers up to 500 MB/s throughput at lower cost than SSD options. Ideal for big data, data warehouses, and log processing where sequential I/O dominates.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "EBS"
+        ],
+        "domains": {
+          "SAA-C03": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is S3 Transfer Acceleration used for?",
+      "options": [
+        "Encrypting data during transfer",
+        "Automatically moving data between storage classes",
+        "Compressing files before upload",
+        "Speeding up transfers to S3 over long distances using CloudFront edge locations"
+      ],
+      "answer": 3,
+      "explanation": "S3 Transfer Acceleration uses CloudFront's globally distributed edge locations to accelerate uploads to S3. Data is routed to the nearest edge location, then transferred to S3 over AWS's optimized network. Most beneficial for long-distance transfers or variable network quality.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "S3",
+          "CloudFront"
+        ],
+        "domains": {
+          "SAA-C03": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "When should you use S3 Transfer Acceleration versus CloudFront for content delivery?",
+      "options": [
+        "CloudFront for uploads; Transfer Acceleration for downloads",
+        "They serve the same purpose",
+        "Neither supports acceleration",
+        "Transfer Acceleration for uploads to S3; CloudFront for downloads/distribution to users"
+      ],
+      "answer": 3,
+      "explanation": "S3 Transfer Acceleration optimizes uploads to S3 from distributed clients. CloudFront caches and distributes content to users worldwide with low latency. For upload-heavy workloads (user uploads, data ingestion), use Transfer Acceleration. For read-heavy distribution, use CloudFront.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "S3",
+          "CloudFront"
+        ],
+        "domains": {
+          "SAA-C03": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of S3 Intelligent-Tiering?",
+      "options": [
+        "To compress objects for storage",
+        "To automatically encrypt objects",
+        "To replicate objects across regions",
+        "To automatically move objects between access tiers based on usage patterns without retrieval fees"
+      ],
+      "answer": 3,
+      "explanation": "S3 Intelligent-Tiering automatically moves objects between frequent and infrequent access tiers based on access patterns. It charges a small monitoring fee but has no retrieval fees or minimum storage duration. Ideal when access patterns are unknown or unpredictable.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "S3"
+        ],
+        "domains": {
+          "SAA-C03": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is Amazon ElastiCache primarily used for?",
+      "options": [
+        "Machine learning inference",
+        "Data backup",
+        "In-memory caching to reduce database load and improve application response times",
+        "Long-term data storage"
+      ],
+      "answer": 2,
+      "explanation": "ElastiCache provides managed in-memory caching (Redis or Memcached) to reduce database load, speed up read-heavy workloads, and store session data. Sub-millisecond latency makes it ideal for caching frequently accessed data, session management, and real-time analytics.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "ElastiCache"
+        ],
+        "domains": {
+          "SAA-C03": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "When should you choose ElastiCache Redis over Memcached?",
+      "options": [
+        "Memcached is always better",
+        "When you need persistence, replication, pub/sub, or complex data structures",
+        "When you need the simplest caching solution",
+        "When you need multi-threaded performance only"
+      ],
+      "answer": 1,
+      "explanation": "Choose Redis for: data persistence, replication and failover, complex data types (lists, sets, sorted sets), pub/sub messaging, Lua scripting, and geospatial support. Choose Memcached for: simplest caching, multi-threaded performance, or when you need to scale out by adding nodes.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "ElastiCache"
+        ],
+        "domains": {
+          "SAA-C03": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is Amazon DynamoDB Accelerator (DAX)?",
+      "options": [
+        "A tool to migrate data to DynamoDB",
+        "A backup service for DynamoDB",
+        "A query optimizer for DynamoDB",
+        "An in-memory cache for DynamoDB providing microsecond read latency"
+      ],
+      "answer": 3,
+      "explanation": "DAX is a fully managed, in-memory cache specifically for DynamoDB. It reduces read latency from milliseconds to microseconds for eventually consistent reads. DAX is API-compatible with DynamoDB - just change the endpoint. Ideal for read-heavy DynamoDB workloads.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "DynamoDB",
+          "DAX"
+        ],
+        "domains": {
+          "SAA-C03": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "When should you use DAX versus ElastiCache for caching DynamoDB data?",
+      "options": [
+        "Always use ElastiCache",
+        "Always use DAX",
+        "They are identical",
+        "Use DAX for simple DynamoDB caching with API compatibility; ElastiCache for custom caching logic or aggregations"
+      ],
+      "answer": 3,
+      "explanation": "DAX provides transparent, API-compatible caching for DynamoDB with minimal code changes. Use ElastiCache when you need custom caching logic, data aggregation, caching data from multiple sources, or caching computed results. DAX only caches individual DynamoDB items and queries.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "DynamoDB",
+          "DAX",
+          "ElastiCache"
+        ],
+        "domains": {
+          "SAA-C03": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a CloudFront cache behavior?",
+      "options": [
+        "A logging option",
+        "A security setting",
+        "Configuration that determines how CloudFront handles requests for different URL patterns",
+        "A billing setting"
+      ],
+      "answer": 2,
+      "explanation": "Cache behaviors define how CloudFront handles requests matching specific path patterns. You configure TTL, origin, allowed HTTP methods, caching headers, and compression per behavior. For example, cache static assets aggressively while passing API requests to origin.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "CloudFront"
+        ],
+        "domains": {
+          "SAA-C03": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do you improve CloudFront cache hit ratio?",
+      "options": [
+        "Disable caching",
+        "Use more origins",
+        "Normalize query strings, use consistent headers, and increase TTL for static content",
+        "Reduce TTL values"
+      ],
+      "answer": 2,
+      "explanation": "Improve cache hit ratio by: increasing TTL for static content, normalizing query string parameter order, forwarding only necessary headers/cookies, using cache policies to ignore irrelevant request attributes, and ensuring consistent URLs. Higher cache hit ratio means faster responses and lower origin load.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "CloudFront"
+        ],
+        "domains": {
+          "SAA-C03": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is Amazon Kinesis Data Streams used for?",
+      "options": [
+        "Collecting and processing real-time streaming data at scale",
+        "Database replication",
+        "Batch processing only",
+        "Storing files"
+      ],
+      "answer": 0,
+      "explanation": "Kinesis Data Streams ingests and processes real-time streaming data (logs, clickstreams, IoT telemetry) at scale. Data is available in milliseconds for real-time analytics, dashboards, and alerts. Multiple consumers can process the same data independently.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "Kinesis"
+        ],
+        "domains": {
+          "SAA-C03": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between Kinesis Data Streams and Kinesis Data Firehose?",
+      "options": [
+        "Data Streams doesn't support real-time",
+        "Data Streams requires custom consumers; Firehose automatically delivers to destinations like S3 and Redshift",
+        "They are the same service",
+        "Firehose is for real-time processing; Data Streams is for batch"
+      ],
+      "answer": 1,
+      "explanation": "Data Streams provides real-time streaming with custom consumers (Lambda, KCL applications) - you manage scaling and processing. Firehose is fully managed delivery to S3, Redshift, OpenSearch, or HTTP endpoints with automatic scaling, batching, and optional transformation. Use Firehose for simple delivery; Data Streams for custom real-time processing.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "Kinesis"
+        ],
+        "domains": {
+          "SAA-C03": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which EC2 instance family provides local NVMe SSD storage optimized for high random I/O?",
+      "options": [
+        "I family (storage optimized)",
+        "M family",
+        "C family",
+        "T family"
+      ],
+      "answer": 0,
+      "explanation": "I family instances (I3, I3en, I4i) are storage optimized with high-performance local NVMe SSD storage. They provide high random I/O performance and sequential read throughput. Ideal for NoSQL databases, data warehousing, and distributed file systems requiring low-latency storage.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "EC2"
+        ],
+        "domains": {
+          "SAA-C03": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is enhanced networking on EC2?",
+      "options": [
+        "A load balancing feature",
+        "Higher network performance using SR-IOV for lower latency and higher packet-per-second",
+        "A VPC feature",
+        "A security feature"
+      ],
+      "answer": 1,
+      "explanation": "Enhanced networking uses single root I/O virtualization (SR-IOV) to provide higher bandwidth, higher packet-per-second (PPS), and lower latency. It's available at no extra cost on supported instance types using Elastic Network Adapter (ENA) or Intel 82599 VF interface.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "EC2"
+        ],
+        "domains": {
+          "SAA-C03": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do you store session data for a web application running on multiple EC2 instances?",
+      "options": [
+        "Use ElastiCache or DynamoDB for centralized, shared session storage",
+        "Store on local instance storage",
+        "Use S3 for session data",
+        "Store in EBS volumes"
+      ],
+      "answer": 0,
+      "explanation": "For stateless scaling across multiple instances, store sessions externally in ElastiCache (Redis) or DynamoDB. This allows any instance to serve any user. Local storage causes session loss if the instance fails or user routes to different instance. EBS and S3 aren't designed for low-latency session access.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "ElastiCache",
+          "DynamoDB"
+        ],
+        "domains": {
+          "SAA-C03": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What S3 feature should you use for large file uploads (over 100 MB)?",
+      "options": [
+        "Multipart upload",
+        "Standard PUT request",
+        "S3 Select",
+        "S3 Batch Operations"
+      ],
+      "answer": 0,
+      "explanation": "Multipart upload breaks large files into parts uploaded in parallel, improving throughput and enabling resume on failure. Required for files over 5 GB, recommended for files over 100 MB. Failed parts can be retried without restarting the entire upload.",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "S3"
+        ],
+        "domains": {
+          "SAA-C03": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is S3 byte-range fetches used for?",
+      "options": [
+        "Encrypting data",
+        "Uploading files in parts",
+        "Versioning objects",
+        "Downloading specific portions of an object in parallel to improve throughput"
+      ],
+      "answer": 3,
+      "explanation": "Byte-range fetches retrieve specific byte ranges of an object using the Range HTTP header. Use parallel byte-range requests to download large files faster. Also useful for resuming failed downloads or fetching only needed portions (like video seeking).",
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "S3"
+        ],
+        "domains": {
+          "SAA-C03": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A gaming company runs a leaderboard application backed by DynamoDB. During peak hours, read latency increases from 5ms to 50ms due to high traffic. The leaderboard data is read frequently but updated only when games end.",
+      "requirements": [
+        "Reduce read latency to microseconds",
+        "Handle read spikes without provisioning excess DynamoDB capacity",
+        "Minimal application code changes",
+        "Eventually consistent reads are acceptable"
+      ],
+      "solution": "Implement **DynamoDB Accelerator (DAX)** as a read-through cache in front of DynamoDB. DAX provides microsecond latency for cached reads and is API-compatible with DynamoDB. Deploy a DAX cluster in the same VPC as the application. Change the DynamoDB client endpoint to the DAX endpoint - no other code changes needed.",
+      "key_points": [
+        "DAX reduces reads from milliseconds to microseconds",
+        "API-compatible means minimal code changes (just endpoint)",
+        "DAX handles cache population and invalidation automatically",
+        "Only caches eventually consistent reads, not strongly consistent"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "DynamoDB",
+          "DAX"
+        ],
+        "domains": {
+          "SAA-C03": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A media company distributes video content globally. Users in Asia and Europe report slow loading times for videos hosted in an S3 bucket in us-east-1. The videos are popular and accessed repeatedly.",
+      "requirements": [
+        "Reduce latency for global users",
+        "Cache content at edge locations",
+        "Support range requests for video seeking",
+        "Protect origin from high traffic"
+      ],
+      "solution": "Create a **CloudFront distribution** with the S3 bucket as origin. Configure **cache behaviors** with appropriate TTL for video content. Enable **Origin Shield** to add an additional caching layer protecting the origin. CloudFront automatically handles byte-range requests for video seeking. Use **signed URLs** or **signed cookies** if content should be restricted.",
+      "key_points": [
+        "CloudFront caches content at 400+ edge locations globally",
+        "Origin Shield provides an additional cache layer to reduce origin load",
+        "Range requests are supported for video seeking without cache bypass",
+        "Subsequent requests are served from cache with low latency"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "CloudFront",
+          "S3"
+        ],
+        "domains": {
+          "SAA-C03": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An IoT platform collects sensor data from 100,000 devices sending readings every second. The data must be available for real-time dashboards within 2 seconds and stored in S3 for batch analytics.",
+      "requirements": [
+        "Ingest 100,000 events per second",
+        "Real-time dashboard updates within seconds",
+        "Store all data in S3 for analytics",
+        "Handle variable traffic without manual scaling"
+      ],
+      "solution": "Use **Kinesis Data Streams** to ingest sensor data with appropriate shard count (each shard handles 1,000 records/sec or 1 MB/sec). Create a **Lambda consumer** to process data for real-time dashboards. Use **Kinesis Data Firehose** (connected to the same stream via enhanced fan-out) to deliver data to S3 with automatic batching and compression. Firehose handles delivery without custom code.",
+      "key_points": [
+        "Kinesis Data Streams scales with shard count (100+ shards for this workload)",
+        "Enhanced fan-out allows multiple consumers without sharing throughput",
+        "Lambda processes data in near-real-time for dashboards",
+        "Firehose automatically batches and delivers to S3"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "Kinesis",
+          "Lambda",
+          "S3"
+        ],
+        "domains": {
+          "SAA-C03": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A web application experiences database bottlenecks during peak traffic. Analysis shows 80% of database queries are identical reads for the same product information. The application runs on multiple EC2 instances.",
+      "requirements": [
+        "Reduce database load",
+        "Sub-millisecond response for cached data",
+        "Shared cache across all application instances",
+        "Handle cache invalidation when products update"
+      ],
+      "solution": "Deploy **ElastiCache for Redis** cluster in the same VPC. Implement **cache-aside pattern**: check cache first, on miss query database and populate cache. Set appropriate **TTL** for product data. Use **Redis pub/sub** or application logic to invalidate cache entries when products are updated. Configure cluster mode for horizontal scaling if needed.",
+      "key_points": [
+        "ElastiCache provides shared cache accessible by all instances",
+        "Cache-aside pattern gives application control over caching logic",
+        "TTL ensures stale data eventually expires",
+        "Redis supports complex invalidation patterns via pub/sub"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "ElastiCache",
+          "RDS"
+        ],
+        "domains": {
+          "SAA-C03": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company uploads large genomics files (50-200 GB each) to S3 from research facilities around the world. Uploads from distant locations frequently fail or take many hours due to network instability.",
+      "requirements": [
+        "Reliable uploads of large files",
+        "Faster uploads from global locations",
+        "Resume failed uploads without starting over",
+        "Cost-effective solution"
+      ],
+      "solution": "Enable **S3 Transfer Acceleration** on the bucket to route uploads through the nearest CloudFront edge location. Use **multipart upload** to break large files into parts (recommend 100 MB parts for these file sizes). Multipart allows parallel uploads and resuming failed parts. Implement **retry logic** for individual parts. Transfer Acceleration routes data over AWS's optimized backbone network.",
+      "key_points": [
+        "Transfer Acceleration improves speed for distant uploads",
+        "Multipart upload enables parallel transfers and partial retry",
+        "Failed parts can be retried without restarting entire upload",
+        "Combine both features for maximum reliability and speed"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03"
+        ],
+        "services": [
+          "S3"
+        ],
+        "domains": {
+          "SAA-C03": "domain_3"
+        }
+      }
+    }
+  ]
+}

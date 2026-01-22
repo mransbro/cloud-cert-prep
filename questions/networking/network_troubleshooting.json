@@ -1,0 +1,469 @@
+{
+  "topic": "Reachability Analyzer & Network Manager",
+  "exam": "networking",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is VPC Reachability Analyzer?",
+      "options": [
+        "A tool that analyzes network paths without sending actual traffic",
+        "A packet capture tool",
+        "A DNS troubleshooting tool",
+        "A performance monitoring tool"
+      ],
+      "answer": 0,
+      "explanation": "Reachability Analyzer performs static analysis of VPC configuration to determine if a path exists between source and destination without sending packets.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Network Troubleshooting"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What does Reachability Analyzer check to determine reachability?",
+      "options": [
+        "Actual packet delivery",
+        "DNS resolution",
+        "Route tables, security groups, NACLs, and other VPC configuration",
+        "Application availability"
+      ],
+      "answer": 2,
+      "explanation": "It analyzes route tables, security groups, network ACLs, VPC peering, Transit Gateway, and other network configurations to determine if traffic can flow.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Network Troubleshooting"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the output of a Reachability Analyzer analysis?",
+      "options": [
+        "Packet loss percentage",
+        "Reachable/not reachable with path details and blocking component",
+        "Bandwidth metrics",
+        "Latency measurements"
+      ],
+      "answer": 1,
+      "explanation": "The analysis shows if the path is reachable. If not, it identifies the blocking component (e.g., security group rule, missing route) along the path.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Network Troubleshooting"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is AWS Transit Gateway Network Manager?",
+      "options": [
+        "A centralized dashboard to visualize and monitor global networks",
+        "A DNS management service",
+        "A tool to create Transit Gateways",
+        "A VPN management tool"
+      ],
+      "answer": 0,
+      "explanation": "Network Manager provides a centralized view of your global network including Transit Gateways, VPNs, and SD-WAN devices across regions.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Network Troubleshooting"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What can you visualize in Transit Gateway Network Manager?",
+      "options": [
+        "Only VPC configurations",
+        "Only Transit Gateway attachments",
+        "Global network topology including TGWs, VPNs, and on-premises connections",
+        "Only CloudFront distributions"
+      ],
+      "answer": 2,
+      "explanation": "Network Manager shows a topology map of Transit Gateways, VPN connections, Direct Connect, and registered SD-WAN devices across your global network.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Network Troubleshooting"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is Route Analyzer in Transit Gateway Network Manager?",
+      "options": [
+        "A tool to analyze routing paths between TGW attachments",
+        "A tool to create routes",
+        "A BGP configuration tool",
+        "A route table backup tool"
+      ],
+      "answer": 0,
+      "explanation": "Route Analyzer validates routes between Transit Gateway attachments, showing the path traffic would take and identifying routing issues.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Network Troubleshooting"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Can Reachability Analyzer analyze paths across VPC peering?",
+      "options": [
+        "No, VPC-local only",
+        "Yes, it analyzes cross-VPC paths including peering and Transit Gateway",
+        "Only within the same account",
+        "Only with Direct Connect"
+      ],
+      "answer": 1,
+      "explanation": "Reachability Analyzer can analyze paths across VPC peering, Transit Gateway attachments, VPN connections, and internet gateways.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Network Troubleshooting"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a common use case for Reachability Analyzer?",
+      "options": [
+        "Load testing",
+        "DNS troubleshooting",
+        "Performance testing",
+        "Verifying connectivity before deployment or troubleshooting blocked paths"
+      ],
+      "answer": 3,
+      "explanation": "Use Reachability Analyzer to verify expected connectivity works before deployment, or to troubleshoot why traffic is blocked without packet captures.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Network Troubleshooting"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What does Network Manager's 'Events' feature provide?",
+      "options": [
+        "Billing alerts",
+        "Security findings",
+        "Notifications about topology changes and connectivity issues",
+        "CloudTrail integration only"
+      ],
+      "answer": 2,
+      "explanation": "Events notify you of changes like VPN tunnel status changes, BGP session status, and topology modifications across your global network.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Network Troubleshooting"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does Reachability Analyzer handle transitive routing?",
+      "options": [
+        "Transitive routing is always blocked",
+        "It only checks direct connections",
+        "It doesn't analyze transitive paths",
+        "It follows the complete path including Transit Gateway routing"
+      ],
+      "answer": 3,
+      "explanation": "Reachability Analyzer traces the full path including Transit Gateway route table associations and propagations for transitive connectivity.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Network Troubleshooting"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An application in one VPC cannot connect to a database in another VPC via Transit Gateway. The team needs to identify which configuration is blocking traffic.",
+      "requirements": [
+        "Identify blocking component",
+        "No packet capture needed",
+        "Check all layers (routes, SGs, NACLs)",
+        "Quick resolution"
+      ],
+      "solution": "Use **VPC Reachability Analyzer** to create an analysis path from the application ENI to the database ENI. The result will show if the path is reachable and, if not, identify the exact blocking component.",
+      "key_points": [
+        "Reachability Analyzer checks routes, SGs, NACLs, TGW routes",
+        "Identifies the first blocking component in the path",
+        "No actual traffic is sent",
+        "Can be automated via API for CI/CD validation"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Network Troubleshooting"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A network team manages Transit Gateways across 5 regions with VPN connections to multiple on-premises sites. They need centralized visibility and alerting.",
+      "requirements": [
+        "Global network visibility",
+        "VPN status monitoring",
+        "Topology visualization",
+        "Automated alerting on issues"
+      ],
+      "solution": "Register all Transit Gateways with **Transit Gateway Network Manager**. Create a global network and view the topology map. Configure **CloudWatch Events** integration for VPN tunnel status alerts.",
+      "key_points": [
+        "Network Manager provides global topology view",
+        "Events track VPN tunnel up/down status",
+        "Route Analyzer validates end-to-end paths",
+        "Integrates with CloudWatch for alerting"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Network Troubleshooting"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "Before a production deployment, the team wants to verify that new subnets can reach required services without manually testing each path.",
+      "requirements": [
+        "Pre-deployment validation",
+        "Automated testing",
+        "No production traffic",
+        "Document expected connectivity"
+      ],
+      "solution": "Create **Reachability Analyzer paths** via CloudFormation or API for each required connection. Run analysis as part of the CI/CD pipeline. Fail deployment if any path is not reachable.",
+      "key_points": [
+        "Reachability Analyzer API enables automation",
+        "Include in infrastructure-as-code testing",
+        "Validates before any traffic flows",
+        "Creates audit trail of expected connectivity"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Network Troubleshooting"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the key difference between VPC Reachability Analyzer and Network Access Analyzer?",
+      "options": [
+        "Network Access Analyzer is faster",
+        "They are the same tool with different names",
+        "Reachability Analyzer tests specific source-to-destination paths; Network Access Analyzer finds all unintended access patterns across your network",
+        "Reachability Analyzer works across accounts; Network Access Analyzer does not"
+      ],
+      "answer": 2,
+      "explanation": "Reachability Analyzer answers 'Can A reach B?' for a specific path. Network Access Analyzer answers 'What can reach what?' by scanning your entire network configuration to find unintended access patterns (like resources accessible from the internet that shouldn't be). They serve different purposes.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Network Access Analyzer",
+          "Reachability Analyzer"
+        ],
+        "domains": {
+          "ANS-C01": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a Network Access Scope?",
+      "options": [
+        "A VPC subnet range",
+        "A network ACL rule set",
+        "A definition of access patterns you want to analyze, specifying match conditions and exclusions",
+        "A security group configuration"
+      ],
+      "answer": 2,
+      "explanation": "A Network Access Scope defines what access patterns to analyze. It specifies match conditions (source/destination types like internet gateways, specific VPCs, resource types) and exclusions (known-good access to ignore). You run analysis against a scope to find matching network paths.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Network Access Analyzer"
+        ],
+        "domains": {
+          "ANS-C01": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What are findings in Network Access Analyzer?",
+      "options": [
+        "Configuration errors",
+        "Performance bottlenecks",
+        "Network paths that match your access scope criteria, potentially indicating unintended access",
+        "Cost optimization recommendations"
+      ],
+      "answer": 2,
+      "explanation": "Findings are network paths that match your defined access scope. For example, if your scope looks for 'internet to private subnets', findings show all paths where internet traffic could reach private resources. Each finding shows the complete path including all network components involved.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Network Access Analyzer"
+        ],
+        "domains": {
+          "ANS-C01": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a common use case for Network Access Analyzer?",
+      "options": [
+        "Load balancing traffic",
+        "Identifying resources unintentionally accessible from the internet or other untrusted sources",
+        "Optimizing network costs",
+        "Measuring network latency"
+      ],
+      "answer": 1,
+      "explanation": "Network Access Analyzer excels at finding unintended network access, such as: resources accidentally accessible from the internet, overly permissive security groups allowing cross-VPC access that shouldn't exist, or paths between production and development environments. It's a security and compliance tool.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Network Access Analyzer"
+        ],
+        "domains": {
+          "ANS-C01": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do exclusions work in Network Access Analyzer scopes?",
+      "options": [
+        "They exclude certain times of day",
+        "They exclude specific users",
+        "They filter out known-good access patterns from findings so you only see unexpected access",
+        "They exclude specific AWS regions"
+      ],
+      "answer": 2,
+      "explanation": "Exclusions remove known-good or expected access from findings. For example, if your web servers should be internet-accessible, exclude them so findings only show OTHER resources accessible from the internet. This reduces noise and highlights truly unexpected access patterns.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Network Access Analyzer"
+        ],
+        "domains": {
+          "ANS-C01": "domain_3"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A security team needs to verify that no resources in their private subnets are accessible from the internet. They have hundreds of security groups and NACLs making manual review impractical.",
+      "requirements": [
+        "Find all internet-accessible resources",
+        "Focus on private subnets only",
+        "Exclude intentionally public resources (load balancers)",
+        "Ongoing compliance monitoring"
+      ],
+      "solution": "Use **Network Access Analyzer** to create an access scope that matches paths from **Internet Gateways** to resources in **private subnets**. Add exclusions for known public-facing resources like ALBs. Run the analysis to get findings showing any unexpected internet accessibility. Schedule regular analysis for continuous compliance.",
+      "key_points": [
+        "Network Access Analyzer scans entire network configuration",
+        "Access scopes define what patterns to find (internet to private)",
+        "Exclusions filter out known-good access (public ALBs)",
+        "Findings show complete network paths for each match",
+        "Can be automated via API for continuous monitoring",
+        "Different from Reachability Analyzer which tests specific paths"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Network Access Analyzer"
+        ],
+        "domains": {
+          "ANS-C01": "domain_3"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Network Troubleshooting"
+  ]
+}

@@ -1,0 +1,491 @@
+{
+  "topic": "Site-to-Site VPN",
+  "exam": "networking",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What protocol does AWS Site-to-Site VPN use for encryption?",
+      "options": [
+        "SSL",
+        "TLS",
+        "SSH",
+        "IPsec"
+      ],
+      "answer": 3,
+      "explanation": "AWS Site-to-Site VPN uses IPsec (Internet Protocol Security) to create encrypted tunnels between your on-premises network and AWS VPCs.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Site-to-Site VPN"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How many IPsec tunnels does each AWS VPN connection provide?",
+      "options": [
+        "1 tunnel",
+        "4 tunnels",
+        "2 tunnels for redundancy",
+        "Unlimited tunnels"
+      ],
+      "answer": 2,
+      "explanation": "Each VPN connection has two tunnels terminating in different AZs for high availability. AWS recommends configuring both tunnels on your customer gateway.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Site-to-Site VPN"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a Customer Gateway in AWS VPN?",
+      "options": [
+        "A Direct Connect component",
+        "An AWS-managed device",
+        "A type of NAT Gateway",
+        "A resource representing your on-premises VPN device"
+      ],
+      "answer": 3,
+      "explanation": "A Customer Gateway is an AWS resource that represents your on-premises VPN device (router/firewall). It contains the public IP and routing information.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Site-to-Site VPN"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a Virtual Private Gateway (VGW)?",
+      "options": [
+        "A type of internet gateway",
+        "An on-premises router",
+        "A Direct Connect device",
+        "The AWS side of a VPN connection attached to a VPC"
+      ],
+      "answer": 3,
+      "explanation": "A Virtual Private Gateway is the VPN concentrator on the AWS side. It attaches to a VPC and can terminate multiple VPN connections.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Site-to-Site VPN"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is AWS Accelerated Site-to-Site VPN?",
+      "options": [
+        "VPN that uses AWS Global Accelerator for improved performance",
+        "VPN with automatic failover",
+        "VPN with more tunnels",
+        "VPN with higher encryption"
+      ],
+      "answer": 0,
+      "explanation": "Accelerated VPN uses AWS Global Accelerator to route VPN traffic over the AWS global network instead of the public internet, reducing latency and jitter.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Site-to-Site VPN"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What routing options are available for Site-to-Site VPN?",
+      "options": [
+        "BGP only",
+        "OSPF only",
+        "Static routing only",
+        "Static routing or dynamic routing with BGP"
+      ],
+      "answer": 3,
+      "explanation": "VPN connections support static routing (you define routes) or dynamic routing using BGP (routes are exchanged automatically). BGP is recommended for redundancy.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Site-to-Site VPN"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the maximum throughput per VPN tunnel?",
+      "options": [
+        "1.25 Gbps",
+        "500 Mbps",
+        "Unlimited",
+        "10 Gbps"
+      ],
+      "answer": 0,
+      "explanation": "Each VPN tunnel supports up to 1.25 Gbps. For higher throughput, use multiple VPN connections with ECMP (Equal Cost Multi-Path) routing via Transit Gateway.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Site-to-Site VPN"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How can you achieve higher VPN throughput than a single connection provides?",
+      "options": [
+        "Upgrade the VPN connection",
+        "Use ECMP with multiple VPN connections on Transit Gateway",
+        "Enable turbo mode",
+        "Use a larger customer gateway"
+      ],
+      "answer": 1,
+      "explanation": "Transit Gateway supports ECMP across multiple VPN connections, allowing you to aggregate bandwidth. For example, 4 VPN connections = up to 5 Gbps with ECMP.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Site-to-Site VPN"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is VPN CloudHub?",
+      "options": [
+        "A cloud-based VPN client",
+        "A VPN acceleration service",
+        "A hub-and-spoke model connecting multiple sites via a single VGW",
+        "A VPN monitoring service"
+      ],
+      "answer": 2,
+      "explanation": "VPN CloudHub allows multiple customer gateways to connect to a single VGW, enabling branch-to-branch communication through AWS as a hub.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Site-to-Site VPN"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What happens to VPN traffic during a tunnel failover?",
+      "options": [
+        "The VPN connection must be recreated",
+        "Traffic automatically fails over to the second tunnel",
+        "Traffic is dropped",
+        "Manual intervention is required"
+      ],
+      "answer": 1,
+      "explanation": "With both tunnels configured and BGP routing, traffic automatically fails over to the healthy tunnel if one becomes unavailable. Static routes require manual updates.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Site-to-Site VPN"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company needs to connect their on-premises data center to AWS with encrypted connectivity. They require automatic failover and route propagation.",
+      "requirements": [
+        "Encrypted connectivity",
+        "Automatic failover",
+        "Dynamic route updates",
+        "Quick setup (days, not weeks)"
+      ],
+      "solution": "Create an **AWS Site-to-Site VPN** with **BGP routing**. Configure both tunnels on the customer gateway device. Enable route propagation in VPC route tables.",
+      "key_points": [
+        "BGP enables automatic failover between tunnels",
+        "VPN can be established in hours vs weeks for Direct Connect",
+        "Configure both tunnels for high availability",
+        "Enable route propagation for automatic route table updates"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Site-to-Site VPN"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An organization has multiple branch offices that need to communicate with each other and with AWS workloads through a central hub.",
+      "requirements": [
+        "Branch-to-branch connectivity",
+        "Branch-to-AWS connectivity",
+        "Centralized management",
+        "Cost-effective for multiple sites"
+      ],
+      "solution": "Use **AWS VPN CloudHub** with a single Virtual Private Gateway. Connect each branch's customer gateway to the VGW. Enable BGP for dynamic routing between sites.",
+      "key_points": [
+        "VPN CloudHub uses VGW as a hub for multiple sites",
+        "Branch-to-branch traffic routes through AWS",
+        "BGP advertises routes between all connected sites",
+        "More cost-effective than dedicated circuits for many small sites"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Site-to-Site VPN"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A global company experiences high latency and packet loss on their VPN connection due to internet routing variability.",
+      "requirements": [
+        "Reduce latency and jitter",
+        "Improve reliability",
+        "Keep existing VPN architecture",
+        "Global user base"
+      ],
+      "solution": "Enable **Accelerated Site-to-Site VPN** which routes traffic through **AWS Global Accelerator**. Traffic enters the AWS network at the nearest edge location.",
+      "key_points": [
+        "Accelerated VPN uses AWS global backbone",
+        "Reduces internet routing variability",
+        "Available for new and existing VPN connections",
+        "Additional cost for Global Accelerator usage"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Site-to-Site VPN"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company needs more than 1.25 Gbps throughput for their hybrid connectivity but wants to use VPN for cost reasons.",
+      "requirements": [
+        "Higher than 1.25 Gbps throughput",
+        "VPN-based connectivity",
+        "Redundancy across multiple paths",
+        "Scalable architecture"
+      ],
+      "solution": "Attach VPN connections to **Transit Gateway** with **ECMP enabled**. Create multiple VPN connections (each with 2 tunnels) to aggregate bandwidth across connections.",
+      "key_points": [
+        "Transit Gateway supports ECMP for VPN",
+        "Each VPN = up to 1.25 Gbps per tunnel",
+        "4 VPN connections with ECMP = up to 5 Gbps",
+        "BGP required for ECMP to function"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Site-to-Site VPN"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is required for VPN CloudHub to enable branch-to-branch communication?",
+      "options": [
+        "BGP with unique ASNs for each customer gateway and overlapping IP ranges allowed",
+        "OSPF routing protocol",
+        "BGP with unique ASNs for each customer gateway and non-overlapping IP ranges",
+        "Static routing only"
+      ],
+      "answer": 2,
+      "explanation": "VPN CloudHub requires BGP for dynamic route exchange between sites. Each customer gateway must have a unique BGP ASN. The IP ranges at each site must not overlap so routes can be properly distinguished and advertised. The VGW acts as the hub, re-advertising routes between all connected sites.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Site-to-Site VPN",
+          "VPN CloudHub"
+        ],
+        "domains": {
+          "ANS-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does traffic flow between two branch offices in a VPN CloudHub configuration?",
+      "options": [
+        "Through a dedicated AWS Direct Connect",
+        "Via an on-premises router",
+        "Directly between branches over the internet",
+        "Through the Virtual Private Gateway (VGW) in AWS, which routes traffic between the VPN connections"
+      ],
+      "answer": 3,
+      "explanation": "In VPN CloudHub, branch-to-branch traffic flows through the VGW. Branch A sends traffic to AWS via its VPN connection, the VGW routes it based on BGP advertisements, and the traffic exits via Branch B's VPN connection. The VGW acts as a hub connecting all spokes (branches).",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Site-to-Site VPN",
+          "VPN CloudHub"
+        ],
+        "domains": {
+          "ANS-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a key advantage of VPN CloudHub over traditional hub-and-spoke WAN architectures?",
+      "options": [
+        "No need for a physical hub router; AWS VGW serves as the hub with pay-per-use pricing",
+        "Lower latency than all other options",
+        "Supports only two sites",
+        "Higher bandwidth than MPLS"
+      ],
+      "answer": 0,
+      "explanation": "VPN CloudHub eliminates the need for a physical hub router at a data center. The AWS VGW serves as the hub, connecting multiple sites with pay-per-use VPN pricing. This is cost-effective for organizations with many small branch offices that need connectivity without investing in dedicated WAN infrastructure.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Site-to-Site VPN",
+          "VPN CloudHub"
+        ],
+        "domains": {
+          "ANS-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Can VPN CloudHub sites also communicate with resources in the VPC attached to the VGW?",
+      "options": [
+        "Only with static routing",
+        "Yes, sites can reach both other branches and VPC resources through the same VGW",
+        "Only if using Transit Gateway",
+        "No, CloudHub is only for branch-to-branch communication"
+      ],
+      "answer": 1,
+      "explanation": "VPN CloudHub sites can communicate with each other AND with resources in the VPC attached to the VGW. The VGW provides connectivity to the VPC (via route propagation) and to other VPN connections. This enables a unified hub for both AWS resources and branch-to-branch traffic.",
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Site-to-Site VPN",
+          "VPN CloudHub"
+        ],
+        "domains": {
+          "ANS-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A retail company has 15 stores, each with its own customer gateway device. Stores need to communicate with each other for inventory sharing and with a central application running in AWS. They want to avoid expensive MPLS circuits.",
+      "requirements": [
+        "Store-to-store communication",
+        "Store-to-AWS communication",
+        "Cost-effective for 15 sites",
+        "Centralized connectivity management"
+      ],
+      "solution": "Implement **VPN CloudHub** using a single **Virtual Private Gateway** attached to the VPC running the central application. Create VPN connections from each store's customer gateway to the VGW. Configure **BGP** with unique ASNs for each store. The VGW advertises routes between all stores, enabling store-to-store traffic through AWS.",
+      "key_points": [
+        "Single VGW connects all 15 stores and the VPC",
+        "BGP required for automatic route advertisement between sites",
+        "Each store needs unique BGP ASN and non-overlapping CIDR",
+        "Much cheaper than MPLS for many small sites",
+        "Consider Transit Gateway if you need more complex routing or multiple VPCs"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01"
+        ],
+        "services": [
+          "Site-to-Site VPN",
+          "VPN CloudHub"
+        ],
+        "domains": {
+          "ANS-C01": "domain_2"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Site-to-Site VPN"
+  ]
+}

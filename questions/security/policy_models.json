@@ -1,0 +1,225 @@
+{
+  "topic": "Resource vs Identity Policies",
+  "exam": "security",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "Which policy type is attached directly to a resource (e.g., S3 bucket policy)?",
+      "options": [
+        "Resource policy",
+        "Permissions boundary",
+        "Identity policy",
+        "Session policy"
+      ],
+      "answer": 0,
+      "explanation": "Resource policies are attached to resources and define who can access them.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Policy Models"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which statement is true about resource policies?",
+      "options": [
+        "They cannot grant cross-account access",
+        "They are only used with IAM users",
+        "They override explicit denies",
+        "They can grant access to principals in other accounts"
+      ],
+      "answer": 3,
+      "explanation": "Resource policies can grant cross-account access by specifying principals from other accounts.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Policy Models"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How do identity and resource policies combine for access?",
+      "options": [
+        "Only identity policies are evaluated",
+        "Either one can grant access independently",
+        "Both must explicitly allow unless an explicit deny exists",
+        "Only resource policies are evaluated"
+      ],
+      "answer": 2,
+      "explanation": "Access is allowed only if there is no explicit deny and at least one applicable policy allows it. In many cases, both identity and resource policies are evaluated.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Policy Models"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which AWS services support resource-based policies?",
+      "options": [
+        "Only IAM",
+        "Only EC2",
+        "Only S3",
+        "S3, SQS, SNS, Lambda, KMS, Secrets Manager, and more"
+      ],
+      "answer": 3,
+      "explanation": "Many AWS services support resource-based policies including S3, SQS, SNS, Lambda, KMS, Secrets Manager, EventBridge, and others.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Policy Models"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the advantage of using resource-based policies for cross-account access?",
+      "options": [
+        "The accessing principal doesn't need to assume a role; they keep their original permissions",
+        "They support more conditions",
+        "They are faster",
+        "They are more secure"
+      ],
+      "answer": 0,
+      "explanation": "With resource-based policies, the principal retains their permissions while accessing the resource. With role assumption, they take on the role's permissions only.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Policy Models"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Can a resource policy grant access that an identity policy denies?",
+      "options": [
+        "No, explicit deny always wins regardless of policy type",
+        "Only for cross-account access",
+        "Only for S3 buckets",
+        "Yes, resource policies override identity policies"
+      ],
+      "answer": 0,
+      "explanation": "An explicit deny in any policy (identity, resource, SCP, permissions boundary) cannot be overridden. Deny always wins.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Policy Models"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A team wants to share an S3 bucket with a partner account without creating IAM users in their account.",
+      "requirements": [
+        "Cross-account access",
+        "No IAM users in the owner account",
+        "Least privilege"
+      ],
+      "solution": "Use an **S3 bucket policy** (resource policy) granting access to the partner account's IAM role. Scope permissions to specific prefixes.",
+      "key_points": [
+        "Resource policies enable cross-account access",
+        "Use prefix-level scoping for least privilege",
+        "Avoid creating IAM users across accounts"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Policy Models"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A Lambda function in Account A needs to access an SQS queue in Account B.",
+      "requirements": [
+        "Cross-account Lambda to SQS access",
+        "Secure authentication",
+        "Minimal configuration"
+      ],
+      "solution": "Add an **SQS queue policy** (resource policy) in Account B that allows the Lambda execution role from Account A. The Lambda's identity policy must also allow SQS actions.",
+      "key_points": [
+        "Cross-account access requires both identity and resource policies",
+        "Queue policy specifies the Lambda role ARN",
+        "Both policies must allow the action"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Policy Models"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company wants to restrict S3 access to only requests from their VPC, regardless of IAM permissions.",
+      "requirements": [
+        "VPC-only access",
+        "Override identity permissions if from outside VPC",
+        "Defense in depth"
+      ],
+      "solution": "Add a **bucket policy** with an explicit deny for requests not from the VPC endpoint using the **aws:SourceVpce** condition. This overrides any IAM allow statements for requests from outside the VPC.",
+      "key_points": [
+        "Explicit deny in resource policy overrides allows",
+        "Use aws:SourceVpce condition for VPC restriction",
+        "Defense in depth with both policy types"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Policy Models"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Policy Models"
+  ]
+}

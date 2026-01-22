@@ -1,0 +1,277 @@
+{
+  "topic": "Audit Manager & Compliance",
+  "exam": "security",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is AWS Audit Manager?",
+      "options": [
+        "A service that continuously collects evidence to help assess compliance with regulations and standards",
+        "A service for auditing IAM users",
+        "A code review service",
+        "A billing audit tool"
+      ],
+      "answer": 0,
+      "explanation": "Audit Manager automates evidence collection from AWS services to help demonstrate compliance with standards like SOC 2, PCI DSS, HIPAA, and GDPR.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Audit Compliance"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a framework in AWS Audit Manager?",
+      "options": [
+        "A programming framework",
+        "A VPC configuration",
+        "An IAM policy template",
+        "A structured collection of controls mapped to a compliance standard"
+      ],
+      "answer": 3,
+      "explanation": "A framework is a collection of controls organized to assess compliance against a specific standard (e.g., CIS, SOC 2, PCI DSS). AWS provides prebuilt and custom frameworks.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Audit Compliance"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What types of evidence does Audit Manager collect?",
+      "options": [
+        "Only screenshots",
+        "Automated evidence from AWS services, Config, Security Hub, and manual uploads",
+        "Only manual evidence",
+        "Only CloudTrail logs"
+      ],
+      "answer": 1,
+      "explanation": "Audit Manager collects automated evidence from AWS APIs, Config rules, Security Hub findings, and CloudTrail, plus supports manual evidence uploads.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Audit Compliance"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is an assessment in AWS Audit Manager?",
+      "options": [
+        "A penetration test",
+        "An evaluation of your AWS environment against a framework's controls",
+        "A billing report",
+        "An IAM review"
+      ],
+      "answer": 1,
+      "explanation": "An assessment evaluates your AWS resources against the controls in a selected framework, collecting evidence and generating reports for auditors.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Audit Compliance"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is AWS Artifact?",
+      "options": [
+        "A code artifact repository",
+        "A CI/CD service",
+        "A portal for accessing AWS compliance reports and agreements",
+        "A container registry"
+      ],
+      "answer": 2,
+      "explanation": "AWS Artifact provides on-demand access to AWS security and compliance reports (SOC, PCI, ISO) and enables you to accept agreements like BAA and GDPR DPA.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Audit Compliance"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which agreements can be managed through AWS Artifact?",
+      "options": [
+        "Business Associate Addendum (BAA), GDPR Data Processing Addendum, and other compliance agreements",
+        "Only service agreements",
+        "IAM policy agreements",
+        "Only NDA agreements"
+      ],
+      "answer": 0,
+      "explanation": "Artifact Agreements lets you review and accept compliance agreements like the BAA (for HIPAA) and GDPR DPA for your account or organization.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Audit Compliance"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the AWS Well-Architected Tool used for in security assessments?",
+      "options": [
+        "Only cost optimization",
+        "Only network design",
+        "Only performance testing",
+        "Evaluating workloads against AWS best practices across all pillars including security"
+      ],
+      "answer": 3,
+      "explanation": "The Well-Architected Tool helps review workloads against the six pillars (including Security) and identifies high-risk issues with improvement recommendations.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Audit Compliance"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How can Audit Manager evidence be shared with external auditors?",
+      "options": [
+        "Only by granting IAM access",
+        "By giving auditors AWS Console access only",
+        "By generating assessment reports that can be downloaded and shared",
+        "Evidence cannot be shared"
+      ],
+      "answer": 2,
+      "explanation": "Audit Manager generates assessment reports in PDF format that summarize findings and evidence, which can be securely shared with external auditors.",
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Audit Compliance"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company needs to demonstrate SOC 2 compliance to customers and wants to automate evidence collection across multiple AWS accounts.",
+      "requirements": [
+        "SOC 2 control evidence",
+        "Multi-account coverage",
+        "Automated collection",
+        "Auditor-ready reports"
+      ],
+      "solution": "Set up **AWS Audit Manager** with the **SOC 2 framework**. Enable in a delegated administrator account to collect evidence across the organization. Create an assessment targeting all relevant accounts. Generate **assessment reports** for auditors.",
+      "key_points": [
+        "Prebuilt SOC 2 framework maps controls to evidence",
+        "Delegated admin enables org-wide collection",
+        "Evidence is continuously collected from Config, CloudTrail, Security Hub",
+        "Reports can be exported for external auditors"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Audit Compliance"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A healthcare company needs to accept AWS's HIPAA BAA and obtain compliance reports for their auditors.",
+      "requirements": [
+        "Accept HIPAA BAA",
+        "Obtain AWS compliance reports",
+        "Organization-wide agreement",
+        "Easy auditor access"
+      ],
+      "solution": "Use **AWS Artifact Agreements** to accept the **Business Associate Addendum (BAA)** at the organization level. Download relevant compliance reports (SOC, HIPAA) from **AWS Artifact Reports** to share with auditors.",
+      "key_points": [
+        "Artifact Agreements handles BAA acceptance",
+        "Organization agreements apply to all member accounts",
+        "Artifact Reports provides AWS audit reports",
+        "Reports demonstrate AWS infrastructure compliance"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Audit Compliance"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A security team wants to review their workloads against AWS security best practices and track remediation of identified issues.",
+      "requirements": [
+        "Security best practice assessment",
+        "Actionable improvement items",
+        "Progress tracking",
+        "Team collaboration"
+      ],
+      "solution": "Use the **AWS Well-Architected Tool** to create a workload review. Answer questions for the **Security pillar**. Review high and medium risk issues. Create improvement plan with milestones. Track remediation progress over time.",
+      "key_points": [
+        "Well-Architected Tool provides structured security review",
+        "Security pillar covers IAM, detection, infra protection, data protection",
+        "Improvement plans link to AWS documentation",
+        "Regular reviews track security posture over time"
+      ],
+      "tags": {
+        "exams": [
+          "SCS-C02"
+        ],
+        "services": [
+          "Audit Compliance"
+        ],
+        "domains": {
+          "SCS-C02": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Audit Compliance"
+  ]
+}

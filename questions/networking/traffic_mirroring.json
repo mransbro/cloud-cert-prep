@@ -1,0 +1,196 @@
+{
+  "topic": "Traffic Mirroring",
+  "exam": "networking",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What does VPC Traffic Mirroring provide?",
+      "options": [
+        "NAT for IPv6 traffic",
+        "Flow log summaries only",
+        "Cross-region routing",
+        "Packet-level traffic replication to inspection tools"
+      ],
+      "answer": 3,
+      "explanation": "Traffic Mirroring replicates packet-level traffic from ENIs to monitoring or security appliances.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Traffic Mirroring"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which component defines what traffic is mirrored?",
+      "options": [
+        "Route table",
+        "Mirror target",
+        "Mirror session",
+        "Mirror filter"
+      ],
+      "answer": 3,
+      "explanation": "Mirror filters define which traffic is mirrored based on rules.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Traffic Mirroring"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Where can mirrored traffic be sent?",
+      "options": [
+        "Only to S3",
+        "To a network interface or NLB",
+        "Only to a Lambda function",
+        "Only to CloudWatch Logs"
+      ],
+      "answer": 1,
+      "explanation": "Traffic can be mirrored to a network interface or an NLB as a mirror target.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Traffic Mirroring"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a traffic mirror session?",
+      "options": [
+        "A VPN connection",
+        "A relationship between a source (ENI), filter, and target for mirroring",
+        "A network ACL rule",
+        "A CloudWatch metric"
+      ],
+      "answer": 1,
+      "explanation": "A mirror session defines the source ENI, the traffic filter to apply, and the target that receives the mirrored traffic.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Traffic Mirroring"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which instance types support being a Traffic Mirroring source?",
+      "options": [
+        "All instance types",
+        "Only Nitro-based instances",
+        "Only m5 instances",
+        "Only metal instances"
+      ],
+      "answer": 1,
+      "explanation": "Traffic Mirroring is supported on Nitro-based instances. Non-Nitro instances cannot be mirror sources.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Traffic Mirroring"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A financial services firm's security team suspects data exfiltration from their trading application after unusual DNS query patterns were detected. They need to capture and analyze actual packet contents from 20 production instances to look for signs of encrypted command-and-control traffic or data being tunneled through allowed protocols. The incident response team requires full packet captures (not just flow logs) to extract files and reconstruct sessions. However, the trading application is latency-sensitive - the business cannot tolerate any additional latency or packet drops on production traffic. They use Zeek (formerly Bro) for network security monitoring and need to feed it raw packets.",
+      "requirements": [
+        "Full packet capture from 20 specific EC2 instances (not just metadata/flow logs)",
+        "Zero impact on production traffic latency (out-of-band capture)",
+        "Filter to capture only relevant traffic (ports 443, 53, and non-standard high ports)",
+        "Deliver packets to Zeek cluster for protocol analysis",
+        "Ability to enable/disable capture on specific instances within minutes"
+      ],
+      "solution": "Create a **Traffic Mirroring** configuration with three components: First, create a **mirror target** pointing to a **Network Load Balancer** that fronts the Zeek sensor cluster (NLB distributes mirrored traffic across multiple sensors). Second, create a **mirror filter** with rules to capture only traffic on ports 443, 53, and 49152-65535 (ephemeral ports for non-standard communications) - this reduces volume and focuses on suspect traffic. Third, create **mirror sessions** connecting each of the 20 source ENIs to the target through the filter. Traffic Mirroring copies packets out-of-band after they've been processed, so production traffic experiences no latency impact. Enable VXLAN encapsulation (default) for mirrored traffic, and configure Zeek sensors to decapsulate VXLAN on UDP 4789.",
+      "key_points": [
+        "Traffic Mirroring is out-of-band - packets are copied AFTER delivery, not in-line, so zero production latency impact",
+        "Only Nitro-based instances can be mirror sources; non-Nitro instances don't support mirroring",
+        "Mirrored traffic is VXLAN-encapsulated (UDP 4789) - inspection tools must decapsulate",
+        "Mirror filters reduce volume: specify source/destination CIDR, ports, and protocol (TCP/UDP)",
+        "NLB as target enables scaling: add more inspection instances behind the NLB as volume grows",
+        "You pay for mirror sessions (hourly) plus data transfer for mirrored traffic",
+        "Mirror sessions can be created/deleted via API for quick enable/disable during incident response"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Traffic Mirroring"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A large healthcare organization with 2,000 EC2 instances across 50 VPCs needs continuous network traffic analysis for their SOC (Security Operations Center). They run three different security tools: Suricata for IDS/IPS signatures, Zeek for protocol analysis and connection logging, and a commercial DLP (Data Loss Prevention) appliance for detecting PHI (Protected Health Information) in transit. Each tool needs to see the same traffic. The SOC estimates 40 Gbps aggregate traffic across all monitored instances. They've tried span ports with virtual appliances before, but a single tool bottleneck caused packet drops and missed detections. Different VPCs have different compliance requirements - some need all traffic captured, others only need specific subnets monitored.",
+      "requirements": [
+        "Mirror traffic from 500+ instances across 50 VPCs (not all 2000 need monitoring)",
+        "Same traffic must reach three different inspection tools simultaneously",
+        "Handle 40 Gbps aggregate mirrored traffic without drops",
+        "Different filtering rules for different VPCs (some capture all, some capture specific subnets)",
+        "Centralized inspection cluster (not per-VPC appliances)"
+      ],
+      "solution": "Deploy a centralized inspection VPC with three **Network Load Balancers** - one for each tool cluster (Suricata NLB, Zeek NLB, DLP NLB). Behind each NLB, deploy an Auto Scaling group of inspection instances sized to handle 40+ Gbps (e.g., 8x c5n.9xlarge for Suricata). Create **mirror filters** matching each VPC's compliance requirements: Filter-A captures all traffic (0.0.0.0/0), Filter-B captures only specific subnets. For each source ENI, create **three mirror sessions** - one to each NLB target - using the same filter but different session numbers. Connect spoke VPCs to the inspection VPC via **Transit Gateway** so mirrored traffic can route to the centralized NLBs. Use **session numbers** to prioritize traffic if filter overlap occurs (lower number = higher priority). Monitor NLB healthy host count and mirror session packet drops via CloudWatch.",
+      "key_points": [
+        "Multiple mirror sessions from the same source ENI can target different destinations (fan-out to multiple tools)",
+        "Each ENI supports up to 3 mirror sessions - design tool consolidation if you need more tools",
+        "NLB targets enable horizontal scaling - add more inspection instances as traffic grows",
+        "Transit Gateway or VPC peering required to reach centralized inspection VPC from spoke VPCs",
+        "Session number (1-32766) determines priority when filters overlap; lower number wins",
+        "Mirror filter rules have a quota: 10 inbound + 10 outbound rules per filter",
+        "CloudWatch metrics: MirrorPacketsDropped indicates target saturation; scale inspection cluster",
+        "Consider traffic cost: mirrored traffic between VPCs via TGW incurs data transfer charges"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "Traffic Mirroring"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Traffic Mirroring"
+  ]
+}

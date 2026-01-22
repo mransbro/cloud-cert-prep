@@ -1,0 +1,443 @@
+{
+  "topic": "CloudFormation & IaC",
+  "exam": "cloudops",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is AWS CloudFormation?",
+      "options": [
+        "A deployment pipeline",
+        "A configuration management tool",
+        "Infrastructure as Code service to provision AWS resources",
+        "A monitoring service"
+      ],
+      "answer": 2,
+      "explanation": "CloudFormation lets you model and provision AWS resources using templates (JSON/YAML). It manages dependencies and can update or delete resources as a stack.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "CloudFormation"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a CloudFormation stack?",
+      "options": [
+        "A template file",
+        "A collection of AWS resources managed as a single unit",
+        "A backup",
+        "A deployment pipeline"
+      ],
+      "answer": 1,
+      "explanation": "A stack is a collection of AWS resources created from a template. You create, update, and delete resources by managing stacks.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "CloudFormation"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What happens if a CloudFormation stack creation fails?",
+      "options": [
+        "Partial resources remain",
+        "The stack is deleted",
+        "Manual cleanup required",
+        "All resources are rolled back by default"
+      ],
+      "answer": 3,
+      "explanation": "By default, CloudFormation rolls back all resources if stack creation fails. You can disable rollback for debugging with --disable-rollback.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "CloudFormation"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a change set in CloudFormation?",
+      "options": [
+        "A backup of the stack",
+        "A new template version",
+        "A list of changes to review before updating a stack",
+        "An audit log"
+      ],
+      "answer": 2,
+      "explanation": "Change sets let you preview how proposed changes will impact running resources before executing the update. Helps avoid unexpected changes.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "CloudFormation"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is drift detection in CloudFormation?",
+      "options": [
+        "Finding unused resources",
+        "Performance monitoring",
+        "Detecting template syntax errors",
+        "Identifying resources that changed outside of CloudFormation"
+      ],
+      "answer": 3,
+      "explanation": "Drift detection compares actual resource configuration to the expected configuration in the template, identifying manual changes made outside CloudFormation.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "CloudFormation"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What are CloudFormation StackSets?",
+      "options": [
+        "Stack backups",
+        "Deploy stacks across multiple accounts and regions",
+        "Template libraries",
+        "Multiple templates in one file"
+      ],
+      "answer": 1,
+      "explanation": "StackSets extend CloudFormation to deploy stacks across multiple AWS accounts and regions from a single template. Useful for organization-wide deployments.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "CloudFormation"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the DeletionPolicy attribute?",
+      "options": [
+        "Sets deletion schedule",
+        "Enables soft delete",
+        "Specifies what happens to a resource when its stack is deleted",
+        "Controls who can delete stacks"
+      ],
+      "answer": 2,
+      "explanation": "DeletionPolicy controls resource behavior on stack deletion: Delete (default), Retain (keep resource), or Snapshot (create snapshot before delete for supported resources).",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "CloudFormation"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between CloudFormation and AWS CDK?",
+      "options": [
+        "They are the same",
+        "CDK uses programming languages; CloudFormation uses JSON/YAML templates",
+        "CDK is faster",
+        "CloudFormation is deprecated"
+      ],
+      "answer": 1,
+      "explanation": "CDK lets you define infrastructure using programming languages (Python, TypeScript, etc.) which synthesizes to CloudFormation templates. CloudFormation uses declarative JSON/YAML.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "CloudFormation"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of CloudFormation outputs?",
+      "options": [
+        "Export values for use by other stacks or display information",
+        "Logging",
+        "Notifications",
+        "Error messages"
+      ],
+      "answer": 0,
+      "explanation": "Outputs declare values to display after stack creation, export for cross-stack references, or return to API calls. Useful for sharing resource IDs.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "CloudFormation"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a nested stack?",
+      "options": [
+        "A duplicate stack",
+        "A stack within an EC2 instance",
+        "A stack that is created as part of another stack",
+        "A backup stack"
+      ],
+      "answer": 2,
+      "explanation": "Nested stacks are stacks created as resources within other stacks. They help break large templates into reusable components.",
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "CloudFormation"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A team wants to ensure production database resources are never accidentally deleted when their CloudFormation stack is deleted.",
+      "requirements": [
+        "Protect production databases",
+        "Allow stack deletion for other resources",
+        "Create snapshot before removal if needed",
+        "Maintain IaC practices"
+      ],
+      "solution": "Add **DeletionPolicy: Retain** to production database resources in the template. For RDS, use **DeletionPolicy: Snapshot** to create a final snapshot. Enable stack termination protection for critical stacks.",
+      "key_points": [
+        "Retain keeps resource after stack deletion",
+        "Snapshot creates backup before delete (RDS, EBS)",
+        "Stack termination protection prevents accidental deletion",
+        "Retained resources become orphaned (manage manually)"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "CloudFormation"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An organization needs to deploy the same security baseline (IAM roles, Config rules, GuardDuty) across all accounts in their AWS Organization.",
+      "requirements": [
+        "Deploy to all accounts",
+        "Consistent configuration",
+        "Automated for new accounts",
+        "Centralized management"
+      ],
+      "solution": "Create a **CloudFormation StackSet** with service-managed permissions. Deploy to the organization root or specific OUs. Enable automatic deployment for new accounts joining the OU.",
+      "key_points": [
+        "StackSets deploy across accounts and regions",
+        "Service-managed permissions use Organizations trust",
+        "Auto-deployment adds stacks to new accounts",
+        "Use stack instances to track per-account status"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "CloudFormation"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A CloudFormation stack update failed partway through, leaving the stack in UPDATE_ROLLBACK_FAILED state.",
+      "requirements": [
+        "Recover the stack",
+        "Identify the failure cause",
+        "Return to working state",
+        "Minimal data loss"
+      ],
+      "solution": "Check stack events for the failure reason. Use **continue-update-rollback** with **--resources-to-skip** to skip problematic resources. Fix the underlying issue (permissions, resource limits) and retry.",
+      "key_points": [
+        "Stack events show detailed failure reasons",
+        "ContinueUpdateRollback can skip failed resources",
+        "Fix root cause before retrying",
+        "Consider importing resources if they exist outside stack"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "CloudFormation"
+        ],
+        "domains": {
+          "SOA-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "lab",
+      "title": "CloudFormation Stack with Parameters and Outputs",
+      "objective": "Create a CloudFormation stack using parameters for flexibility and outputs for sharing resource information.",
+      "difficulty": "beginner",
+      "estimated_time": "30-40 min",
+      "services": [
+        "CloudFormation",
+        "EC2",
+        "VPC"
+      ],
+      "prerequisites": [
+        "Basic YAML knowledge",
+        "Understanding of EC2 and VPC"
+      ],
+      "requirements": [
+        "Write a CloudFormation template (YAML) that creates: VPC, subnet, security group, EC2 instance",
+        "Add parameters: InstanceType (with allowed values), KeyName, EnvironmentTag",
+        "Add conditions: create additional resources only if Environment=production",
+        "Add outputs: VPC ID, Instance ID, Public IP (use Export for cross-stack reference)",
+        "Deploy the stack via console, providing parameter values",
+        "Verify resources created match parameters",
+        "Update the stack: change InstanceType parameter",
+        "Review change set before applying",
+        "Delete the stack and verify cleanup"
+      ],
+      "hints": [
+        "Use !Ref for parameter references in resources",
+        "AllowedValues constrains parameter input",
+        "Conditions use Fn::Equals and similar functions",
+        "Export names must be unique per region"
+      ],
+      "validation_criteria": [
+        "Stack creates successfully with parameters",
+        "Resources tagged correctly from parameters",
+        "Conditional resources created/skipped appropriately",
+        "Outputs display resource information",
+        "Change set shows instance type modification"
+      ],
+      "solution_overview": "CloudFormation templates define infrastructure as code. Parameters make templates reusable. Conditions enable environment-specific logic. Outputs share information and enable cross-stack references. This is foundational for IaC in AWS.",
+      "cleanup": [
+        "Delete the CloudFormation stack"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02",
+          "SAA-C03"
+        ],
+        "services": [
+          "CloudFormation",
+          "EC2",
+          "VPC"
+        ]
+      }
+    },
+    {
+      "type": "lab",
+      "title": "CloudFormation Drift Detection",
+      "objective": "Use drift detection to identify when deployed resources have been modified outside of CloudFormation.",
+      "difficulty": "beginner",
+      "estimated_time": "25-35 min",
+      "services": [
+        "CloudFormation",
+        "EC2"
+      ],
+      "prerequisites": [
+        "Existing CloudFormation stack with EC2 or S3"
+      ],
+      "requirements": [
+        "Deploy a simple CloudFormation stack with EC2 instance and security group",
+        "Note the security group rules defined in template",
+        "Manually modify the security group: add an inbound rule via console",
+        "Run drift detection on the stack (console or CLI)",
+        "Wait for drift detection to complete",
+        "Review drift results: identify MODIFIED resources",
+        "View drift details: expected vs actual configuration",
+        "Remediate drift: either update template to match or revert manual changes",
+        "Re-run drift detection to confirm IN_SYNC"
+      ],
+      "hints": [
+        "Drift detection doesn't auto-remediate",
+        "Not all resources support drift detection",
+        "Drift can be: IN_SYNC, MODIFIED, or DELETED",
+        "Use aws cloudformation detect-stack-drift CLI"
+      ],
+      "validation_criteria": [
+        "Manual change detected as drift",
+        "Drift details show expected vs actual",
+        "Can identify which property drifted",
+        "After remediation, status returns to IN_SYNC",
+        "Understand drift detection limitations"
+      ],
+      "solution_overview": "Drift detection identifies configuration drift - when actual resources don't match the template. This catches manual changes that bypass IaC. Regular drift checks are essential for maintaining infrastructure consistency and security compliance.",
+      "cleanup": [
+        "Delete the CloudFormation stack"
+      ],
+      "tags": {
+        "exams": [
+          "SOA-C02",
+          "SAP-C02"
+        ],
+        "services": [
+          "CloudFormation"
+        ]
+      }
+    }
+  ],
+  "services": [
+    "CloudFormation"
+  ]
+}

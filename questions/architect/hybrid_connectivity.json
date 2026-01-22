@@ -1,0 +1,237 @@
+{
+  "topic": "Hybrid Connectivity",
+  "exam": "architect",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "Which hybrid connectivity option provides the MOST consistent network performance?",
+      "options": [
+        "AWS Direct Connect",
+        "AWS VPN CloudHub",
+        "Site-to-Site VPN over internet",
+        "Client VPN"
+      ],
+      "answer": 0,
+      "explanation": "AWS Direct Connect provides a dedicated physical connection that bypasses the public internet, offering consistent latency and throughput. VPN traverses the internet and is subject to variability.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Hybrid Connectivity"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of a Transit VIF (Virtual Interface) on Direct Connect?",
+      "options": [
+        "Encrypt Direct Connect traffic",
+        "Access AWS public services",
+        "Connect to a Transit Gateway for multi-VPC/multi-account access",
+        "Connect to a single VPC"
+      ],
+      "answer": 2,
+      "explanation": "A Transit VIF connects Direct Connect to a Transit Gateway, enabling connectivity to multiple VPCs and accounts through a single connection. Private VIF connects to a single VPC; Public VIF accesses AWS public services.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Hybrid Connectivity"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How many VPN tunnels are included in a single AWS Site-to-Site VPN connection?",
+      "options": [
+        "2",
+        "4",
+        "Configurable",
+        "1"
+      ],
+      "answer": 0,
+      "explanation": "Each Site-to-Site VPN connection includes 2 tunnels for high availability. Each tunnel terminates at a different Availability Zone on the AWS side. Both tunnels should be configured for redundancy.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Hybrid Connectivity"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which service allows you to extend your on-premises network to AWS using hardware VPN appliances with automatic failover?",
+      "options": [
+        "AWS Site-to-Site VPN with BGP",
+        "AWS Direct Connect Gateway",
+        "AWS PrivateLink",
+        "AWS Transit Gateway"
+      ],
+      "answer": 0,
+      "explanation": "AWS Site-to-Site VPN with BGP (Border Gateway Protocol) enables dynamic routing and automatic failover between VPN tunnels. Transit Gateway can aggregate multiple VPN connections for scale.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Hybrid Connectivity"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the maximum bandwidth of a single Direct Connect connection?",
+      "options": [
+        "10 Gbps",
+        "1 Gbps",
+        "100 Gbps",
+        "400 Gbps"
+      ],
+      "answer": 2,
+      "explanation": "Direct Connect supports dedicated connections up to 100 Gbps. For higher throughput, you can use Link Aggregation Groups (LAGs) to bundle multiple connections.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Hybrid Connectivity"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An enterprise needs secure, high-bandwidth connectivity between on-premises data centers and multiple AWS accounts. They also want centralized routing and segmentation.",
+      "requirements": [
+        "Secure hybrid connectivity",
+        "Multi-account access",
+        "Centralized routing and segmentation"
+      ],
+      "solution": "Use **Direct Connect** into a **Transit Gateway** in a shared networking account. Share the TGW via **AWS RAM** and use route tables to segment environments.",
+      "key_points": [
+        "Direct Connect provides predictable bandwidth",
+        "Transit Gateway centralizes routing",
+        "RAM enables multi-account attachments"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Hybrid Connectivity"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company requires encrypted connectivity from on-premises but cannot install Direct Connect immediately.",
+      "requirements": [
+        "Encrypted connectivity",
+        "Quick to deploy",
+        "Resilient enough for production"
+      ],
+      "solution": "Use **Site-to-Site VPN** with redundant tunnels. Plan to add Direct Connect later and use VPN as a backup path.",
+      "key_points": [
+        "VPN provides encrypted connectivity over the internet",
+        "Use two tunnels for HA",
+        "VPN can remain as DX backup"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Hybrid Connectivity"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A regulated workload needs connectivity to AWS without traversing the public internet but requires predictable performance.",
+      "requirements": [
+        "No public internet traversal",
+        "Predictable latency and throughput",
+        "Compliance-friendly connectivity"
+      ],
+      "solution": "Use **Direct Connect** with **private VIFs** and terminate into a **Transit Gateway** or **VGW**. Add a **VPN** as an encrypted backup if required by policy.",
+      "key_points": [
+        "Direct Connect avoids the public internet",
+        "Private VIFs keep traffic on AWS backbone",
+        "VPN can provide encryption and backup"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Hybrid Connectivity"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company uses Direct Connect but needs encrypted traffic and automatic failover to VPN if DX is degraded.",
+      "requirements": [
+        "Encrypted traffic",
+        "DX primary, VPN backup",
+        "Automatic failover"
+      ],
+      "solution": "Use **Direct Connect + VPN** with **BGP** to prefer DX routes and fail over to VPN using route priority/AS path prepending. Keep VPN tunnels active for fast failover.",
+      "key_points": [
+        "DX provides stable throughput; VPN adds encryption",
+        "BGP controls routing preference",
+        "Active tunnels enable rapid failover"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SAP-C02"
+        ],
+        "services": [
+          "Hybrid Connectivity"
+        ],
+        "domains": {
+          "SAP-C02": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "Hybrid Connectivity"
+  ]
+}

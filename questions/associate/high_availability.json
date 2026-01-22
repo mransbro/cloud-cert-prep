@@ -1,0 +1,361 @@
+{
+  "topic": "High Availability and Fault Tolerance",
+  "exam": "associate",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is an Availability Zone (AZ)?",
+      "options": [
+        "A collection of AWS Regions",
+        "A virtual network",
+        "One or more data centers with independent power, cooling, and networking",
+        "A content delivery network location"
+      ],
+      "answer": 2,
+      "explanation": "An Availability Zone consists of one or more discrete data centers with redundant power, networking, and connectivity. AZs within a Region are connected via low-latency links but are isolated from failures in other AZs.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "High Availability"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What does Multi-AZ deployment provide for RDS?",
+      "options": [
+        "Cross-region replication",
+        "Read scaling",
+        "Increased storage",
+        "Automatic failover to a standby replica in another AZ"
+      ],
+      "answer": 3,
+      "explanation": "Multi-AZ creates a synchronous standby replica in a different AZ. If the primary fails, RDS automatically fails over to the standby (typically 60-120 seconds). It's for availability, not read scaling.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "High Availability"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between Multi-AZ and Read Replicas in RDS?",
+      "options": [
+        "Read Replicas provide failover",
+        "Multi-AZ increases read performance",
+        "Multi-AZ is for availability; Read Replicas are for read scaling",
+        "They are the same thing"
+      ],
+      "answer": 2,
+      "explanation": "Multi-AZ provides high availability with automatic failover. Read Replicas provide horizontal scaling for read traffic and use asynchronous replication. You can have both enabled.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "High Availability"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is Amazon Route 53 health checking used for?",
+      "options": [
+        "Caching DNS responses",
+        "Monitoring endpoint health and routing traffic away from unhealthy resources",
+        "Accelerating DNS resolution",
+        "Encrypting DNS queries"
+      ],
+      "answer": 1,
+      "explanation": "Route 53 health checks monitor the health of your resources (endpoints). Combined with failover routing, traffic is automatically routed to healthy resources when others fail.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "High Availability"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which disaster recovery strategy has the LOWEST RTO?",
+      "options": [
+        "Warm Standby",
+        "Backup and Restore",
+        "Active-Active (Multi-Site)",
+        "Pilot Light"
+      ],
+      "answer": 2,
+      "explanation": "Active-Active runs full production capacity in multiple regions simultaneously, providing near-zero RTO. Backup/Restore has the highest RTO; Pilot Light and Warm Standby are in between.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "High Availability"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of an Auto Scaling group's minimum, maximum, and desired capacity?",
+      "options": [
+        "Only maximum matters",
+        "Only minimum matters",
+        "They all mean the same thing",
+        "Minimum: fewest instances; Maximum: most instances; Desired: current target"
+      ],
+      "answer": 3,
+      "explanation": "Minimum sets the floor (never scale below). Maximum sets the ceiling (never scale above). Desired is the current target capacity that Auto Scaling tries to maintain.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "High Availability"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is S3's durability design?",
+      "options": [
+        "100% durability",
+        "99.99% durability",
+        "99.9% durability",
+        "99.999999999% (11 9s) durability"
+      ],
+      "answer": 3,
+      "explanation": "S3 Standard is designed for 99.999999999% (11 nines) durability. This means if you store 10 million objects, you'd expect to lose one object every 10,000 years on average.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "High Availability"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What does an Application Load Balancer health check do?",
+      "options": [
+        "Checks instance CPU usage",
+        "Checks IAM permissions",
+        "Checks if targets respond correctly to requests",
+        "Checks security group rules"
+      ],
+      "answer": 2,
+      "explanation": "ALB health checks send requests to targets (HTTP/HTTPS) and verify the response code and body match expectations. Unhealthy targets are removed from rotation until they recover.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "High Availability"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Which Route 53 routing policy should you use for active-passive failover?",
+      "options": [
+        "Simple routing",
+        "Geolocation routing",
+        "Weighted routing",
+        "Failover routing"
+      ],
+      "answer": 3,
+      "explanation": "Failover routing sends traffic to a primary resource when healthy, and to a secondary (standby) resource when the primary fails health checks. It's designed for active-passive scenarios.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "High Availability"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the benefit of deploying across multiple Availability Zones?",
+      "options": [
+        "Reduced costs",
+        "Simplified management",
+        "Protection against AZ-level failures",
+        "Lower latency to users"
+      ],
+      "answer": 2,
+      "explanation": "Deploying across multiple AZs provides fault tolerance against AZ-level failures (data center issues, natural disasters). If one AZ becomes unavailable, traffic shifts to healthy AZs.",
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "High Availability"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A critical web application must remain available even if an entire Availability Zone fails.",
+      "requirements": [
+        "Survive AZ failure",
+        "Automatic recovery",
+        "No manual intervention"
+      ],
+      "solution": "Deploy **EC2 instances** in an **Auto Scaling group** across **multiple AZs**. Use an **Application Load Balancer** to distribute traffic. Configure health checks to remove unhealthy instances automatically.",
+      "key_points": [
+        "Multi-AZ provides AZ fault tolerance",
+        "ALB detects and routes around failures",
+        "Auto Scaling replaces failed instances",
+        "Minimum 2 AZs recommended, 3 for critical apps"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "High Availability"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A database must remain available with automatic failover and minimal data loss if the primary instance fails.",
+      "requirements": [
+        "Automatic database failover",
+        "Minimal data loss",
+        "No application changes"
+      ],
+      "solution": "Enable **RDS Multi-AZ** deployment. RDS creates a synchronous standby in another AZ. On primary failure, RDS automatically updates the **DNS endpoint** to point to the standby. Application connection strings remain unchanged.",
+      "key_points": [
+        "Synchronous replication prevents data loss",
+        "Automatic failover in 60-120 seconds",
+        "Same DNS endpoint after failover",
+        "Standby is not for read traffic"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "High Availability"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company needs disaster recovery for their application with RPO of 1 hour and RTO of 4 hours, while minimizing ongoing costs.",
+      "requirements": [
+        "RPO: 1 hour",
+        "RTO: 4 hours",
+        "Cost-effective"
+      ],
+      "solution": "Implement **Pilot Light** DR strategy. Maintain **cross-region database replication** (continuous). Store **AMIs** and **CloudFormation templates** in DR region. On disaster, launch infrastructure from templates and scale up.",
+      "key_points": [
+        "Pilot Light keeps only critical data replicated",
+        "Minimal ongoing cost (data replication only)",
+        "Infrastructure launches on demand",
+        "Test failover regularly to validate RTO"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "High Availability"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A global application needs to route users to the nearest healthy region for best performance.",
+      "requirements": [
+        "Route to nearest region",
+        "Automatic failover on regional outage",
+        "Good user experience"
+      ],
+      "solution": "Deploy the application in **multiple regions**. Use **Route 53** with **latency-based routing** and **health checks**. Route 53 directs users to the lowest latency healthy endpoint.",
+      "key_points": [
+        "Latency routing optimizes user experience",
+        "Health checks enable automatic failover",
+        "Requires application in multiple regions",
+        "Consider CloudFront for static content"
+      ],
+      "tags": {
+        "exams": [
+          "SAA-C03",
+          "SAP-C02"
+        ],
+        "services": [
+          "High Availability"
+        ],
+        "domains": {
+          "SAA-C03": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "High Availability"
+  ]
+}

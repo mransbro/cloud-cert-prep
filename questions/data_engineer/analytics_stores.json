@@ -1,0 +1,880 @@
+{
+  "topic": "Analytics Data Stores",
+  "category": "data_engineer",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What is the primary purpose of AWS Lake Formation?",
+      "options": [
+        "To stream data in real-time",
+        "To create S3 buckets for data storage",
+        "To run SQL queries on data",
+        "To simplify building, securing, and managing data lakes with centralized governance"
+      ],
+      "answer": 3,
+      "explanation": "Lake Formation simplifies data lake creation and management by providing centralized security and governance. It handles data ingestion, cataloging, transformation, and fine-grained access control. While it uses S3 for storage, its value is in simplifying the complex tasks of securing and managing data lakes, not just creating buckets.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Lake Formation"
+        ],
+        "domains": {
+          "DEA-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does Lake Formation manage permissions differently from traditional IAM-based S3 access?",
+      "options": [
+        "It uses the same IAM policies as S3",
+        "It only supports public access",
+        "It requires all data to be encrypted",
+        "It provides fine-grained access control at the database, table, column, and row level"
+      ],
+      "answer": 3,
+      "explanation": "Lake Formation provides fine-grained access control beyond S3 bucket policies. You can grant permissions at the database, table, column, and row level using Lake Formation permissions. This is managed centrally rather than through complex IAM policies on individual S3 prefixes. Lake Formation acts as a permissions layer on top of the Glue Data Catalog.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Lake Formation"
+        ],
+        "domains": {
+          "DEA-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What are Lake Formation governed tables used for?",
+      "options": [
+        "Tables with ACID transaction support and automatic data compaction",
+        "Tables that cannot be modified",
+        "Tables stored in Redshift",
+        "Tables that can only be accessed by administrators"
+      ],
+      "answer": 0,
+      "explanation": "Governed tables provide ACID transaction support for data lakes, enabling consistent reads and writes, automatic data compaction, and time-travel queries. They manage storage optimization automatically, handle concurrent writes safely, and support row-level security. This brings data warehouse reliability to data lake storage.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Lake Formation"
+        ],
+        "domains": {
+          "DEA-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is Lake Formation tag-based access control (LF-TBAC)?",
+      "options": [
+        "Assigning LF-Tags to resources and principals to simplify permission management at scale",
+        "Tagging data for cost allocation",
+        "Using S3 object tags for access control",
+        "Creating tags for data classification only"
+      ],
+      "answer": 0,
+      "explanation": "LF-TBAC allows you to assign LF-Tags to data catalog resources (databases, tables, columns) and to principals (users, roles). Permissions are then granted based on tag matching rather than explicit resource grants. This dramatically simplifies permission management at scale - one tag grant can cover thousands of resources.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Lake Formation"
+        ],
+        "domains": {
+          "DEA-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the difference between Redshift RA3 and DC2 node types?",
+      "options": [
+        "RA3 only works with Redshift Serverless",
+        "DC2 is newer and more powerful",
+        "DC2 supports larger clusters",
+        "RA3 separates compute and storage; DC2 couples them together"
+      ],
+      "answer": 3,
+      "explanation": "RA3 nodes separate compute and storage using Redshift Managed Storage (RMS), which automatically tiers data between local SSD and S3. You can scale compute and storage independently. DC2 nodes have fixed local SSD storage - compute and storage scale together. RA3 is recommended for most workloads due to flexibility and cost optimization.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Redshift"
+        ],
+        "domains": {
+          "DEA-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is Amazon Redshift Spectrum used for?",
+      "options": [
+        "Visualizing Redshift data",
+        "Querying data directly in S3 without loading it into Redshift tables",
+        "Monitoring Redshift cluster performance",
+        "Migrating data to Redshift"
+      ],
+      "answer": 1,
+      "explanation": "Redshift Spectrum enables querying exabytes of data in S3 directly from Redshift using standard SQL. Data stays in S3 - no loading required. Spectrum uses external tables defined in the Glue Data Catalog or Redshift external schema. It's ideal for querying infrequently accessed data or joining S3 data with Redshift tables.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Redshift",
+          "S3"
+        ],
+        "domains": {
+          "DEA-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the benefit of Amazon Redshift Serverless?",
+      "options": [
+        "It only works with small datasets",
+        "It requires manual cluster management",
+        "It automatically provisions and scales capacity, so you pay only for compute used",
+        "It doesn't support SQL queries"
+      ],
+      "answer": 2,
+      "explanation": "Redshift Serverless automatically provisions and scales data warehouse capacity based on workload. You don't manage clusters, nodes, or capacity planning. You pay for compute in Redshift Processing Units (RPUs) only when queries run. It's ideal for variable workloads, development, or when you want to avoid capacity management.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Redshift"
+        ],
+        "domains": {
+          "DEA-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is Redshift data sharing used for?",
+      "options": [
+        "Sharing Redshift with on-premises databases",
+        "Sharing data between Redshift and RDS",
+        "Sharing live data across Redshift clusters without copying",
+        "Backing up Redshift data"
+      ],
+      "answer": 2,
+      "explanation": "Data sharing allows a producer Redshift cluster to share live data with consumer clusters without physically copying data. Consumers query current data from the producer's storage. This enables secure data sharing across accounts, isolating workloads, or providing data products to other teams without ETL or data movement.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Redshift"
+        ],
+        "domains": {
+          "DEA-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is Aurora zero-ETL integration with Redshift?",
+      "options": [
+        "A tool to migrate Aurora to Redshift",
+        "Running Aurora queries on Redshift",
+        "Automatic near-real-time replication of Aurora data to Redshift without ETL pipelines",
+        "Converting Aurora to a Redshift cluster"
+      ],
+      "answer": 2,
+      "explanation": "Zero-ETL integration automatically replicates data from Aurora to Redshift in near-real-time without building ETL pipelines. Changes in Aurora appear in Redshift within seconds. This enables analytics on transactional data without impacting Aurora performance or managing complex data pipelines.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Aurora",
+          "Redshift"
+        ],
+        "domains": {
+          "DEA-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is Amazon DocumentDB compatible with?",
+      "options": [
+        "MongoDB",
+        "PostgreSQL",
+        "DynamoDB",
+        "MySQL"
+      ],
+      "answer": 0,
+      "explanation": "DocumentDB is compatible with MongoDB 3.6, 4.0, and 5.0 APIs. Applications using MongoDB drivers and tools can connect to DocumentDB with minimal changes. It provides MongoDB compatibility with AWS-managed infrastructure, automatic scaling, and integration with other AWS services. It's not a MongoDB fork but a purpose-built document database.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "DocumentDB"
+        ],
+        "domains": {
+          "DEA-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "When should you choose DocumentDB over DynamoDB?",
+      "options": [
+        "When you need global tables",
+        "When you need single-digit millisecond latency at any scale",
+        "When you need flexible schema queries, aggregations, and MongoDB compatibility",
+        "When you need a key-value store"
+      ],
+      "answer": 2,
+      "explanation": "Choose DocumentDB when you need rich query capabilities on document structures, complex aggregations, MongoDB compatibility, or flexible indexing. DynamoDB excels at key-value access patterns with extreme scale and consistent single-digit millisecond latency. DocumentDB is better for ad-hoc queries; DynamoDB for known access patterns.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "DocumentDB",
+          "DynamoDB"
+        ],
+        "domains": {
+          "DEA-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is an Amazon OpenSearch Service domain?",
+      "options": [
+        "A DNS record for OpenSearch",
+        "A cluster of nodes that runs OpenSearch with specified compute and storage resources",
+        "A single search index",
+        "A security policy"
+      ],
+      "answer": 1,
+      "explanation": "An OpenSearch domain is a managed cluster containing the compute and storage resources to run OpenSearch. You specify instance types, instance count, storage type, and size. The domain includes data nodes for indexing and search, optional dedicated master nodes for cluster management, and optional UltraWarm nodes for cost-effective warm storage.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "OpenSearch"
+        ],
+        "domains": {
+          "DEA-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is Amazon OpenSearch primarily used for?",
+      "options": [
+        "Relational data storage",
+        "Search, log analytics, and real-time application monitoring",
+        "Machine learning model training",
+        "Data warehousing"
+      ],
+      "answer": 1,
+      "explanation": "OpenSearch is optimized for full-text search, log and event analytics, real-time monitoring, and clickstream analysis. It excels at indexing and searching large volumes of semi-structured data like logs, metrics, and documents. OpenSearch Dashboards provides visualization. It's not designed for relational data or ML training.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "OpenSearch"
+        ],
+        "domains": {
+          "DEA-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of OpenSearch UltraWarm storage?",
+      "options": [
+        "To provide the fastest query performance",
+        "To replicate data across regions",
+        "To store infrequently accessed data at lower cost than hot storage",
+        "To encrypt data at rest"
+      ],
+      "answer": 2,
+      "explanation": "UltraWarm provides cost-effective warm storage for infrequently accessed data. It stores data on S3 with caching for acceptable query performance at a fraction of hot storage cost. Data can be migrated between hot and UltraWarm tiers. Cold storage offers even lower cost for rarely accessed data.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "OpenSearch"
+        ],
+        "domains": {
+          "DEA-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does data get into an OpenSearch domain?",
+      "options": [
+        "Only through database replication",
+        "Only through S3 imports",
+        "Only through the OpenSearch API",
+        "Through direct indexing APIs, Kinesis Firehose, Lambda, or Logstash"
+      ],
+      "answer": 3,
+      "explanation": "Data can be ingested into OpenSearch through multiple methods: direct indexing via REST APIs, Kinesis Data Firehose delivery, Lambda functions, Logstash, Beats agents, or custom applications. Firehose is popular for streaming log ingestion. The choice depends on data source, volume, and transformation requirements.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "OpenSearch",
+          "Kinesis Data Firehose"
+        ],
+        "domains": {
+          "DEA-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is an OpenSearch index?",
+      "options": [
+        "A security role",
+        "A collection of documents with similar characteristics, like a database table",
+        "A search query",
+        "A backup of the domain"
+      ],
+      "answer": 1,
+      "explanation": "An OpenSearch index is a collection of documents that share similar characteristics. It's analogous to a database table. Each index has a mapping that defines field types. Documents are JSON objects stored in indices. You can have multiple indices in a domain, typically organized by time (daily indices for logs) or data type.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "OpenSearch"
+        ],
+        "domains": {
+          "DEA-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is Redshift Managed Storage (RMS)?",
+      "options": [
+        "Automatic tiered storage that caches hot data on SSD and stores cold data in S3",
+        "Manual storage management for Redshift",
+        "External table storage",
+        "S3 bucket for Redshift backups"
+      ],
+      "answer": 0,
+      "explanation": "Redshift Managed Storage (RMS) automatically manages data placement between high-performance SSD and S3. Frequently accessed data stays on local SSD; infrequently accessed data moves to S3. This provides virtually unlimited storage with optimized performance. RMS is used by RA3 node types.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Redshift"
+        ],
+        "domains": {
+          "DEA-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the purpose of Redshift workload management (WLM)?",
+      "options": [
+        "Encrypting data",
+        "Prioritizing and managing query queues to allocate resources fairly",
+        "Backing up the cluster",
+        "Managing cluster storage"
+      ],
+      "answer": 1,
+      "explanation": "WLM manages how queries are routed to queues and how resources are allocated. You can create queues for different workload types (e.g., ETL, reporting, ad-hoc), set concurrency limits, and define memory allocation. Automatic WLM dynamically manages resources. This prevents long-running queries from blocking short queries.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Redshift"
+        ],
+        "domains": {
+          "DEA-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does Lake Formation integrate with the AWS Glue Data Catalog?",
+      "options": [
+        "It replaces the Glue Data Catalog",
+        "Lake Formation only works with Redshift catalogs",
+        "Lake Formation uses the Glue Data Catalog as its metadata repository and adds permission management",
+        "They are completely separate services"
+      ],
+      "answer": 2,
+      "explanation": "Lake Formation uses the Glue Data Catalog to store metadata about data lake resources (databases, tables, partitions). It adds a permissions layer on top, allowing fine-grained access control. When you grant Lake Formation permissions, it translates them to underlying Glue and S3 permissions. The Data Catalog remains the central metadata repository.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Lake Formation",
+          "Glue"
+        ],
+        "domains": {
+          "DEA-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a Redshift materialized view used for?",
+      "options": [
+        "Creating backups",
+        "Storing query results for visualization",
+        "Precomputing and storing query results for faster subsequent queries",
+        "Defining security policies"
+      ],
+      "answer": 2,
+      "explanation": "Materialized views store precomputed query results, speeding up repetitive complex queries. Unlike regular views, the results are physically stored. Redshift can automatically refresh materialized views when base tables change. They're ideal for dashboards or reports that run the same aggregations repeatedly.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Redshift"
+        ],
+        "domains": {
+          "DEA-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the Lake Formation data lake administrator role?",
+      "options": [
+        "An automated service account",
+        "An IAM role that can only view data",
+        "A read-only auditor role",
+        "A principal with permissions to manage Lake Formation resources and grant permissions to others"
+      ],
+      "answer": 3,
+      "explanation": "The data lake administrator has broad permissions to manage Lake Formation settings, register data locations, create databases, and grant permissions to other principals. Unlike IAM admins, they manage data access through Lake Formation's permission model. You designate administrators when setting up Lake Formation.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Lake Formation"
+        ],
+        "domains": {
+          "DEA-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What file formats does Redshift Spectrum support?",
+      "options": [
+        "Only CSV",
+        "Parquet, ORC, JSON, CSV, Avro, and more",
+        "Only Parquet",
+        "Only proprietary Redshift formats"
+      ],
+      "answer": 1,
+      "explanation": "Redshift Spectrum supports many formats including Parquet, ORC, JSON, CSV, Avro, Ion, and text files. Columnar formats like Parquet and ORC perform best because Spectrum can read only needed columns and leverage compression. Define the format in the external table definition.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Redshift"
+        ],
+        "domains": {
+          "DEA-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is DocumentDB elastic clusters feature?",
+      "options": [
+        "Automatic scaling of storage and compute to handle millions of reads/writes per second",
+        "MongoDB version upgrades",
+        "Automatic backups",
+        "Cross-region replication"
+      ],
+      "answer": 0,
+      "explanation": "DocumentDB Elastic Clusters provide virtually unlimited scaling by sharding data across multiple nodes. They automatically scale storage and can handle millions of reads and writes per second. Unlike standard DocumentDB, elastic clusters support horizontal scaling through sharding, making them suitable for massive workloads.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "DocumentDB"
+        ],
+        "domains": {
+          "DEA-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is OpenSearch Dashboards?",
+      "options": [
+        "A command-line interface for OpenSearch",
+        "A visualization and exploration tool included with OpenSearch Service",
+        "A separate AWS service for business intelligence",
+        "A third-party tool requiring separate installation"
+      ],
+      "answer": 1,
+      "explanation": "OpenSearch Dashboards is the built-in visualization and exploration interface for OpenSearch Service. It enables creating dashboards, visualizations, and exploring data interactively. It's automatically deployed with OpenSearch domains and accessible via web browser. It's the open-source fork of Kibana.",
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "OpenSearch"
+        ],
+        "domains": {
+          "DEA-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A retail company wants to build a data lake to combine transactional data from their Aurora MySQL database with clickstream data in S3. Different teams (marketing, finance, data science) need access to different subsets of data with column-level restrictions.",
+      "requirements": [
+        "Centralized data lake governance",
+        "Column-level access control per team",
+        "Query data without moving it from S3",
+        "Near-real-time Aurora data availability"
+      ],
+      "solution": "Use **AWS Lake Formation** for centralized governance. Register S3 locations and set up the **Glue Data Catalog** for metadata. Configure **Aurora zero-ETL integration with Redshift** for near-real-time transactional data. Use **Lake Formation column-level permissions** to restrict access per team. Create **LF-Tags** for data classification (e.g., PII, financial) and grant permissions based on tags. Teams query data using **Athena** or **Redshift Spectrum**.",
+      "key_points": [
+        "Lake Formation provides centralized permission management across the data lake",
+        "Column-level permissions prevent teams from seeing restricted columns",
+        "Zero-ETL eliminates pipeline maintenance for Aurora-to-Redshift replication",
+        "LF-Tags simplify permission management at scale"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Lake Formation",
+          "Aurora",
+          "Redshift",
+          "Glue",
+          "Athena"
+        ],
+        "domains": {
+          "DEA-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A media company stores 500 TB of historical viewing data in S3 and 5 TB of recent data in Redshift. Analysts need to run queries that join both datasets. Loading all S3 data into Redshift is too expensive.",
+      "requirements": [
+        "Query S3 data without loading into Redshift",
+        "Join S3 and Redshift data in single queries",
+        "Optimize query performance on S3 data",
+        "Control costs"
+      ],
+      "solution": "Use **Redshift Spectrum** to query S3 data directly. Create an **external schema** referencing the **Glue Data Catalog**. Define **external tables** for S3 data using **Parquet format** with appropriate partitioning (e.g., by date). Write queries that join Redshift tables with Spectrum external tables. Spectrum automatically pushes predicates to S3 for partition pruning. Keep frequently joined data in Redshift; historical data in S3.",
+      "key_points": [
+        "Spectrum queries S3 directly without loading data into Redshift",
+        "Parquet format enables columnar reads and compression for cost/performance",
+        "Partition pruning reduces data scanned when filtering by partition columns",
+        "Redshift cluster handles compute; Spectrum scales independently for S3 reads"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Redshift",
+          "S3",
+          "Glue"
+        ],
+        "domains": {
+          "DEA-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A SaaS company needs a data warehouse for analytics but has unpredictable query workloads. Some days have heavy usage during business hours; weekends are nearly idle. They want to avoid paying for idle capacity.",
+      "requirements": [
+        "Scale automatically with workload",
+        "Pay only for actual usage",
+        "No cluster management overhead",
+        "Standard SQL compatibility"
+      ],
+      "solution": "Deploy **Redshift Serverless** instead of provisioned clusters. Serverless automatically provisions compute capacity when queries arrive and scales based on workload. Set a **base capacity** for minimum resources and **max capacity** to control costs. Configure **workgroups** to separate workloads (e.g., development vs production). Use **namespaces** to isolate databases and users. You pay only for **Redshift Processing Units (RPUs)** consumed during query execution.",
+      "key_points": [
+        "Serverless eliminates capacity planning and cluster management",
+        "RPU-based pricing means no charges when no queries run",
+        "Workgroups control resource allocation and access",
+        "Can switch between Serverless and provisioned as needs evolve"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Redshift"
+        ],
+        "domains": {
+          "DEA-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A cybersecurity company collects 10 TB of security logs daily from customer environments. They need to search logs for threat patterns, create alerts, and provide customers with dashboards showing their security posture.",
+      "requirements": [
+        "Fast full-text search across log data",
+        "Real-time alerting on patterns",
+        "Customer-facing dashboards",
+        "Cost-effective storage for 90-day retention"
+      ],
+      "solution": "Deploy **Amazon OpenSearch Service** with appropriate instance types for indexing throughput. Ingest logs using **Kinesis Data Firehose** for reliable streaming delivery. Create **index templates** for daily indices with appropriate mappings. Configure **OpenSearch alerting** for threat pattern detection. Build customer dashboards in **OpenSearch Dashboards** with tenant isolation. Use **UltraWarm storage** for data older than 7 days and **cold storage** for data older than 30 days to reduce costs.",
+      "key_points": [
+        "OpenSearch excels at full-text search and log analytics",
+        "Daily indices enable efficient retention management and deletion",
+        "UltraWarm and cold storage reduce costs for older, less-accessed data",
+        "Built-in alerting triggers notifications based on query conditions"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "OpenSearch",
+          "Kinesis Data Firehose"
+        ],
+        "domains": {
+          "DEA-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company has multiple business units, each with their own Redshift cluster for analytics. The central data team maintains curated datasets that all business units need to access. Currently, they copy data to each cluster, causing data duplication and freshness issues.",
+      "requirements": [
+        "Share curated data without copying",
+        "Business units access current data",
+        "Maintain data governance centrally",
+        "Cross-account data access"
+      ],
+      "solution": "Implement **Redshift data sharing** from the central data team's cluster (producer) to business unit clusters (consumers). Create **datashares** containing the curated schemas and tables. Grant **usage permissions** to consumer cluster namespaces or AWS accounts. Consumers create **databases from datashares** and query data directly from the producer's storage. Central team maintains single source of truth; consumers see real-time data without copies or ETL.",
+      "key_points": [
+        "Data sharing provides live read access without physical data copies",
+        "Producer controls what data is shared and to whom",
+        "Consumers query current data without replication lag",
+        "Cross-account sharing enables governance across organizational boundaries"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Redshift"
+        ],
+        "domains": {
+          "DEA-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An e-commerce company is migrating from MongoDB to AWS. Their application uses MongoDB's document model extensively, including nested documents, arrays, and aggregation pipelines. They need minimal application code changes.",
+      "requirements": [
+        "MongoDB API compatibility",
+        "Support aggregation pipelines",
+        "Managed service with high availability",
+        "Scalable storage"
+      ],
+      "solution": "Migrate to **Amazon DocumentDB** which provides MongoDB compatibility. DocumentDB supports MongoDB 3.6, 4.0, and 5.0 APIs. Test the application with DocumentDB using the same MongoDB drivers. Use **DocumentDB Migration Service** or **AWS DMS** for data migration. Configure a **multi-AZ cluster** with replica instances for high availability. DocumentDB automatically scales storage up to 128 TB. Review any MongoDB features not supported in DocumentDB before migration.",
+      "key_points": [
+        "DocumentDB supports most MongoDB APIs for minimal code changes",
+        "Not all MongoDB features are supported - test thoroughly",
+        "Multi-AZ deployment provides automatic failover",
+        "Storage scales automatically; compute scales by adding replicas"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "DocumentDB",
+          "DMS"
+        ],
+        "domains": {
+          "DEA-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A financial services company has strict data governance requirements. Their data lake contains customer PII that should only be visible to authorized teams. They need row-level filtering so analysts can only see data for customers in their assigned regions.",
+      "requirements": [
+        "Row-level security based on analyst region",
+        "Column-level masking for sensitive fields",
+        "Audit trail of data access",
+        "Centralized policy management"
+      ],
+      "solution": "Use **Lake Formation** with **cell-level security**. Create **data filters** that define row-level conditions (e.g., region = 'US-EAST'). Grant table permissions with data filters applied to restrict which rows each principal can see. Use **column-level permissions** to hide or mask sensitive columns. Enable **Lake Formation audit logging** to CloudTrail for access tracking. Implement **LF-Tags** for systematic permission management across similar resources.",
+      "key_points": [
+        "Data filters provide row-level security based on column values",
+        "Column-level permissions can exclude or mask sensitive fields",
+        "CloudTrail integration provides auditable access logs",
+        "Policies are enforced across Athena, Redshift Spectrum, and EMR"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Lake Formation",
+          "CloudTrail"
+        ],
+        "domains": {
+          "DEA-C01": "domain_2"
+        }
+      }
+    },
+    {
+      "type": "lab",
+      "title": "Lake Formation Permissions Setup",
+      "objective": "Configure AWS Lake Formation to manage data lake permissions, replacing complex S3 and IAM policies with centralized governance.",
+      "difficulty": "intermediate",
+      "estimated_time": "35-45 min",
+      "services": [
+        "Lake Formation",
+        "Glue",
+        "S3",
+        "Athena",
+        "IAM"
+      ],
+      "prerequisites": [
+        "S3 bucket with data",
+        "Glue Data Catalog tables",
+        "Multiple IAM users/roles to test permissions"
+      ],
+      "requirements": [
+        "Register your S3 data location with Lake Formation",
+        "Designate yourself as Data Lake Administrator",
+        "Create a Glue database and table for your S3 data",
+        "Grant SELECT permission on specific columns to a test IAM user/role",
+        "Grant permission to one table but not another",
+        "Test with the restricted user: verify they can query allowed table/columns",
+        "Verify denied access to restricted columns (should fail)",
+        "Review Lake Formation permissions in the console",
+        "Enable CloudTrail logging for Lake Formation audit"
+      ],
+      "hints": [
+        "Revoke IAMAllowedPrincipals before Lake Formation permissions work",
+        "Both IAM AND Lake Formation must allow access",
+        "Use Lake Formation console to see effective permissions",
+        "Column-level permissions hide columns from unauthorized users"
+      ],
+      "validation_criteria": [
+        "Data location registered successfully",
+        "Permissions granted show in Lake Formation console",
+        "Restricted user can query allowed table/columns",
+        "Restricted user cannot see/query denied columns",
+        "Understand Lake Formation permission model"
+      ],
+      "solution_overview": "Lake Formation provides centralized permission management for data lakes. Instead of managing S3 bucket policies, IAM policies, and Glue resource policies separately, Lake Formation offers table/column/row-level permissions in one place. Essential for data governance at scale.",
+      "cleanup": [
+        "Revoke Lake Formation permissions",
+        "Deregister S3 location",
+        "Delete Glue tables/databases if created for lab"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Lake Formation",
+          "Glue",
+          "Athena"
+        ]
+      }
+    },
+    {
+      "type": "lab",
+      "title": "Glue Data Quality Rules",
+      "objective": "Implement data quality checks in your ETL pipeline using Glue Data Quality to validate data before loading to your data warehouse.",
+      "difficulty": "intermediate",
+      "estimated_time": "30-40 min",
+      "services": [
+        "Glue",
+        "S3",
+        "CloudWatch"
+      ],
+      "prerequisites": [
+        "Glue Data Catalog table with data",
+        "Basic Glue ETL job"
+      ],
+      "requirements": [
+        "Open your Glue table and navigate to Data Quality",
+        "Create data quality rules: Completeness (column is not null), Uniqueness (ID column has unique values), ColumnValues (range check, e.g., price > 0), RowCount (minimum expected rows)",
+        "Use 'Recommend rules' to auto-generate rules from data profile",
+        "Run the data quality evaluation on your table",
+        "Review the results: which rules passed, which failed",
+        "Add data quality evaluation to a Glue ETL job",
+        "Configure job to: continue and log failures OR stop on quality failure",
+        "Send quality metrics to CloudWatch for monitoring"
+      ],
+      "hints": [
+        "Rules use DQDL (Data Quality Definition Language)",
+        "Completeness > 0.95 means 95% of values must be non-null",
+        "Use ruleset files for version control of quality rules",
+        "EvaluateDataQuality transform integrates with ETL jobs"
+      ],
+      "validation_criteria": [
+        "Data quality rules evaluate successfully",
+        "Results show pass/fail for each rule",
+        "Failed rules identify problematic data",
+        "ETL job respects quality gate (stops or logs)",
+        "CloudWatch shows data quality metrics"
+      ],
+      "solution_overview": "Data quality is critical for trustworthy analytics. Glue Data Quality provides built-in rules for common checks. Integrate quality gates into ETL pipelines to catch issues early. This prevents bad data from polluting your data warehouse and causing downstream issues.",
+      "cleanup": [
+        "Delete data quality rulesets",
+        "Delete modified Glue jobs"
+      ],
+      "tags": {
+        "exams": [
+          "DEA-C01"
+        ],
+        "services": [
+          "Glue",
+          "CloudWatch"
+        ]
+      }
+    }
+  ]
+}

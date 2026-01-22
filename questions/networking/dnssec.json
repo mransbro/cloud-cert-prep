@@ -1,0 +1,336 @@
+{
+  "topic": "DNSSEC",
+  "exam": "networking",
+  "questions": [
+    {
+      "type": "quick",
+      "question": "What does DNSSEC protect against?",
+      "options": [
+        "Unauthorized zone transfers",
+        "DNS spoofing and cache poisoning",
+        "DDoS attacks",
+        "DNS query logging"
+      ],
+      "answer": 1,
+      "explanation": "DNSSEC (DNS Security Extensions) provides authentication and integrity verification for DNS responses, protecting against DNS spoofing and cache poisoning attacks.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "DNSSEC"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "How does DNSSEC authenticate DNS responses?",
+      "options": [
+        "Password authentication",
+        "TLS encryption",
+        "Digital signatures using public key cryptography",
+        "IP whitelisting"
+      ],
+      "answer": 2,
+      "explanation": "DNSSEC uses digital signatures. The zone owner signs DNS records with a private key, and resolvers verify signatures using the public key in the DNS hierarchy.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "DNSSEC"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a DNSKEY record?",
+      "options": [
+        "A private key record",
+        "A public key used to verify DNSSEC signatures",
+        "An encryption key for DNS traffic",
+        "A record for key-value storage"
+      ],
+      "answer": 1,
+      "explanation": "DNSKEY records contain the public keys used by resolvers to verify the RRSIG (signature) records for a zone.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "DNSSEC"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a DS (Delegation Signer) record?",
+      "options": [
+        "A record for denial of existence",
+        "A digital signature record",
+        "A hash of the child zone's DNSKEY establishing the chain of trust",
+        "A record pointing to name servers"
+      ],
+      "answer": 2,
+      "explanation": "The DS record in the parent zone contains a hash of the child zone's DNSKEY, establishing the chain of trust from parent to child zones.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "DNSSEC"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is the chain of trust in DNSSEC?",
+      "options": [
+        "A list of trusted resolvers",
+        "Verification from root zone through parent zones to the target zone",
+        "A list of allowed domains",
+        "A certificate chain"
+      ],
+      "answer": 1,
+      "explanation": "The chain of trust starts at the root zone, through TLD, to your domain. Each parent zone vouches for the child via DS records until the target zone is verified.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "DNSSEC"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "Does Route 53 support DNSSEC for domain registration?",
+      "options": [
+        "Only for .com domains",
+        "Only for private hosted zones",
+        "No",
+        "Yes, for DNSSEC signing of hosted zones and adding DS records for registered domains"
+      ],
+      "answer": 3,
+      "explanation": "Route 53 supports DNSSEC signing for public hosted zones and allows adding DS records to the registrar for domains registered through Route 53.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "DNSSEC"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What AWS service stores the DNSSEC signing keys?",
+      "options": [
+        "AWS KMS (asymmetric customer managed keys)",
+        "IAM",
+        "AWS Secrets Manager",
+        "AWS Certificate Manager"
+      ],
+      "answer": 0,
+      "explanation": "Route 53 DNSSEC uses AWS KMS customer managed asymmetric keys (ECC_NIST_P256) for signing. You can use AWS-managed or customer-managed KMS keys.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "DNSSEC"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is a KSK (Key Signing Key) in DNSSEC?",
+      "options": [
+        "A temporary session key",
+        "A key for encryption",
+        "A key that signs all DNS records",
+        "A key that signs the DNSKEY records and establishes trust with parent"
+      ],
+      "answer": 3,
+      "explanation": "The KSK signs the DNSKEY RRset. Its hash is placed in the parent zone's DS record. The ZSK (Zone Signing Key) signs other records.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "DNSSEC"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What happens if DNSSEC validation fails?",
+      "options": [
+        "Nothing, validation is optional",
+        "The query falls back to unsigned response",
+        "The query is retried",
+        "The resolver returns SERVFAIL (no response)"
+      ],
+      "answer": 3,
+      "explanation": "If DNSSEC validation fails (signatures don't match), a validating resolver returns SERVFAIL rather than an unverified response, preventing DNS spoofing.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "DNSSEC"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "quick",
+      "question": "What is NSEC/NSEC3 used for in DNSSEC?",
+      "options": [
+        "Key exchange",
+        "Authenticated denial of existence (proving a record doesn't exist)",
+        "Zone transfers",
+        "Encrypting DNS queries"
+      ],
+      "answer": 1,
+      "explanation": "NSEC/NSEC3 records provide authenticated denial of existence, cryptographically proving that a queried name or type doesn't exist in the zone.",
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "DNSSEC"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A financial services company needs to protect their domain from DNS spoofing attacks and wants to enable DNSSEC for their public domain hosted in Route 53.",
+      "requirements": [
+        "Protect against DNS spoofing",
+        "Use Route 53 managed DNSSEC",
+        "Establish chain of trust",
+        "Minimize operational overhead"
+      ],
+      "solution": "Enable **DNSSEC signing** in Route 53 for the hosted zone using a KMS key. Create the **KSK** and enable signing. Add the **DS record** to the domain registrar to establish the chain of trust.",
+      "key_points": [
+        "Route 53 manages ZSK rotation automatically",
+        "KSK uses KMS customer managed key",
+        "DS record must be added at the registrar",
+        "Monitor with CloudWatch for signing issues"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "DNSSEC"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "An organization wants to ensure their internal DNS resolvers validate DNSSEC for external queries to prevent cache poisoning.",
+      "requirements": [
+        "Validate DNSSEC for outbound queries",
+        "Use Route 53 Resolver",
+        "Apply to all VPCs",
+        "Log validation failures"
+      ],
+      "solution": "Enable **DNSSEC validation** on Route 53 Resolver for outbound queries. Resolver will validate signatures for DNSSEC-enabled domains and return SERVFAIL for invalid responses.",
+      "key_points": [
+        "Route 53 Resolver validates DNSSEC automatically",
+        "Invalid signatures result in SERVFAIL",
+        "Enable Resolver query logging to track failures",
+        "Validation protects against cache poisoning"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "DNSSEC"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    },
+    {
+      "type": "scenario",
+      "situation": "A company's DNSSEC-signed zone is experiencing resolution failures, and they need to troubleshoot the chain of trust.",
+      "requirements": [
+        "Diagnose DNSSEC issues",
+        "Verify chain of trust",
+        "Identify broken links",
+        "Validate DS record configuration"
+      ],
+      "solution": "Use **DNSViz** or **dig +dnssec** to trace the chain of trust from root to domain. Verify the DS record in parent zone matches the DNSKEY hash. Check for expired signatures or key mismatches.",
+      "key_points": [
+        "DS record must match KSK hash exactly",
+        "Signatures have expiration times (RRSIG)",
+        "Parent zone DS must be updated on key rollover",
+        "Use dig +dnssec +cd to compare signed vs unsigned responses"
+      ],
+      "tags": {
+        "exams": [
+          "ANS-C01",
+          "SCS-C02"
+        ],
+        "services": [
+          "DNSSEC"
+        ],
+        "domains": {
+          "ANS-C01": "domain_1"
+        }
+      }
+    }
+  ],
+  "services": [
+    "DNSSEC"
+  ]
+}
